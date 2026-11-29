@@ -3,7 +3,7 @@
   "short_name": "Macon",
   "full_name": "Macon-Bibb County, GA",
   "population": 232000,
-  "as_of": "2026-11-28",
+  "as_of": "2026-11-29",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13314200000000001",
@@ -4873,7 +4873,6 @@
     "bea_personal_income": {
       "source": "BEA CAINC1 (county sum, current $)",
       "years": [
-        2019,
         2020,
         2021,
         2022,
@@ -4881,7 +4880,6 @@
         2024
       ],
       "personal_income_billions_usd": [
-        9.39,
         10.09,
         11.09,
         11.0,
@@ -4890,14 +4888,12 @@
       ],
       "yoy_pct": [
         null,
-        7.45,
         9.94,
         -0.84,
         5.52,
         4.93
       ],
       "per_capita_income": [
-        40472,
         43487,
         47810,
         47407,
@@ -5907,25 +5903,25 @@
         0.8
       ],
       "personal_income_yoy": [
-        3.5,
-        3.1,
-        2.8,
-        2.5,
-        2.3
+        2.4,
+        1.9,
+        1.5,
+        1.2,
+        1.0
       ],
       "median_hh_income": [
-        61.6,
-        63.5,
-        65.3,
-        66.9,
-        68.5
+        61.0,
+        62.1,
+        63.0,
+        63.8,
+        64.4
       ],
       "median_hh_income_yoy": [
-        3.5,
-        3.1,
-        2.8,
-        2.5,
-        2.3
+        2.4,
+        1.9,
+        1.5,
+        1.2,
+        1.0
       ],
       "population": [
         236.6,
@@ -6066,7 +6062,6 @@
     },
     "housing_valuation": {
       "years": [
-        2019,
         2020,
         2021,
         2022,
@@ -6074,15 +6069,13 @@
         2024
       ],
       "valuation_pct": [
-        3.9,
-        -4.1,
-        -10.3,
-        6.6,
-        3.5,
-        1.5
+        0.0,
+        -9.4,
+        8.0,
+        2.9,
+        -0.7
       ],
       "hpi_index": [
-        155.6,
         164.13,
         183.07,
         214.24,
@@ -6090,22 +6083,21 @@
         246.54
       ],
       "fair_value_index": [
-        149.76,
-        171.17,
-        204.16,
-        200.97,
-        222.09,
-        242.89
+        164.1,
+        202.12,
+        198.39,
+        223.27,
+        248.2
       ],
       "latest_year": 2024,
-      "latest_valuation_pct": 1.5,
-      "income_elasticity": 1.86,
-      "r_squared": 0.883,
-      "n_obs": 6,
+      "latest_valuation_pct": -0.7,
+      "income_elasticity": 2.199,
+      "r_squared": 0.851,
+      "n_obs": 5,
       "price_to_income_ratio": 3.16,
       "price_to_rent_ratio": 15.0,
       "method": "Log-log fair-value regression (Dallas Fed / IMF house-price-gap method): log(FHFA HPI) on log(per-capita income) by OLS over overlapping years; valuation = % deviation of actual HPI from the income-implied fair value.",
-      "note": "Fitted on 6 overlapping years (2019-2024); residuals are mean-zero over this window, so values read relative to the local income trend. Price-to-income / price-to-rent are current ACS-vintage cross-checks, not part of the fitted series.",
+      "note": "Fitted on 5 overlapping years (2020-2024); residuals are mean-zero over this window, so values read relative to the local income trend. Price-to-income / price-to-rent are current ACS-vintage cross-checks, not part of the fitted series.",
       "source": "Georgia Economics valuation model \u2014 FHFA HPI vs. BEA per-capita income (log-log OLS)"
     },
     "business_costs": {
@@ -6199,7 +6191,7 @@
           "weight": 0.1
         },
         "valuation_stability": {
-          "score": 0.95,
+          "score": 0.977,
           "weight": 0.1
         }
       },

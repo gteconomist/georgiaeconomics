@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-11-28T17:33:03Z",
+ "fetched_at": "2026-11-29T17:39:15Z",
  "schema": "gdp/v1",
  "metros": [
   {
@@ -122,8 +122,8 @@
      39.29
     ]
    },
-   "pi_bn": 34.45,
-   "per_capita_income": 56387,
+   "pi_bn": 32.78,
+   "per_capita_income": 53653,
    "share_of_state_pct": 4.2
   },
   {
@@ -201,7 +201,6 @@
     "years": [
      2019,
      2020,
-     2021,
      2022,
      2023,
      2024
@@ -209,7 +208,6 @@
     "gmp_billions_usd": [
      7.15,
      7.03,
-     7.91,
      8.88,
      9.11,
      9.63
@@ -226,7 +224,7 @@
    "cbsa": "23580",
    "population": 211000,
    "gmp_bn": 18.0,
-   "gmp_yoy": 14.96,
+   "gmp_yoy": 5.74,
    "gdp_per_capita": 85305,
    "gmp_series": {
     "years": [
@@ -234,6 +232,7 @@
      2020,
      2021,
      2022,
+     2023,
      2024
     ],
     "gmp_billions_usd": [
@@ -241,6 +240,7 @@
      12.26,
      13.46,
      15.66,
+     17.02,
      18.0
     ]
    },
@@ -354,7 +354,6 @@
     "years": [
      2019,
      2020,
-     2021,
      2022,
      2023,
      2024
@@ -362,7 +361,6 @@
     "gmp_billions_usd": [
      23.44,
      23.64,
-     26.91,
      29.75,
      33.3,
      34.89
@@ -417,7 +415,6 @@
      2019,
      2020,
      2021,
-     2022,
      2023,
      2024
     ],
@@ -425,7 +422,6 @@
      8.67,
      8.8,
      9.5,
-     10.26,
      11.04,
      11.66
     ]
@@ -539,119 +535,114 @@
    "fips": "13000",
    "real_bn": 699.54,
    "real_yoy": 2.34,
-   "per_capita": 62436
+   "per_capita": null
   },
   {
    "state": "Florida",
    "fips": "12000",
    "real_bn": 1338.79,
    "real_yoy": 2.98,
-   "per_capita": 57543
+   "per_capita": null
   },
   {
    "state": "North Carolina",
    "fips": "37000",
    "real_bn": 670.59,
    "real_yoy": 3.73,
-   "per_capita": 60675
+   "per_capita": null
   },
   {
    "state": "South Carolina",
    "fips": "45000",
    "real_bn": 277.96,
    "real_yoy": 4.91,
-   "per_capita": 50627
+   "per_capita": null
   },
   {
    "state": "Tennessee",
    "fips": "47000",
    "real_bn": 438.65,
    "real_yoy": 2.88,
-   "per_capita": 60493
+   "per_capita": null
   },
   {
    "state": "Alabama",
    "fips": "01000",
    "real_bn": 254.42,
    "real_yoy": 2.64,
-   "per_capita": 49277
+   "per_capita": null
   },
   {
    "state": "United States",
    "fips": "00000",
    "real_bn": 23394.89,
    "real_yoy": 2.95,
-   "per_capita": 68808
+   "per_capita": null
   }
  ],
  "sectors": {
   "year": 2025,
-  "total_bn": 908.51,
+  "total_bn": 879.28,
   "sectors": [
    {
     "name": "Real estate and rental and leasing (53)",
     "gdp_bn": 132.22,
-    "share_pct": 14.6
+    "share_pct": 15.0
    },
    {
     "name": "Finance and insurance (52)",
     "gdp_bn": 91.8,
-    "share_pct": 10.1
+    "share_pct": 10.4
    },
    {
     "name": "Manufacturing (31-33)",
     "gdp_bn": 87.86,
-    "share_pct": 9.7
+    "share_pct": 10.0
    },
    {
     "name": "Wholesale trade (42)",
     "gdp_bn": 77.64,
-    "share_pct": 8.5
+    "share_pct": 8.8
    },
    {
     "name": "Educational services, health care, and social assistance (61,62)",
     "gdp_bn": 74.57,
-    "share_pct": 8.2
+    "share_pct": 8.5
    },
    {
     "name": "Professional, scientific, and technical services (54)",
     "gdp_bn": 67.19,
-    "share_pct": 7.4
+    "share_pct": 7.6
    },
    {
     "name": "Health care and social assistance (62)",
     "gdp_bn": 64.48,
-    "share_pct": 7.1
+    "share_pct": 7.3
    },
    {
     "name": "Information (51)",
     "gdp_bn": 56.55,
-    "share_pct": 6.2
+    "share_pct": 6.4
    },
    {
     "name": "Retail trade (44-45)",
     "gdp_bn": 54.0,
-    "share_pct": 5.9
+    "share_pct": 6.1
    },
    {
     "name": "Construction (23)",
     "gdp_bn": 47.48,
-    "share_pct": 5.2
+    "share_pct": 5.4
    },
    {
     "name": "Transportation and warehousing (48-49)",
     "gdp_bn": 37.0,
-    "share_pct": 4.1
-   },
-   {
-    "name": "Administrative and support and waste management and remediation services (56)",
-    "gdp_bn": 29.23,
-    "share_pct": 3.2
+    "share_pct": 4.2
    },
    {
     "name": "Accommodation and food services (72)",
     "gdp_bn": 25.75,
-    "share_pct": 2.8
+    "share_pct": 2.9
    },
    {
     "name": "Management of companies and enterprises (55)",
@@ -666,7 +657,7 @@
    {
     "name": "Utilities (22)",
     "gdp_bn": 15.74,
-    "share_pct": 1.7
+    "share_pct": 1.8
    },
    {
     "name": "Arts, entertainment, and recreation (71)",
@@ -1506,28 +1497,28 @@
  },
  "_meta": {
   "metro_rollup": {
-   "last_updated": "2026-11-28T17:33:03Z",
+   "last_updated": "2026-11-29T17:39:15Z",
    "n_metros": 14,
    "stale": false
   },
   "ga_gdp": {
-   "last_updated": "2026-11-28T17:33:04Z",
+   "last_updated": "2026-11-29T17:39:15Z",
    "stale": false
   },
   "peers": {
-   "last_updated": "2026-11-28T17:33:04Z",
+   "last_updated": "2026-11-29T17:39:26Z",
    "stale": false
   },
   "sectors": {
-   "last_updated": "2026-11-28T17:33:15Z",
+   "last_updated": "2026-11-29T17:39:56Z",
    "stale": false
   },
   "county_gdp": {
-   "last_updated": "2026-11-28T17:33:15Z",
+   "last_updated": "2026-11-29T17:39:56Z",
    "stale": false
   },
   "non_metro": {
-   "last_updated": "2026-11-28T17:33:15Z",
+   "last_updated": "2026-11-29T17:39:56Z",
    "stale": false
   }
  },

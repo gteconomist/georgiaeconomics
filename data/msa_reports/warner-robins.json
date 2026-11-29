@@ -3,7 +3,7 @@
   "short_name": "Warner Robins",
   "full_name": "Warner Robins, GA",
   "population": 199000,
-  "as_of": "2026-11-28",
+  "as_of": "2026-11-29",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13475800000000001",
@@ -3811,7 +3811,6 @@
         2019,
         2020,
         2021,
-        2022,
         2023,
         2024
       ],
@@ -3819,7 +3818,6 @@
         8.67,
         8.8,
         9.5,
-        10.26,
         11.04,
         11.66
       ],
@@ -3827,15 +3825,13 @@
         null,
         1.55,
         7.93,
-        7.99,
-        7.58,
+        16.18,
         5.62
       ],
       "gdp_per_capita": [
         43553,
         44227,
         47732,
-        51546,
         55453,
         58569
       ],
@@ -3849,7 +3845,6 @@
       "years": [
         2019,
         2020,
-        2021,
         2022,
         2023,
         2024
@@ -3857,7 +3852,6 @@
       "personal_income_billions_usd": [
         8.32,
         9.01,
-        9.96,
         9.91,
         10.46,
         11.1
@@ -3865,15 +3859,13 @@
       "yoy_pct": [
         null,
         8.28,
-        10.55,
-        -0.44,
+        10.07,
         5.57,
         6.06
       ],
       "per_capita_income": [
         41796,
         45257,
-        50031,
         49813,
         52586,
         55775
@@ -4886,39 +4878,39 @@
     },
     "forecast_arima": {
       "gmp": [
-        12.9,
-        13.6,
-        14.3,
-        15.0,
-        15.8
+        13.2,
+        14.0,
+        14.9,
+        15.8,
+        16.7
       ],
       "gmp_yoy": [
-        5.4,
-        5.3,
-        5.2,
-        5.0,
-        4.9
+        6.4,
+        6.3,
+        6.2,
+        6.0,
+        5.9
       ],
       "personal_income_yoy": [
-        3.9,
-        3.5,
-        3.1,
-        2.8,
-        2.5
+        6.1,
+        5.8,
+        5.5,
+        5.2,
+        4.9
       ],
       "median_hh_income": [
-        82.4,
-        85.3,
-        88.0,
-        90.4,
-        92.7
+        84.2,
+        89.1,
+        94.0,
+        98.9,
+        103.7
       ],
       "median_hh_income_yoy": [
-        3.9,
-        3.5,
-        3.1,
-        2.8,
-        2.5
+        6.1,
+        5.8,
+        5.5,
+        5.2,
+        4.9
       ],
       "population": [
         204.6,
@@ -5061,44 +5053,40 @@
       "years": [
         2019,
         2020,
-        2021,
         2022,
         2023,
         2024
       ],
       "valuation_pct": [
-        5.0,
-        -4.6,
-        -12.0,
-        5.6,
-        6.1,
-        1.3
+        3.3,
+        -6.6,
+        2.8,
+        2.9,
+        -2.1
       ],
       "hpi_index": [
         161.79,
         170.5,
-        189.66,
         225.76,
         251.1,
         267.68
       ],
       "fair_value_index": [
-        154.02,
-        178.74,
-        215.62,
-        213.87,
-        236.68,
-        264.23
+        156.56,
+        182.56,
+        219.7,
+        243.93,
+        273.3
       ],
       "latest_year": 2024,
-      "latest_valuation_pct": 1.3,
-      "income_elasticity": 1.871,
-      "r_squared": 0.872,
-      "n_obs": 6,
+      "latest_valuation_pct": -2.1,
+      "income_elasticity": 1.931,
+      "r_squared": 0.963,
+      "n_obs": 5,
       "price_to_income_ratio": 2.75,
       "price_to_rent_ratio": 15.6,
       "method": "Log-log fair-value regression (Dallas Fed / IMF house-price-gap method): log(FHFA HPI) on log(per-capita income) by OLS over overlapping years; valuation = % deviation of actual HPI from the income-implied fair value.",
-      "note": "Fitted on 6 overlapping years (2019-2024); residuals are mean-zero over this window, so values read relative to the local income trend. Price-to-income / price-to-rent are current ACS-vintage cross-checks, not part of the fitted series.",
+      "note": "Fitted on 5 overlapping years (2019-2024); residuals are mean-zero over this window, so values read relative to the local income trend. Price-to-income / price-to-rent are current ACS-vintage cross-checks, not part of the fitted series.",
       "source": "Georgia Economics valuation model \u2014 FHFA HPI vs. BEA per-capita income (log-log OLS)"
     },
     "business_costs": {
@@ -5167,7 +5155,7 @@
       "source": "Georgia Economics composite \u2014 NAR-style affordability: ACS median household income (B19013) vs. income needed for the median home (ACS B25077 value scaled by FHFA HPI; Freddie Mac PMMS 30-yr rate via FRED). >100 = median household can afford the median home."
     },
     "credit_score": {
-      "score": 73,
+      "score": 72,
       "grade": "A+",
       "outlook": "Negative",
       "components": {
@@ -5192,7 +5180,7 @@
           "weight": 0.1
         },
         "valuation_stability": {
-          "score": 0.957,
+          "score": 0.93,
           "weight": 0.1
         }
       },
