@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-11-29T17:39:57Z",
+ "fetched_at": "2026-11-30T22:21:13Z",
  "schema": "outlook/v1",
  "disclaimer": "The 5-year figures are model extrapolations from historical trends (damped-Holt / ARIMA-family) \u2014 not official forecasts, predictions, or investment advice. They assume recent trends persist and do not account for policy changes, shocks, or expert judgment.",
  "metros": [
@@ -82,9 +82,9 @@
    "cycle_peak": 116.5,
    "cycle_latest_month": "2026-09",
    "pct_from_peak": -10.2,
-   "fc_gmp_cagr": 1.67,
+   "fc_gmp_cagr": 1.45,
    "fc_emp_cagr": null,
-   "fc_gmp_2030": 10.9,
+   "fc_gmp_2030": 10.7,
    "fc_emp_2030": null
   },
   {
@@ -118,9 +118,9 @@
    "cycle_peak": 105.49,
    "cycle_latest_month": "2026-09",
    "pct_from_peak": -6.4,
-   "fc_gmp_cagr": 1.17,
+   "fc_gmp_cagr": 1.66,
    "fc_emp_cagr": null,
-   "fc_gmp_2030": 15.4,
+   "fc_gmp_2030": 15.7,
    "fc_emp_2030": null
   },
   {
@@ -138,9 +138,9 @@
    "cycle_peak": 118.89,
    "cycle_latest_month": "2026-09",
    "pct_from_peak": -0.8,
-   "fc_gmp_cagr": 7.37,
+   "fc_gmp_cagr": 6.56,
    "fc_emp_cagr": null,
-   "fc_gmp_2030": 54.1,
+   "fc_gmp_2030": 51.7,
    "fc_emp_2030": null
   },
   {
@@ -150,9 +150,9 @@
    "cycle_peak": 109.77,
    "cycle_latest_month": "2026-09",
    "pct_from_peak": -3.2,
-   "fc_gmp_cagr": 4.71,
+   "fc_gmp_cagr": 6.03,
    "fc_emp_cagr": null,
-   "fc_gmp_2030": 10.7,
+   "fc_gmp_2030": 11.5,
    "fc_emp_2030": null
   },
   {
@@ -162,9 +162,9 @@
    "cycle_peak": 123.9,
    "cycle_latest_month": "2026-09",
    "pct_from_peak": -8.9,
-   "fc_gmp_cagr": 6.06,
+   "fc_gmp_cagr": 5.2,
    "fc_emp_cagr": null,
-   "fc_gmp_2030": 16.7,
+   "fc_gmp_2030": 15.8,
    "fc_emp_2030": null
   }
  ],
@@ -421,16 +421,16 @@
  },
  "_meta": {
   "metro_rollup": {
-   "last_updated": "2026-11-29T17:39:57Z",
+   "last_updated": "2026-11-30T22:21:13Z",
    "n_metros": 14,
    "stale": false
   },
   "ga_cycle": {
-   "last_updated": "2026-11-29T17:39:57Z",
+   "last_updated": "2026-11-30T22:21:13Z",
    "stale": false
   },
   "ga_forecast": {
-   "last_updated": "2026-11-29T17:39:57Z",
+   "last_updated": "2026-11-30T22:21:13Z",
    "stale": false
   }
  },
