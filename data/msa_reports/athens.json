@@ -3,7 +3,7 @@
   "short_name": "Athens",
   "full_name": "Athens-Clarke County, GA",
   "population": 217000,
-  "as_of": "2026-11-30",
+  "as_of": "2026-12-02",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13120200000000001",
@@ -5617,39 +5617,55 @@
       "source": "Census Business Dynamics Statistics (establishment entry rate, 2022); metro rate indexed to US=100"
     },
     "major_employers": {
-      "as_of": "2026-11-12",
+      "as_of": "2026-12-02",
       "employers": [
         {
           "name": "Children's Healthcare of Atlanta",
           "source_url": "https://www.onlineathens.com/story/news/2026/03/04/georgias-best-employers-are-these-2-big-businesses-forbes-says/88982542007"
         },
         {
-          "name": "University of Georgia",
-          "source_url": "https://www.ajc.com/business/landing-caterpillar-plant-major-economic-victory-for-georgia/8DYv7XhDGi1TkZHDxcTLZI"
+          "name": "Janssen Pharmaceuticals",
+          "source_url": "https://en.wikipedia.org/wiki/Athens,_Georgia"
         },
         {
-          "name": "Food",
-          "source_url": "https://en.wikipedia.org/wiki/List_of_companies_of_Greece"
+          "name": "Peachtree Medical Billing",
+          "source_url": "https://en.wikipedia.org/wiki/Athens,_Georgia"
         },
         {
-          "name": "Meissner Corporation",
-          "source_url": "https://www.ajc.com/news/athens-lands-250m-lab-facility-as-georgia-grows-life-sciences-sector/D4WN4H4OGJBQBLUBEGUXWSVXL4"
-        },
-        {
-          "name": "Bank of Greece",
-          "source_url": "https://en.wikipedia.org/wiki/Athens"
+          "name": "RWDC Industries",
+          "source_url": "https://en.wikipedia.org/wiki/Athens,_Georgia"
         },
         {
           "name": "Georgia Power",
           "source_url": "https://www.onlineathens.com/story/news/2026/03/04/georgias-best-employers-are-these-2-big-businesses-forbes-says/88982542007"
         },
         {
+          "name": "Meissner Corporation",
+          "source_url": "https://www.ajc.com/news/athens-lands-250m-lab-facility-as-georgia-grows-life-sciences-sector/D4WN4H4OGJBQBLUBEGUXWSVXL4"
+        },
+        {
+          "name": "University of Georgia",
+          "source_url": "https://en.wikipedia.org/wiki/Athens,_Georgia"
+        },
+        {
           "name": "Alpha Bank",
+          "source_url": "https://en.wikipedia.org/wiki/Athens"
+        },
+        {
+          "name": "Bank of Greece",
           "source_url": "https://en.wikipedia.org/wiki/Athens"
         },
         {
           "name": "Hellenic Aerospace Industry",
           "source_url": "https://en.wikipedia.org/wiki/Athens"
+        },
+        {
+          "name": "Homegoods Distribution Center",
+          "source_url": "https://www.onlineathens.com/story/business/2015/11/14/gdol-host-seasonal-recruitment-athens-area-employers/15471064007"
+        },
+        {
+          "name": "Integrity Foods",
+          "source_url": "https://www.onlineathens.com/story/business/2015/11/14/gdol-host-seasonal-recruitment-athens-area-employers/15471064007"
         },
         {
           "name": "Mytilineos Holdings",
@@ -5658,33 +5674,17 @@
         {
           "name": "Piraeus Bank",
           "source_url": "https://en.wikipedia.org/wiki/Athens"
-        },
-        {
-          "name": "Ohio University",
-          "source_url": "https://en.wikipedia.org/wiki/Athens,_Ohio"
-        },
-        {
-          "name": "Athens Downtown Development Authority",
-          "source_url": "https://www.onlineathens.com/story/news/state/2015/09/20/advantages-being-chamber-member/15482474007"
-        },
-        {
-          "name": "Athens First Bank",
-          "source_url": "https://www.onlineathens.com/story/news/state/2017/02/11/athens-area-chamber-commerce-chairman-s-message-fostering-spirit-service/15436553007"
-        },
-        {
-          "name": "Athens Industrial Development Authority",
-          "source_url": "https://www.onlineathens.com/story/news/state/2015/09/20/advantages-being-chamber-member/15482474007"
         }
       ],
       "sources": [
-        "https://www.onlineathens.com/business",
-        "https://www.onlineathens.com/story/news/2026/03/04/georgias-best-employers-are-these-2-big-businesses-forbes-says/88982542007",
-        "https://www.ajc.com/business/landing-caterpillar-plant-major-economic-victory-for-georgia/8DYv7XhDGi1TkZHDxcTLZI",
+        "https://www.onlineathens.com/story/news/state/2015/08/28/forecast-stock-market-roller-coaster-wont-dampen-athens-economy/15484730007",
+        "https://en.wikipedia.org/wiki/Athens,_Georgia",
         "https://www.ajc.com/news/athens-lands-250m-lab-facility-as-georgia-grows-life-sciences-sector/D4WN4H4OGJBQBLUBEGUXWSVXL4",
-        "https://www.onlineathens.com/story/news/state/2015/09/20/advantages-being-chamber-member/15482474007",
-        "https://www.onlineathens.com/story/news/state/2017/02/11/athens-area-chamber-commerce-chairman-s-message-fostering-spirit-service/15436553007",
+        "https://www.onlineathens.com/story/news/2026/03/04/georgias-best-employers-are-these-2-big-businesses-forbes-says/88982542007",
+        "https://www.onlineathens.com/picture-gallery/entertainment/events/2020/02/04/photos-the-athens-chamber-of/68646805007",
         "https://www.onlineathens.com/story/business/2014/07/26/terrell-athens-chamber-focusing-members-and-partnerships-2014/15524196007",
-        "https://www.onlineathens.com/picture-gallery/entertainment/events/2020/02/04/photos-the-athens-chamber-of/68646805007"
+        "https://www.onlineathens.com/story/business/2015/05/03/athens-small-business-week-starts-monday/15495472007",
+        "https://www.onlineathens.com/story/business/2013/01/05/brodrick-remarkable-year-athens/15586276007"
       ],
       "method": "Representative list auto-discovered via Tavily web search across chamber-of-commerce, development-authority and local-news sources. Not exhaustive; ordering approximates source frequency, not headcount."
     },
@@ -6241,7 +6241,7 @@
     "acs_housing_characteristics": "live",
     "acs_block_group_income": "live",
     "entrepreneurship": "live",
-    "major_employers": "stale",
+    "major_employers": "partial",
     "business_cycle_index": "live",
     "forecast_arima": "live",
     "vitality": "live",

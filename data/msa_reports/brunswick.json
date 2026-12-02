@@ -3,7 +3,7 @@
   "short_name": "Brunswick",
   "full_name": "Brunswick, GA",
   "population": 120000,
-  "as_of": "2026-11-30",
+  "as_of": "2026-12-02",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13152600000000001",
@@ -4532,22 +4532,26 @@
       "source": "Census Business Dynamics Statistics (establishment entry rate, 2022); metro rate indexed to US=100"
     },
     "major_employers": {
-      "as_of": "2026-11-11",
+      "as_of": "2026-12-02",
       "employers": [
-        {
-          "name": "Gulfstream Aerospace",
-          "source_url": "https://en.wikipedia.org/wiki/Brunswick,_Georgia"
-        },
         {
           "name": "Southeast Georgia Health System",
           "source_url": "https://en.wikipedia.org/wiki/Brunswick,_Georgia"
         },
         {
-          "name": "Georgia Ports Authority",
-          "source_url": "https://www.selectgeorgia.com/blog/wtc-sav-prosperity"
+          "name": "Gulfstream Aerospace",
+          "source_url": "https://en.wikipedia.org/wiki/Brunswick,_Georgia"
         },
         {
-          "name": "Georgia Power Economic Development",
+          "name": "General Motors",
+          "source_url": "https://en.wikipedia.org/wiki/Brunswick,_Georgia"
+        },
+        {
+          "name": "Georgia Port Authority",
+          "source_url": "https://www.ajc.com/business/2026/01/heavy-equipment-lifting-business-at-crucial-time-for-brunswick-port"
+        },
+        {
+          "name": "Georgia Ports Authority",
           "source_url": "https://www.selectgeorgia.com/blog/wtc-sav-prosperity"
         },
         {
@@ -4555,50 +4559,45 @@
           "source_url": "https://en.wikipedia.org/wiki/Brunswick,_Georgia"
         },
         {
-          "name": "Glynn County Development Authority",
-          "source_url": "https://en.wikipedia.org/wiki/Golden_Isles_of_Georgia"
+          "name": "RWJBarnabas Health",
+          "source_url": "https://en.wikipedia.org/wiki/Middlesex_County,_New_Jersey"
         },
         {
-          "name": "Healthcare",
-          "source_url": "https://en.wikipedia.org/wiki/Golden_Isles_of_Georgia"
+          "name": "An Atlantic Southeast Airlines Embraer EMB",
+          "source_url": "https://en.wikipedia.org/wiki/History_of_Brunswick,_Georgia"
         },
         {
-          "name": "College of Coastal Georgia",
-          "source_url": "https://en.wikipedia.org/wiki/Brunswick,_Georgia"
+          "name": "Georgia Power Regional Economic Development Manager",
+          "source_url": "https://www.selectgeorgia.com/blog/wtc-sav-prosperity"
         },
         {
-          "name": "Major Industries",
-          "source_url": "https://en.wikipedia.org/wiki/Golden_Isles_of_Georgia"
+          "name": "Golden Isles Development Authority",
+          "source_url": "https://www.ajc.com/things-to-do/georgias-largest-buc-ees-to-bring-more-than-200-jobs-to-brunswick/N4HBINRUZJDEBAUSUZGL6QUOYA"
         },
         {
-          "name": "Sea Island Company",
-          "source_url": "https://en.wikipedia.org/wiki/Golden_Isles_of_Georgia"
+          "name": "Penn Medicine Princeton Medical Center",
+          "source_url": "https://en.wikipedia.org/wiki/Middlesex_County,_New_Jersey"
         },
         {
-          "name": "AAON Acuity Brands Advanced Drainage Systems",
-          "source_url": "https://en.wikipedia.org/wiki/Brunswick_Corporation"
+          "name": "Rich-SeaPak Corporation",
+          "source_url": "https://en.wikipedia.org/wiki/History_of_Brunswick,_Georgia"
         },
         {
-          "name": "AECOM AeroVironment AGCO Alaska Air Group",
-          "source_url": "https://en.wikipedia.org/wiki/Brunswick_Corporation"
+          "name": "St. Peter's University Hospital",
+          "source_url": "https://en.wikipedia.org/wiki/Middlesex_County,_New_Jersey"
         },
         {
-          "name": "Allison Transmission American Airlines Group Applied",
-          "source_url": "https://en.wikipedia.org/wiki/Brunswick_Corporation"
-        },
-        {
-          "name": "Blue Bird Vision Electric School Bus",
-          "source_url": "https://click-em.ajc.com/s/c/WV_BrlKOec8xMgOOT97NIUHGL5sC2p60aH9cOFLVusmu263aam6aIdhXKw3GQ-e8vWS2KWeMmyLSiJatbTbRAXJdDZh71TjeZnUKtHcEDzLmqo0sZB-JymZtGQfe1EiDvzt8RT3q53JTrAqPVcT1BoVaF7KigGu6yT1QWBgwjUwtpmWuqeub9r9nFGrr22dHjOO7KxQFJqMu_uVuMgrGiV3LnIUOskq4Rmucnahirl-pgOhXHb5_kdDwyOjhND9ZB7du10I4eaJuzEifuAwWXiTwgHnqfcbYo9fKcXyYBBfWmxCYGddVZ6FjdVELF9NbHQ2hHG2MgQEd6WWcdrPHmmkyWwIe-HtlueAkHPuhZTbm37mzetoDCUpnHalurOEZLGQ8Vn9MBclsf3z7T53fegrSrl-_v6yrkmD0O0I5Ub81kIWFua2FjYLeEKAl_8-9H_pDfLAgMg7OIe4Q4MaqaSsKm-prVML5TLgnifUWSGFVRjiI/2Gubxikvcrl5BdD_8C19l-JHUh6ULksK/23"
+          "name": "The Bristol-Myers Squibb Children's Hospital",
+          "source_url": "https://en.wikipedia.org/wiki/Middlesex_County,_New_Jersey"
         }
       ],
       "sources": [
         "https://en.wikipedia.org/wiki/Brunswick,_Georgia",
         "https://www.selectgeorgia.com/blog/wtc-sav-prosperity",
-        "https://en.wikipedia.org/wiki/Golden_Isles_of_Georgia",
-        "https://en.wikipedia.org/wiki/Brunswick_Corporation",
-        "https://click-em.ajc.com/s/c/WV_BrlKOec8xMgOOT97NIUHGL5sC2p60aH9cOFLVusmu263aam6aIdhXKw3GQ-e8vWS2KWeMmyLSiJatbTbRAXJdDZh71TjeZnUKtHcEDzLmqo0sZB-JymZtGQfe1EiDvzt8RT3q53JTrAqPVcT1BoVaF7KigGu6yT1QWBgwjUwtpmWuqeub9r9nFGrr22dHjOO7KxQFJqMu_uVuMgrGiV3LnIUOskq4Rmucnahirl-pgOhXHb5_kdDwyOjhND9ZB7du10I4eaJuzEifuAwWXiTwgHnqfcbYo9fKcXyYBBfWmxCYGddVZ6FjdVELF9NbHQ2hHG2MgQEd6WWcdrPHmmkyWwIe-HtlueAkHPuhZTbm37mzetoDCUpnHalurOEZLGQ8Vn9MBclsf3z7T53fegrSrl-_v6yrkmD0O0I5Ub81kIWFua2FjYLeEKAl_8-9H_pDfLAgMg7OIe4Q4MaqaSsKm-prVML5TLgnifUWSGFVRjiI/2Gubxikvcrl5BdD_8C19l-JHUh6ULksK/23",
-        "https://en.wikipedia.org/wiki/Brunswick,_Maine",
-        "https://en.wikipedia.org/wiki/South_Brunswick,_New_Jersey"
+        "https://www.ajc.com/things-to-do/georgias-largest-buc-ees-to-bring-more-than-200-jobs-to-brunswick/N4HBINRUZJDEBAUSUZGL6QUOYA",
+        "https://en.wikipedia.org/wiki/History_of_Brunswick,_Georgia",
+        "https://www.ajc.com/business/2026/01/heavy-equipment-lifting-business-at-crucial-time-for-brunswick-port",
+        "https://en.wikipedia.org/wiki/Middlesex_County,_New_Jersey"
       ],
       "method": "Representative list auto-discovered via Tavily web search across chamber-of-commerce, development-authority and local-news sources. Not exhaustive; ordering approximates source frequency, not headcount."
     },
@@ -5155,7 +5154,7 @@
     "acs_housing_characteristics": "live",
     "acs_block_group_income": "live",
     "entrepreneurship": "live",
-    "major_employers": "stale",
+    "major_employers": "partial",
     "business_cycle_index": "live",
     "forecast_arima": "live",
     "vitality": "live",

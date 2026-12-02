@@ -3,7 +3,7 @@
   "short_name": "Warner Robins",
   "full_name": "Warner Robins, GA",
   "population": 199000,
-  "as_of": "2026-11-30",
+  "as_of": "2026-12-02",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13475800000000001",
@@ -3851,37 +3851,33 @@
         2020,
         2021,
         2022,
-        2023,
-        2024
+        2023
       ],
       "personal_income_billions_usd": [
         8.32,
         9.01,
         9.96,
         9.91,
-        10.46,
-        11.1
+        10.46
       ],
       "yoy_pct": [
         null,
         8.28,
         10.55,
         -0.44,
-        5.57,
-        6.06
+        5.57
       ],
       "per_capita_income": [
         41796,
         45257,
         50031,
         49813,
-        52586,
-        55775
+        52586
       ],
-      "latest_year": 2024,
-      "latest_personal_income_billions_usd": 11.1,
-      "latest_yoy": 6.06,
-      "latest_per_capita_income": 55775
+      "latest_year": 2023,
+      "latest_personal_income_billions_usd": 10.46,
+      "latest_yoy": 5.57,
+      "latest_per_capita_income": 52586
     },
     "qcew_industry_shares": {
       "year": 2026,
@@ -4602,14 +4598,10 @@
       "source": "Census Business Dynamics Statistics (establishment entry rate, 2022); metro rate indexed to US=100"
     },
     "major_employers": {
-      "as_of": "2026-11-12",
+      "as_of": "2026-12-02",
       "employers": [
         {
           "name": "Houston Healthcare",
-          "source_url": "https://www.macon.com/living/living-here-guide/article30131733.html"
-        },
-        {
-          "name": "The Medical Center of Central Georgia",
           "source_url": "https://www.macon.com/living/living-here-guide/article30131733.html"
         },
         {
@@ -4621,19 +4613,11 @@
           "source_url": "https://www.macon.com/living/living-here-guide/article30131733.html"
         },
         {
+          "name": "The Medical Center of Central Georgia",
+          "source_url": "https://www.macon.com/living/living-here-guide/article30131733.html"
+        },
+        {
           "name": "Coliseum Health System",
-          "source_url": "https://www.macon.com/living/living-here-guide/article30131733.html"
-        },
-        {
-          "name": "Pratt Industries",
-          "source_url": "https://www.macon.com/news/business/article279055784.html"
-        },
-        {
-          "name": "Houston County Development Authority",
-          "source_url": "https://www.macon.com/living/living-here-guide/article30131733.html"
-        },
-        {
-          "name": "Fort Valley State University",
           "source_url": "https://www.macon.com/living/living-here-guide/article30131733.html"
         },
         {
@@ -4641,11 +4625,7 @@
           "source_url": "https://www.macon.com/living/living-here-guide/article30131733.html"
         },
         {
-          "name": "Robins Industrial Park",
-          "source_url": "https://www.macon.com/news/business/article279055784.html"
-        },
-        {
-          "name": "Academy Sports",
+          "name": "Fort Valley State University",
           "source_url": "https://www.macon.com/living/living-here-guide/article30131733.html"
         },
         {
@@ -4657,7 +4637,23 @@
           "source_url": "https://www.macon.com/news/business/article258547393.html"
         },
         {
-          "name": "Northrop Grumman Corp",
+          "name": "Houston County Development Authority",
+          "source_url": "https://www.macon.com/living/living-here-guide/article39043491.html"
+        },
+        {
+          "name": "Houston Medical Center",
+          "source_url": "https://en.wikipedia.org/wiki/Warner_Robins,_Georgia"
+        },
+        {
+          "name": "Perdue Foods",
+          "source_url": "https://www.macon.com/news/business/article258547393.html"
+        },
+        {
+          "name": "Pratt Industries",
+          "source_url": "https://www.macon.com/news/business/article279055784.html"
+        },
+        {
+          "name": "Academy Sports",
           "source_url": "https://www.macon.com/living/living-here-guide/article30131733.html"
         }
       ],
@@ -4667,8 +4663,9 @@
         "https://www.macon.com/news/local/community/houston-peach/article248306705.html",
         "https://en.wikipedia.org/wiki/Central_Georgia",
         "https://www.macon.com/living/living-here-guide/article39043491.html",
-        "https://www.macon.com/news/business/article279055784.html",
-        "https://www.macon.com/news/business/article278530009.html"
+        "https://www.macon.com/news/local/community/houston-peach/article57185228.html",
+        "https://en.wikipedia.org/wiki/Warner_Robins,_Georgia",
+        "https://www.macon.com/news/business/article28579084.html"
       ],
       "method": "Representative list auto-discovered via Tavily web search across chamber-of-commerce, development-authority and local-news sources. Not exhaustive; ordering approximates source frequency, not headcount."
     },
@@ -4993,10 +4990,10 @@
       "source": "Georgia Economics forecast composite \u2014 computed from BLS/BEA/Census/FHFA actuals"
     },
     "vitality": {
-      "value": 0.57,
-      "rank_estimate": 168,
+      "value": 0.54,
+      "rank_estimate": 177,
       "n_metros": 387,
-      "mean_z": 0.166,
+      "mean_z": 0.105,
       "components": {
         "labor_force_participation": {
           "value": 63.25,
@@ -5004,8 +5001,8 @@
           "weight": 1.0
         },
         "income_growth_yoy": {
-          "value": 6.06,
-          "z": 0.53,
+          "value": 5.57,
+          "z": 0.285,
           "weight": 1.0
         },
         "young_adult_share": {
@@ -5063,42 +5060,38 @@
         2020,
         2021,
         2022,
-        2023,
-        2024
+        2023
       ],
       "valuation_pct": [
-        5.0,
-        -4.6,
-        -12.0,
-        5.6,
+        4.5,
+        -4.7,
+        -11.6,
         6.1,
-        1.3
+        7.0
       ],
       "hpi_index": [
         161.79,
         170.5,
         189.66,
         225.76,
-        251.1,
-        267.68
+        251.1
       ],
       "fair_value_index": [
-        154.02,
-        178.74,
-        215.62,
-        213.87,
-        236.68,
-        264.23
+        154.85,
+        178.84,
+        214.46,
+        212.77,
+        234.71
       ],
-      "latest_year": 2024,
-      "latest_valuation_pct": 1.3,
-      "income_elasticity": 1.871,
-      "r_squared": 0.872,
-      "n_obs": 6,
+      "latest_year": 2023,
+      "latest_valuation_pct": 7.0,
+      "income_elasticity": 1.811,
+      "r_squared": 0.802,
+      "n_obs": 5,
       "price_to_income_ratio": 2.75,
       "price_to_rent_ratio": 15.6,
       "method": "Log-log fair-value regression (Dallas Fed / IMF house-price-gap method): log(FHFA HPI) on log(per-capita income) by OLS over overlapping years; valuation = % deviation of actual HPI from the income-implied fair value.",
-      "note": "Fitted on 6 overlapping years (2019-2024); residuals are mean-zero over this window, so values read relative to the local income trend. Price-to-income / price-to-rent are current ACS-vintage cross-checks, not part of the fitted series.",
+      "note": "Fitted on 5 overlapping years (2019-2023); residuals are mean-zero over this window, so values read relative to the local income trend. Price-to-income / price-to-rent are current ACS-vintage cross-checks, not part of the fitted series.",
       "source": "Georgia Economics valuation model \u2014 FHFA HPI vs. BEA per-capita income (log-log OLS)"
     },
     "business_costs": {
@@ -5167,12 +5160,12 @@
       "source": "Georgia Economics composite \u2014 NAR-style affordability: ACS median household income (B19013) vs. income needed for the median home (ACS B25077 value scaled by FHFA HPI; Freddie Mac PMMS 30-yr rate via FRED). >100 = median household can afford the median home."
     },
     "credit_score": {
-      "score": 73,
-      "grade": "A+",
+      "score": 69,
+      "grade": "A",
       "outlook": "Negative",
       "components": {
         "vitality": {
-          "score": 0.57,
+          "score": 0.54,
           "weight": 0.25
         },
         "business_cycle": {
@@ -5188,11 +5181,11 @@
           "weight": 0.15
         },
         "income_growth": {
-          "score": 0.702,
+          "score": 0.612,
           "weight": 0.1
         },
         "valuation_stability": {
-          "score": 0.957,
+          "score": 0.767,
           "weight": 0.1
         }
       },
@@ -5225,7 +5218,7 @@
     "acs_housing_characteristics": "live",
     "acs_block_group_income": "live",
     "entrepreneurship": "live",
-    "major_employers": "stale",
+    "major_employers": "partial",
     "business_cycle_index": "live",
     "forecast_arima": "live",
     "vitality": "live",

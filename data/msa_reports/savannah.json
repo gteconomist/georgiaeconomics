@@ -3,7 +3,7 @@
   "short_name": "Savannah",
   "full_name": "Savannah, GA",
   "population": 410000,
-  "as_of": "2026-11-30",
+  "as_of": "2026-12-02",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13423400000000001",
@@ -4873,26 +4873,34 @@
     "bea_personal_income": {
       "source": "BEA CAINC1 (county sum, current $)",
       "years": [
+        2019,
         2020,
         2021,
+        2022,
         2023,
         2024
       ],
       "personal_income_billions_usd": [
+        18.7,
         20.45,
         22.65,
+        23.35,
         24.9,
         26.56
       ],
       "yoy_pct": [
         null,
+        9.35,
         10.78,
-        9.92,
+        3.07,
+        6.64,
         6.65
       ],
       "per_capita_income": [
+        45613,
         49877,
         55255,
+        56953,
         60734,
         64775
       ],
@@ -5680,72 +5688,72 @@
       "source": "Census Business Dynamics Statistics (establishment entry rate, 2022); metro rate indexed to US=100"
     },
     "major_employers": {
-      "as_of": "2026-11-12",
+      "as_of": "2026-12-02",
       "employers": [
         {
           "name": "Gulfstream Aerospace Corporation",
           "source_url": "https://en.wikipedia.org/wiki/Savannah,_Georgia"
         },
         {
-          "name": "Savannah River Mill",
-          "source_url": "https://www.savannahnow.com/in-depth/news/2022/04/26/savannah-paper-mill-industry-economic-development-georgia/7247478001"
+          "name": "Port of Savannah",
+          "source_url": "https://en.wikipedia.org/wiki/Savannah,_Georgia_metropolitan_area"
         },
         {
-          "name": "American Naval Stores Company",
-          "source_url": "https://en.wikipedia.org/wiki/Category:Companies_based_in_Savannah,_Georgia"
+          "name": "Savannah College of Art",
+          "source_url": "https://www.selectgeorgia.com/yourgeorgia/why-savannah-HQ/culture-in-atlanta"
+        },
+        {
+          "name": "Chase Bank",
+          "source_url": "https://en.wikipedia.org/wiki/Savannah,_Georgia_metropolitan_area"
         },
         {
           "name": "Pratt Industries",
           "source_url": "https://www.savannahnow.com/story/business/2023/10/19/savannah-chamber-of-commerce-holds-awards-banquet-at-hyatt-regency/71242380007"
         },
         {
+          "name": "Mitsubishi Power Systems",
+          "source_url": "https://www.selectgeorgia.com/yourgeorgia/why-savannah-HQ/culture-in-atlanta"
+        },
+        {
           "name": "Savannah Economic Development Authority",
           "source_url": "https://www.savannahnow.com/story/business/2023/10/19/savannah-chamber-of-commerce-holds-awards-banquet-at-hyatt-regency/71242380007"
         },
         {
-          "name": "Chase Bank",
-          "source_url": "https://en.wikipedia.org/wiki/Savannah,_Georgia_Metropolitan_Statistical_Area"
-        },
-        {
-          "name": "Derst Baking Company",
-          "source_url": "https://en.wikipedia.org/wiki/Category:Companies_based_in_Savannah,_Georgia"
-        },
-        {
-          "name": "Co. Morris Multimedia",
-          "source_url": "https://en.wikipedia.org/wiki/Category:Companies_based_in_Savannah,_Georgia"
-        },
-        {
-          "name": "Coastal Empire Beer Co. Savannah Cotton",
-          "source_url": "https://en.wikipedia.org/wiki/Category:Companies_based_in_Savannah,_Georgia"
+          "name": "Savannah State University",
+          "source_url": "https://en.wikipedia.org/wiki/Savannah,_Georgia_metropolitan_area"
         },
         {
           "name": "Colony Bank",
           "source_url": "https://www.savannahnow.com/story/business/2013/02/19/understanding-purpose-savannah-chamber/13655438007"
         },
         {
-          "name": "Savannah Bee Company",
-          "source_url": "https://en.wikipedia.org/wiki/Category:Companies_based_in_Savannah,_Georgia"
+          "name": "Georgia Southern University's",
+          "source_url": "https://en.wikipedia.org/wiki/Savannah,_Georgia_metropolitan_area"
         },
         {
-          "name": "Southeastern Shipbuilding Corporation",
-          "source_url": "https://en.wikipedia.org/wiki/Category:Companies_based_in_Savannah,_Georgia"
+          "name": "Inc. President",
+          "source_url": "https://www.savannahnow.com/story/business/employment/2025/10/10/savannah-area-workforce-leaders-come-together-for-updates-at-downtown-business-association-luncheon/86563396007"
         },
         {
-          "name": "Alpha Financial Management",
-          "source_url": "https://www.savannahnow.com/story/business/2013/02/19/understanding-purpose-savannah-chamber/13655438007"
+          "name": "Savannah Technical College",
+          "source_url": "https://en.wikipedia.org/wiki/Savannah,_Georgia_metropolitan_area"
         },
         {
-          "name": "Arboris LLC",
-          "source_url": "https://www.savannahnow.com/story/news/2006/09/03/number-high-paying-jobs-savannah/13828107007"
+          "name": "Shaw Industries Inc",
+          "source_url": "https://www.bizjournals.com/atlanta/research/lists/2026/georgia-manufacturers.html"
+        },
+        {
+          "name": "South University",
+          "source_url": "https://en.wikipedia.org/wiki/Savannah,_Georgia_metropolitan_area"
         }
       ],
       "sources": [
         "https://en.wikipedia.org/wiki/Savannah,_Georgia",
-        "http://en.wikipedia.org/wiki/Savannah,_Georgia",
-        "https://en.wikipedia.org/wiki/Category:Companies_based_in_Savannah,_Georgia",
-        "https://en.wikipedia.org/wiki/Savannah,_Georgia_Metropolitan_Statistical_Area",
-        "https://en.wikipedia.org/wiki/Savannah_Metropolitan_Statistical_Area",
+        "https://www.selectgeorgia.com/yourgeorgia/why-savannah-HQ/culture-in-atlanta",
+        "https://en.wikipedia.org/wiki/Savannah,_Georgia_metropolitan_area",
         "https://en.wikipedia.org/wiki/Savannah_metropolitan_area",
+        "https://en.wikipedia.org/wiki/Savannah,_Georgia_Metropolitan_Statistical_Area",
+        "https://en.wikipedia.org/wiki/Savannah,_GA_MSA",
         "https://www.savannahnow.com/story/business/2013/02/19/understanding-purpose-savannah-chamber/13655438007",
         "https://www.savannahnow.com/story/news/2016/07/08/garden-city-police-department-savannah-firms-make-best-places-work-georgia-list/13921419007"
       ],
@@ -5979,25 +5987,25 @@
         6.4
       ],
       "personal_income_yoy": [
-        6.3,
-        5.6,
-        5.0,
         4.5,
-        4.1
+        4.1,
+        3.7,
+        3.3,
+        3.0
       ],
       "median_hh_income": [
-        82.0,
-        86.6,
-        91.0,
-        95.1,
-        99.0
+        80.7,
+        84.0,
+        87.1,
+        89.9,
+        92.6
       ],
       "median_hh_income_yoy": [
-        6.3,
-        5.6,
-        5.0,
         4.5,
-        4.1
+        4.1,
+        3.7,
+        3.3,
+        3.0
       ],
       "population": [
         430.0,
@@ -6143,38 +6151,46 @@
     },
     "housing_valuation": {
       "years": [
+        2019,
         2020,
         2021,
+        2022,
         2023,
         2024
       ],
       "valuation_pct": [
-        2.7,
-        -6.5,
-        5.9,
-        -1.7
+        6.1,
+        -5.0,
+        -10.2,
+        5.0,
+        5.2,
+        -0.0
       ],
       "hpi_index": [
+        247.53,
         260.64,
         296.34,
+        366.21,
         412.28,
         440.46
       ],
       "fair_value_index": [
-        253.73,
-        317.0,
-        389.35,
-        447.89
+        233.19,
+        274.22,
+        330.18,
+        348.81,
+        391.93,
+        440.5
       ],
       "latest_year": 2024,
-      "latest_valuation_pct": -1.7,
-      "income_elasticity": 2.174,
-      "r_squared": 0.954,
-      "n_obs": 4,
+      "latest_valuation_pct": -0.0,
+      "income_elasticity": 1.814,
+      "r_squared": 0.922,
+      "n_obs": 6,
       "price_to_income_ratio": 3.91,
       "price_to_rent_ratio": 17.3,
       "method": "Log-log fair-value regression (Dallas Fed / IMF house-price-gap method): log(FHFA HPI) on log(per-capita income) by OLS over overlapping years; valuation = % deviation of actual HPI from the income-implied fair value.",
-      "note": "Fitted on 4 overlapping years (2020-2024); residuals are mean-zero over this window, so values read relative to the local income trend. Price-to-income / price-to-rent are current ACS-vintage cross-checks, not part of the fitted series.",
+      "note": "Fitted on 6 overlapping years (2019-2024); residuals are mean-zero over this window, so values read relative to the local income trend. Price-to-income / price-to-rent are current ACS-vintage cross-checks, not part of the fitted series.",
       "source": "Georgia Economics valuation model \u2014 FHFA HPI vs. BEA per-capita income (log-log OLS)"
     },
     "business_costs": {
@@ -6243,8 +6259,8 @@
       "source": "Georgia Economics composite \u2014 NAR-style affordability: ACS median household income (B19013) vs. income needed for the median home (ACS B25077 value scaled by FHFA HPI; Freddie Mac PMMS 30-yr rate via FRED). >100 = median household can afford the median home."
     },
     "credit_score": {
-      "score": 79,
-      "grade": "AA-",
+      "score": 80,
+      "grade": "AA",
       "outlook": "Positive",
       "components": {
         "vitality": {
@@ -6268,7 +6284,7 @@
           "weight": 0.1
         },
         "valuation_stability": {
-          "score": 0.943,
+          "score": 1.0,
           "weight": 0.1
         }
       },
@@ -6301,7 +6317,7 @@
     "acs_housing_characteristics": "live",
     "acs_block_group_income": "live",
     "entrepreneurship": "live",
-    "major_employers": "stale",
+    "major_employers": "partial",
     "business_cycle_index": "live",
     "forecast_arima": "live",
     "vitality": "live",
