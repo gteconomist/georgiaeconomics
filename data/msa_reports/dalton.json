@@ -3,7 +3,7 @@
   "short_name": "Dalton",
   "full_name": "Dalton, GA",
   "population": 143000,
-  "as_of": "2026-12-02",
+  "as_of": "2026-12-03",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13191400000000001",
@@ -3825,7 +3825,8 @@
         "2026-06",
         "2026-07",
         "2026-08",
-        "2026-09"
+        "2026-09",
+        "2026-10"
       ],
       "values": [
         5.5,
@@ -3919,10 +3920,11 @@
         3.7,
         3.6,
         3.4,
-        3.6
+        3.6,
+        4.0
       ],
-      "latest_month": "2026-09",
-      "latest_value": 3.6
+      "latest_month": "2026-10",
+      "latest_value": 4.0
     },
     "fhfa_hpi": {
       "series_id": "ATNHPIUS19140Q",
@@ -4155,36 +4157,40 @@
         2021,
         2022,
         2023,
-        2024
+        2024,
+        2025
       ],
       "gmp_billions_usd": [
-        7.15,
+        7.16,
         7.03,
-        7.91,
+        7.85,
         8.88,
-        9.11,
-        9.63
+        9.23,
+        9.6,
+        9.76
       ],
       "yoy_pct": [
         null,
-        -1.81,
-        12.53,
-        12.27,
-        2.62,
-        5.78
+        -1.74,
+        11.68,
+        13.02,
+        3.94,
+        4.06,
+        1.72
       ],
       "gdp_per_capita": [
-        50032,
-        49127,
-        55284,
-        62065,
-        63690,
-        67371
+        50041,
+        49170,
+        54916,
+        62066,
+        64511,
+        67129,
+        68285
       ],
-      "latest_year": 2024,
-      "latest_gmp_billions_usd": 9.63,
-      "latest_yoy": 5.78,
-      "latest_gdp_per_capita": 67371
+      "latest_year": 2025,
+      "latest_gmp_billions_usd": 9.76,
+      "latest_yoy": 1.72,
+      "latest_gdp_per_capita": 68285
     },
     "bea_personal_income": {
       "source": "BEA CAINC1 (county sum, current $)",
@@ -4194,36 +4200,40 @@
         2021,
         2022,
         2023,
-        2024
+        2024,
+        2025
       ],
       "personal_income_billions_usd": [
         5.4,
         5.77,
-        6.33,
+        6.34,
         6.31,
-        6.56,
-        6.92
+        6.54,
+        6.84,
+        7.11
       ],
       "yoy_pct": [
         null,
-        6.86,
-        9.73,
-        -0.28,
-        3.95,
-        5.54
+        6.97,
+        9.72,
+        -0.37,
+        3.61,
+        4.6,
+        4.0
       ],
       "per_capita_income": [
-        37743,
-        40332,
-        44255,
-        44131,
-        45874,
-        48417
+        37746,
+        40379,
+        44303,
+        44141,
+        45736,
+        47838,
+        49751
       ],
-      "latest_year": 2024,
-      "latest_personal_income_billions_usd": 6.92,
-      "latest_yoy": 5.54,
-      "latest_per_capita_income": 48417
+      "latest_year": 2025,
+      "latest_personal_income_billions_usd": 7.11,
+      "latest_yoy": 4.0,
+      "latest_per_capita_income": 49751
     },
     "qcew_industry_shares": {
       "year": 2024,
@@ -4560,54 +4570,54 @@
     },
     "health_check": {
       "quarters": [
-        "2024 Q4",
         "2025 Q1",
         "2025 Q2",
         "2025 Q3",
         "2025 Q4",
-        "2026 Q1"
+        "2026 Q1",
+        "2026 Q2"
       ],
       "employment_000s": [
-        66.5,
         64.7,
         64.2,
         63.9,
         63.9,
-        63.7
+        63.8,
+        63.5
       ],
       "avg_weekly_wage": [
-        1068,
         1076,
         1021,
         1044,
         1117,
-        1062
+        1062,
+        1075
       ],
       "establishments": [
-        3286,
         3266,
         3283,
         3271,
         3265,
-        3265
+        3263,
+        3259
       ],
       "unemployment_rate": [
-        4.4,
         3.8,
         3.3,
         4.5,
         3.8,
-        4.1
+        4.1,
+        3.4
       ],
       "labor_force_000s": [
-        67.6,
         66.6,
         65.3,
         65.3,
         66.1,
-        65.9
+        65.9,
+        65.8
       ],
-      "as_of_label": "2026 Q1",
+      "as_of_label": "2026 Q2",
       "source": "BLS QCEW (MSA totals) + LAUS (quarterly-averaged); Georgia Economics-assembled"
     },
     "census_bps_permits": {
@@ -4970,11 +4980,11 @@
       "source": "Census Business Dynamics Statistics (establishment entry rate, 2022); metro rate indexed to US=100"
     },
     "major_employers": {
-      "as_of": "2026-12-02",
+      "as_of": "2026-12-03",
       "employers": [
         {
           "name": "Shaw Industries",
-          "source_url": "https://www.selectgeorgia.com/about-us/our-team/regional-development/tamara-brock-nw"
+          "source_url": "https://valdostadailytimes.com/2017/09/11/questions-and-answers-with-shaw-industries-ceo-vance-bell"
         },
         {
           "name": "Kobayashi Healthcare",
@@ -4985,36 +4995,36 @@
           "source_url": "https://valdostadailytimes.com/2018/06/14/japanese-consul-says-dalton-is-welcoming-to-businesses-2"
         },
         {
-          "name": "Company",
-          "source_url": "https://www.bizjournals.com/atlanta/research/lists/2026/georgia-manufacturers.html"
-        },
-        {
           "name": "Flooring",
           "source_url": "https://valdostadailytimes.com/2018/01/01/engineered-floors-growth-varnell-drama-among-top-stories-in-dalton-area-in-2017"
         },
         {
-          "name": "Gulfstream Aerospace Corp",
-          "source_url": "https://www.bizjournals.com/atlanta/research/lists/2026/georgia-manufacturers.html"
-        },
-        {
-          "name": "Lockheed Martin Aeronautics Co",
-          "source_url": "https://www.bizjournals.com/atlanta/research/lists/2026/georgia-manufacturers.html"
+          "name": "Power",
+          "source_url": "https://georgia.org/press-releases/2022/solar-energy-giant-qcells-power-470-new-jobs-new-whitfield-county-facility"
         },
         {
           "name": "Beaulieu Group",
           "source_url": "https://valdostadailytimes.com/2018/01/01/engineered-floors-growth-varnell-drama-among-top-stories-in-dalton-area-in-2017"
         },
         {
-          "name": "Dalton Middle School",
-          "source_url": "https://valdostadailytimes.com/2019/03/11/contest-is-looking-for-daltons-next-big-business-idea-applications-already-underway-2"
+          "name": "Company",
+          "source_url": "https://en.wikipedia.org/wiki/Shaw_Industries"
         },
         {
           "name": "Dalton-Whitfield Joint Development Authority",
           "source_url": "https://valdostadailytimes.com/2019/08/05/hanwha-plant-up-to-more-than-750-employees-2"
         },
         {
+          "name": "GEDIA Automotive Group",
+          "source_url": "https://valdostadailytimes.com/2020/07/27/german-firm-to-build-parts-for-electric-cars-in-whitfield-county-200-jobs-expected"
+        },
+        {
           "name": "Georgia Academy",
           "source_url": "https://www.selectgeorgia.com/about-us/our-team/regional-development/tamara-brock-nw"
+        },
+        {
+          "name": "Solar Energy Giant Qcells",
+          "source_url": "https://georgia.org/press-releases/2022/solar-energy-giant-qcells-power-470-new-jobs-new-whitfield-county-facility"
         },
         {
           "name": "University of Georgia",
@@ -5026,12 +5036,13 @@
         }
       ],
       "sources": [
-        "https://valdostadailytimes.com/2018/06/14/japanese-consul-says-dalton-is-welcoming-to-businesses-2",
-        "https://www.bizjournals.com/atlanta/research/lists/2026/georgia-manufacturers.html",
+        "https://valdostadailytimes.com/2017/09/11/questions-and-answers-with-shaw-industries-ceo-vance-bell",
+        "https://georgia.org/press-releases/2022/solar-energy-giant-qcells-power-470-new-jobs-new-whitfield-county-facility",
+        "https://www.ajc.com/business/employment/slow-carpet-sales-leads-dalton-plant-closing/i6IWYuTMhqDpy2SltAagkM",
         "https://www.selectgeorgia.com/about-us/our-team/regional-development/tamara-brock-nw",
+        "https://valdostadailytimes.com/2018/06/14/japanese-consul-says-dalton-is-welcoming-to-businesses-2",
         "https://valdostadailytimes.com/2018/01/01/engineered-floors-growth-varnell-drama-among-top-stories-in-dalton-area-in-2017",
         "https://en.wikipedia.org/wiki/Shaw_Industries",
-        "https://valdostadailytimes.com/2019/03/11/contest-is-looking-for-daltons-next-big-business-idea-applications-already-underway-2",
         "https://valdostadailytimes.com/2019/08/05/hanwha-plant-up-to-more-than-750-employees-2"
       ],
       "method": "Representative list auto-discovered via Tavily web search across chamber-of-commerce, development-authority and local-news sources. Not exhaustive; ordering approximates source frequency, not headcount."
@@ -5046,7 +5057,7 @@
         "ces_employment": 0.707,
         "laus_unemployment_neg": 0.707
       },
-      "correlation": 0.749,
+      "correlation": 0.748,
       "rebase_month": "2019-01",
       "rebase_value": 100.0,
       "smoothing": "3-month centered MA",
@@ -5143,142 +5154,144 @@
         "2026-06",
         "2026-07",
         "2026-08",
-        "2026-09"
+        "2026-09",
+        "2026-10"
       ],
       "values": [
         100.0,
         101.22,
-        103.77,
-        105.62,
-        105.63,
-        104.47,
-        103.06,
-        103.74,
-        103.47,
-        104.48,
-        102.85,
+        103.79,
+        105.65,
+        105.66,
+        104.49,
+        103.08,
+        103.76,
+        103.49,
+        104.51,
+        102.86,
         101.76,
         101.76,
-        103.21,
-        74.32,
-        58.59,
-        49.65,
-        71.02,
-        80.33,
-        84.68,
-        90.49,
-        93.33,
-        94.19,
-        93.38,
-        94.01,
-        95.43,
+        103.23,
+        74.19,
+        58.38,
+        49.39,
+        70.87,
+        80.23,
+        84.6,
+        90.45,
+        93.3,
+        94.17,
+        93.36,
+        93.98,
+        95.41,
         98.17,
         99.47,
-        99.71,
-        100.05,
-        100.67,
-        102.24,
-        104.54,
-        106.81,
-        109.07,
-        108.75,
-        108.7,
-        108.39,
-        110.48,
-        110.56,
-        110.86,
-        109.73,
-        110.08,
-        110.39,
-        109.46,
-        109.6,
-        109.02,
-        109.49,
-        109.84,
-        110.36,
-        111.57,
-        112.49,
-        113.26,
-        113.24,
-        112.55,
-        113.29,
-        114.56,
-        116.25,
-        116.5,
-        115.67,
-        115.0,
-        115.1,
-        115.28,
-        114.8,
-        113.15,
-        111.7,
-        110.89,
-        111.02,
-        112.08,
-        112.01,
-        108.46,
-        106.68,
-        106.07,
-        108.69,
-        109.57,
-        109.85,
-        109.11,
-        103.38,
-        101.48,
+        99.72,
+        100.06,
+        100.68,
+        102.26,
+        104.57,
+        106.85,
+        109.12,
+        108.8,
+        108.74,
+        108.43,
+        110.54,
+        110.62,
+        110.92,
+        109.78,
+        110.14,
+        110.45,
+        109.51,
+        109.65,
+        109.06,
+        109.54,
+        109.89,
+        110.41,
+        111.63,
+        112.56,
+        113.33,
+        113.3,
+        112.61,
+        113.36,
+        114.64,
+        116.34,
+        116.58,
+        115.75,
+        115.07,
+        115.17,
+        115.36,
+        114.87,
+        113.21,
+        111.76,
+        110.94,
+        111.08,
+        112.14,
+        112.07,
+        108.5,
+        106.72,
+        106.1,
+        108.74,
+        109.62,
+        109.9,
+        109.15,
+        103.39,
+        101.49,
         100.62,
-        103.78,
-        104.05,
-        103.01,
-        103.26,
-        102.72,
-        104.82,
-        105.88,
-        106.05,
-        104.64,
-        104.26,
-        104.27,
-        104.65
+        103.8,
+        104.07,
+        103.02,
+        103.28,
+        102.74,
+        104.84,
+        105.92,
+        106.08,
+        104.67,
+        104.29,
+        104.3,
+        103.63,
+        102.91
       ],
-      "latest_month": "2026-09",
-      "latest_value": 104.65,
+      "latest_month": "2026-10",
+      "latest_value": 102.91,
       "peak_month": "2023-11",
-      "peak_value": 116.5,
+      "peak_value": 116.58,
       "trough_month": "2020-05",
-      "trough_value": 49.65,
-      "n_months": 92,
+      "trough_value": 49.39,
+      "n_months": 93,
       "source": "Georgia Economics composite \u2014 computed from BLS CES + LAUS"
     },
     "forecast_arima": {
       "gmp": [
-        10.1,
+        10.0,
+        10.2,
         10.3,
-        10.5,
-        10.6,
-        10.7
+        10.4,
+        10.5
       ],
       "gmp_yoy": [
-        2.5,
-        2.0,
-        1.6,
-        1.3,
-        1.0
+        2.4,
+        1.8,
+        1.4,
+        1.1,
+        0.9
       ],
       "personal_income_yoy": [
-        3.2,
+        3.7,
         2.9,
         2.6,
         2.3,
         2.1
       ],
       "median_hh_income": [
-        70.0,
-        72.0,
-        73.9,
-        75.6,
-        77.2
+        70.4,
+        72.4,
+        74.3,
+        76.0,
+        77.6
       ],
       "median_hh_income_yoy": [
-        3.2,
+        3.7,
         2.9,
         2.6,
         2.3,
@@ -5357,10 +5370,10 @@
       "source": "Georgia Economics forecast composite \u2014 computed from BLS/BEA/Census/FHFA actuals"
     },
     "vitality": {
-      "value": 0.5,
-      "rank_estimate": 195,
+      "value": 0.42,
+      "rank_estimate": 224,
       "n_metros": 387,
-      "mean_z": -0.007,
+      "mean_z": -0.2,
       "components": {
         "labor_force_participation": {
           "value": 62.91,
@@ -5368,8 +5381,8 @@
           "weight": 1.0
         },
         "income_growth_yoy": {
-          "value": 5.54,
-          "z": 0.27,
+          "value": 4.0,
+          "z": -0.5,
           "weight": 1.0
         },
         "young_adult_share": {
@@ -5428,15 +5441,17 @@
         2021,
         2022,
         2023,
-        2024
+        2024,
+        2025
       ],
       "valuation_pct": [
-        3.7,
-        -4.2,
-        -11.2,
-        6.7,
-        6.3,
-        -0.1
+        3.6,
+        -4.5,
+        -11.6,
+        6.5,
+        6.9,
+        2.4,
+        -2.0
       ],
       "hpi_index": [
         191.09,
@@ -5444,25 +5459,27 @@
         235.13,
         280.81,
         305.59,
-        324.63
+        324.63,
+        339.74
       ],
       "fair_value_index": [
-        184.21,
-        214.3,
-        264.83,
-        263.14,
-        287.45,
-        325.09
+        184.39,
+        215.11,
+        265.89,
+        263.68,
+        285.96,
+        316.88,
+        346.59
       ],
-      "latest_year": 2024,
-      "latest_valuation_pct": -0.1,
-      "income_elasticity": 2.281,
-      "r_squared": 0.893,
-      "n_obs": 6,
+      "latest_year": 2025,
+      "latest_valuation_pct": -2.0,
+      "income_elasticity": 2.285,
+      "r_squared": 0.911,
+      "n_obs": 7,
       "price_to_income_ratio": 3.08,
       "price_to_rent_ratio": 18.6,
       "method": "Log-log fair-value regression (Dallas Fed / IMF house-price-gap method): log(FHFA HPI) on log(per-capita income) by OLS over overlapping years; valuation = % deviation of actual HPI from the income-implied fair value.",
-      "note": "Fitted on 6 overlapping years (2019-2024); residuals are mean-zero over this window, so values read relative to the local income trend. Price-to-income / price-to-rent are current ACS-vintage cross-checks, not part of the fitted series.",
+      "note": "Fitted on 7 overlapping years (2019-2025); residuals are mean-zero over this window, so values read relative to the local income trend. Price-to-income / price-to-rent are current ACS-vintage cross-checks, not part of the fitted series.",
       "source": "Georgia Economics valuation model \u2014 FHFA HPI vs. BEA per-capita income (log-log OLS)"
     },
     "business_costs": {
@@ -5531,20 +5548,20 @@
       "source": "Georgia Economics composite \u2014 NAR-style affordability: ACS median household income (B19013) vs. income needed for the median home (ACS B25077 value scaled by FHFA HPI; Freddie Mac PMMS 30-yr rate via FRED). >100 = median household can afford the median home."
     },
     "credit_score": {
-      "score": 65,
-      "grade": "A",
-      "outlook": "Stable",
+      "score": 55,
+      "grade": "BBB+",
+      "outlook": "Negative",
       "components": {
         "vitality": {
-          "score": 0.5,
+          "score": 0.42,
           "weight": 0.25
         },
         "business_cycle": {
-          "score": 0.679,
+          "score": 0.614,
           "weight": 0.2
         },
         "labor_market": {
-          "score": 0.621,
+          "score": 0.5,
           "weight": 0.2
         },
         "quality_of_life": {
@@ -5552,11 +5569,11 @@
           "weight": 0.15
         },
         "income_growth": {
-          "score": 0.606,
+          "score": 0.309,
           "weight": 0.1
         },
         "valuation_stability": {
-          "score": 0.997,
+          "score": 0.933,
           "weight": 0.1
         }
       },

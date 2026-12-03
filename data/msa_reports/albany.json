@@ -3,7 +3,7 @@
   "short_name": "Albany",
   "full_name": "Albany, GA",
   "population": 146000,
-  "as_of": "2026-12-02",
+  "as_of": "2026-12-03",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13105000000000001",
@@ -3483,7 +3483,8 @@
         "2026-06",
         "2026-07",
         "2026-08",
-        "2026-09"
+        "2026-09",
+        "2026-10"
       ],
       "values": [
         5.4,
@@ -3577,10 +3578,11 @@
         4.4,
         3.9,
         4.1,
-        4.3
+        4.3,
+        4.5
       ],
-      "latest_month": "2026-09",
-      "latest_value": 4.3
+      "latest_month": "2026-10",
+      "latest_value": 4.5
     },
     "fhfa_hpi": {
       "series_id": "ATNHPIUS10500Q",
@@ -3813,36 +3815,40 @@
         2021,
         2022,
         2023,
-        2024
+        2024,
+        2025
       ],
       "gmp_billions_usd": [
-        6.17,
-        6.22,
-        6.88,
-        7.48,
-        7.86,
-        8.25
+        6.16,
+        6.21,
+        6.84,
+        7.47,
+        7.83,
+        8.12,
+        8.5
       ],
       "yoy_pct": [
         null,
-        0.84,
-        10.6,
-        8.68,
-        5.07,
-        4.91
+        0.76,
+        10.18,
+        9.27,
+        4.77,
+        3.7,
+        4.69
       ],
       "gdp_per_capita": [
-        42281,
-        42636,
-        47154,
-        51247,
-        53843,
-        56485
+        42183,
+        42502,
+        46831,
+        51173,
+        53616,
+        55602,
+        58208
       ],
-      "latest_year": 2024,
-      "latest_gmp_billions_usd": 8.25,
-      "latest_yoy": 4.91,
-      "latest_gdp_per_capita": 56485
+      "latest_year": 2025,
+      "latest_gmp_billions_usd": 8.5,
+      "latest_yoy": 4.69,
+      "latest_gdp_per_capita": 58208
     },
     "bea_personal_income": {
       "source": "BEA CAINC1 (county sum, current $)",
@@ -3852,180 +3858,184 @@
         2021,
         2022,
         2023,
-        2024
+        2024,
+        2025
       ],
       "personal_income_billions_usd": [
         5.79,
-        6.38,
-        6.97,
-        6.94,
-        7.17,
-        7.51
+        6.37,
+        6.96,
+        6.92,
+        7.54,
+        7.81,
+        8.13
       ],
       "yoy_pct": [
         null,
-        10.09,
-        9.26,
-        -0.33,
-        3.28,
-        4.68
+        10.08,
+        9.29,
+        -0.59,
+        9.03,
+        3.53,
+        4.07
       ],
       "per_capita_income": [
-        39671,
-        43673,
-        47718,
-        47559,
-        49119,
-        51419
+        39624,
+        43617,
+        47671,
+        47388,
+        51668,
+        53489,
+        55666
       ],
-      "latest_year": 2024,
-      "latest_personal_income_billions_usd": 7.51,
-      "latest_yoy": 4.68,
-      "latest_per_capita_income": 51419
+      "latest_year": 2025,
+      "latest_personal_income_billions_usd": 8.13,
+      "latest_yoy": 4.07,
+      "latest_per_capita_income": 55666
     },
     "qcew_industry_shares": {
       "year": 2026,
-      "quarter": 1,
-      "as_of_label": "2026 Q1",
+      "quarter": 2,
+      "as_of_label": "2026 Q2",
       "msa": {},
       "ga": {
         "Mining": {
-          "employment": 5828,
-          "avg_annual_wage": 96564,
+          "employment": 6011,
+          "avg_annual_wage": 88296,
           "share_pct": 0.13
         },
         "Construction": {
-          "employment": 236703,
-          "avg_annual_wage": 86944,
-          "share_pct": 5.17
+          "employment": 244292,
+          "avg_annual_wage": 82836,
+          "share_pct": 5.3
         },
         "Manufacturing": {
-          "employment": 418184,
-          "avg_annual_wage": 80132,
-          "share_pct": 9.14
+          "employment": 418906,
+          "avg_annual_wage": 76336,
+          "share_pct": 9.08
         },
         "Transportation/Utilities": {
-          "employment": 280198,
-          "avg_annual_wage": 88896,
-          "share_pct": 6.12
+          "employment": 287200,
+          "avg_annual_wage": 75723,
+          "share_pct": 6.23
         },
         "Wholesale Trade": {
-          "employment": 223604,
-          "avg_annual_wage": 111020,
-          "share_pct": 4.89
+          "employment": 223930,
+          "avg_annual_wage": 101712,
+          "share_pct": 4.86
         },
         "Retail Trade": {
-          "employment": 501209,
-          "avg_annual_wage": 42796,
-          "share_pct": 10.96
+          "employment": 502875,
+          "avg_annual_wage": 42016,
+          "share_pct": 10.9
         },
         "Information": {
-          "employment": 119142,
-          "avg_annual_wage": 169676,
-          "share_pct": 2.6
+          "employment": 109992,
+          "avg_annual_wage": 138216,
+          "share_pct": 2.39
         },
         "Financial Activities": {
-          "employment": 271236,
-          "avg_annual_wage": 149055,
-          "share_pct": 5.93
+          "employment": 274652,
+          "avg_annual_wage": 103181,
+          "share_pct": 5.96
         },
         "Prof. & Bus. Services": {
-          "employment": 736304,
-          "avg_annual_wage": 109858,
-          "share_pct": 16.09
+          "employment": 749287,
+          "avg_annual_wage": 94206,
+          "share_pct": 16.25
         },
         "Education & Health Services": {
-          "employment": 716680,
-          "avg_annual_wage": 70591,
-          "share_pct": 15.67
+          "employment": 719136,
+          "avg_annual_wage": 70432,
+          "share_pct": 15.59
         },
         "Leisure & Hospitality": {
-          "employment": 515308,
-          "avg_annual_wage": 30310,
-          "share_pct": 11.26
+          "employment": 538811,
+          "avg_annual_wage": 31069,
+          "share_pct": 11.68
         },
         "Other Services": {
-          "employment": 118684,
-          "avg_annual_wage": 53092,
-          "share_pct": 2.59
+          "employment": 124226,
+          "avg_annual_wage": 52988,
+          "share_pct": 2.69
         },
         "Government": {
-          "employment": 431699,
-          "avg_annual_wage": 63483,
-          "share_pct": 9.44
+          "employment": 412264,
+          "avg_annual_wage": 67283,
+          "share_pct": 8.94
         }
       },
       "us": {
         "Mining": {
-          "employment": 551084,
-          "avg_annual_wage": 170820,
+          "employment": 563059,
+          "avg_annual_wage": 125060,
           "share_pct": 0.38
         },
         "Construction": {
-          "employment": 8113824,
-          "avg_annual_wage": 84968,
-          "share_pct": 5.57
+          "employment": 8597164,
+          "avg_annual_wage": 85540,
+          "share_pct": 5.82
         },
         "Manufacturing": {
-          "employment": 12451170,
-          "avg_annual_wage": 99736,
-          "share_pct": 8.55
+          "employment": 12573267,
+          "avg_annual_wage": 91468,
+          "share_pct": 8.51
         },
         "Transportation/Utilities": {
-          "employment": 7134405,
-          "avg_annual_wage": 80660,
-          "share_pct": 4.9
+          "employment": 7257422,
+          "avg_annual_wage": 74876,
+          "share_pct": 4.91
         },
         "Wholesale Trade": {
-          "employment": 5928277,
-          "avg_annual_wage": 116688,
-          "share_pct": 4.07
+          "employment": 5975189,
+          "avg_annual_wage": 105040,
+          "share_pct": 4.04
         },
         "Retail Trade": {
-          "employment": 15083085,
+          "employment": 15241927,
           "avg_annual_wage": 43784,
-          "share_pct": 10.36
+          "share_pct": 10.31
         },
         "Information": {
-          "employment": 2853269,
-          "avg_annual_wage": 215644,
-          "share_pct": 1.96
+          "employment": 2821848,
+          "avg_annual_wage": 185796,
+          "share_pct": 1.91
         },
         "Financial Activities": {
-          "employment": 8679481,
-          "avg_annual_wage": 190679,
-          "share_pct": 5.96
+          "employment": 8772794,
+          "avg_annual_wage": 119521,
+          "share_pct": 5.94
         },
         "Prof. & Bus. Services": {
-          "employment": 22065087,
-          "avg_annual_wage": 119194,
-          "share_pct": 15.15
+          "employment": 22530925,
+          "avg_annual_wage": 107430,
+          "share_pct": 15.25
         },
         "Education & Health Services": {
-          "employment": 26618688,
-          "avg_annual_wage": 66703,
-          "share_pct": 18.28
+          "employment": 26632362,
+          "avg_annual_wage": 66508,
+          "share_pct": 18.02
         },
         "Leisure & Hospitality": {
-          "employment": 16452969,
-          "avg_annual_wage": 34121,
-          "share_pct": 11.3
+          "employment": 17553808,
+          "avg_annual_wage": 34399,
+          "share_pct": 11.88
         },
         "Other Services": {
-          "employment": 4625306,
-          "avg_annual_wage": 55484,
-          "share_pct": 3.18
+          "employment": 4751772,
+          "avg_annual_wage": 54964,
+          "share_pct": 3.22
         },
         "Government": {
-          "employment": 15073680,
-          "avg_annual_wage": 70856,
-          "share_pct": 10.35
+          "employment": 14497321,
+          "avg_annual_wage": 73446,
+          "share_pct": 9.81
         }
       },
       "totals": {
         "msa": 0,
-        "ga": 4574779,
-        "us": 145630325
+        "ga": 4611582,
+        "us": 147768858
       }
     },
     "qcew_yoy_changes": {
@@ -4149,54 +4159,54 @@
     },
     "health_check": {
       "quarters": [
-        "2024 Q4",
         "2025 Q1",
         "2025 Q2",
         "2025 Q3",
         "2025 Q4",
-        "2026 Q1"
+        "2026 Q1",
+        "2026 Q2"
       ],
       "employment_000s": [
-        59.3,
         58.0,
         57.8,
         57.2,
         57.9,
-        57.7
+        57.9,
+        56.9
       ],
       "avg_weekly_wage": [
-        1032,
         1064,
         1006,
         1039,
         1090,
-        1076
+        1074,
+        1038
       ],
       "establishments": [
-        3839,
         3825,
         3846,
         3833,
         3844,
-        3829
+        3801,
+        3838
       ],
       "unemployment_rate": [
-        3.8,
         4.1,
         4.0,
         4.3,
         4.2,
-        4.2
+        4.2,
+        3.9
       ],
       "labor_force_000s": [
-        62.8,
         62.0,
         61.3,
         60.7,
         61.6,
-        61.0
+        61.0,
+        60.8
       ],
-      "as_of_label": "2026 Q1",
+      "as_of_label": "2026 Q2",
       "source": "BLS QCEW (MSA totals) + LAUS (quarterly-averaged); Georgia Economics-assembled"
     },
     "census_bps_permits": {
@@ -4578,46 +4588,74 @@
       "source": "Census Business Dynamics Statistics (establishment entry rate, 2022); metro rate indexed to US=100"
     },
     "major_employers": {
-      "as_of": "2026-12-02",
+      "as_of": "2026-12-03",
       "employers": [
         {
-          "name": "Fluor Marine Propulsion LLC",
-          "source_url": "https://www.bizjournals.com/albany/subscriber-only/2025/10/17/albanys-330-largest-employers.html"
-        },
-        {
-          "name": "Knolls Atomic Power Laboratory",
-          "source_url": "https://www.bizjournals.com/albany/subscriber-only/2025/10/17/albanys-330-largest-employers.html"
+          "name": "Marine Corps Logistics Base Albany",
+          "source_url": "https://en.wikipedia.org/wiki/Albany,_Georgia"
         },
         {
           "name": "Health",
           "source_url": "https://en.wikipedia.org/wiki/Albany,_Georgia"
         },
         {
-          "name": "Marine Corps Logistics Base Albany",
-          "source_url": "https://en.wikipedia.org/wiki/Albany,_Georgia"
+          "name": "Albany Medical Center",
+          "source_url": "https://en.wikipedia.org/wiki/Capital_District_(New_York)"
+        },
+        {
+          "name": "AFLAC Inc",
+          "source_url": "https://albanyherald.com/news/new-growth-for-albany"
+        },
+        {
+          "name": "AGCO Corp",
+          "source_url": "https://albanyherald.com/news/new-growth-for-albany"
+        },
+        {
+          "name": "Coca-Cola Co",
+          "source_url": "https://albanyherald.com/news/new-growth-for-albany"
+        },
+        {
+          "name": "Coca-Cola Enterprises Inc",
+          "source_url": "https://albanyherald.com/news/new-growth-for-albany"
+        },
+        {
+          "name": "Fitzgerald-based Colony Bankcorp Inc",
+          "source_url": "https://albanyherald.com/news/new-growth-for-albany"
+        },
+        {
+          "name": "Flowers Foods Inc",
+          "source_url": "https://albanyherald.com/news/new-growth-for-albany"
+        },
+        {
+          "name": "Genuine Parts Co",
+          "source_url": "https://albanyherald.com/news/new-growth-for-albany"
         },
         {
           "name": "Manufacturing",
           "source_url": "https://en.wikipedia.org/wiki/Albany,_Georgia"
         },
         {
-          "name": "Artesian Contracting Company Inc",
-          "source_url": "https://albanyherald.com/news/local/military-honored-at-annual-albany-area-chamber-of-commerce-breakfast"
+          "name": "Mohawk Industries",
+          "source_url": "https://www.selectgeorgia.com/discover-georgia/industries/fortune-500-list"
         },
         {
-          "name": "Heating Co. Leland Burkart",
-          "source_url": "https://albanyherald.com/news/local/military-honored-at-annual-albany-area-chamber-of-commerce-breakfast"
+          "name": "Southern Co",
+          "source_url": "https://albanyherald.com/news/new-growth-for-albany"
+        },
+        {
+          "name": "Terry College of Business",
+          "source_url": "https://albanyherald.com/news/education-loss-of-population-among-biggest-drags-on-albany-area-economy"
         }
       ],
       "sources": [
         "https://en.wikipedia.org/wiki/Albany,_Georgia",
-        "https://www.bizjournals.com/albany/news/2023/07/14/albany-region-largest-private-sector-employers.html",
-        "https://www.bizjournals.com/albany/subscriber-only/2025/10/17/albanys-330-largest-employers.html",
-        "https://www.bizjournals.com/albany/subscriber-only/2022/07/15/albany-areas-largest-private-sector-employers.html",
-        "https://www.bizjournals.com/albany/subscriber-only/2023/07/14/albany-areas-largest-private-sector-employers.html",
-        "https://www.bizjournals.com/albany/subscriber-only/2026/07/02/albanys-365-largest-employers.html",
+        "https://albanyherald.com/news/new-growth-for-albany",
+        "https://albanyherald.com/news/albany-tech-could-turn-out-more-mechanics-truck-drivers-with-proposed-project",
+        "https://albanyherald.com/features/albany-is-the-heart-of-trimark-strategic",
+        "https://www.selectgeorgia.com/discover-georgia/industries/fortune-500-list",
+        "https://albanyherald.com/news/local/albany-area-chamber-of-commerce-awarded-four-star-accreditation-by-u-s-chamber",
         "https://albanyherald.com/news/local/military-honored-at-annual-albany-area-chamber-of-commerce-breakfast",
-        "https://www.bizjournals.com/albany/news/2024/07/12/albany-metro-area-private-sector-jobs-employers.html"
+        "https://en.wikipedia.org/wiki/Albany,_New_York"
       ],
       "method": "Representative list auto-discovered via Tavily web search across chamber-of-commerce, development-authority and local-news sources. Not exhaustive; ordering approximates source frequency, not headcount."
     },
@@ -4631,7 +4669,7 @@
         "ces_employment": 0.707,
         "laus_unemployment_neg": 0.707
       },
-      "correlation": 0.669,
+      "correlation": 0.663,
       "rebase_month": "2019-01",
       "rebase_value": 100.0,
       "smoothing": "3-month centered MA",
@@ -4728,146 +4766,148 @@
         "2026-06",
         "2026-07",
         "2026-08",
-        "2026-09"
+        "2026-09",
+        "2026-10"
       ],
       "values": [
         100.0,
         101.51,
-        105.67,
-        107.55,
-        108.09,
-        106.25,
+        105.69,
+        107.57,
+        108.1,
+        106.26,
         104.56,
-        104.51,
-        104.99,
-        106.14,
-        106.3,
-        106.52,
-        107.23,
-        105.77,
-        82.23,
-        64.42,
-        52.68,
-        60.93,
-        65.81,
-        67.45,
-        72.77,
-        76.93,
-        79.43,
-        80.12,
-        80.45,
-        82.46,
-        84.93,
-        86.76,
-        86.44,
-        88.14,
-        88.98,
-        93.1,
-        95.76,
-        98.57,
-        100.39,
-        99.89,
-        100.41,
-        100.44,
-        103.28,
-        104.97,
-        104.84,
-        103.87,
-        103.1,
-        105.64,
-        107.86,
-        111.24,
-        111.74,
-        111.75,
-        110.22,
-        109.55,
-        108.11,
-        105.68,
-        103.13,
-        102.67,
-        103.04,
-        104.03,
-        103.34,
-        103.63,
-        103.61,
-        104.46,
-        103.28,
-        102.46,
-        102.78,
-        103.99,
-        103.88,
-        102.25,
-        100.92,
-        100.86,
-        103.06,
-        103.86,
-        105.21,
-        102.12,
-        101.27,
-        99.76,
-        101.09,
-        101.08,
+        104.52,
+        105.01,
+        106.16,
+        106.33,
+        106.54,
+        107.25,
+        105.78,
+        82.19,
+        64.34,
+        52.57,
+        60.84,
+        65.73,
+        67.38,
+        72.72,
+        76.89,
+        79.39,
+        80.08,
+        80.42,
+        82.43,
+        84.91,
+        86.75,
+        86.43,
+        88.13,
+        88.97,
+        93.11,
+        95.78,
+        98.6,
+        100.43,
         99.92,
-        97.4,
-        95.36,
-        94.3,
-        92.94,
-        92.74,
-        91.72,
-        91.71,
+        100.44,
+        100.47,
+        103.32,
+        105.01,
+        104.87,
+        103.9,
+        103.12,
+        105.66,
+        107.88,
+        111.26,
+        111.76,
+        111.77,
+        110.25,
+        109.57,
+        108.14,
+        105.72,
+        103.17,
+        102.7,
+        103.06,
+        104.06,
+        103.37,
+        103.67,
+        103.65,
+        104.5,
+        103.32,
+        102.49,
+        102.82,
+        104.03,
+        103.91,
+        102.26,
+        100.93,
+        100.88,
+        103.08,
+        103.89,
+        105.24,
+        102.15,
+        101.3,
+        99.79,
+        101.12,
+        101.12,
+        99.95,
+        97.42,
+        95.39,
+        94.33,
+        92.96,
+        92.77,
+        91.75,
+        91.74,
+        91.56,
+        92.87,
+        93.53,
+        92.18,
         91.53,
-        92.83,
-        93.49,
-        92.14,
-        91.49,
-        90.82,
-        91.67,
-        91.01
+        90.85,
+        91.7,
+        90.72,
+        90.57
       ],
-      "latest_month": "2026-09",
-      "latest_value": 91.01,
+      "latest_month": "2026-10",
+      "latest_value": 90.57,
       "peak_month": "2022-12",
-      "peak_value": 111.75,
+      "peak_value": 111.77,
       "trough_month": "2020-05",
-      "trough_value": 52.68,
-      "n_months": 92,
+      "trough_value": 52.57,
+      "n_months": 93,
       "source": "Georgia Economics composite \u2014 computed from BLS CES + LAUS"
     },
     "forecast_arima": {
       "gmp": [
-        9.1,
-        9.5,
-        10.0,
-        10.4,
-        10.9
+        8.9,
+        9.3,
+        9.7,
+        10.1,
+        10.5
       ],
       "gmp_yoy": [
-        4.9,
-        4.8,
-        4.7,
         4.6,
-        4.5
+        4.5,
+        4.4,
+        4.3,
+        4.2
       ],
       "personal_income_yoy": [
-        2.1,
+        1.2,
+        2.0,
         1.6,
         1.3,
-        1.0,
-        0.8
+        1.0
       ],
       "median_hh_income": [
-        58.1,
-        59.0,
-        59.8,
-        60.4,
-        60.9
+        57.6,
+        58.7,
+        59.7,
+        60.5,
+        61.1
       ],
       "median_hh_income_yoy": [
-        2.1,
+        1.2,
+        2.0,
         1.6,
         1.3,
-        1.0,
-        0.8
+        1.0
       ],
       "population": [
         145.9,
@@ -4942,10 +4982,10 @@
       "source": "Georgia Economics forecast composite \u2014 computed from BLS/BEA/Census/FHFA actuals"
     },
     "vitality": {
-      "value": 0.31,
-      "rank_estimate": 268,
+      "value": 0.28,
+      "rank_estimate": 279,
       "n_metros": 387,
-      "mean_z": -0.506,
+      "mean_z": -0.583,
       "components": {
         "labor_force_participation": {
           "value": 57.24,
@@ -4953,8 +4993,8 @@
           "weight": 1.0
         },
         "income_growth_yoy": {
-          "value": 4.68,
-          "z": -0.16,
+          "value": 4.07,
+          "z": -0.465,
           "weight": 1.0
         },
         "young_adult_share": {
@@ -5013,15 +5053,17 @@
         2021,
         2022,
         2023,
-        2024
+        2024,
+        2025
       ],
       "valuation_pct": [
-        5.6,
-        -6.9,
-        -9.6,
-        4.3,
-        4.1,
-        3.6
+        4.7,
+        -6.0,
+        -7.4,
+        7.3,
+        -0.6,
+        1.5,
+        1.4
       ],
       "hpi_index": [
         158.83,
@@ -5029,25 +5071,27 @@
         184.83,
         212.23,
         223.38,
-        240.01
+        240.01,
+        254.41
       ],
       "fair_value_index": [
-        150.46,
-        176.52,
-        204.53,
-        203.4,
-        214.61,
-        231.57
+        151.76,
+        174.92,
+        199.5,
+        197.75,
+        224.73,
+        236.55,
+        250.93
       ],
-      "latest_year": 2024,
-      "latest_valuation_pct": 3.6,
-      "income_elasticity": 1.662,
-      "r_squared": 0.839,
-      "n_obs": 6,
+      "latest_year": 2025,
+      "latest_valuation_pct": 1.4,
+      "income_elasticity": 1.479,
+      "r_squared": 0.916,
+      "n_obs": 7,
       "price_to_income_ratio": 2.76,
       "price_to_rent_ratio": 13.8,
       "method": "Log-log fair-value regression (Dallas Fed / IMF house-price-gap method): log(FHFA HPI) on log(per-capita income) by OLS over overlapping years; valuation = % deviation of actual HPI from the income-implied fair value.",
-      "note": "Fitted on 6 overlapping years (2019-2024); residuals are mean-zero over this window, so values read relative to the local income trend. Price-to-income / price-to-rent are current ACS-vintage cross-checks, not part of the fitted series.",
+      "note": "Fitted on 7 overlapping years (2019-2025); residuals are mean-zero over this window, so values read relative to the local income trend. Price-to-income / price-to-rent are current ACS-vintage cross-checks, not part of the fitted series.",
       "source": "Georgia Economics valuation model \u2014 FHFA HPI vs. BEA per-capita income (log-log OLS)"
     },
     "business_costs": {
@@ -5116,20 +5160,20 @@
       "source": "Georgia Economics composite \u2014 NAR-style affordability: ACS median household income (B19013) vs. income needed for the median home (ACS B25077 value scaled by FHFA HPI; Freddie Mac PMMS 30-yr rate via FRED). >100 = median household can afford the median home."
     },
     "credit_score": {
-      "score": 40,
-      "grade": "BB+",
+      "score": 38,
+      "grade": "BB",
       "outlook": "Stable",
       "components": {
         "vitality": {
-          "score": 0.31,
+          "score": 0.28,
           "weight": 0.25
         },
         "business_cycle": {
-          "score": 0.184,
+          "score": 0.173,
           "weight": 0.2
         },
         "labor_market": {
-          "score": 0.409,
+          "score": 0.35,
           "weight": 0.2
         },
         "quality_of_life": {
@@ -5137,11 +5181,11 @@
           "weight": 0.15
         },
         "income_growth": {
-          "score": 0.436,
+          "score": 0.321,
           "weight": 0.1
         },
         "valuation_stability": {
-          "score": 0.88,
+          "score": 0.953,
           "weight": 0.1
         }
       },

@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-02T06:52:38Z",
+ "fetched_at": "2026-12-03T11:19:48Z",
  "schema": "housing/v1",
  "metros": [
   {
@@ -260,15 +260,17 @@
      2021,
      2022,
      2023,
-     2024
+     2024,
+     2025
     ],
     "valuation_pct": [
-     5.6,
-     -6.9,
-     -9.6,
-     4.3,
-     4.1,
-     3.6
+     4.7,
+     -6.0,
+     -7.4,
+     7.3,
+     -0.6,
+     1.5,
+     1.4
     ],
     "hpi_index": [
      158.83,
@@ -276,25 +278,27 @@
      184.83,
      212.23,
      223.38,
-     240.01
+     240.01,
+     254.41
     ],
     "fair_value_index": [
-     150.46,
-     176.52,
-     204.53,
-     203.4,
-     214.61,
-     231.57
+     151.76,
+     174.92,
+     199.5,
+     197.75,
+     224.73,
+     236.55,
+     250.93
     ],
-    "latest_year": 2024,
-    "latest_valuation_pct": 3.6,
-    "income_elasticity": 1.662,
-    "r_squared": 0.839,
-    "n_obs": 6,
+    "latest_year": 2025,
+    "latest_valuation_pct": 1.4,
+    "income_elasticity": 1.479,
+    "r_squared": 0.916,
+    "n_obs": 7,
     "price_to_income_ratio": 2.76,
     "price_to_rent_ratio": 13.8,
     "method": "Log-log fair-value regression (Dallas Fed / IMF house-price-gap method): log(FHFA HPI) on log(per-capita income) by OLS over overlapping years; valuation = % deviation of actual HPI from the income-implied fair value.",
-    "note": "Fitted on 6 overlapping years (2019-2024); residuals are mean-zero over this window, so values read relative to the local income trend. Price-to-income / price-to-rent are current ACS-vintage cross-checks, not part of the fitted series.",
+    "note": "Fitted on 7 overlapping years (2019-2025); residuals are mean-zero over this window, so values read relative to the local income trend. Price-to-income / price-to-rent are current ACS-vintage cross-checks, not part of the fitted series.",
     "source": "Georgia Economics valuation model \u2014 FHFA HPI vs. BEA per-capita income (log-log OLS)"
    },
    "acs_housing_characteristics": {
@@ -585,15 +589,17 @@
      2021,
      2022,
      2023,
-     2024
+     2024,
+     2025
     ],
     "valuation_pct": [
-     3.1,
-     -2.5,
-     -4.3,
+     3.0,
+     -2.4,
+     -4.1,
+     2.4,
      2.5,
-     2.8,
-     -1.4
+     -0.0,
+     -1.1
     ],
     "hpi_index": [
      226.72,
@@ -601,25 +607,27 @@
      281.41,
      341.71,
      371.89,
-     396.02
+     396.02,
+     416.69
     ],
     "fair_value_index": [
-     219.87,
-     249.21,
-     294.09,
-     333.35,
-     361.62,
-     401.45
+     220.21,
+     248.94,
+     293.36,
+     333.86,
+     362.65,
+     396.11,
+     421.3
     ],
-    "latest_year": 2024,
-    "latest_valuation_pct": -1.4,
-    "income_elasticity": 1.721,
-    "r_squared": 0.981,
-    "n_obs": 6,
+    "latest_year": 2025,
+    "latest_valuation_pct": -1.1,
+    "income_elasticity": 1.707,
+    "r_squared": 0.987,
+    "n_obs": 7,
     "price_to_income_ratio": 4.73,
     "price_to_rent_ratio": 21.5,
     "method": "Log-log fair-value regression (Dallas Fed / IMF house-price-gap method): log(FHFA HPI) on log(per-capita income) by OLS over overlapping years; valuation = % deviation of actual HPI from the income-implied fair value.",
-    "note": "Fitted on 6 overlapping years (2019-2024); residuals are mean-zero over this window, so values read relative to the local income trend. Price-to-income / price-to-rent are current ACS-vintage cross-checks, not part of the fitted series.",
+    "note": "Fitted on 7 overlapping years (2019-2025); residuals are mean-zero over this window, so values read relative to the local income trend. Price-to-income / price-to-rent are current ACS-vintage cross-checks, not part of the fitted series.",
     "source": "Georgia Economics valuation model \u2014 FHFA HPI vs. BEA per-capita income (log-log OLS)"
    },
    "acs_housing_characteristics": {
@@ -896,12 +904,12 @@
      2024
     ],
     "valuation_pct": [
-     2.1,
-     -3.0,
-     -5.5,
-     7.5,
+     2.3,
+     -2.9,
+     -5.8,
+     7.0,
      2.8,
-     -3.2
+     -2.9
     ],
     "hpi_index": [
      222.17,
@@ -912,17 +920,17 @@
      373.04
     ],
     "fair_value_index": [
-     217.67,
-     242.7,
-     288.49,
-     309.49,
-     345.07,
-     385.56
+     217.07,
+     242.53,
+     289.35,
+     310.67,
+     345.2,
+     384.13
     ],
     "latest_year": 2024,
-    "latest_valuation_pct": -3.2,
-    "income_elasticity": 1.846,
-    "r_squared": 0.952,
+    "latest_valuation_pct": -2.9,
+    "income_elasticity": 1.879,
+    "r_squared": 0.953,
     "n_obs": 6,
     "price_to_income_ratio": 4.1,
     "price_to_rent_ratio": 18.3,
@@ -1218,15 +1226,17 @@
      2021,
      2022,
      2023,
-     2024
+     2024,
+     2025
     ],
     "valuation_pct": [
-     4.5,
-     -6.1,
+     3.8,
+     -6.5,
      -7.3,
-     6.3,
-     5.1,
-     -1.5
+     6.4,
+     6.1,
+     1.6,
+     -3.2
     ],
     "hpi_index": [
      186.82,
@@ -1234,25 +1244,27 @@
      226.69,
      268.41,
      289.58,
-     299.77
+     299.77,
+     319.19
     ],
     "fair_value_index": [
-     178.78,
-     211.23,
-     244.46,
-     252.59,
-     275.59,
-     304.45
+     180.0,
+     211.99,
+     244.43,
+     252.26,
+     272.95,
+     294.95,
+     329.67
     ],
-    "latest_year": 2024,
-    "latest_valuation_pct": -1.5,
-    "income_elasticity": 2.004,
-    "r_squared": 0.91,
-    "n_obs": 6,
+    "latest_year": 2025,
+    "latest_valuation_pct": -3.2,
+    "income_elasticity": 1.96,
+    "r_squared": 0.925,
+    "n_obs": 7,
     "price_to_income_ratio": 3.26,
     "price_to_rent_ratio": 16.8,
     "method": "Log-log fair-value regression (Dallas Fed / IMF house-price-gap method): log(FHFA HPI) on log(per-capita income) by OLS over overlapping years; valuation = % deviation of actual HPI from the income-implied fair value.",
-    "note": "Fitted on 6 overlapping years (2019-2024); residuals are mean-zero over this window, so values read relative to the local income trend. Price-to-income / price-to-rent are current ACS-vintage cross-checks, not part of the fitted series.",
+    "note": "Fitted on 7 overlapping years (2019-2025); residuals are mean-zero over this window, so values read relative to the local income trend. Price-to-income / price-to-rent are current ACS-vintage cross-checks, not part of the fitted series.",
     "source": "Georgia Economics valuation model \u2014 FHFA HPI vs. BEA per-capita income (log-log OLS)"
    },
    "acs_housing_characteristics": {
@@ -1543,15 +1555,17 @@
      2021,
      2022,
      2023,
-     2024
+     2024,
+     2025
     ],
     "valuation_pct": [
-     5.6,
-     -4.7,
-     -7.9,
-     3.0,
-     4.3,
-     0.5
+     5.7,
+     -4.8,
+     -8.4,
+     2.6,
+     5.3,
+     0.9,
+     -0.4
     ],
     "hpi_index": [
      224.83,
@@ -1559,25 +1573,27 @@
      266.47,
      313.94,
      353.25,
-     374.61
+     374.61,
+     402.84
     ],
     "fair_value_index": [
-     212.98,
-     248.74,
-     289.44,
-     304.69,
-     338.71,
-     372.86
+     212.76,
+     249.1,
+     290.91,
+     305.98,
+     335.61,
+     371.29,
+     404.32
     ],
-    "latest_year": 2024,
-    "latest_valuation_pct": 0.5,
-    "income_elasticity": 1.539,
-    "r_squared": 0.934,
-    "n_obs": 6,
+    "latest_year": 2025,
+    "latest_valuation_pct": -0.4,
+    "income_elasticity": 1.56,
+    "r_squared": 0.948,
+    "n_obs": 7,
     "price_to_income_ratio": 3.64,
     "price_to_rent_ratio": 18.7,
     "method": "Log-log fair-value regression (Dallas Fed / IMF house-price-gap method): log(FHFA HPI) on log(per-capita income) by OLS over overlapping years; valuation = % deviation of actual HPI from the income-implied fair value.",
-    "note": "Fitted on 6 overlapping years (2019-2024); residuals are mean-zero over this window, so values read relative to the local income trend. Price-to-income / price-to-rent are current ACS-vintage cross-checks, not part of the fitted series.",
+    "note": "Fitted on 7 overlapping years (2019-2025); residuals are mean-zero over this window, so values read relative to the local income trend. Price-to-income / price-to-rent are current ACS-vintage cross-checks, not part of the fitted series.",
     "source": "Georgia Economics valuation model \u2014 FHFA HPI vs. BEA per-capita income (log-log OLS)"
    },
    "acs_housing_characteristics": {
@@ -1868,15 +1884,17 @@
      2021,
      2022,
      2023,
-     2024
+     2024,
+     2025
     ],
     "valuation_pct": [
-     3.2,
-     -3.6,
-     -5.3,
-     4.1,
-     1.8,
-     0.3
+     2.6,
+     -3.8,
+     -5.1,
+     4.6,
+     2.2,
+     1.7,
+     -1.8
     ],
     "hpi_index": [
      170.22,
@@ -1884,25 +1902,27 @@
      201.24,
      224.9,
      241.71,
-     260.01
+     260.01,
+     270.72
     ],
     "fair_value_index": [
-     165.01,
-     186.62,
-     212.53,
-     215.98,
-     237.55,
-     259.36
+     165.92,
+     186.98,
+     212.02,
+     215.1,
+     236.4,
+     255.67,
+     275.71
     ],
-    "latest_year": 2024,
-    "latest_valuation_pct": 0.3,
-    "income_elasticity": 1.628,
-    "r_squared": 0.948,
-    "n_obs": 6,
+    "latest_year": 2025,
+    "latest_valuation_pct": -1.8,
+    "income_elasticity": 1.579,
+    "r_squared": 0.959,
+    "n_obs": 7,
     "price_to_income_ratio": 3.33,
     "price_to_rent_ratio": 15.4,
     "method": "Log-log fair-value regression (Dallas Fed / IMF house-price-gap method): log(FHFA HPI) on log(per-capita income) by OLS over overlapping years; valuation = % deviation of actual HPI from the income-implied fair value.",
-    "note": "Fitted on 6 overlapping years (2019-2024); residuals are mean-zero over this window, so values read relative to the local income trend. Price-to-income / price-to-rent are current ACS-vintage cross-checks, not part of the fitted series.",
+    "note": "Fitted on 7 overlapping years (2019-2025); residuals are mean-zero over this window, so values read relative to the local income trend. Price-to-income / price-to-rent are current ACS-vintage cross-checks, not part of the fitted series.",
     "source": "Georgia Economics valuation model \u2014 FHFA HPI vs. BEA per-capita income (log-log OLS)"
    },
    "acs_housing_characteristics": {
@@ -2193,15 +2213,17 @@
      2021,
      2022,
      2023,
-     2024
+     2024,
+     2025
     ],
     "valuation_pct": [
-     3.7,
-     -4.2,
-     -11.2,
-     6.7,
-     6.3,
-     -0.1
+     3.6,
+     -4.5,
+     -11.6,
+     6.5,
+     6.9,
+     2.4,
+     -2.0
     ],
     "hpi_index": [
      191.09,
@@ -2209,25 +2231,27 @@
      235.13,
      280.81,
      305.59,
-     324.63
+     324.63,
+     339.74
     ],
     "fair_value_index": [
-     184.21,
-     214.3,
-     264.83,
-     263.14,
-     287.45,
-     325.09
+     184.39,
+     215.11,
+     265.89,
+     263.68,
+     285.96,
+     316.88,
+     346.59
     ],
-    "latest_year": 2024,
-    "latest_valuation_pct": -0.1,
-    "income_elasticity": 2.281,
-    "r_squared": 0.893,
-    "n_obs": 6,
+    "latest_year": 2025,
+    "latest_valuation_pct": -2.0,
+    "income_elasticity": 2.285,
+    "r_squared": 0.911,
+    "n_obs": 7,
     "price_to_income_ratio": 3.08,
     "price_to_rent_ratio": 18.6,
     "method": "Log-log fair-value regression (Dallas Fed / IMF house-price-gap method): log(FHFA HPI) on log(per-capita income) by OLS over overlapping years; valuation = % deviation of actual HPI from the income-implied fair value.",
-    "note": "Fitted on 6 overlapping years (2019-2024); residuals are mean-zero over this window, so values read relative to the local income trend. Price-to-income / price-to-rent are current ACS-vintage cross-checks, not part of the fitted series.",
+    "note": "Fitted on 7 overlapping years (2019-2025); residuals are mean-zero over this window, so values read relative to the local income trend. Price-to-income / price-to-rent are current ACS-vintage cross-checks, not part of the fitted series.",
     "source": "Georgia Economics valuation model \u2014 FHFA HPI vs. BEA per-capita income (log-log OLS)"
    },
    "acs_housing_characteristics": {
@@ -2518,15 +2542,17 @@
      2021,
      2022,
      2023,
-     2024
+     2024,
+     2025
     ],
     "valuation_pct": [
-     2.9,
-     -1.9,
-     -6.8,
-     6.1,
-     1.3,
-     -1.1
+     2.0,
+     -2.2,
+     -6.5,
+     6.8,
+     3.4,
+     0.0,
+     -3.0
     ],
     "hpi_index": [
      219.68,
@@ -2534,25 +2560,27 @@
      273.26,
      342.38,
      364.2,
-     388.4
+     388.4,
+     404.84
     ],
     "fair_value_index": [
-     213.57,
-     238.72,
-     293.2,
-     322.82,
-     359.46,
-     392.71
+     215.33,
+     239.58,
+     292.14,
+     320.7,
+     352.17,
+     388.29,
+     417.25
     ],
-    "latest_year": 2024,
-    "latest_valuation_pct": -1.1,
-    "income_elasticity": 1.556,
-    "r_squared": 0.966,
-    "n_obs": 6,
+    "latest_year": 2025,
+    "latest_valuation_pct": -3.0,
+    "income_elasticity": 1.496,
+    "r_squared": 0.969,
+    "n_obs": 7,
     "price_to_income_ratio": 4.33,
     "price_to_rent_ratio": 21.8,
     "method": "Log-log fair-value regression (Dallas Fed / IMF house-price-gap method): log(FHFA HPI) on log(per-capita income) by OLS over overlapping years; valuation = % deviation of actual HPI from the income-implied fair value.",
-    "note": "Fitted on 6 overlapping years (2019-2024); residuals are mean-zero over this window, so values read relative to the local income trend. Price-to-income / price-to-rent are current ACS-vintage cross-checks, not part of the fitted series.",
+    "note": "Fitted on 7 overlapping years (2019-2025); residuals are mean-zero over this window, so values read relative to the local income trend. Price-to-income / price-to-rent are current ACS-vintage cross-checks, not part of the fitted series.",
     "source": "Georgia Economics valuation model \u2014 FHFA HPI vs. BEA per-capita income (log-log OLS)"
    },
    "acs_housing_characteristics": {
@@ -2843,15 +2871,17 @@
      2021,
      2022,
      2023,
-     2024
+     2024,
+     2025
     ],
     "valuation_pct": [
-     4.1,
-     -4.9,
-     -10.4,
-     6.3,
-     9.5,
-     -3.1
+     1.7,
+     -5.3,
+     -8.4,
+     8.6,
+     9.9,
+     -0.4,
+     -4.7
     ],
     "hpi_index": [
      166.72,
@@ -2859,25 +2889,27 @@
      205.74,
      246.54,
      287.45,
-     294.32
+     294.32,
+     316.91
     ],
     "fair_value_index": [
-     160.22,
-     186.36,
-     229.61,
-     231.97,
-     262.45,
-     303.85
+     163.93,
+     187.16,
+     224.56,
+     227.0,
+     261.61,
+     295.45,
+     332.48
     ],
-    "latest_year": 2024,
-    "latest_valuation_pct": -3.1,
-    "income_elasticity": 1.865,
-    "r_squared": 0.901,
-    "n_obs": 6,
+    "latest_year": 2025,
+    "latest_valuation_pct": -4.7,
+    "income_elasticity": 1.656,
+    "r_squared": 0.927,
+    "n_obs": 7,
     "price_to_income_ratio": 3.31,
     "price_to_rent_ratio": 14.0,
     "method": "Log-log fair-value regression (Dallas Fed / IMF house-price-gap method): log(FHFA HPI) on log(per-capita income) by OLS over overlapping years; valuation = % deviation of actual HPI from the income-implied fair value.",
-    "note": "Fitted on 6 overlapping years (2019-2024); residuals are mean-zero over this window, so values read relative to the local income trend. Price-to-income / price-to-rent are current ACS-vintage cross-checks, not part of the fitted series.",
+    "note": "Fitted on 7 overlapping years (2019-2025); residuals are mean-zero over this window, so values read relative to the local income trend. Price-to-income / price-to-rent are current ACS-vintage cross-checks, not part of the fitted series.",
     "source": "Georgia Economics valuation model \u2014 FHFA HPI vs. BEA per-capita income (log-log OLS)"
    },
    "acs_housing_characteristics": {
@@ -3168,15 +3200,17 @@
      2021,
      2022,
      2023,
-     2024
+     2024,
+     2025
     ],
     "valuation_pct": [
-     3.9,
-     -4.1,
-     -10.3,
-     6.6,
-     3.5,
-     1.5
+     2.7,
+     -3.8,
+     -8.3,
+     8.5,
+     1.4,
+     0.8,
+     -0.5
     ],
     "hpi_index": [
      155.6,
@@ -3184,25 +3218,27 @@
      183.07,
      214.24,
      229.76,
-     246.54
+     246.54,
+     261.65
     ],
     "fair_value_index": [
-     149.76,
-     171.17,
-     204.16,
-     200.97,
-     222.09,
-     242.89
+     151.58,
+     170.6,
+     199.6,
+     197.38,
+     226.64,
+     244.55,
+     262.91
     ],
-    "latest_year": 2024,
-    "latest_valuation_pct": 1.5,
-    "income_elasticity": 1.86,
-    "r_squared": 0.883,
-    "n_obs": 6,
+    "latest_year": 2025,
+    "latest_valuation_pct": -0.5,
+    "income_elasticity": 1.646,
+    "r_squared": 0.933,
+    "n_obs": 7,
     "price_to_income_ratio": 3.16,
     "price_to_rent_ratio": 15.0,
     "method": "Log-log fair-value regression (Dallas Fed / IMF house-price-gap method): log(FHFA HPI) on log(per-capita income) by OLS over overlapping years; valuation = % deviation of actual HPI from the income-implied fair value.",
-    "note": "Fitted on 6 overlapping years (2019-2024); residuals are mean-zero over this window, so values read relative to the local income trend. Price-to-income / price-to-rent are current ACS-vintage cross-checks, not part of the fitted series.",
+    "note": "Fitted on 7 overlapping years (2019-2025); residuals are mean-zero over this window, so values read relative to the local income trend. Price-to-income / price-to-rent are current ACS-vintage cross-checks, not part of the fitted series.",
     "source": "Georgia Economics valuation model \u2014 FHFA HPI vs. BEA per-capita income (log-log OLS)"
    },
    "acs_housing_characteristics": {
@@ -3493,15 +3529,17 @@
      2021,
      2022,
      2023,
-     2024
+     2024,
+     2025
     ],
     "valuation_pct": [
-     3.4,
-     -4.4,
-     -7.5,
-     8.6,
-     1.0,
-     -0.4
+     1.7,
+     -4.9,
+     -6.7,
+     9.6,
+     2.8,
+     3.9,
+     -5.3
     ],
     "hpi_index": [
      193.23,
@@ -3509,25 +3547,27 @@
      236.32,
      283.65,
      305.32,
-     333.14
+     333.14,
+     339.22
     ],
     "fair_value_index": [
-     186.8,
-     213.03,
-     255.57,
-     261.15,
-     302.22,
-     334.39
+     190.05,
+     214.16,
+     253.25,
+     258.82,
+     297.04,
+     320.68,
+     358.3
     ],
-    "latest_year": 2024,
-    "latest_valuation_pct": -0.4,
-    "income_elasticity": 2.302,
-    "r_squared": 0.935,
-    "n_obs": 6,
+    "latest_year": 2025,
+    "latest_valuation_pct": -5.3,
+    "income_elasticity": 2.093,
+    "r_squared": 0.934,
+    "n_obs": 7,
     "price_to_income_ratio": 3.32,
     "price_to_rent_ratio": 17.9,
     "method": "Log-log fair-value regression (Dallas Fed / IMF house-price-gap method): log(FHFA HPI) on log(per-capita income) by OLS over overlapping years; valuation = % deviation of actual HPI from the income-implied fair value.",
-    "note": "Fitted on 6 overlapping years (2019-2024); residuals are mean-zero over this window, so values read relative to the local income trend. Price-to-income / price-to-rent are current ACS-vintage cross-checks, not part of the fitted series.",
+    "note": "Fitted on 7 overlapping years (2019-2025); residuals are mean-zero over this window, so values read relative to the local income trend. Price-to-income / price-to-rent are current ACS-vintage cross-checks, not part of the fitted series.",
     "source": "Georgia Economics valuation model \u2014 FHFA HPI vs. BEA per-capita income (log-log OLS)"
    },
    "acs_housing_characteristics": {
@@ -3815,44 +3855,44 @@
     "years": [
      2019,
      2020,
-     2021,
      2022,
      2023,
-     2024
+     2024,
+     2025
     ],
     "valuation_pct": [
-     6.1,
-     -5.0,
-     -10.2,
-     5.0,
-     5.2,
-     -0.0
+     2.9,
+     -7.5,
+     2.9,
+     5.9,
+     1.1,
+     -4.7
     ],
     "hpi_index": [
      247.53,
      260.64,
-     296.34,
      366.21,
      412.28,
-     440.46
+     440.46,
+     458.04
     ],
     "fair_value_index": [
-     233.19,
-     274.22,
-     330.18,
-     348.81,
-     391.93,
-     440.5
+     240.5,
+     281.78,
+     355.86,
+     389.42,
+     435.55,
+     480.44
     ],
-    "latest_year": 2024,
-    "latest_valuation_pct": -0.0,
-    "income_elasticity": 1.814,
-    "r_squared": 0.922,
+    "latest_year": 2025,
+    "latest_valuation_pct": -4.7,
+    "income_elasticity": 1.772,
+    "r_squared": 0.963,
     "n_obs": 6,
     "price_to_income_ratio": 3.91,
     "price_to_rent_ratio": 17.3,
     "method": "Log-log fair-value regression (Dallas Fed / IMF house-price-gap method): log(FHFA HPI) on log(per-capita income) by OLS over overlapping years; valuation = % deviation of actual HPI from the income-implied fair value.",
-    "note": "Fitted on 6 overlapping years (2019-2024); residuals are mean-zero over this window, so values read relative to the local income trend. Price-to-income / price-to-rent are current ACS-vintage cross-checks, not part of the fitted series.",
+    "note": "Fitted on 6 overlapping years (2019-2025); residuals are mean-zero over this window, so values read relative to the local income trend. Price-to-income / price-to-rent are current ACS-vintage cross-checks, not part of the fitted series.",
     "source": "Georgia Economics valuation model \u2014 FHFA HPI vs. BEA per-capita income (log-log OLS)"
    },
    "acs_housing_characteristics": {
@@ -4143,15 +4183,17 @@
      2021,
      2022,
      2023,
-     2024
+     2024,
+     2025
     ],
     "valuation_pct": [
-     4.8,
-     -7.6,
-     -9.2,
-     8.3,
-     3.0,
-     2.0
+     3.7,
+     -7.2,
+     -8.0,
+     9.4,
+     2.7,
+     2.2,
+     -1.5
     ],
     "hpi_index": [
      172.37,
@@ -4159,25 +4201,27 @@
      202.5,
      238.03,
      247.16,
-     268.13
+     268.13,
+     281.11
     ],
     "fair_value_index": [
-     164.41,
-     196.14,
-     223.05,
-     219.84,
-     239.9,
-     262.98
+     166.24,
+     195.28,
+     220.22,
+     217.65,
+     240.69,
+     262.26,
+     285.5
     ],
-    "latest_year": 2024,
-    "latest_valuation_pct": 2.0,
-    "income_elasticity": 1.782,
-    "r_squared": 0.841,
-    "n_obs": 6,
+    "latest_year": 2025,
+    "latest_valuation_pct": -1.5,
+    "income_elasticity": 1.647,
+    "r_squared": 0.894,
+    "n_obs": 7,
     "price_to_income_ratio": 3.53,
     "price_to_rent_ratio": 16.4,
     "method": "Log-log fair-value regression (Dallas Fed / IMF house-price-gap method): log(FHFA HPI) on log(per-capita income) by OLS over overlapping years; valuation = % deviation of actual HPI from the income-implied fair value.",
-    "note": "Fitted on 6 overlapping years (2019-2024); residuals are mean-zero over this window, so values read relative to the local income trend. Price-to-income / price-to-rent are current ACS-vintage cross-checks, not part of the fitted series.",
+    "note": "Fitted on 7 overlapping years (2019-2025); residuals are mean-zero over this window, so values read relative to the local income trend. Price-to-income / price-to-rent are current ACS-vintage cross-checks, not part of the fitted series.",
     "source": "Georgia Economics valuation model \u2014 FHFA HPI vs. BEA per-capita income (log-log OLS)"
    },
    "acs_housing_characteristics": {
@@ -4467,38 +4511,46 @@
      2020,
      2021,
      2022,
-     2023
+     2023,
+     2024,
+     2025
     ],
     "valuation_pct": [
-     4.5,
-     -4.7,
-     -11.6,
-     6.1,
-     7.0
+     3.1,
+     -4.8,
+     -10.2,
+     7.6,
+     5.9,
+     3.6,
+     -3.9
     ],
     "hpi_index": [
      161.79,
      170.5,
      189.66,
      225.76,
-     251.1
+     251.1,
+     267.68,
+     277.2
     ],
     "fair_value_index": [
-     154.85,
-     178.84,
-     214.46,
-     212.77,
-     234.71
+     156.92,
+     179.12,
+     211.28,
+     209.83,
+     237.0,
+     258.42,
+     288.35
     ],
-    "latest_year": 2023,
-    "latest_valuation_pct": 7.0,
-    "income_elasticity": 1.811,
-    "r_squared": 0.802,
-    "n_obs": 5,
+    "latest_year": 2025,
+    "latest_valuation_pct": -3.9,
+    "income_elasticity": 1.663,
+    "r_squared": 0.908,
+    "n_obs": 7,
     "price_to_income_ratio": 2.75,
     "price_to_rent_ratio": 15.6,
     "method": "Log-log fair-value regression (Dallas Fed / IMF house-price-gap method): log(FHFA HPI) on log(per-capita income) by OLS over overlapping years; valuation = % deviation of actual HPI from the income-implied fair value.",
-    "note": "Fitted on 5 overlapping years (2019-2023); residuals are mean-zero over this window, so values read relative to the local income trend. Price-to-income / price-to-rent are current ACS-vintage cross-checks, not part of the fitted series.",
+    "note": "Fitted on 7 overlapping years (2019-2025); residuals are mean-zero over this window, so values read relative to the local income trend. Price-to-income / price-to-rent are current ACS-vintage cross-checks, not part of the fitted series.",
     "source": "Georgia Economics valuation model \u2014 FHFA HPI vs. BEA per-capita income (log-log OLS)"
    },
    "acs_housing_characteristics": {
@@ -4544,85 +4596,85 @@
    "metro": "Albany",
    "price_to_income": 2.76,
    "price_to_rent": 13.8,
-   "valuation_pct": 3.6
+   "valuation_pct": 1.4
   },
   {
    "metro": "Athens",
    "price_to_income": 4.73,
    "price_to_rent": 21.5,
-   "valuation_pct": -1.4
+   "valuation_pct": -1.1
   },
   {
    "metro": "Atlanta",
    "price_to_income": 4.1,
    "price_to_rent": 18.3,
-   "valuation_pct": -3.2
+   "valuation_pct": -2.9
   },
   {
    "metro": "Augusta",
    "price_to_income": 3.26,
    "price_to_rent": 16.8,
-   "valuation_pct": -1.5
+   "valuation_pct": -3.2
   },
   {
    "metro": "Brunswick",
    "price_to_income": 3.64,
    "price_to_rent": 18.7,
-   "valuation_pct": 0.5
+   "valuation_pct": -0.4
   },
   {
    "metro": "Columbus",
    "price_to_income": 3.33,
    "price_to_rent": 15.4,
-   "valuation_pct": 0.3
+   "valuation_pct": -1.8
   },
   {
    "metro": "Dalton",
    "price_to_income": 3.08,
    "price_to_rent": 18.6,
-   "valuation_pct": -0.1
+   "valuation_pct": -2.0
   },
   {
    "metro": "Gainesville",
    "price_to_income": 4.33,
    "price_to_rent": 21.8,
-   "valuation_pct": -1.1
+   "valuation_pct": -3.0
   },
   {
    "metro": "Hinesville",
    "price_to_income": 3.31,
    "price_to_rent": 14.0,
-   "valuation_pct": -3.1
+   "valuation_pct": -4.7
   },
   {
    "metro": "Macon",
    "price_to_income": 3.16,
    "price_to_rent": 15.0,
-   "valuation_pct": 1.5
+   "valuation_pct": -0.5
   },
   {
    "metro": "Rome",
    "price_to_income": 3.32,
    "price_to_rent": 17.9,
-   "valuation_pct": -0.4
+   "valuation_pct": -5.3
   },
   {
    "metro": "Savannah",
    "price_to_income": 3.91,
    "price_to_rent": 17.3,
-   "valuation_pct": -0.0
+   "valuation_pct": -4.7
   },
   {
    "metro": "Valdosta",
    "price_to_income": 3.53,
    "price_to_rent": 16.4,
-   "valuation_pct": 2.0
+   "valuation_pct": -1.5
   },
   {
    "metro": "Warner Robins",
    "price_to_income": 2.75,
    "price_to_rent": 15.6,
-   "valuation_pct": 7.0
+   "valuation_pct": -3.9
   }
  ],
  "ga_hpi": {
@@ -7581,24 +7633,24 @@
  },
  "_meta": {
   "metro_rollup": {
-   "last_updated": "2026-12-02T06:52:38Z",
+   "last_updated": "2026-12-03T11:19:48Z",
    "n_metros": 14,
    "stale": false
   },
   "ga_hpi": {
-   "last_updated": "2026-12-02T06:52:39Z",
+   "last_updated": "2026-12-03T11:19:49Z",
    "stale": false
   },
   "county_acs": {
-   "last_updated": "2026-12-02T06:52:40Z",
+   "last_updated": "2026-12-03T11:19:50Z",
    "stale": false
   },
   "county_permits": {
-   "last_updated": "2026-12-02T06:52:40Z",
+   "last_updated": "2026-12-03T11:19:50Z",
    "stale": false
   },
   "non_metro": {
-   "last_updated": "2026-12-02T06:52:40Z",
+   "last_updated": "2026-12-03T11:19:50Z",
    "stale": false
   }
  },

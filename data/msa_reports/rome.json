@@ -3,7 +3,7 @@
   "short_name": "Rome",
   "full_name": "Rome, GA",
   "population": 99000,
-  "as_of": "2026-12-02",
+  "as_of": "2026-12-03",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13406600000000001",
@@ -3711,7 +3711,8 @@
         "2026-06",
         "2026-07",
         "2026-08",
-        "2026-09"
+        "2026-09",
+        "2026-10"
       ],
       "values": [
         5.2,
@@ -3805,10 +3806,11 @@
         3.6,
         3.1,
         3.3,
-        3.5
+        3.5,
+        3.8
       ],
-      "latest_month": "2026-09",
-      "latest_value": 3.5
+      "latest_month": "2026-10",
+      "latest_value": 3.8
     },
     "fhfa_hpi": {
       "series_id": "ATNHPIUS40660Q",
@@ -4036,37 +4038,45 @@
     "bea_gmp": {
       "source": "BEA CAGDP2 (county sum, current $)",
       "years": [
+        2019,
         2020,
         2021,
         2022,
         2023,
-        2024
+        2024,
+        2025
       ],
       "gmp_billions_usd": [
+        4.25,
         4.17,
-        4.63,
-        5.06,
-        5.47,
-        5.69
+        4.66,
+        5.08,
+        5.49,
+        5.67,
+        6.03
       ],
       "yoy_pct": [
         null,
-        10.97,
-        9.42,
-        7.94,
-        4.05
+        -1.91,
+        11.74,
+        9.1,
+        8.04,
+        3.4,
+        6.27
       ],
       "gdp_per_capita": [
-        42117,
-        46739,
-        51142,
-        55202,
-        57440
+        42904,
+        42083,
+        47024,
+        51304,
+        55431,
+        57314,
+        60905
       ],
-      "latest_year": 2024,
-      "latest_gmp_billions_usd": 5.69,
-      "latest_yoy": 4.05,
-      "latest_gdp_per_capita": 57440
+      "latest_year": 2025,
+      "latest_gmp_billions_usd": 6.03,
+      "latest_yoy": 6.27,
+      "latest_gdp_per_capita": 60905
     },
     "bea_personal_income": {
       "source": "BEA CAINC1 (county sum, current $)",
@@ -4076,36 +4086,40 @@
         2021,
         2022,
         2023,
-        2024
+        2024,
+        2025
       ],
       "personal_income_billions_usd": [
-        3.81,
-        4.03,
-        4.36,
-        4.4,
+        3.79,
+        4.01,
+        4.35,
+        4.39,
         4.69,
-        4.9
+        4.86,
+        5.13
       ],
       "yoy_pct": [
         null,
         5.87,
-        8.23,
-        0.94,
-        6.55,
-        4.49
+        8.34,
+        1.04,
+        6.8,
+        3.73,
+        5.45
       ],
       "per_capita_income": [
-        38459,
-        40718,
-        44069,
-        44484,
-        47398,
-        49527
+        38272,
+        40519,
+        43899,
+        44357,
+        47375,
+        49140,
+        51815
       ],
-      "latest_year": 2024,
-      "latest_personal_income_billions_usd": 4.9,
-      "latest_yoy": 4.49,
-      "latest_per_capita_income": 49527
+      "latest_year": 2025,
+      "latest_personal_income_billions_usd": 5.13,
+      "latest_yoy": 5.45,
+      "latest_per_capita_income": 51815
     },
     "qcew_industry_shares": {
       "year": 2025,
@@ -4451,54 +4465,54 @@
     },
     "health_check": {
       "quarters": [
-        "2024 Q4",
         "2025 Q1",
         "2025 Q2",
         "2025 Q3",
         "2025 Q4",
-        "2026 Q1"
+        "2026 Q1",
+        "2026 Q2"
       ],
       "employment_000s": [
-        45.4,
         44.5,
         44.1,
         44.0,
         45.2,
-        44.6
+        44.7,
+        44.5
       ],
       "avg_weekly_wage": [
-        978,
         1018,
         971,
         1015,
         1012,
-        1025
+        1026,
+        991
       ],
       "establishments": [
-        2459,
         2409,
         2422,
         2420,
         2427,
-        2451
+        2446,
+        2464
       ],
       "unemployment_rate": [
-        3.2,
         3.4,
         3.4,
         3.7,
         3.5,
-        3.5
+        3.5,
+        3.1
       ],
       "labor_force_000s": [
-        48.2,
         48.3,
         48.2,
         47.5,
         48.3,
-        48.1
+        48.1,
+        48.3
       ],
-      "as_of_label": "2026 Q1",
+      "as_of_label": "2026 Q2",
       "source": "BLS QCEW (MSA totals) + LAUS (quarterly-averaged); Georgia Economics-assembled"
     },
     "census_bps_permits": {
@@ -4856,7 +4870,7 @@
       "source": "Census Business Dynamics Statistics (establishment entry rate, 2022); metro rate indexed to US=100"
     },
     "major_employers": {
-      "as_of": "2026-12-02",
+      "as_of": "2026-12-03",
       "employers": [
         {
           "name": "Floyd Medical Center",
@@ -4875,15 +4889,19 @@
           "source_url": "https://en.wikipedia.org/wiki/Atrium_Health_Floyd"
         },
         {
-          "name": "General Electric",
-          "source_url": "https://en.wikipedia.org/wiki/Rome,_Georgia"
-        },
-        {
           "name": "Harbin Clinic",
           "source_url": "https://en.wikipedia.org/wiki/Rome,_Georgia"
         },
         {
+          "name": "Kerry Group",
+          "source_url": "http://en.wikipedia.org/wiki/Rome,_Georgia"
+        },
+        {
           "name": "Redmond Regional Medical Center",
+          "source_url": "https://en.wikipedia.org/wiki/Rome,_Georgia"
+        },
+        {
+          "name": "General Electric",
           "source_url": "https://en.wikipedia.org/wiki/Rome,_Georgia"
         },
         {
@@ -4891,19 +4909,7 @@
           "source_url": "https://en.wikipedia.org/wiki/Rome,_Georgia"
         },
         {
-          "name": "Aerospace",
-          "source_url": "https://en.wikipedia.org/wiki/List_of_largest_Italian_companies"
-        },
-        {
-          "name": "Utilities",
-          "source_url": "https://en.wikipedia.org/wiki/List_of_largest_Italian_companies"
-        },
-        {
           "name": "Georgia Health Sciences University",
-          "source_url": "https://en.wikipedia.org/wiki/Rome,_Georgia"
-        },
-        {
-          "name": "Kerry Group",
           "source_url": "https://en.wikipedia.org/wiki/Rome,_Georgia"
         },
         {
@@ -4911,18 +4917,26 @@
           "source_url": "https://en.wikipedia.org/wiki/Rome,_Georgia"
         },
         {
-          "name": "Logistics",
-          "source_url": "https://en.wikipedia.org/wiki/List_of_largest_Italian_companies"
+          "name": "The Red Carpet Tour",
+          "source_url": "https://en.wikipedia.org/wiki/Georgia_Chamber_of_Commerce"
+        },
+        {
+          "name": "Advent Health Redmond Heart",
+          "source_url": "https://www.northwestgeorgianews.com/elaina-beeman/article_f84a6e67-bbc1-4f9c-b010-175e673e5947.html"
+        },
+        {
+          "name": "Advent Health Women",
+          "source_url": "https://www.northwestgeorgianews.com/elaina-beeman/article_f84a6e67-bbc1-4f9c-b010-175e673e5947.html"
         }
       ],
       "sources": [
         "https://en.wikipedia.org/wiki/Atrium_Health_Floyd",
         "https://en.wikipedia.org/wiki/Rome,_Georgia",
+        "http://en.wikipedia.org/wiki/Rome,_Georgia",
         "https://georgia.org/sites/default/files/2023-01/lowes_4.pdf",
         "https://www.northwestgeorgianews.com/rome/business/rome-floyd-chamber-celebrates-rome-industries/article_34aae01c-d8ff-11ef-b2a8-a38613426472.html",
-        "https://en.wikipedia.org/wiki/List_of_largest_Italian_companies",
-        "https://en.wikipedia.org/wiki/Category:Companies_based_in_Rome",
-        "https://en.wikipedia.org/wiki/List_of_companies_of_Italy"
+        "https://www.northwestgeorgianews.com/elaina-beeman/article_f84a6e67-bbc1-4f9c-b010-175e673e5947.html",
+        "https://en.wikipedia.org/wiki/Georgia_Chamber_of_Commerce"
       ],
       "method": "Representative list auto-discovered via Tavily web search across chamber-of-commerce, development-authority and local-news sources. Not exhaustive; ordering approximates source frequency, not headcount."
     },
@@ -4936,7 +4950,7 @@
         "ces_employment": 0.707,
         "laus_unemployment_neg": 0.707
       },
-      "correlation": 0.614,
+      "correlation": 0.611,
       "rebase_month": "2019-01",
       "rebase_value": 100.0,
       "smoothing": "3-month centered MA",
@@ -5033,117 +5047,119 @@
         "2026-06",
         "2026-07",
         "2026-08",
-        "2026-09"
+        "2026-09",
+        "2026-10"
       ],
       "values": [
         100.0,
-        101.19,
-        104.13,
-        104.68,
-        104.2,
-        102.06,
-        101.75,
-        102.86,
-        104.36,
-        104.75,
-        103.16,
-        102.2,
-        101.96,
-        102.2,
-        83.05,
-        69.99,
-        61.81,
-        74.14,
-        82.37,
-        87.4,
-        92.18,
+        101.2,
+        104.15,
+        104.71,
+        104.22,
+        102.07,
+        101.76,
+        102.87,
+        104.39,
+        104.78,
+        103.18,
+        102.22,
+        101.98,
+        102.21,
+        82.98,
+        69.87,
+        61.66,
+        74.04,
+        82.31,
+        87.36,
+        92.16,
         94.81,
         96.02,
         95.87,
         96.28,
         97.81,
-        100.12,
-        101.24,
-        101.01,
-        101.5,
-        102.48,
-        104.65,
-        105.54,
-        106.98,
-        108.26,
-        108.43,
-        108.29,
+        100.14,
+        101.26,
+        101.03,
+        101.52,
+        102.5,
+        104.68,
+        105.57,
+        107.02,
         108.31,
-        110.48,
-        111.22,
-        111.1,
-        110.89,
-        111.42,
-        113.35,
-        113.52,
-        114.31,
-        114.48,
-        115.06,
-        115.58,
-        116.66,
-        117.54,
-        116.14,
-        112.56,
-        109.78,
+        108.48,
+        108.33,
+        108.35,
+        110.53,
+        111.26,
+        111.14,
+        110.93,
         111.45,
-        116.26,
-        118.87,
-        121.12,
-        121.03,
-        121.3,
-        119.93,
-        118.81,
-        119.03,
-        118.55,
-        117.11,
-        115.77,
-        115.06,
-        117.08,
-        117.53,
+        113.38,
+        113.56,
+        114.35,
+        114.52,
+        115.1,
+        115.61,
+        116.69,
+        117.58,
+        116.18,
+        112.59,
+        109.81,
+        111.48,
+        116.3,
+        118.91,
+        121.17,
+        121.08,
+        121.35,
+        119.97,
+        118.84,
+        119.07,
+        118.59,
+        117.14,
+        115.79,
+        115.08,
+        117.1,
+        117.56,
+        119.49,
+        119.5,
+        120.73,
+        119.84,
+        119.19,
+        119.51,
+        119.68,
         119.45,
-        119.46,
-        120.69,
-        119.81,
-        119.16,
-        119.48,
-        119.64,
-        119.42,
-        117.9,
-        116.94,
-        117.33,
-        117.96,
-        118.83,
-        118.19,
-        117.78,
-        117.78,
-        119.3,
-        120.66,
-        120.02,
-        119.46,
-        118.9,
-        119.22,
-        118.71
+        117.92,
+        116.96,
+        117.35,
+        117.99,
+        118.86,
+        118.22,
+        117.81,
+        117.81,
+        119.34,
+        120.7,
+        120.06,
+        119.5,
+        118.94,
+        119.26,
+        118.06,
+        117.54
       ],
-      "latest_month": "2026-09",
-      "latest_value": 118.71,
+      "latest_month": "2026-10",
+      "latest_value": 117.54,
       "peak_month": "2023-12",
-      "peak_value": 121.3,
+      "peak_value": 121.35,
       "trough_month": "2020-05",
-      "trough_value": 61.81,
-      "n_months": 92,
+      "trough_value": 61.66,
+      "n_months": 93,
       "source": "Georgia Economics composite \u2014 computed from BLS CES + LAUS"
     },
     "forecast_arima": null,
     "vitality": {
-      "value": 0.35,
-      "rank_estimate": 251,
+      "value": 0.4,
+      "rank_estimate": 234,
       "n_metros": 387,
-      "mean_z": -0.383,
+      "mean_z": -0.263,
       "components": {
         "labor_force_participation": {
           "value": 58.94,
@@ -5151,8 +5167,8 @@
           "weight": 1.0
         },
         "income_growth_yoy": {
-          "value": 4.49,
-          "z": -0.255,
+          "value": 5.45,
+          "z": 0.225,
           "weight": 1.0
         },
         "young_adult_share": {
@@ -5211,15 +5227,17 @@
         2021,
         2022,
         2023,
-        2024
+        2024,
+        2025
       ],
       "valuation_pct": [
-        3.4,
-        -4.4,
-        -7.5,
-        8.6,
-        1.0,
-        -0.4
+        1.7,
+        -4.9,
+        -6.7,
+        9.6,
+        2.8,
+        3.9,
+        -5.3
       ],
       "hpi_index": [
         193.23,
@@ -5227,25 +5245,27 @@
         236.32,
         283.65,
         305.32,
-        333.14
+        333.14,
+        339.22
       ],
       "fair_value_index": [
-        186.8,
-        213.03,
-        255.57,
-        261.15,
-        302.22,
-        334.39
+        190.05,
+        214.16,
+        253.25,
+        258.82,
+        297.04,
+        320.68,
+        358.3
       ],
-      "latest_year": 2024,
-      "latest_valuation_pct": -0.4,
-      "income_elasticity": 2.302,
-      "r_squared": 0.935,
-      "n_obs": 6,
+      "latest_year": 2025,
+      "latest_valuation_pct": -5.3,
+      "income_elasticity": 2.093,
+      "r_squared": 0.934,
+      "n_obs": 7,
       "price_to_income_ratio": 3.32,
       "price_to_rent_ratio": 17.9,
       "method": "Log-log fair-value regression (Dallas Fed / IMF house-price-gap method): log(FHFA HPI) on log(per-capita income) by OLS over overlapping years; valuation = % deviation of actual HPI from the income-implied fair value.",
-      "note": "Fitted on 6 overlapping years (2019-2024); residuals are mean-zero over this window, so values read relative to the local income trend. Price-to-income / price-to-rent are current ACS-vintage cross-checks, not part of the fitted series.",
+      "note": "Fitted on 7 overlapping years (2019-2025); residuals are mean-zero over this window, so values read relative to the local income trend. Price-to-income / price-to-rent are current ACS-vintage cross-checks, not part of the fitted series.",
       "source": "Georgia Economics valuation model \u2014 FHFA HPI vs. BEA per-capita income (log-log OLS)"
     },
     "business_costs": {
@@ -5316,18 +5336,18 @@
     "credit_score": {
       "score": 64,
       "grade": "A-",
-      "outlook": "Stable",
+      "outlook": "Negative",
       "components": {
         "vitality": {
-          "score": 0.35,
+          "score": 0.4,
           "weight": 0.25
         },
         "business_cycle": {
-          "score": 0.969,
+          "score": 0.96,
           "weight": 0.2
         },
         "labor_market": {
-          "score": 0.65,
+          "score": 0.561,
           "weight": 0.2
         },
         "quality_of_life": {
@@ -5335,11 +5355,11 @@
           "weight": 0.15
         },
         "income_growth": {
-          "score": 0.399,
+          "score": 0.589,
           "weight": 0.1
         },
         "valuation_stability": {
-          "score": 0.987,
+          "score": 0.823,
           "weight": 0.1
         }
       },

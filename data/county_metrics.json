@@ -1,6 +1,6 @@
 {
  "_note": "Static per-county metrics for the /counties/ map; built by scripts/build_county_metrics.py.",
- "fetched_at": "2026-12-02T06:53:05Z",
+ "fetched_at": "2026-12-03T11:20:50Z",
  "metrics": [
   {
    "key": "median_income",
@@ -71,7 +71,7 @@
    "poverty_rate": 22.5,
    "population_change": 3.94,
    "net_migration": 831,
-   "gdp_per_capita": 114212
+   "gdp_per_capita": 120486
   },
   "13003": {
    "name": "Atkinson",
@@ -80,7 +80,7 @@
    "poverty_rate": 25.0,
    "population_change": 1.77,
    "net_migration": -12,
-   "gdp_per_capita": 42856
+   "gdp_per_capita": 41942
   },
   "13005": {
    "name": "Bacon",
@@ -89,7 +89,7 @@
    "poverty_rate": 24.5,
    "population_change": -0.39,
    "net_migration": 19,
-   "gdp_per_capita": 45911
+   "gdp_per_capita": 45852
   },
   "13007": {
    "name": "Baker",
@@ -98,7 +98,7 @@
    "poverty_rate": 26.3,
    "population_change": -4.32,
    "net_migration": 3,
-   "gdp_per_capita": 32378
+   "gdp_per_capita": 34008
   },
   "13009": {
    "name": "Baldwin",
@@ -107,7 +107,7 @@
    "poverty_rate": 21.7,
    "population_change": 0.55,
    "net_migration": 963,
-   "gdp_per_capita": 45196
+   "gdp_per_capita": 45668
   },
   "13011": {
    "name": "Banks",
@@ -116,7 +116,7 @@
    "poverty_rate": 11.3,
    "population_change": 17.34,
    "net_migration": 2974,
-   "gdp_per_capita": 32434
+   "gdp_per_capita": 31028
   },
   "13013": {
    "name": "Barrow",
@@ -125,7 +125,7 @@
    "poverty_rate": 9.6,
    "population_change": 18.68,
    "net_migration": 13509,
-   "gdp_per_capita": 38046
+   "gdp_per_capita": 42296
   },
   "13015": {
    "name": "Bartow",
@@ -134,7 +134,7 @@
    "poverty_rate": 10.3,
    "population_change": 10.54,
    "net_migration": 10629,
-   "gdp_per_capita": 71576
+   "gdp_per_capita": 72491
   },
   "13017": {
    "name": "Ben Hill",
@@ -143,7 +143,7 @@
    "poverty_rate": 25.2,
    "population_change": -0.39,
    "net_migration": 193,
-   "gdp_per_capita": 48002
+   "gdp_per_capita": 50162
   },
   "13019": {
    "name": "Berrien",
@@ -152,7 +152,7 @@
    "poverty_rate": 20.6,
    "population_change": 4.35,
    "net_migration": 875,
-   "gdp_per_capita": 29221
+   "gdp_per_capita": 34167
   },
   "13021": {
    "name": "Bibb",
@@ -161,7 +161,7 @@
    "poverty_rate": 24.7,
    "population_change": 0.32,
    "net_migration": 791,
-   "gdp_per_capita": 70316
+   "gdp_per_capita": 75949
   },
   "13023": {
    "name": "Bleckley",
@@ -170,7 +170,7 @@
    "poverty_rate": 19.3,
    "population_change": 2.8,
    "net_migration": 567,
-   "gdp_per_capita": 28531
+   "gdp_per_capita": 30167
   },
   "13025": {
    "name": "Brantley",
@@ -179,7 +179,7 @@
    "poverty_rate": 17.1,
    "population_change": 4.93,
    "net_migration": 1153,
-   "gdp_per_capita": 19633
+   "gdp_per_capita": 19484
   },
   "13027": {
    "name": "Brooks",
@@ -188,7 +188,7 @@
    "poverty_rate": 25.4,
    "population_change": -1.04,
    "net_migration": 300,
-   "gdp_per_capita": 40039
+   "gdp_per_capita": 44251
   },
   "13029": {
    "name": "Bryan",
@@ -197,7 +197,7 @@
    "poverty_rate": 6.7,
    "population_change": 15.57,
    "net_migration": 5835,
-   "gdp_per_capita": 65394
+   "gdp_per_capita": 43261
   },
   "13031": {
    "name": "Bulloch",
@@ -206,7 +206,7 @@
    "poverty_rate": 23.0,
    "population_change": 8.8,
    "net_migration": 5903,
-   "gdp_per_capita": 43875
+   "gdp_per_capita": 45209
   },
   "13033": {
    "name": "Burke",
@@ -215,7 +215,7 @@
    "poverty_rate": 18.3,
    "population_change": -0.91,
    "net_migration": 8,
-   "gdp_per_capita": 161392
+   "gdp_per_capita": 186971
   },
   "13035": {
    "name": "Butts",
@@ -224,7 +224,7 @@
    "poverty_rate": 10.4,
    "population_change": 6.53,
    "net_migration": 1934,
-   "gdp_per_capita": 38866
+   "gdp_per_capita": 39942
   },
   "13037": {
    "name": "Calhoun",
@@ -233,7 +233,7 @@
    "poverty_rate": 22.8,
    "population_change": -2.85,
    "net_migration": -68,
-   "gdp_per_capita": 28108
+   "gdp_per_capita": 26976
   },
   "13039": {
    "name": "Camden",
@@ -242,7 +242,7 @@
    "poverty_rate": 12.9,
    "population_change": 9.49,
    "net_migration": 3948,
-   "gdp_per_capita": 45928
+   "gdp_per_capita": 48004
   },
   "13043": {
    "name": "Candler",
@@ -251,7 +251,7 @@
    "poverty_rate": 16.3,
    "population_change": 2.17,
    "net_migration": 464,
-   "gdp_per_capita": 35967
+   "gdp_per_capita": 37339
   },
   "13045": {
    "name": "Carroll",
@@ -260,7 +260,7 @@
    "poverty_rate": 15.4,
    "population_change": 9.75,
    "net_migration": 10499,
-   "gdp_per_capita": 60332
+   "gdp_per_capita": 72615
   },
   "13047": {
    "name": "Catoosa",
@@ -269,7 +269,7 @@
    "poverty_rate": 9.9,
    "population_change": 2.34,
    "net_migration": 2543,
-   "gdp_per_capita": 32583
+   "gdp_per_capita": 33361
   },
   "13049": {
    "name": "Charlton",
@@ -278,7 +278,7 @@
    "poverty_rate": 18.1,
    "population_change": 4.74,
    "net_migration": 826,
-   "gdp_per_capita": 21999
+   "gdp_per_capita": 22388
   },
   "13051": {
    "name": "Chatham",
@@ -287,7 +287,7 @@
    "poverty_rate": 14.3,
    "population_change": 5.67,
    "net_migration": 13570,
-   "gdp_per_capita": 91269
+   "gdp_per_capita": 97167
   },
   "13053": {
    "name": "Chattahoochee",
@@ -296,7 +296,7 @@
    "poverty_rate": 13.9,
    "population_change": -10.59,
    "net_migration": -1647,
-   "gdp_per_capita": 258614
+   "gdp_per_capita": 288798
   },
   "13055": {
    "name": "Chattooga",
@@ -305,7 +305,7 @@
    "poverty_rate": 21.2,
    "population_change": 1.5,
    "net_migration": 1185,
-   "gdp_per_capita": 29078
+   "gdp_per_capita": 28627
   },
   "13057": {
    "name": "Cherokee",
@@ -314,7 +314,7 @@
    "poverty_rate": 7.0,
    "population_change": 11.61,
    "net_migration": 27065,
-   "gdp_per_capita": 44296
+   "gdp_per_capita": 45623
   },
   "13059": {
    "name": "Clarke",
@@ -323,7 +323,7 @@
    "poverty_rate": 26.0,
    "population_change": 1.03,
    "net_migration": -757,
-   "gdp_per_capita": 83313
+   "gdp_per_capita": 89321
   },
   "13061": {
    "name": "Clay",
@@ -332,7 +332,7 @@
    "poverty_rate": 21.0,
    "population_change": -0.53,
    "net_migration": 83,
-   "gdp_per_capita": 26390
+   "gdp_per_capita": 35926
   },
   "13063": {
    "name": "Clayton",
@@ -341,7 +341,7 @@
    "poverty_rate": 17.9,
    "population_change": -0.63,
    "net_migration": -7799,
-   "gdp_per_capita": 88350
+   "gdp_per_capita": 89637
   },
   "13065": {
    "name": "Clinch",
@@ -350,7 +350,7 @@
    "poverty_rate": 26.1,
    "population_change": 1.75,
    "net_migration": 95,
-   "gdp_per_capita": 46119
+   "gdp_per_capita": 48334
   },
   "13067": {
    "name": "Cobb",
@@ -359,7 +359,7 @@
    "poverty_rate": 8.7,
    "population_change": 3.52,
    "net_migration": 9491,
-   "gdp_per_capita": 103194
+   "gdp_per_capita": 109599
   },
   "13069": {
    "name": "Coffee",
@@ -368,7 +368,7 @@
    "poverty_rate": 23.1,
    "population_change": 3.16,
    "net_migration": 985,
-   "gdp_per_capita": 51247
+   "gdp_per_capita": 54136
   },
   "13071": {
    "name": "Colquitt",
@@ -377,7 +377,7 @@
    "poverty_rate": 22.9,
    "population_change": 3.33,
    "net_migration": 1437,
-   "gdp_per_capita": 44712
+   "gdp_per_capita": 44347
   },
   "13073": {
    "name": "Columbia",
@@ -386,7 +386,7 @@
    "poverty_rate": 7.5,
    "population_change": 7.86,
    "net_migration": 10088,
-   "gdp_per_capita": 36757
+   "gdp_per_capita": 39486
   },
   "13075": {
    "name": "Cook",
@@ -395,7 +395,7 @@
    "poverty_rate": 17.7,
    "population_change": 5.77,
    "net_migration": 988,
-   "gdp_per_capita": 29390
+   "gdp_per_capita": 31174
   },
   "13077": {
    "name": "Coweta",
@@ -404,7 +404,7 @@
    "poverty_rate": 7.4,
    "population_change": 9.2,
    "net_migration": 12141,
-   "gdp_per_capita": 47899
+   "gdp_per_capita": 51729
   },
   "13079": {
    "name": "Crawford",
@@ -413,7 +413,7 @@
    "poverty_rate": 11.6,
    "population_change": 0.93,
    "net_migration": 626,
-   "gdp_per_capita": 19095
+   "gdp_per_capita": 17875
   },
   "13081": {
    "name": "Crisp",
@@ -422,7 +422,7 @@
    "poverty_rate": 23.3,
    "population_change": -4.09,
    "net_migration": -399,
-   "gdp_per_capita": 71579
+   "gdp_per_capita": 72749
   },
   "13083": {
    "name": "Dade",
@@ -431,7 +431,7 @@
    "poverty_rate": 8.2,
    "population_change": -0.49,
    "net_migration": 330,
-   "gdp_per_capita": 40260
+   "gdp_per_capita": 40547
   },
   "13085": {
    "name": "Dawson",
@@ -440,7 +440,7 @@
    "poverty_rate": 8.5,
    "population_change": 30.68,
    "net_migration": 7956,
-   "gdp_per_capita": 43858
+   "gdp_per_capita": 47409
   },
   "13087": {
    "name": "Decatur",
@@ -449,7 +449,7 @@
    "poverty_rate": 22.0,
    "population_change": -0.01,
    "net_migration": 241,
-   "gdp_per_capita": 48509
+   "gdp_per_capita": 46183
   },
   "13089": {
    "name": "DeKalb",
@@ -458,7 +458,7 @@
    "poverty_rate": 13.7,
    "population_change": 1.28,
    "net_migration": -10728,
-   "gdp_per_capita": 76633
+   "gdp_per_capita": 80869
   },
   "13091": {
    "name": "Dodge",
@@ -467,7 +467,7 @@
    "poverty_rate": 21.5,
    "population_change": -1.43,
    "net_migration": 202,
-   "gdp_per_capita": 29753
+   "gdp_per_capita": 32694
   },
   "13093": {
    "name": "Dooly",
@@ -476,7 +476,7 @@
    "poverty_rate": 15.7,
    "population_change": -0.09,
    "net_migration": 190,
-   "gdp_per_capita": 37058
+   "gdp_per_capita": 35645
   },
   "13095": {
    "name": "Dougherty",
@@ -485,7 +485,7 @@
    "poverty_rate": 25.0,
    "population_change": -3.0,
    "net_migration": -2363,
-   "gdp_per_capita": 76151
+   "gdp_per_capita": 78812
   },
   "13097": {
    "name": "Douglas",
@@ -494,7 +494,7 @@
    "poverty_rate": 10.9,
    "population_change": 6.63,
    "net_migration": 7051,
-   "gdp_per_capita": 53012
+   "gdp_per_capita": 57365
   },
   "13099": {
    "name": "Early",
@@ -503,7 +503,7 @@
    "poverty_rate": 23.6,
    "population_change": -3.13,
    "net_migration": -79,
-   "gdp_per_capita": 62809
+   "gdp_per_capita": 61187
   },
   "13101": {
    "name": "Echols",
@@ -512,7 +512,7 @@
    "poverty_rate": 14.2,
    "population_change": -0.83,
    "net_migration": -67,
-   "gdp_per_capita": 14623
+   "gdp_per_capita": 16570
   },
   "13103": {
    "name": "Effingham",
@@ -521,7 +521,7 @@
    "poverty_rate": 6.8,
    "population_change": 14.14,
    "net_migration": 8006,
-   "gdp_per_capita": 40664
+   "gdp_per_capita": 43900
   },
   "13105": {
    "name": "Elbert",
@@ -530,7 +530,7 @@
    "poverty_rate": 18.0,
    "population_change": 2.06,
    "net_migration": 951,
-   "gdp_per_capita": 49732
+   "gdp_per_capita": 46361
   },
   "13107": {
    "name": "Emanuel",
@@ -539,7 +539,7 @@
    "poverty_rate": 25.7,
    "population_change": 1.18,
    "net_migration": 471,
-   "gdp_per_capita": 43019
+   "gdp_per_capita": 47263
   },
   "13109": {
    "name": "Evans",
@@ -548,7 +548,7 @@
    "poverty_rate": 19.1,
    "population_change": 2.17,
    "net_migration": 310,
-   "gdp_per_capita": 49723
+   "gdp_per_capita": 53747
   },
   "13111": {
    "name": "Fannin",
@@ -557,7 +557,7 @@
    "poverty_rate": 13.7,
    "population_change": 2.59,
    "net_migration": 2009,
-   "gdp_per_capita": 49729
+   "gdp_per_capita": 51430
   },
   "13113": {
    "name": "Fayette",
@@ -566,7 +566,7 @@
    "poverty_rate": 5.6,
    "population_change": 4.73,
    "net_migration": 6720,
-   "gdp_per_capita": 66086
+   "gdp_per_capita": 71078
   },
   "13115": {
    "name": "Floyd",
@@ -575,7 +575,7 @@
    "poverty_rate": 16.0,
    "population_change": 2.82,
    "net_migration": 3691,
-   "gdp_per_capita": 56092
+   "gdp_per_capita": 59477
   },
   "13117": {
    "name": "Forsyth",
@@ -584,7 +584,7 @@
    "poverty_rate": 4.3,
    "population_change": 11.84,
    "net_migration": 26317,
-   "gdp_per_capita": 57556
+   "gdp_per_capita": 61565
   },
   "13119": {
    "name": "Franklin",
@@ -593,7 +593,7 @@
    "poverty_rate": 19.5,
    "population_change": 10.53,
    "net_migration": 2497,
-   "gdp_per_capita": 57902
+   "gdp_per_capita": 50707
   },
   "13121": {
    "name": "Fulton",
@@ -602,7 +602,7 @@
    "poverty_rate": 12.3,
    "population_change": 2.74,
    "net_migration": 8186,
-   "gdp_per_capita": 221664
+   "gdp_per_capita": 243240
   },
   "13123": {
    "name": "Gilmer",
@@ -611,7 +611,7 @@
    "poverty_rate": 16.0,
    "population_change": 7.87,
    "net_migration": 3136,
-   "gdp_per_capita": 42467
+   "gdp_per_capita": 40998
   },
   "13125": {
    "name": "Glascock",
@@ -620,7 +620,7 @@
    "poverty_rate": 12.6,
    "population_change": 8.39,
    "net_migration": 267,
-   "gdp_per_capita": 13134
+   "gdp_per_capita": 15699
   },
   "13127": {
    "name": "Glynn",
@@ -629,7 +629,7 @@
    "poverty_rate": 16.1,
    "population_change": 3.69,
    "net_migration": 4119,
-   "gdp_per_capita": 71619
+   "gdp_per_capita": 75521
   },
   "13129": {
    "name": "Gordon",
@@ -638,7 +638,7 @@
    "poverty_rate": 12.0,
    "population_change": 6.88,
    "net_migration": 4143,
-   "gdp_per_capita": 54805
+   "gdp_per_capita": 55702
   },
   "13131": {
    "name": "Grady",
@@ -647,7 +647,7 @@
    "poverty_rate": 20.3,
    "population_change": 1.44,
    "net_migration": 491,
-   "gdp_per_capita": 32864
+   "gdp_per_capita": 32800
   },
   "13133": {
    "name": "Greene",
@@ -656,7 +656,7 @@
    "poverty_rate": 9.8,
    "population_change": 12.28,
    "net_migration": 2969,
-   "gdp_per_capita": 58119
+   "gdp_per_capita": 61351
   },
   "13135": {
    "name": "Gwinnett",
@@ -665,7 +665,7 @@
    "poverty_rate": 10.8,
    "population_change": 6.24,
    "net_migration": 32313,
-   "gdp_per_capita": 71121
+   "gdp_per_capita": 75521
   },
   "13137": {
    "name": "Habersham",
@@ -674,7 +674,7 @@
    "poverty_rate": 14.1,
    "population_change": 9.33,
    "net_migration": 4529,
-   "gdp_per_capita": 41773
+   "gdp_per_capita": 43939
   },
   "13139": {
    "name": "Hall",
@@ -683,7 +683,7 @@
    "poverty_rate": 11.8,
    "population_change": 11.4,
    "net_migration": 18845,
-   "gdp_per_capita": 79444
+   "gdp_per_capita": 84356
   },
   "13141": {
    "name": "Hancock",
@@ -692,7 +692,7 @@
    "poverty_rate": 30.6,
    "population_change": -0.33,
    "net_migration": 356,
-   "gdp_per_capita": 23275
+   "gdp_per_capita": 25750
   },
   "13143": {
    "name": "Haralson",
@@ -701,7 +701,7 @@
    "poverty_rate": 15.4,
    "population_change": 10.04,
    "net_migration": 3355,
-   "gdp_per_capita": 42416
+   "gdp_per_capita": 46535
   },
   "13145": {
    "name": "Harris",
@@ -710,7 +710,7 @@
    "poverty_rate": 9.0,
    "population_change": 6.8,
    "net_migration": 2589,
-   "gdp_per_capita": 23216
+   "gdp_per_capita": 24835
   },
   "13147": {
    "name": "Hart",
@@ -719,7 +719,7 @@
    "poverty_rate": 11.9,
    "population_change": 10.69,
    "net_migration": 3337,
-   "gdp_per_capita": 44361
+   "gdp_per_capita": 42964
   },
   "13149": {
    "name": "Heard",
@@ -728,7 +728,7 @@
    "poverty_rate": 17.9,
    "population_change": 6.15,
    "net_migration": 916,
-   "gdp_per_capita": 123810
+   "gdp_per_capita": 131885
   },
   "13151": {
    "name": "Henry",
@@ -737,7 +737,7 @@
    "poverty_rate": 9.2,
    "population_change": 9.53,
    "net_migration": 19341,
-   "gdp_per_capita": 44735
+   "gdp_per_capita": 43587
   },
   "13153": {
    "name": "Houston",
@@ -746,7 +746,7 @@
    "poverty_rate": 11.1,
    "population_change": 8.45,
    "net_migration": 11816,
-   "gdp_per_capita": 55724
+   "gdp_per_capita": 56999
   },
   "13155": {
    "name": "Irwin",
@@ -755,7 +755,7 @@
    "poverty_rate": 22.4,
    "population_change": -6.49,
    "net_migration": -383,
-   "gdp_per_capita": 32499
+   "gdp_per_capita": 32743
   },
   "13157": {
    "name": "Jackson",
@@ -764,7 +764,7 @@
    "poverty_rate": 7.3,
    "population_change": 29.31,
    "net_migration": 21018,
-   "gdp_per_capita": 65659
+   "gdp_per_capita": 70680
   },
   "13159": {
    "name": "Jasper",
@@ -773,7 +773,7 @@
    "poverty_rate": 16.0,
    "population_change": 20.18,
    "net_migration": 3007,
-   "gdp_per_capita": 24579
+   "gdp_per_capita": 23881
   },
   "13161": {
    "name": "Jeff Davis",
@@ -782,7 +782,7 @@
    "poverty_rate": 21.8,
    "population_change": 2.83,
    "net_migration": 568,
-   "gdp_per_capita": 45580
+   "gdp_per_capita": 48720
   },
   "13163": {
    "name": "Jefferson",
@@ -791,7 +791,7 @@
    "poverty_rate": 16.9,
    "population_change": -4.25,
    "net_migration": -228,
-   "gdp_per_capita": 48558
+   "gdp_per_capita": 52559
   },
   "13165": {
    "name": "Jenkins",
@@ -800,7 +800,7 @@
    "poverty_rate": 22.9,
    "population_change": 2.11,
    "net_migration": 346,
-   "gdp_per_capita": 24225
+   "gdp_per_capita": 27149
   },
   "13167": {
    "name": "Johnson",
@@ -809,7 +809,7 @@
    "poverty_rate": 24.2,
    "population_change": 1.42,
    "net_migration": 304,
-   "gdp_per_capita": 18333
+   "gdp_per_capita": 21367
   },
   "13169": {
    "name": "Jones",
@@ -818,7 +818,7 @@
    "poverty_rate": 12.1,
    "population_change": 2.83,
    "net_migration": 1157,
-   "gdp_per_capita": 22333
+   "gdp_per_capita": 22564
   },
   "13171": {
    "name": "Lamar",
@@ -827,7 +827,7 @@
    "poverty_rate": 9.6,
    "population_change": 12.86,
    "net_migration": 2506,
-   "gdp_per_capita": 31919
+   "gdp_per_capita": 31582
   },
   "13173": {
    "name": "Lanier",
@@ -836,7 +836,7 @@
    "poverty_rate": 26.1,
    "population_change": 7.12,
    "net_migration": 650,
-   "gdp_per_capita": 18278
+   "gdp_per_capita": 18191
   },
   "13175": {
    "name": "Laurens",
@@ -845,7 +845,7 @@
    "poverty_rate": 22.6,
    "population_change": 3.02,
    "net_migration": 1849,
-   "gdp_per_capita": 52974
+   "gdp_per_capita": 55269
   },
   "13177": {
    "name": "Lee",
@@ -854,7 +854,7 @@
    "poverty_rate": 5.7,
    "population_change": 2.91,
    "net_migration": 872,
-   "gdp_per_capita": 32158
+   "gdp_per_capita": 33130
   },
   "13179": {
    "name": "Liberty",
@@ -863,7 +863,7 @@
    "poverty_rate": 15.3,
    "population_change": 7.63,
    "net_migration": 784,
-   "gdp_per_capita": 75225
+   "gdp_per_capita": 77953
   },
   "13181": {
    "name": "Lincoln",
@@ -872,7 +872,7 @@
    "poverty_rate": 17.0,
    "population_change": 5.32,
    "net_migration": 602,
-   "gdp_per_capita": 22520
+   "gdp_per_capita": 24259
   },
   "13183": {
    "name": "Long",
@@ -881,7 +881,7 @@
    "poverty_rate": 17.3,
    "population_change": 32.61,
    "net_migration": 4504,
-   "gdp_per_capita": 14311
+   "gdp_per_capita": 12522
   },
   "13185": {
    "name": "Lowndes",
@@ -890,7 +890,7 @@
    "poverty_rate": 19.2,
    "population_change": 3.74,
    "net_migration": 2206,
-   "gdp_per_capita": 58072
+   "gdp_per_capita": 61684
   },
   "13187": {
    "name": "Lumpkin",
@@ -899,7 +899,7 @@
    "poverty_rate": 14.1,
    "population_change": 7.54,
    "net_migration": 2836,
-   "gdp_per_capita": 37687
+   "gdp_per_capita": 39573
   },
   "13189": {
    "name": "McDuffie",
@@ -908,7 +908,7 @@
    "poverty_rate": 20.3,
    "population_change": 0.14,
    "net_migration": 248,
-   "gdp_per_capita": 40448
+   "gdp_per_capita": 41528
   },
   "13191": {
    "name": "McIntosh",
@@ -917,7 +917,7 @@
    "poverty_rate": 23.0,
    "population_change": 9.18,
    "net_migration": 1423,
-   "gdp_per_capita": 26065
+   "gdp_per_capita": 27813
   },
   "13193": {
    "name": "Macon",
@@ -926,7 +926,7 @@
    "poverty_rate": 25.1,
    "population_change": -2.18,
    "net_migration": -22,
-   "gdp_per_capita": 52360
+   "gdp_per_capita": 48727
   },
   "13195": {
    "name": "Madison",
@@ -935,7 +935,7 @@
    "poverty_rate": 17.2,
    "population_change": 8.77,
    "net_migration": 2517,
-   "gdp_per_capita": 26879
+   "gdp_per_capita": 25503
   },
   "13197": {
    "name": "Marion",
@@ -944,7 +944,7 @@
    "poverty_rate": 20.9,
    "population_change": 1.95,
    "net_migration": 372,
-   "gdp_per_capita": 19391
+   "gdp_per_capita": 20643
   },
   "13199": {
    "name": "Meriwether",
@@ -953,7 +953,7 @@
    "poverty_rate": 18.9,
    "population_change": 4.4,
    "net_migration": 1399,
-   "gdp_per_capita": 42438
+   "gdp_per_capita": 46428
   },
   "13201": {
    "name": "Miller",
@@ -962,7 +962,7 @@
    "poverty_rate": 23.8,
    "population_change": -3.05,
    "net_migration": 71,
-   "gdp_per_capita": 47731
+   "gdp_per_capita": 43686
   },
   "13205": {
    "name": "Mitchell",
@@ -971,7 +971,7 @@
    "poverty_rate": 23.4,
    "population_change": -5.58,
    "net_migration": -860,
-   "gdp_per_capita": 51005
+   "gdp_per_capita": 48308
   },
   "13207": {
    "name": "Monroe",
@@ -980,7 +980,7 @@
    "poverty_rate": 12.3,
    "population_change": 14.1,
    "net_migration": 4422,
-   "gdp_per_capita": 57134
+   "gdp_per_capita": 59818
   },
   "13209": {
    "name": "Montgomery",
@@ -989,7 +989,7 @@
    "poverty_rate": 20.6,
    "population_change": 0.82,
    "net_migration": 146,
-   "gdp_per_capita": 24824
+   "gdp_per_capita": 33388
   },
   "13211": {
    "name": "Morgan",
@@ -998,7 +998,7 @@
    "poverty_rate": 8.8,
    "population_change": 9.37,
    "net_migration": 2056,
-   "gdp_per_capita": 68695
+   "gdp_per_capita": 71103
   },
   "13213": {
    "name": "Murray",
@@ -1007,7 +1007,7 @@
    "poverty_rate": 14.4,
    "population_change": 4.03,
    "net_migration": 1899,
-   "gdp_per_capita": 45368
+   "gdp_per_capita": 46149
   },
   "13215": {
    "name": "Muscogee",
@@ -1016,7 +1016,7 @@
    "poverty_rate": 19.0,
    "population_change": -2.34,
    "net_migration": -6667,
-   "gdp_per_capita": 68468
+   "gdp_per_capita": 72022
   },
   "13217": {
    "name": "Newton",
@@ -1025,7 +1025,7 @@
    "poverty_rate": 12.3,
    "population_change": 11.23,
    "net_migration": 11694,
-   "gdp_per_capita": 36567
+   "gdp_per_capita": 38598
   },
   "13219": {
    "name": "Oconee",
@@ -1034,7 +1034,7 @@
    "poverty_rate": 6.2,
    "population_change": 6.88,
    "net_migration": 3118,
-   "gdp_per_capita": 57124
+   "gdp_per_capita": 62575
   },
   "13221": {
    "name": "Oglethorpe",
@@ -1043,7 +1043,7 @@
    "poverty_rate": 11.6,
    "population_change": 10.4,
    "net_migration": 1698,
-   "gdp_per_capita": 31534
+   "gdp_per_capita": 30480
   },
   "13223": {
    "name": "Paulding",
@@ -1052,7 +1052,7 @@
    "poverty_rate": 6.6,
    "population_change": 12.67,
    "net_migration": 18543,
-   "gdp_per_capita": 27135
+   "gdp_per_capita": 27229
   },
   "13225": {
    "name": "Peach",
@@ -1061,7 +1061,7 @@
    "poverty_rate": 17.3,
    "population_change": 6.48,
    "net_migration": 1867,
-   "gdp_per_capita": 45170
+   "gdp_per_capita": 46784
   },
   "13227": {
    "name": "Pickens",
@@ -1070,7 +1070,7 @@
    "poverty_rate": 12.0,
    "population_change": 11.44,
    "net_migration": 4427,
-   "gdp_per_capita": 42726
+   "gdp_per_capita": 44170
   },
   "13229": {
    "name": "Pierce",
@@ -1079,7 +1079,7 @@
    "poverty_rate": 13.8,
    "population_change": 5.14,
    "net_migration": 1279,
-   "gdp_per_capita": 31748
+   "gdp_per_capita": 35243
   },
   "13231": {
    "name": "Pike",
@@ -1088,7 +1088,7 @@
    "poverty_rate": 9.3,
    "population_change": 10.47,
    "net_migration": 2177,
-   "gdp_per_capita": 24380
+   "gdp_per_capita": 25776
   },
   "13233": {
    "name": "Polk",
@@ -1097,7 +1097,7 @@
    "poverty_rate": 16.4,
    "population_change": 6.02,
    "net_migration": 2492,
-   "gdp_per_capita": 38237
+   "gdp_per_capita": 39464
   },
   "13235": {
    "name": "Pulaski",
@@ -1106,7 +1106,7 @@
    "poverty_rate": 16.5,
    "population_change": 3.04,
    "net_migration": 591,
-   "gdp_per_capita": 36851
+   "gdp_per_capita": 35668
   },
   "13237": {
    "name": "Putnam",
@@ -1115,7 +1115,7 @@
    "poverty_rate": 17.6,
    "population_change": 7.03,
    "net_migration": 2175,
-   "gdp_per_capita": 38194
+   "gdp_per_capita": 39644
   },
   "13239": {
    "name": "Quitman",
@@ -1124,7 +1124,7 @@
    "poverty_rate": 15.7,
    "population_change": 1.3,
    "net_migration": 127,
-   "gdp_per_capita": 20695
+   "gdp_per_capita": 24189
   },
   "13241": {
    "name": "Rabun",
@@ -1133,7 +1133,7 @@
    "poverty_rate": 13.1,
    "population_change": 4.95,
    "net_migration": 1431,
-   "gdp_per_capita": 47957
+   "gdp_per_capita": 51499
   },
   "13243": {
    "name": "Randolph",
@@ -1142,7 +1142,7 @@
    "poverty_rate": 30.0,
    "population_change": -3.3,
    "net_migration": -16,
-   "gdp_per_capita": 37012
+   "gdp_per_capita": 40520
   },
   "13245": {
    "name": "Richmond",
@@ -1151,7 +1151,7 @@
    "poverty_rate": 20.0,
    "population_change": -0.01,
    "net_migration": -1626,
-   "gdp_per_capita": 81413
+   "gdp_per_capita": 84976
   },
   "13247": {
    "name": "Rockdale",
@@ -1160,7 +1160,7 @@
    "poverty_rate": 10.8,
    "population_change": 5.17,
    "net_migration": 4391,
-   "gdp_per_capita": 60045
+   "gdp_per_capita": 62043
   },
   "13249": {
    "name": "Schley",
@@ -1169,7 +1169,7 @@
    "poverty_rate": 13.9,
    "population_change": 1.23,
    "net_migration": 59,
-   "gdp_per_capita": 33796
+   "gdp_per_capita": 34616
   },
   "13251": {
    "name": "Screven",
@@ -1178,7 +1178,7 @@
    "poverty_rate": 17.2,
    "population_change": 2.39,
    "net_migration": 570,
-   "gdp_per_capita": 29639
+   "gdp_per_capita": 30410
   },
   "13253": {
    "name": "Seminole",
@@ -1187,7 +1187,7 @@
    "poverty_rate": 20.1,
    "population_change": 0.36,
    "net_migration": 302,
-   "gdp_per_capita": 44865
+   "gdp_per_capita": 44145
   },
   "13255": {
    "name": "Spalding",
@@ -1196,7 +1196,7 @@
    "poverty_rate": 18.9,
    "population_change": 4.92,
    "net_migration": 3870,
-   "gdp_per_capita": 43716
+   "gdp_per_capita": 44889
   },
   "13257": {
    "name": "Stephens",
@@ -1205,7 +1205,7 @@
    "poverty_rate": 15.8,
    "population_change": 3.83,
    "net_migration": 1645,
-   "gdp_per_capita": 51709
+   "gdp_per_capita": 47468
   },
   "13259": {
    "name": "Stewart",
@@ -1214,7 +1214,7 @@
    "poverty_rate": 26.4,
    "population_change": -12.54,
    "net_migration": -465,
-   "gdp_per_capita": 42941
+   "gdp_per_capita": 45827
   },
   "13261": {
    "name": "Sumter",
@@ -1223,7 +1223,7 @@
    "poverty_rate": 23.7,
    "population_change": -2.43,
    "net_migration": -473,
-   "gdp_per_capita": 43874
+   "gdp_per_capita": 47743
   },
   "13263": {
    "name": "Talbot",
@@ -1232,7 +1232,7 @@
    "poverty_rate": 25.2,
    "population_change": -0.35,
    "net_migration": 250,
-   "gdp_per_capita": 58784
+   "gdp_per_capita": 33520
   },
   "13265": {
    "name": "Taliaferro",
@@ -1241,7 +1241,7 @@
    "poverty_rate": 20.4,
    "population_change": 6.68,
    "net_migration": 193,
-   "gdp_per_capita": 27039
+   "gdp_per_capita": 31132
   },
   "13267": {
    "name": "Tattnall",
@@ -1250,7 +1250,7 @@
    "poverty_rate": 23.4,
    "population_change": 0.2,
    "net_migration": 128,
-   "gdp_per_capita": 37759
+   "gdp_per_capita": 33814
   },
   "13269": {
    "name": "Taylor",
@@ -1259,7 +1259,7 @@
    "poverty_rate": 32.1,
    "population_change": -0.03,
    "net_migration": 141,
-   "gdp_per_capita": 35504
+   "gdp_per_capita": 36357
   },
   "13271": {
    "name": "Telfair",
@@ -1268,7 +1268,7 @@
    "poverty_rate": 24.1,
    "population_change": -10.07,
    "net_migration": -1109,
-   "gdp_per_capita": 37065
+   "gdp_per_capita": 38770
   },
   "13273": {
    "name": "Terrell",
@@ -1277,7 +1277,7 @@
    "poverty_rate": 33.3,
    "population_change": -5.29,
    "net_migration": -295,
-   "gdp_per_capita": 36583
+   "gdp_per_capita": 34958
   },
   "13275": {
    "name": "Thomas",
@@ -1286,7 +1286,7 @@
    "poverty_rate": 17.9,
    "population_change": 1.28,
    "net_migration": 903,
-   "gdp_per_capita": 68273
+   "gdp_per_capita": 70935
   },
   "13277": {
    "name": "Tift",
@@ -1295,7 +1295,7 @@
    "poverty_rate": 20.8,
    "population_change": 2.11,
    "net_migration": 526,
-   "gdp_per_capita": 65689
+   "gdp_per_capita": 66747
   },
   "13279": {
    "name": "Toombs",
@@ -1304,7 +1304,7 @@
    "poverty_rate": 22.5,
    "population_change": 1.72,
    "net_migration": 465,
-   "gdp_per_capita": 55063
+   "gdp_per_capita": 55725
   },
   "13281": {
    "name": "Towns",
@@ -1313,7 +1313,7 @@
    "poverty_rate": 13.3,
    "population_change": 5.84,
    "net_migration": 1492,
-   "gdp_per_capita": 45215
+   "gdp_per_capita": 47657
   },
   "13283": {
    "name": "Treutlen",
@@ -1322,7 +1322,7 @@
    "poverty_rate": 13.8,
    "population_change": 1.06,
    "net_migration": 214,
-   "gdp_per_capita": 23733
+   "gdp_per_capita": 24781
   },
   "13285": {
    "name": "Troup",
@@ -1331,7 +1331,7 @@
    "poverty_rate": 16.9,
    "population_change": 4.99,
    "net_migration": 3161,
-   "gdp_per_capita": 72435
+   "gdp_per_capita": 77568
   },
   "13287": {
    "name": "Turner",
@@ -1340,7 +1340,7 @@
    "poverty_rate": 20.3,
    "population_change": -0.07,
    "net_migration": 105,
-   "gdp_per_capita": 31321
+   "gdp_per_capita": 29462
   },
   "13289": {
    "name": "Twiggs",
@@ -1349,7 +1349,7 @@
    "poverty_rate": 18.2,
    "population_change": -5.14,
    "net_migration": 103,
-   "gdp_per_capita": 43632
+   "gdp_per_capita": 47041
   },
   "13291": {
    "name": "Union",
@@ -1358,7 +1358,7 @@
    "poverty_rate": 10.9,
    "population_change": 12.3,
    "net_migration": 4292,
-   "gdp_per_capita": 45159
+   "gdp_per_capita": 48176
   },
   "13293": {
    "name": "Upson",
@@ -1367,7 +1367,7 @@
    "poverty_rate": 19.3,
    "population_change": 2.72,
    "net_migration": 1379,
-   "gdp_per_capita": 34259
+   "gdp_per_capita": 34382
   },
   "13295": {
    "name": "Walker",
@@ -1376,7 +1376,7 @@
    "poverty_rate": 13.3,
    "population_change": 3.68,
    "net_migration": 3808,
-   "gdp_per_capita": 32286
+   "gdp_per_capita": 31426
   },
   "13297": {
    "name": "Walton",
@@ -1385,7 +1385,7 @@
    "poverty_rate": 11.9,
    "population_change": 16.04,
    "net_migration": 14784,
-   "gdp_per_capita": 38495
+   "gdp_per_capita": 37343
   },
   "13299": {
    "name": "Ware",
@@ -1394,7 +1394,7 @@
    "poverty_rate": 21.5,
    "population_change": 1.85,
    "net_migration": 1141,
-   "gdp_per_capita": 51648
+   "gdp_per_capita": 53386
   },
   "13301": {
    "name": "Warren",
@@ -1403,7 +1403,7 @@
    "poverty_rate": 21.4,
    "population_change": 1.17,
    "net_migration": 219,
-   "gdp_per_capita": 53833
+   "gdp_per_capita": 48035
   },
   "13303": {
    "name": "Washington",
@@ -1412,7 +1412,7 @@
    "poverty_rate": 17.2,
    "population_change": -2.49,
    "net_migration": 59,
-   "gdp_per_capita": 44559
+   "gdp_per_capita": 53534
   },
   "13305": {
    "name": "Wayne",
@@ -1421,7 +1421,7 @@
    "poverty_rate": 21.3,
    "population_change": 7.75,
    "net_migration": 2795,
-   "gdp_per_capita": 50824
+   "gdp_per_capita": 49280
   },
   "13307": {
    "name": "Webster",
@@ -1430,7 +1430,7 @@
    "poverty_rate": 22.3,
    "population_change": 0.72,
    "net_migration": 24,
-   "gdp_per_capita": 35649
+   "gdp_per_capita": 37035
   },
   "13309": {
    "name": "Wheeler",
@@ -1439,7 +1439,7 @@
    "poverty_rate": 32.7,
    "population_change": 1.65,
    "net_migration": 148,
-   "gdp_per_capita": 21083
+   "gdp_per_capita": 18295
   },
   "13311": {
    "name": "White",
@@ -1448,7 +1448,7 @@
    "poverty_rate": 12.4,
    "population_change": 6.03,
    "net_migration": 2324,
-   "gdp_per_capita": 43307
+   "gdp_per_capita": 42811
   },
   "13313": {
    "name": "Whitfield",
@@ -1457,7 +1457,7 @@
    "poverty_rate": 14.8,
    "population_change": 3.33,
    "net_migration": 2373,
-   "gdp_per_capita": 72934
+   "gdp_per_capita": 73859
   },
   "13315": {
    "name": "Wilcox",
@@ -1466,7 +1466,7 @@
    "poverty_rate": 21.9,
    "population_change": 0.11,
    "net_migration": 303,
-   "gdp_per_capita": 24853
+   "gdp_per_capita": 24214
   },
   "13317": {
    "name": "Wilkes",
@@ -1475,7 +1475,7 @@
    "poverty_rate": 17.8,
    "population_change": -0.15,
    "net_migration": 356,
-   "gdp_per_capita": 52473
+   "gdp_per_capita": 44910
   },
   "13319": {
    "name": "Wilkinson",
@@ -1484,7 +1484,7 @@
    "poverty_rate": 21.6,
    "population_change": -2.06,
    "net_migration": 11,
-   "gdp_per_capita": 69778
+   "gdp_per_capita": 80000
   },
   "13321": {
    "name": "Worth",
@@ -1493,7 +1493,7 @@
    "poverty_rate": 24.0,
    "population_change": -3.19,
    "net_migration": -145,
-   "gdp_per_capita": 22506
+   "gdp_per_capita": 22911
   }
  },
  "acs_vintage": "2020-2024",

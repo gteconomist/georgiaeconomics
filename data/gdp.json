@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-02T06:52:40Z",
+ "fetched_at": "2026-12-03T11:19:50Z",
  "schema": "gdp/v1",
  "metros": [
   {
@@ -8,9 +8,9 @@
    "full_name": "Albany, GA",
    "cbsa": "10500",
    "population": 146000,
-   "gmp_bn": 8.25,
-   "gmp_yoy": 4.91,
-   "gdp_per_capita": 56485,
+   "gmp_bn": 8.5,
+   "gmp_yoy": 4.69,
+   "gdp_per_capita": 58208,
    "gmp_series": {
     "years": [
      2019,
@@ -18,19 +18,21 @@
      2021,
      2022,
      2023,
-     2024
+     2024,
+     2025
     ],
     "gmp_billions_usd": [
-     6.17,
-     6.22,
-     6.88,
-     7.48,
-     7.86,
-     8.25
+     6.16,
+     6.21,
+     6.84,
+     7.47,
+     7.83,
+     8.12,
+     8.5
     ]
    },
-   "pi_bn": 7.51,
-   "per_capita_income": 51419,
+   "pi_bn": 8.13,
+   "per_capita_income": 55666,
    "share_of_state_pct": 0.9
   },
   {
@@ -39,9 +41,9 @@
    "full_name": "Athens-Clarke County, GA",
    "cbsa": "12020",
    "population": 217000,
-   "gmp_bn": 14.79,
-   "gmp_yoy": 6.64,
-   "gdp_per_capita": 68161,
+   "gmp_bn": 15.75,
+   "gmp_yoy": 12.64,
+   "gdp_per_capita": 72598,
    "gmp_series": {
     "years": [
      2019,
@@ -49,20 +51,20 @@
      2021,
      2022,
      2023,
-     2024
+     2025
     ],
     "gmp_billions_usd": [
-     10.75,
-     10.56,
-     11.6,
-     13.04,
-     13.87,
-     14.79
+     10.78,
+     10.58,
+     11.64,
+     13.14,
+     13.99,
+     15.75
     ]
    },
-   "pi_bn": 12.66,
-   "per_capita_income": 58346,
-   "share_of_state_pct": 1.6
+   "pi_bn": 13.13,
+   "per_capita_income": 60526,
+   "share_of_state_pct": 1.7
   },
   {
    "slug": "atlanta",
@@ -70,30 +72,30 @@
    "full_name": "Atlanta-Sandy Springs-Alpharetta, GA",
    "cbsa": "12060",
    "population": 6307261,
-   "gmp_bn": 603.59,
-   "gmp_yoy": 5.37,
-   "gdp_per_capita": 95697,
+   "gmp_bn": 646.81,
+   "gmp_yoy": 5.99,
+   "gdp_per_capita": 102551,
    "gmp_series": {
     "years": [
      2019,
      2020,
      2021,
-     2022,
      2023,
-     2024
+     2024,
+     2025
     ],
     "gmp_billions_usd": [
-     446.66,
-     437.83,
-     483.98,
-     538.95,
-     572.8,
-     603.59
+     446.68,
+     437.82,
+     487.38,
+     579.49,
+     610.29,
+     646.81
     ]
    },
-   "pi_bn": 456.65,
-   "per_capita_income": 72400,
-   "share_of_state_pct": 64.5
+   "pi_bn": 475.3,
+   "per_capita_income": 75358,
+   "share_of_state_pct": 69.1
   },
   {
    "slug": "augusta",
@@ -101,9 +103,9 @@
    "full_name": "Augusta-Richmond County, GA-SC",
    "cbsa": "12260",
    "population": 611000,
-   "gmp_bn": 39.29,
-   "gmp_yoy": 5.9,
-   "gdp_per_capita": 64307,
+   "gmp_bn": 41.62,
+   "gmp_yoy": 7.3,
+   "gdp_per_capita": 68124,
    "gmp_series": {
     "years": [
      2019,
@@ -111,20 +113,22 @@
      2021,
      2022,
      2023,
-     2024
+     2024,
+     2025
     ],
     "gmp_billions_usd": [
-     29.41,
-     29.9,
-     32.15,
-     35.04,
-     37.1,
-     39.29
+     29.4,
+     29.88,
+     32.0,
+     34.83,
+     36.8,
+     38.79,
+     41.62
     ]
    },
-   "pi_bn": 34.45,
-   "per_capita_income": 56387,
-   "share_of_state_pct": 4.2
+   "pi_bn": 36.0,
+   "per_capita_income": 58919,
+   "share_of_state_pct": 4.4
   },
   {
    "slug": "brunswick",
@@ -132,9 +136,9 @@
    "full_name": "Brunswick, GA",
    "cbsa": "15260",
    "population": 120000,
-   "gmp_bn": 6.96,
-   "gmp_yoy": 6.71,
-   "gdp_per_capita": 57984,
+   "gmp_bn": 7.32,
+   "gmp_yoy": 6.72,
+   "gdp_per_capita": 60983,
    "gmp_series": {
     "years": [
      2019,
@@ -142,20 +146,22 @@
      2021,
      2022,
      2023,
-     2024
+     2024,
+     2025
     ],
     "gmp_billions_usd": [
      4.85,
-     4.84,
-     5.45,
-     6.11,
-     6.52,
-     6.96
+     4.85,
+     5.43,
+     6.1,
+     6.46,
+     6.86,
+     7.32
     ]
    },
-   "pi_bn": 7.21,
-   "per_capita_income": 60092,
-   "share_of_state_pct": 0.7
+   "pi_bn": 7.58,
+   "per_capita_income": 63127,
+   "share_of_state_pct": 0.8
   },
   {
    "slug": "columbus",
@@ -163,9 +169,9 @@
    "full_name": "Columbus, GA-AL",
    "cbsa": "17980",
    "population": 329000,
-   "gmp_bn": 19.89,
-   "gmp_yoy": 6.29,
-   "gdp_per_capita": 60464,
+   "gmp_bn": 20.79,
+   "gmp_yoy": 5.97,
+   "gdp_per_capita": 63194,
    "gmp_series": {
     "years": [
      2019,
@@ -173,20 +179,22 @@
      2021,
      2022,
      2023,
-     2024
+     2024,
+     2025
     ],
     "gmp_billions_usd": [
-     15.65,
+     15.66,
      15.74,
-     16.61,
-     17.38,
-     18.72,
-     19.89
+     16.62,
+     17.33,
+     18.77,
+     19.62,
+     20.79
     ]
    },
-   "pi_bn": 17.29,
-   "per_capita_income": 52558,
-   "share_of_state_pct": 2.1
+   "pi_bn": 18.09,
+   "per_capita_income": 54979,
+   "share_of_state_pct": 2.2
   },
   {
    "slug": "dalton",
@@ -194,9 +202,9 @@
    "full_name": "Dalton, GA",
    "cbsa": "19140",
    "population": 143000,
-   "gmp_bn": 9.63,
-   "gmp_yoy": 5.78,
-   "gdp_per_capita": 67371,
+   "gmp_bn": 9.76,
+   "gmp_yoy": 1.72,
+   "gdp_per_capita": 68285,
    "gmp_series": {
     "years": [
      2019,
@@ -204,19 +212,21 @@
      2021,
      2022,
      2023,
-     2024
+     2024,
+     2025
     ],
     "gmp_billions_usd": [
-     7.15,
+     7.16,
      7.03,
-     7.91,
+     7.85,
      8.88,
-     9.11,
-     9.63
+     9.23,
+     9.6,
+     9.76
     ]
    },
-   "pi_bn": 6.92,
-   "per_capita_income": 48417,
+   "pi_bn": 7.11,
+   "per_capita_income": 49751,
    "share_of_state_pct": 1.0
   },
   {
@@ -225,30 +235,30 @@
    "full_name": "Gainesville, GA",
    "cbsa": "23580",
    "population": 211000,
-   "gmp_bn": 18.0,
-   "gmp_yoy": 5.74,
-   "gdp_per_capita": 85305,
+   "gmp_bn": 19.11,
+   "gmp_yoy": 5.47,
+   "gdp_per_capita": 90579,
    "gmp_series": {
     "years": [
      2019,
      2020,
      2021,
      2022,
-     2023,
-     2024
+     2024,
+     2025
     ],
     "gmp_billions_usd": [
      11.82,
      12.26,
-     13.46,
-     15.66,
-     17.02,
-     18.0
+     13.41,
+     15.68,
+     18.12,
+     19.11
     ]
    },
-   "pi_bn": 13.82,
-   "per_capita_income": 65490,
-   "share_of_state_pct": 1.9
+   "pi_bn": 14.56,
+   "per_capita_income": 69014,
+   "share_of_state_pct": 2.0
   },
   {
    "slug": "hinesville",
@@ -256,27 +266,31 @@
    "full_name": "Hinesville, GA",
    "cbsa": "25980",
    "population": 78000,
-   "gmp_bn": 5.6,
-   "gmp_yoy": 14.35,
-   "gdp_per_capita": 71767,
+   "gmp_bn": 5.75,
+   "gmp_yoy": 5.76,
+   "gdp_per_capita": 73731,
    "gmp_series": {
     "years": [
      2019,
      2020,
      2021,
      2022,
-     2024
+     2023,
+     2024,
+     2025
     ],
     "gmp_billions_usd": [
-     4.06,
+     4.05,
      4.04,
-     4.59,
-     4.9,
-     5.6
+     4.56,
+     4.88,
+     5.15,
+     5.44,
+     5.75
     ]
    },
-   "pi_bn": 3.99,
-   "per_capita_income": 51118,
+   "pi_bn": 4.35,
+   "per_capita_income": 55758,
    "share_of_state_pct": 0.6
   },
   {
@@ -285,9 +299,9 @@
    "full_name": "Macon-Bibb County, GA",
    "cbsa": "31420",
    "population": 232000,
-   "gmp_bn": 14.12,
-   "gmp_yoy": 4.32,
-   "gdp_per_capita": 60881,
+   "gmp_bn": 15.12,
+   "gmp_yoy": 7.66,
+   "gdp_per_capita": 65153,
    "gmp_series": {
     "years": [
      2019,
@@ -295,20 +309,22 @@
      2021,
      2022,
      2023,
-     2024
+     2024,
+     2025
     ],
     "gmp_billions_usd": [
-     11.33,
+     11.34,
      10.78,
-     11.99,
-     13.01,
-     13.54,
-     14.12
+     11.97,
+     13.08,
+     13.6,
+     14.04,
+     15.12
     ]
    },
-   "pi_bn": 12.18,
-   "per_capita_income": 52491,
-   "share_of_state_pct": 1.5
+   "pi_bn": 13.1,
+   "per_capita_income": 56482,
+   "share_of_state_pct": 1.6
   },
   {
    "slug": "rome",
@@ -316,27 +332,31 @@
    "full_name": "Rome, GA",
    "cbsa": "40660",
    "population": 99000,
-   "gmp_bn": 5.69,
-   "gmp_yoy": 4.05,
-   "gdp_per_capita": 57440,
+   "gmp_bn": 6.03,
+   "gmp_yoy": 6.27,
+   "gdp_per_capita": 60905,
    "gmp_series": {
     "years": [
+     2019,
      2020,
      2021,
      2022,
      2023,
-     2024
+     2024,
+     2025
     ],
     "gmp_billions_usd": [
+     4.25,
      4.17,
-     4.63,
-     5.06,
-     5.47,
-     5.69
+     4.66,
+     5.08,
+     5.49,
+     5.67,
+     6.03
     ]
    },
-   "pi_bn": 4.9,
-   "per_capita_income": 49527,
+   "pi_bn": 5.13,
+   "per_capita_income": 51815,
    "share_of_state_pct": 0.6
   },
   {
@@ -345,9 +365,9 @@
    "full_name": "Savannah, GA",
    "cbsa": "42340",
    "population": 410000,
-   "gmp_bn": 34.89,
-   "gmp_yoy": 4.78,
-   "gdp_per_capita": 85103,
+   "gmp_bn": 35.82,
+   "gmp_yoy": 3.9,
+   "gdp_per_capita": 87366,
    "gmp_series": {
     "years": [
      2019,
@@ -355,20 +375,22 @@
      2021,
      2022,
      2023,
-     2024
+     2024,
+     2025
     ],
     "gmp_billions_usd": [
-     23.44,
-     23.64,
-     26.91,
-     29.75,
-     33.3,
-     34.89
+     23.43,
+     23.63,
+     27.28,
+     29.42,
+     32.97,
+     34.48,
+     35.82
     ]
    },
-   "pi_bn": 26.56,
-   "per_capita_income": 64775,
-   "share_of_state_pct": 3.7
+   "pi_bn": 27.62,
+   "per_capita_income": 67372,
+   "share_of_state_pct": 3.8
   },
   {
    "slug": "valdosta",
@@ -376,9 +398,9 @@
    "full_name": "Valdosta, GA",
    "cbsa": "46660",
    "population": 148000,
-   "gmp_bn": 8.03,
-   "gmp_yoy": 5.5,
-   "gdp_per_capita": 54242,
+   "gmp_bn": 8.55,
+   "gmp_yoy": 6.37,
+   "gdp_per_capita": 57741,
    "gmp_series": {
     "years": [
      2019,
@@ -386,19 +408,21 @@
      2021,
      2022,
      2023,
-     2024
+     2024,
+     2025
     ],
     "gmp_billions_usd": [
-     5.99,
-     6.14,
-     6.73,
-     7.26,
+     5.98,
+     6.13,
+     6.7,
+     7.27,
      7.61,
-     8.03
+     8.03,
+     8.55
     ]
    },
-   "pi_bn": 7.05,
-   "per_capita_income": 47629,
+   "pi_bn": 7.52,
+   "per_capita_income": 50835,
    "share_of_state_pct": 0.9
   },
   {
@@ -407,9 +431,9 @@
    "full_name": "Warner Robins, GA",
    "cbsa": "47580",
    "population": 199000,
-   "gmp_bn": 11.66,
-   "gmp_yoy": 5.62,
-   "gdp_per_capita": 58569,
+   "gmp_bn": 11.92,
+   "gmp_yoy": 4.72,
+   "gdp_per_capita": 59892,
    "gmp_series": {
     "years": [
      2019,
@@ -417,20 +441,22 @@
      2021,
      2022,
      2023,
-     2024
+     2024,
+     2025
     ],
     "gmp_billions_usd": [
-     8.67,
-     8.8,
-     9.5,
-     10.26,
-     11.04,
-     11.66
+     8.66,
+     8.79,
+     9.37,
+     10.14,
+     10.83,
+     11.38,
+     11.92
     ]
    },
-   "pi_bn": 10.46,
-   "per_capita_income": 52586,
-   "share_of_state_pct": 1.2
+   "pi_bn": 12.01,
+   "per_capita_income": 60340,
+   "share_of_state_pct": 1.3
   }
  ],
  "ga_gdp": {
@@ -537,134 +563,129 @@
    "fips": "13000",
    "real_bn": 699.54,
    "real_yoy": 2.34,
-   "per_capita": 62436
+   "per_capita": null
   },
   {
    "state": "Florida",
    "fips": "12000",
    "real_bn": 1338.79,
    "real_yoy": 2.98,
-   "per_capita": 57543
+   "per_capita": null
   },
   {
    "state": "North Carolina",
    "fips": "37000",
    "real_bn": 670.59,
    "real_yoy": 3.73,
-   "per_capita": 60675
+   "per_capita": null
   },
   {
    "state": "South Carolina",
    "fips": "45000",
    "real_bn": 277.96,
    "real_yoy": 4.91,
-   "per_capita": 50627
+   "per_capita": null
   },
   {
    "state": "Tennessee",
    "fips": "47000",
    "real_bn": 438.65,
    "real_yoy": 2.88,
-   "per_capita": 60493
+   "per_capita": null
   },
   {
    "state": "Alabama",
    "fips": "01000",
    "real_bn": 254.42,
    "real_yoy": 2.64,
-   "per_capita": 49277
+   "per_capita": null
   },
   {
    "state": "United States",
    "fips": "00000",
    "real_bn": 23394.89,
    "real_yoy": 2.95,
-   "per_capita": 68808
+   "per_capita": null
   }
  ],
  "sectors": {
   "year": 2025,
-  "total_bn": 908.51,
+  "total_bn": 816.71,
   "sectors": [
    {
     "name": "Real estate and rental and leasing (53)",
     "gdp_bn": 132.22,
-    "share_pct": 14.6
-   },
-   {
-    "name": "Finance and insurance (52)",
-    "gdp_bn": 91.8,
-    "share_pct": 10.1
+    "share_pct": 16.2
    },
    {
     "name": "Manufacturing (31-33)",
     "gdp_bn": 87.86,
-    "share_pct": 9.7
+    "share_pct": 10.8
    },
    {
     "name": "Wholesale trade (42)",
     "gdp_bn": 77.64,
-    "share_pct": 8.5
+    "share_pct": 9.5
    },
    {
     "name": "Educational services, health care, and social assistance (61,62)",
     "gdp_bn": 74.57,
-    "share_pct": 8.2
+    "share_pct": 9.1
    },
    {
     "name": "Professional, scientific, and technical services (54)",
     "gdp_bn": 67.19,
-    "share_pct": 7.4
+    "share_pct": 8.2
    },
    {
     "name": "Health care and social assistance (62)",
     "gdp_bn": 64.48,
-    "share_pct": 7.1
+    "share_pct": 7.9
    },
    {
     "name": "Information (51)",
     "gdp_bn": 56.55,
-    "share_pct": 6.2
+    "share_pct": 6.9
    },
    {
     "name": "Retail trade (44-45)",
     "gdp_bn": 54.0,
-    "share_pct": 5.9
+    "share_pct": 6.6
    },
    {
     "name": "Construction (23)",
     "gdp_bn": 47.48,
-    "share_pct": 5.2
+    "share_pct": 5.8
    },
    {
     "name": "Transportation and warehousing (48-49)",
     "gdp_bn": 37.0,
-    "share_pct": 4.1
+    "share_pct": 4.5
    },
    {
     "name": "Administrative and support and waste management and remediation services (56)",
     "gdp_bn": 29.23,
-    "share_pct": 3.2
+    "share_pct": 3.6
    },
    {
     "name": "Accommodation and food services (72)",
     "gdp_bn": 25.75,
-    "share_pct": 2.8
+    "share_pct": 3.2
    },
    {
     "name": "Management of companies and enterprises (55)",
     "gdp_bn": 17.73,
-    "share_pct": 2.0
+    "share_pct": 2.2
    },
    {
     "name": "Other services (except government and government enterprises) (81)",
     "gdp_bn": 15.96,
-    "share_pct": 1.8
+    "share_pct": 2.0
    },
    {
     "name": "Utilities (22)",
     "gdp_bn": 15.74,
-    "share_pct": 1.7
+    "share_pct": 1.9
    },
    {
     "name": "Arts, entertainment, and recreation (71)",
@@ -674,7 +695,7 @@
    {
     "name": "Agriculture, forestry, fishing and hunting (11)",
     "gdp_bn": 4.53,
-    "share_pct": 0.5
+    "share_pct": 0.6
    },
    {
     "name": "Mining, quarrying, and oil and gas extraction (21)",
@@ -685,801 +706,801 @@
   "source": "BEA SAGDP2 by industry (current $)"
  },
  "county_gdp": {
-  "year": 2024,
+  "year": 2025,
   "counties": {
    "13001": {
-    "gdp_bn": 2.181,
-    "gdp_per_capita": 114212,
+    "gdp_bn": 2.301,
+    "gdp_per_capita": 120486,
     "name": "Appling"
    },
    "13003": {
-    "gdp_bn": 0.362,
-    "gdp_per_capita": 42856,
+    "gdp_bn": 0.355,
+    "gdp_per_capita": 41942,
     "name": "Atkinson"
    },
    "13005": {
     "gdp_bn": 0.508,
-    "gdp_per_capita": 45911,
+    "gdp_per_capita": 45852,
     "name": "Bacon"
    },
    "13007": {
-    "gdp_bn": 0.088,
-    "gdp_per_capita": 32378,
+    "gdp_bn": 0.093,
+    "gdp_per_capita": 34008,
     "name": "Baker"
    },
    "13009": {
-    "gdp_bn": 1.99,
-    "gdp_per_capita": 45196,
+    "gdp_bn": 2.011,
+    "gdp_per_capita": 45668,
     "name": "Baldwin"
    },
    "13011": {
-    "gdp_bn": 0.69,
-    "gdp_per_capita": 32434,
+    "gdp_bn": 0.66,
+    "gdp_per_capita": 31028,
     "name": "Banks"
    },
    "13013": {
-    "gdp_bn": 3.796,
-    "gdp_per_capita": 38046,
+    "gdp_bn": 4.22,
+    "gdp_per_capita": 42296,
     "name": "Barrow"
    },
    "13015": {
-    "gdp_bn": 8.646,
-    "gdp_per_capita": 71576,
+    "gdp_bn": 8.757,
+    "gdp_per_capita": 72491,
     "name": "Bartow"
    },
    "13017": {
-    "gdp_bn": 0.821,
-    "gdp_per_capita": 48002,
+    "gdp_bn": 0.858,
+    "gdp_per_capita": 50162,
     "name": "Ben Hill"
    },
    "13019": {
-    "gdp_bn": 0.553,
-    "gdp_per_capita": 29221,
+    "gdp_bn": 0.647,
+    "gdp_per_capita": 34167,
     "name": "Berrien"
    },
    "13021": {
-    "gdp_bn": 11.079,
-    "gdp_per_capita": 70316,
+    "gdp_bn": 11.966,
+    "gdp_per_capita": 75949,
     "name": "Bibb"
    },
    "13023": {
-    "gdp_bn": 0.367,
-    "gdp_per_capita": 28531,
+    "gdp_bn": 0.388,
+    "gdp_per_capita": 30167,
     "name": "Bleckley"
    },
    "13025": {
-    "gdp_bn": 0.372,
-    "gdp_per_capita": 19633,
+    "gdp_bn": 0.369,
+    "gdp_per_capita": 19484,
     "name": "Brantley"
    },
    "13027": {
-    "gdp_bn": 0.645,
-    "gdp_per_capita": 40039,
+    "gdp_bn": 0.712,
+    "gdp_per_capita": 44251,
     "name": "Brooks"
    },
    "13029": {
-    "gdp_bn": 3.405,
-    "gdp_per_capita": 65394,
+    "gdp_bn": 2.252,
+    "gdp_per_capita": 43261,
     "name": "Bryan"
    },
    "13031": {
-    "gdp_bn": 3.815,
-    "gdp_per_capita": 43875,
+    "gdp_bn": 3.931,
+    "gdp_per_capita": 45209,
     "name": "Bulloch"
    },
    "13033": {
-    "gdp_bn": 3.939,
-    "gdp_per_capita": 161392,
+    "gdp_bn": 4.564,
+    "gdp_per_capita": 186971,
     "name": "Burke"
    },
    "13035": {
-    "gdp_bn": 1.058,
-    "gdp_per_capita": 38866,
+    "gdp_bn": 1.087,
+    "gdp_per_capita": 39942,
     "name": "Butts"
    },
    "13037": {
-    "gdp_bn": 0.152,
-    "gdp_per_capita": 28108,
+    "gdp_bn": 0.146,
+    "gdp_per_capita": 26976,
     "name": "Calhoun"
    },
    "13039": {
-    "gdp_bn": 2.762,
-    "gdp_per_capita": 45928,
+    "gdp_bn": 2.887,
+    "gdp_per_capita": 48004,
     "name": "Camden"
    },
    "13043": {
-    "gdp_bn": 0.406,
-    "gdp_per_capita": 35967,
+    "gdp_bn": 0.421,
+    "gdp_per_capita": 37339,
     "name": "Candler"
    },
    "13045": {
-    "gdp_bn": 7.906,
-    "gdp_per_capita": 60332,
+    "gdp_bn": 9.515,
+    "gdp_per_capita": 72615,
     "name": "Carroll"
    },
    "13047": {
-    "gdp_bn": 2.269,
-    "gdp_per_capita": 32583,
+    "gdp_bn": 2.323,
+    "gdp_per_capita": 33361,
     "name": "Catoosa"
    },
    "13049": {
-    "gdp_bn": 0.289,
-    "gdp_per_capita": 21999,
+    "gdp_bn": 0.294,
+    "gdp_per_capita": 22388,
     "name": "Charlton"
    },
    "13051": {
-    "gdp_bn": 28.463,
-    "gdp_per_capita": 91269,
+    "gdp_bn": 30.302,
+    "gdp_per_capita": 97167,
     "name": "Chatham"
    },
    "13053": {
-    "gdp_bn": 2.189,
-    "gdp_per_capita": 258614,
+    "gdp_bn": 2.445,
+    "gdp_per_capita": 288798,
     "name": "Chattahoochee"
    },
    "13055": {
-    "gdp_bn": 0.736,
-    "gdp_per_capita": 29078,
+    "gdp_bn": 0.724,
+    "gdp_per_capita": 28627,
     "name": "Chattooga"
    },
    "13057": {
-    "gdp_bn": 13.257,
-    "gdp_per_capita": 44296,
+    "gdp_bn": 13.654,
+    "gdp_per_capita": 45623,
     "name": "Cherokee"
    },
    "13059": {
-    "gdp_bn": 10.824,
-    "gdp_per_capita": 83313,
+    "gdp_bn": 11.605,
+    "gdp_per_capita": 89321,
     "name": "Clarke"
    },
    "13061": {
-    "gdp_bn": 0.074,
-    "gdp_per_capita": 26390,
+    "gdp_bn": 0.101,
+    "gdp_per_capita": 35926,
     "name": "Clay"
    },
    "13063": {
-    "gdp_bn": 26.282,
-    "gdp_per_capita": 88350,
+    "gdp_bn": 26.664,
+    "gdp_per_capita": 89637,
     "name": "Clayton"
    },
    "13065": {
-    "gdp_bn": 0.316,
-    "gdp_per_capita": 46119,
+    "gdp_bn": 0.331,
+    "gdp_per_capita": 48334,
     "name": "Clinch"
    },
    "13067": {
-    "gdp_bn": 81.869,
-    "gdp_per_capita": 103194,
+    "gdp_bn": 86.95,
+    "gdp_per_capita": 109599,
     "name": "Cobb"
    },
    "13069": {
-    "gdp_bn": 2.276,
-    "gdp_per_capita": 51247,
+    "gdp_bn": 2.404,
+    "gdp_per_capita": 54136,
     "name": "Coffee"
    },
    "13071": {
-    "gdp_bn": 2.121,
-    "gdp_per_capita": 44712,
+    "gdp_bn": 2.104,
+    "gdp_per_capita": 44347,
     "name": "Colquitt"
    },
    "13073": {
-    "gdp_bn": 6.219,
-    "gdp_per_capita": 36757,
+    "gdp_bn": 6.681,
+    "gdp_per_capita": 39486,
     "name": "Columbia"
    },
    "13075": {
-    "gdp_bn": 0.536,
-    "gdp_per_capita": 29390,
+    "gdp_bn": 0.568,
+    "gdp_per_capita": 31174,
     "name": "Cook"
    },
    "13077": {
-    "gdp_bn": 7.675,
-    "gdp_per_capita": 47899,
+    "gdp_bn": 8.289,
+    "gdp_per_capita": 51729,
     "name": "Coweta"
    },
    "13079": {
-    "gdp_bn": 0.233,
-    "gdp_per_capita": 19095,
+    "gdp_bn": 0.218,
+    "gdp_per_capita": 17875,
     "name": "Crawford"
    },
    "13081": {
-    "gdp_bn": 1.377,
-    "gdp_per_capita": 71579,
+    "gdp_bn": 1.399,
+    "gdp_per_capita": 72749,
     "name": "Crisp"
    },
    "13083": {
-    "gdp_bn": 0.65,
-    "gdp_per_capita": 40260,
+    "gdp_bn": 0.655,
+    "gdp_per_capita": 40547,
     "name": "Dade"
    },
    "13085": {
-    "gdp_bn": 1.551,
-    "gdp_per_capita": 43858,
+    "gdp_bn": 1.677,
+    "gdp_per_capita": 47409,
     "name": "Dawson"
    },
    "13087": {
-    "gdp_bn": 1.428,
-    "gdp_per_capita": 48509,
+    "gdp_bn": 1.359,
+    "gdp_per_capita": 46183,
     "name": "Decatur"
    },
    "13089": {
-    "gdp_bn": 59.344,
-    "gdp_per_capita": 76633,
+    "gdp_bn": 62.625,
+    "gdp_per_capita": 80869,
     "name": "DeKalb"
    },
    "13091": {
-    "gdp_bn": 0.585,
-    "gdp_per_capita": 29753,
+    "gdp_bn": 0.643,
+    "gdp_per_capita": 32694,
     "name": "Dodge"
    },
    "13093": {
-    "gdp_bn": 0.413,
-    "gdp_per_capita": 37058,
+    "gdp_bn": 0.398,
+    "gdp_per_capita": 35645,
     "name": "Dooly"
    },
    "13095": {
-    "gdp_bn": 6.291,
-    "gdp_per_capita": 76151,
+    "gdp_bn": 6.511,
+    "gdp_per_capita": 78812,
     "name": "Dougherty"
    },
    "13097": {
-    "gdp_bn": 8.179,
-    "gdp_per_capita": 53012,
+    "gdp_bn": 8.851,
+    "gdp_per_capita": 57365,
     "name": "Douglas"
    },
    "13099": {
-    "gdp_bn": 0.657,
-    "gdp_per_capita": 62809,
+    "gdp_bn": 0.64,
+    "gdp_per_capita": 61187,
     "name": "Early"
    },
    "13101": {
-    "gdp_bn": 0.054,
-    "gdp_per_capita": 14623,
+    "gdp_bn": 0.061,
+    "gdp_per_capita": 16570,
     "name": "Echols"
    },
    "13103": {
-    "gdp_bn": 3.025,
-    "gdp_per_capita": 40664,
+    "gdp_bn": 3.266,
+    "gdp_per_capita": 43900,
     "name": "Effingham"
    },
    "13105": {
-    "gdp_bn": 0.998,
-    "gdp_per_capita": 49732,
+    "gdp_bn": 0.931,
+    "gdp_per_capita": 46361,
     "name": "Elbert"
    },
    "13107": {
-    "gdp_bn": 0.996,
-    "gdp_per_capita": 43019,
+    "gdp_bn": 1.094,
+    "gdp_per_capita": 47263,
     "name": "Emanuel"
    },
    "13109": {
-    "gdp_bn": 0.548,
-    "gdp_per_capita": 49723,
+    "gdp_bn": 0.593,
+    "gdp_per_capita": 53747,
     "name": "Evans"
    },
    "13111": {
-    "gdp_bn": 1.298,
-    "gdp_per_capita": 49729,
+    "gdp_bn": 1.343,
+    "gdp_per_capita": 51430,
     "name": "Fannin"
    },
    "13113": {
-    "gdp_bn": 8.271,
-    "gdp_per_capita": 66086,
+    "gdp_bn": 8.896,
+    "gdp_per_capita": 71078,
     "name": "Fayette"
    },
    "13115": {
-    "gdp_bn": 5.687,
-    "gdp_per_capita": 56092,
+    "gdp_bn": 6.03,
+    "gdp_per_capita": 59477,
     "name": "Floyd"
    },
    "13117": {
-    "gdp_bn": 16.277,
-    "gdp_per_capita": 57556,
+    "gdp_bn": 17.411,
+    "gdp_per_capita": 61565,
     "name": "Forsyth"
    },
    "13119": {
-    "gdp_bn": 1.502,
-    "gdp_per_capita": 57902,
+    "gdp_bn": 1.316,
+    "gdp_per_capita": 50707,
     "name": "Franklin"
    },
    "13121": {
-    "gdp_bn": 243.563,
-    "gdp_per_capita": 221664,
+    "gdp_bn": 267.27,
+    "gdp_per_capita": 243240,
     "name": "Fulton"
    },
    "13123": {
-    "gdp_bn": 1.439,
-    "gdp_per_capita": 42467,
+    "gdp_bn": 1.39,
+    "gdp_per_capita": 40998,
     "name": "Gilmer"
    },
    "13125": {
-    "gdp_bn": 0.041,
-    "gdp_per_capita": 13134,
+    "gdp_bn": 0.049,
+    "gdp_per_capita": 15699,
     "name": "Glascock"
    },
    "13127": {
-    "gdp_bn": 6.274,
-    "gdp_per_capita": 71619,
+    "gdp_bn": 6.616,
+    "gdp_per_capita": 75521,
     "name": "Glynn"
    },
    "13129": {
-    "gdp_bn": 3.382,
-    "gdp_per_capita": 54805,
+    "gdp_bn": 3.437,
+    "gdp_per_capita": 55702,
     "name": "Gordon"
    },
    "13131": {
-    "gdp_bn": 0.874,
-    "gdp_per_capita": 32864,
+    "gdp_bn": 0.872,
+    "gdp_per_capita": 32800,
     "name": "Grady"
    },
    "13133": {
-    "gdp_bn": 1.242,
-    "gdp_per_capita": 58119,
+    "gdp_bn": 1.311,
+    "gdp_per_capita": 61351,
     "name": "Greene"
    },
    "13135": {
-    "gdp_bn": 72.408,
-    "gdp_per_capita": 71121,
+    "gdp_bn": 76.887,
+    "gdp_per_capita": 75521,
     "name": "Gwinnett"
    },
    "13137": {
-    "gdp_bn": 2.106,
-    "gdp_per_capita": 41773,
+    "gdp_bn": 2.215,
+    "gdp_per_capita": 43939,
     "name": "Habersham"
    },
    "13139": {
-    "gdp_bn": 17.999,
-    "gdp_per_capita": 79444,
+    "gdp_bn": 19.112,
+    "gdp_per_capita": 84356,
     "name": "Hall"
    },
    "13141": {
-    "gdp_bn": 0.202,
-    "gdp_per_capita": 23275,
+    "gdp_bn": 0.224,
+    "gdp_per_capita": 25750,
     "name": "Hancock"
    },
    "13143": {
-    "gdp_bn": 1.403,
-    "gdp_per_capita": 42416,
+    "gdp_bn": 1.539,
+    "gdp_per_capita": 46535,
     "name": "Haralson"
    },
    "13145": {
-    "gdp_bn": 0.865,
-    "gdp_per_capita": 23216,
+    "gdp_bn": 0.926,
+    "gdp_per_capita": 24835,
     "name": "Harris"
    },
    "13147": {
-    "gdp_bn": 1.27,
-    "gdp_per_capita": 44361,
+    "gdp_bn": 1.23,
+    "gdp_per_capita": 42964,
     "name": "Hart"
    },
    "13149": {
-    "gdp_bn": 1.504,
-    "gdp_per_capita": 123810,
+    "gdp_bn": 1.602,
+    "gdp_per_capita": 131885,
     "name": "Heard"
    },
    "13151": {
-    "gdp_bn": 11.851,
-    "gdp_per_capita": 44735,
+    "gdp_bn": 11.547,
+    "gdp_per_capita": 43587,
     "name": "Henry"
    },
    "13153": {
-    "gdp_bn": 9.931,
-    "gdp_per_capita": 55724,
+    "gdp_bn": 10.158,
+    "gdp_per_capita": 56999,
     "name": "Houston"
    },
    "13155": {
-    "gdp_bn": 0.293,
-    "gdp_per_capita": 32499,
+    "gdp_bn": 0.295,
+    "gdp_per_capita": 32743,
     "name": "Irwin"
    },
    "13157": {
-    "gdp_bn": 6.518,
-    "gdp_per_capita": 65659,
+    "gdp_bn": 7.016,
+    "gdp_per_capita": 70680,
     "name": "Jackson"
    },
    "13159": {
-    "gdp_bn": 0.433,
-    "gdp_per_capita": 24579,
+    "gdp_bn": 0.421,
+    "gdp_per_capita": 23881,
     "name": "Jasper"
    },
    "13161": {
-    "gdp_bn": 0.694,
-    "gdp_per_capita": 45580,
+    "gdp_bn": 0.741,
+    "gdp_per_capita": 48720,
     "name": "Jeff Davis"
    },
    "13163": {
-    "gdp_bn": 0.729,
-    "gdp_per_capita": 48558,
+    "gdp_bn": 0.789,
+    "gdp_per_capita": 52559,
     "name": "Jefferson"
    },
    "13165": {
-    "gdp_bn": 0.214,
-    "gdp_per_capita": 24225,
+    "gdp_bn": 0.24,
+    "gdp_per_capita": 27149,
     "name": "Jenkins"
    },
    "13167": {
-    "gdp_bn": 0.171,
-    "gdp_per_capita": 18333,
+    "gdp_bn": 0.199,
+    "gdp_per_capita": 21367,
     "name": "Johnson"
    },
    "13169": {
-    "gdp_bn": 0.651,
-    "gdp_per_capita": 22333,
+    "gdp_bn": 0.658,
+    "gdp_per_capita": 22564,
     "name": "Jones"
    },
    "13171": {
-    "gdp_bn": 0.668,
-    "gdp_per_capita": 31919,
+    "gdp_bn": 0.661,
+    "gdp_per_capita": 31582,
     "name": "Lamar"
    },
    "13173": {
-    "gdp_bn": 0.194,
-    "gdp_per_capita": 18278,
+    "gdp_bn": 0.193,
+    "gdp_per_capita": 18191,
     "name": "Lanier"
    },
    "13175": {
-    "gdp_bn": 2.704,
-    "gdp_per_capita": 52974,
+    "gdp_bn": 2.821,
+    "gdp_per_capita": 55269,
     "name": "Laurens"
    },
    "13177": {
-    "gdp_bn": 1.099,
-    "gdp_per_capita": 32158,
+    "gdp_bn": 1.132,
+    "gdp_per_capita": 33130,
     "name": "Lee"
    },
    "13179": {
-    "gdp_bn": 5.289,
-    "gdp_per_capita": 75225,
+    "gdp_bn": 5.481,
+    "gdp_per_capita": 77953,
     "name": "Liberty"
    },
    "13181": {
-    "gdp_bn": 0.183,
-    "gdp_per_capita": 22520,
+    "gdp_bn": 0.197,
+    "gdp_per_capita": 24259,
     "name": "Lincoln"
    },
    "13183": {
-    "gdp_bn": 0.309,
-    "gdp_per_capita": 14311,
+    "gdp_bn": 0.27,
+    "gdp_per_capita": 12522,
     "name": "Long"
    },
    "13185": {
-    "gdp_bn": 7.135,
-    "gdp_per_capita": 58072,
+    "gdp_bn": 7.579,
+    "gdp_per_capita": 61684,
     "name": "Lowndes"
    },
    "13187": {
-    "gdp_bn": 1.363,
-    "gdp_per_capita": 37687,
+    "gdp_bn": 1.432,
+    "gdp_per_capita": 39573,
     "name": "Lumpkin"
    },
    "13189": {
-    "gdp_bn": 0.875,
-    "gdp_per_capita": 40448,
+    "gdp_bn": 0.899,
+    "gdp_per_capita": 41528,
     "name": "McDuffie"
    },
    "13191": {
-    "gdp_bn": 0.312,
-    "gdp_per_capita": 26065,
+    "gdp_bn": 0.333,
+    "gdp_per_capita": 27813,
     "name": "McIntosh"
    },
    "13193": {
-    "gdp_bn": 0.616,
-    "gdp_per_capita": 52360,
+    "gdp_bn": 0.573,
+    "gdp_per_capita": 48727,
     "name": "Macon"
    },
    "13195": {
-    "gdp_bn": 0.885,
-    "gdp_per_capita": 26879,
+    "gdp_bn": 0.84,
+    "gdp_per_capita": 25503,
     "name": "Madison"
    },
    "13197": {
-    "gdp_bn": 0.149,
-    "gdp_per_capita": 19391,
+    "gdp_bn": 0.158,
+    "gdp_per_capita": 20643,
     "name": "Marion"
    },
    "13199": {
-    "gdp_bn": 0.913,
-    "gdp_per_capita": 42438,
+    "gdp_bn": 0.999,
+    "gdp_per_capita": 46428,
     "name": "Meriwether"
    },
    "13201": {
-    "gdp_bn": 0.277,
-    "gdp_per_capita": 47731,
+    "gdp_bn": 0.254,
+    "gdp_per_capita": 43686,
     "name": "Miller"
    },
    "13205": {
-    "gdp_bn": 1.044,
-    "gdp_per_capita": 51005,
+    "gdp_bn": 0.989,
+    "gdp_per_capita": 48308,
     "name": "Mitchell"
    },
    "13207": {
-    "gdp_bn": 1.83,
-    "gdp_per_capita": 57134,
+    "gdp_bn": 1.916,
+    "gdp_per_capita": 59818,
     "name": "Monroe"
    },
    "13209": {
-    "gdp_bn": 0.214,
-    "gdp_per_capita": 24824,
+    "gdp_bn": 0.288,
+    "gdp_per_capita": 33388,
     "name": "Montgomery"
    },
    "13211": {
-    "gdp_bn": 1.518,
-    "gdp_per_capita": 68695,
+    "gdp_bn": 1.571,
+    "gdp_per_capita": 71103,
     "name": "Morgan"
    },
    "13213": {
-    "gdp_bn": 1.888,
-    "gdp_per_capita": 45368,
+    "gdp_bn": 1.92,
+    "gdp_per_capita": 46149,
     "name": "Murray"
    },
    "13215": {
-    "gdp_bn": 13.842,
-    "gdp_per_capita": 68468,
+    "gdp_bn": 14.561,
+    "gdp_per_capita": 72022,
     "name": "Muscogee"
    },
    "13217": {
-    "gdp_bn": 4.592,
-    "gdp_per_capita": 36567,
+    "gdp_bn": 4.847,
+    "gdp_per_capita": 38598,
     "name": "Newton"
    },
    "13219": {
-    "gdp_bn": 2.564,
-    "gdp_per_capita": 57124,
+    "gdp_bn": 2.809,
+    "gdp_per_capita": 62575,
     "name": "Oconee"
    },
    "13221": {
-    "gdp_bn": 0.518,
-    "gdp_per_capita": 31534,
+    "gdp_bn": 0.5,
+    "gdp_per_capita": 30480,
     "name": "Oglethorpe"
    },
    "13223": {
-    "gdp_bn": 5.183,
-    "gdp_per_capita": 27135,
+    "gdp_bn": 5.201,
+    "gdp_per_capita": 27229,
     "name": "Paulding"
    },
    "13225": {
-    "gdp_bn": 1.35,
-    "gdp_per_capita": 45170,
+    "gdp_bn": 1.398,
+    "gdp_per_capita": 46784,
     "name": "Peach"
    },
    "13227": {
-    "gdp_bn": 1.588,
-    "gdp_per_capita": 42726,
+    "gdp_bn": 1.642,
+    "gdp_per_capita": 44170,
     "name": "Pickens"
    },
    "13229": {
-    "gdp_bn": 0.659,
-    "gdp_per_capita": 31748,
+    "gdp_bn": 0.732,
+    "gdp_per_capita": 35243,
     "name": "Pierce"
    },
    "13231": {
-    "gdp_bn": 0.51,
-    "gdp_per_capita": 24380,
+    "gdp_bn": 0.54,
+    "gdp_per_capita": 25776,
     "name": "Pike"
    },
    "13233": {
-    "gdp_bn": 1.74,
-    "gdp_per_capita": 38237,
+    "gdp_bn": 1.796,
+    "gdp_per_capita": 39464,
     "name": "Polk"
    },
    "13235": {
-    "gdp_bn": 0.375,
-    "gdp_per_capita": 36851,
+    "gdp_bn": 0.363,
+    "gdp_per_capita": 35668,
     "name": "Pulaski"
    },
    "13237": {
-    "gdp_bn": 0.906,
-    "gdp_per_capita": 38194,
+    "gdp_bn": 0.94,
+    "gdp_per_capita": 39644,
     "name": "Putnam"
    },
    "13239": {
-    "gdp_bn": 0.047,
-    "gdp_per_capita": 20695,
+    "gdp_bn": 0.055,
+    "gdp_per_capita": 24189,
     "name": "Quitman"
    },
    "13241": {
-    "gdp_bn": 0.852,
-    "gdp_per_capita": 47957,
+    "gdp_bn": 0.915,
+    "gdp_per_capita": 51499,
     "name": "Rabun"
    },
    "13243": {
-    "gdp_bn": 0.228,
-    "gdp_per_capita": 37012,
+    "gdp_bn": 0.249,
+    "gdp_per_capita": 40520,
     "name": "Randolph"
    },
    "13245": {
-    "gdp_bn": 16.817,
-    "gdp_per_capita": 81413,
+    "gdp_bn": 17.553,
+    "gdp_per_capita": 84976,
     "name": "Richmond"
    },
    "13247": {
-    "gdp_bn": 5.909,
-    "gdp_per_capita": 60045,
+    "gdp_bn": 6.106,
+    "gdp_per_capita": 62043,
     "name": "Rockdale"
    },
    "13249": {
-    "gdp_bn": 0.155,
-    "gdp_per_capita": 33796,
+    "gdp_bn": 0.159,
+    "gdp_per_capita": 34616,
     "name": "Schley"
    },
    "13251": {
-    "gdp_bn": 0.427,
-    "gdp_per_capita": 29639,
+    "gdp_bn": 0.438,
+    "gdp_per_capita": 30410,
     "name": "Screven"
    },
    "13253": {
-    "gdp_bn": 0.411,
-    "gdp_per_capita": 44865,
+    "gdp_bn": 0.404,
+    "gdp_per_capita": 44145,
     "name": "Seminole"
    },
    "13255": {
-    "gdp_bn": 3.094,
-    "gdp_per_capita": 43716,
+    "gdp_bn": 3.177,
+    "gdp_per_capita": 44889,
     "name": "Spalding"
    },
    "13257": {
-    "gdp_bn": 1.44,
-    "gdp_per_capita": 51709,
+    "gdp_bn": 1.322,
+    "gdp_per_capita": 47468,
     "name": "Stephens"
    },
    "13259": {
-    "gdp_bn": 0.199,
-    "gdp_per_capita": 42941,
+    "gdp_bn": 0.212,
+    "gdp_per_capita": 45827,
     "name": "Stewart"
    },
    "13261": {
-    "gdp_bn": 1.264,
-    "gdp_per_capita": 43874,
+    "gdp_bn": 1.375,
+    "gdp_per_capita": 47743,
     "name": "Sumter"
    },
    "13263": {
-    "gdp_bn": 0.336,
-    "gdp_per_capita": 58784,
+    "gdp_bn": 0.191,
+    "gdp_per_capita": 33520,
     "name": "Talbot"
    },
    "13265": {
-    "gdp_bn": 0.045,
-    "gdp_per_capita": 27039,
+    "gdp_bn": 0.052,
+    "gdp_per_capita": 31132,
     "name": "Taliaferro"
    },
    "13267": {
-    "gdp_bn": 0.92,
-    "gdp_per_capita": 37759,
+    "gdp_bn": 0.824,
+    "gdp_per_capita": 33814,
     "name": "Tattnall"
    },
    "13269": {
-    "gdp_bn": 0.278,
-    "gdp_per_capita": 35504,
+    "gdp_bn": 0.284,
+    "gdp_per_capita": 36357,
     "name": "Taylor"
    },
    "13271": {
-    "gdp_bn": 0.415,
-    "gdp_per_capita": 37065,
+    "gdp_bn": 0.434,
+    "gdp_per_capita": 38770,
     "name": "Telfair"
    },
    "13273": {
-    "gdp_bn": 0.317,
-    "gdp_per_capita": 36583,
+    "gdp_bn": 0.303,
+    "gdp_per_capita": 34958,
     "name": "Terrell"
    },
    "13275": {
-    "gdp_bn": 3.166,
-    "gdp_per_capita": 68273,
+    "gdp_bn": 3.289,
+    "gdp_per_capita": 70935,
     "name": "Thomas"
    },
    "13277": {
-    "gdp_bn": 2.776,
-    "gdp_per_capita": 65689,
+    "gdp_bn": 2.82,
+    "gdp_per_capita": 66747,
     "name": "Tift"
    },
    "13279": {
-    "gdp_bn": 1.517,
-    "gdp_per_capita": 55063,
+    "gdp_bn": 1.535,
+    "gdp_per_capita": 55725,
     "name": "Toombs"
    },
    "13281": {
-    "gdp_bn": 0.601,
-    "gdp_per_capita": 45215,
+    "gdp_bn": 0.633,
+    "gdp_per_capita": 47657,
     "name": "Towns"
    },
    "13283": {
-    "gdp_bn": 0.153,
-    "gdp_per_capita": 23733,
+    "gdp_bn": 0.16,
+    "gdp_per_capita": 24781,
     "name": "Treutlen"
    },
    "13285": {
-    "gdp_bn": 5.276,
-    "gdp_per_capita": 72435,
+    "gdp_bn": 5.65,
+    "gdp_per_capita": 77568,
     "name": "Troup"
    },
    "13287": {
-    "gdp_bn": 0.281,
-    "gdp_per_capita": 31321,
+    "gdp_bn": 0.265,
+    "gdp_per_capita": 29462,
     "name": "Turner"
    },
    "13289": {
-    "gdp_bn": 0.331,
-    "gdp_per_capita": 43632,
+    "gdp_bn": 0.357,
+    "gdp_per_capita": 47041,
     "name": "Twiggs"
    },
    "13291": {
-    "gdp_bn": 1.258,
-    "gdp_per_capita": 45159,
+    "gdp_bn": 1.342,
+    "gdp_per_capita": 48176,
     "name": "Union"
    },
    "13293": {
-    "gdp_bn": 0.976,
-    "gdp_per_capita": 34259,
+    "gdp_bn": 0.98,
+    "gdp_per_capita": 34382,
     "name": "Upson"
    },
    "13295": {
-    "gdp_bn": 2.268,
-    "gdp_per_capita": 32286,
+    "gdp_bn": 2.208,
+    "gdp_per_capita": 31426,
     "name": "Walker"
    },
    "13297": {
-    "gdp_bn": 4.338,
-    "gdp_per_capita": 38495,
+    "gdp_bn": 4.208,
+    "gdp_per_capita": 37343,
     "name": "Walton"
    },
    "13299": {
-    "gdp_bn": 1.906,
-    "gdp_per_capita": 51648,
+    "gdp_bn": 1.97,
+    "gdp_per_capita": 53386,
     "name": "Ware"
    },
    "13301": {
-    "gdp_bn": 0.284,
-    "gdp_per_capita": 53833,
+    "gdp_bn": 0.253,
+    "gdp_per_capita": 48035,
     "name": "Warren"
    },
    "13303": {
-    "gdp_bn": 0.867,
-    "gdp_per_capita": 44559,
+    "gdp_bn": 1.041,
+    "gdp_per_capita": 53534,
     "name": "Washington"
    },
    "13305": {
-    "gdp_bn": 1.651,
-    "gdp_per_capita": 50824,
+    "gdp_bn": 1.601,
+    "gdp_per_capita": 49280,
     "name": "Wayne"
    },
    "13307": {
-    "gdp_bn": 0.084,
-    "gdp_per_capita": 35649,
+    "gdp_bn": 0.088,
+    "gdp_per_capita": 37035,
     "name": "Webster"
    },
    "13309": {
-    "gdp_bn": 0.16,
-    "gdp_per_capita": 21083,
+    "gdp_bn": 0.138,
+    "gdp_per_capita": 18295,
     "name": "Wheeler"
    },
    "13311": {
-    "gdp_bn": 1.291,
-    "gdp_per_capita": 43307,
+    "gdp_bn": 1.276,
+    "gdp_per_capita": 42811,
     "name": "White"
    },
    "13313": {
-    "gdp_bn": 7.746,
-    "gdp_per_capita": 72934,
+    "gdp_bn": 7.845,
+    "gdp_per_capita": 73859,
     "name": "Whitfield"
    },
    "13315": {
-    "gdp_bn": 0.219,
-    "gdp_per_capita": 24853,
+    "gdp_bn": 0.213,
+    "gdp_per_capita": 24214,
     "name": "Wilcox"
    },
    "13317": {
-    "gdp_bn": 0.501,
-    "gdp_per_capita": 52473,
+    "gdp_bn": 0.428,
+    "gdp_per_capita": 44910,
     "name": "Wilkes"
    },
    "13319": {
-    "gdp_bn": 0.604,
-    "gdp_per_capita": 69778,
+    "gdp_bn": 0.692,
+    "gdp_per_capita": 80000,
     "name": "Wilkinson"
    },
    "13321": {
-    "gdp_bn": 0.451,
-    "gdp_per_capita": 22506,
+    "gdp_bn": 0.46,
+    "gdp_per_capita": 22911,
     "name": "Worth"
    }
   },
@@ -1487,10 +1508,10 @@
  },
  "non_metro": {
   "county_count": 86,
-  "gdp_bn": 94.69,
+  "gdp_bn": 97.26,
   "population": 2033015.0,
-  "gdp_per_capita_wt": 46576,
-  "year": 2024,
+  "gdp_per_capita_wt": 47840,
+  "year": 2025,
   "note": "Aggregate of the 86 GA counties outside the 14 MSAs.",
   "source": "BEA CAGDP2 (county GDP, LineCode 1, current $)"
  },
@@ -1504,28 +1525,28 @@
  },
  "_meta": {
   "metro_rollup": {
-   "last_updated": "2026-12-02T06:52:40Z",
+   "last_updated": "2026-12-03T11:19:50Z",
    "n_metros": 14,
    "stale": false
   },
   "ga_gdp": {
-   "last_updated": "2026-12-02T06:52:43Z",
+   "last_updated": "2026-12-03T11:19:53Z",
    "stale": false
   },
   "peers": {
-   "last_updated": "2026-12-02T06:52:46Z",
+   "last_updated": "2026-12-03T11:20:06Z",
    "stale": false
   },
   "sectors": {
-   "last_updated": "2026-12-02T06:53:04Z",
+   "last_updated": "2026-12-03T11:20:43Z",
    "stale": false
   },
   "county_gdp": {
-   "last_updated": "2026-12-02T06:53:04Z",
+   "last_updated": "2026-12-03T11:20:49Z",
    "stale": false
   },
   "non_metro": {
-   "last_updated": "2026-12-02T06:53:04Z",
+   "last_updated": "2026-12-03T11:20:49Z",
    "stale": false
   }
  },

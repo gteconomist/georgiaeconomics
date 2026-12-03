@@ -3,7 +3,7 @@
   "short_name": "Macon",
   "full_name": "Macon-Bibb County, GA",
   "population": 232000,
-  "as_of": "2026-12-02",
+  "as_of": "2026-12-03",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13314200000000001",
@@ -4509,7 +4509,8 @@
         "2026-06",
         "2026-07",
         "2026-08",
-        "2026-09"
+        "2026-09",
+        "2026-10"
       ],
       "values": [
         4.8,
@@ -4603,10 +4604,11 @@
         4.2,
         3.8,
         4.0,
-        4.1
+        4.1,
+        4.2
       ],
-      "latest_month": "2026-09",
-      "latest_value": 4.1
+      "latest_month": "2026-10",
+      "latest_value": 4.2
     },
     "fhfa_hpi": {
       "series_id": "ATNHPIUS31420Q",
@@ -4839,36 +4841,40 @@
         2021,
         2022,
         2023,
-        2024
+        2024,
+        2025
       ],
       "gmp_billions_usd": [
-        11.33,
+        11.34,
         10.78,
-        11.99,
-        13.01,
-        13.54,
-        14.12
+        11.97,
+        13.08,
+        13.6,
+        14.04,
+        15.12
       ],
       "yoy_pct": [
         null,
-        -4.89,
-        11.24,
-        8.45,
-        4.1,
-        4.32
+        -4.95,
+        11.08,
+        9.25,
+        3.95,
+        3.25,
+        7.66
       ],
       "gdp_per_capita": [
-        48856,
-        46468,
-        51691,
-        56059,
-        58357,
-        60881
+        48886,
+        46464,
+        51614,
+        56386,
+        58611,
+        60516,
+        65153
       ],
-      "latest_year": 2024,
-      "latest_gmp_billions_usd": 14.12,
-      "latest_yoy": 4.32,
-      "latest_gdp_per_capita": 60881
+      "latest_year": 2025,
+      "latest_gmp_billions_usd": 15.12,
+      "latest_yoy": 7.66,
+      "latest_gdp_per_capita": 65153
     },
     "bea_personal_income": {
       "source": "BEA CAINC1 (county sum, current $)",
@@ -4878,180 +4884,184 @@
         2021,
         2022,
         2023,
-        2024
+        2024,
+        2025
       ],
       "personal_income_billions_usd": [
-        9.39,
-        10.09,
-        11.09,
-        11.0,
-        11.61,
-        12.18
+        9.38,
+        10.08,
+        11.08,
+        11.01,
+        11.97,
+        12.54,
+        13.1
       ],
       "yoy_pct": [
         null,
         7.45,
-        9.94,
-        -0.84,
-        5.52,
-        4.93
+        10.01,
+        -0.68,
+        8.76,
+        4.73,
+        4.5
       ],
       "per_capita_income": [
-        40472,
-        43487,
-        47810,
-        47407,
-        50024,
-        52491
+        40417,
+        43428,
+        47775,
+        47452,
+        51610,
+        54051,
+        56482
       ],
-      "latest_year": 2024,
-      "latest_personal_income_billions_usd": 12.18,
-      "latest_yoy": 4.93,
-      "latest_per_capita_income": 52491
+      "latest_year": 2025,
+      "latest_personal_income_billions_usd": 13.1,
+      "latest_yoy": 4.5,
+      "latest_per_capita_income": 56482
     },
     "qcew_industry_shares": {
       "year": 2026,
-      "quarter": 1,
-      "as_of_label": "2026 Q1",
+      "quarter": 2,
+      "as_of_label": "2026 Q2",
       "msa": {},
       "ga": {
         "Mining": {
-          "employment": 5828,
-          "avg_annual_wage": 96564,
+          "employment": 6011,
+          "avg_annual_wage": 88296,
           "share_pct": 0.13
         },
         "Construction": {
-          "employment": 236703,
-          "avg_annual_wage": 86944,
-          "share_pct": 5.17
+          "employment": 244292,
+          "avg_annual_wage": 82836,
+          "share_pct": 5.3
         },
         "Manufacturing": {
-          "employment": 418184,
-          "avg_annual_wage": 80132,
-          "share_pct": 9.14
+          "employment": 418906,
+          "avg_annual_wage": 76336,
+          "share_pct": 9.08
         },
         "Transportation/Utilities": {
-          "employment": 280198,
-          "avg_annual_wage": 88896,
-          "share_pct": 6.12
+          "employment": 287200,
+          "avg_annual_wage": 75723,
+          "share_pct": 6.23
         },
         "Wholesale Trade": {
-          "employment": 223604,
-          "avg_annual_wage": 111020,
-          "share_pct": 4.89
+          "employment": 223930,
+          "avg_annual_wage": 101712,
+          "share_pct": 4.86
         },
         "Retail Trade": {
-          "employment": 501209,
-          "avg_annual_wage": 42796,
-          "share_pct": 10.96
+          "employment": 502875,
+          "avg_annual_wage": 42016,
+          "share_pct": 10.9
         },
         "Information": {
-          "employment": 119142,
-          "avg_annual_wage": 169676,
-          "share_pct": 2.6
+          "employment": 109992,
+          "avg_annual_wage": 138216,
+          "share_pct": 2.39
         },
         "Financial Activities": {
-          "employment": 271236,
-          "avg_annual_wage": 149055,
-          "share_pct": 5.93
+          "employment": 274652,
+          "avg_annual_wage": 103181,
+          "share_pct": 5.96
         },
         "Prof. & Bus. Services": {
-          "employment": 736304,
-          "avg_annual_wage": 109858,
-          "share_pct": 16.09
+          "employment": 749287,
+          "avg_annual_wage": 94206,
+          "share_pct": 16.25
         },
         "Education & Health Services": {
-          "employment": 716680,
-          "avg_annual_wage": 70591,
-          "share_pct": 15.67
+          "employment": 719136,
+          "avg_annual_wage": 70432,
+          "share_pct": 15.59
         },
         "Leisure & Hospitality": {
-          "employment": 515308,
-          "avg_annual_wage": 30310,
-          "share_pct": 11.26
+          "employment": 538811,
+          "avg_annual_wage": 31069,
+          "share_pct": 11.68
         },
         "Other Services": {
-          "employment": 118684,
-          "avg_annual_wage": 53092,
-          "share_pct": 2.59
+          "employment": 124226,
+          "avg_annual_wage": 52988,
+          "share_pct": 2.69
         },
         "Government": {
-          "employment": 431699,
-          "avg_annual_wage": 63483,
-          "share_pct": 9.44
+          "employment": 412264,
+          "avg_annual_wage": 67283,
+          "share_pct": 8.94
         }
       },
       "us": {
         "Mining": {
-          "employment": 551084,
-          "avg_annual_wage": 170820,
+          "employment": 563059,
+          "avg_annual_wage": 125060,
           "share_pct": 0.38
         },
         "Construction": {
-          "employment": 8113824,
-          "avg_annual_wage": 84968,
-          "share_pct": 5.57
+          "employment": 8597164,
+          "avg_annual_wage": 85540,
+          "share_pct": 5.82
         },
         "Manufacturing": {
-          "employment": 12451170,
-          "avg_annual_wage": 99736,
-          "share_pct": 8.55
+          "employment": 12573267,
+          "avg_annual_wage": 91468,
+          "share_pct": 8.51
         },
         "Transportation/Utilities": {
-          "employment": 7134405,
-          "avg_annual_wage": 80660,
-          "share_pct": 4.9
+          "employment": 7257422,
+          "avg_annual_wage": 74876,
+          "share_pct": 4.91
         },
         "Wholesale Trade": {
-          "employment": 5928277,
-          "avg_annual_wage": 116688,
-          "share_pct": 4.07
+          "employment": 5975189,
+          "avg_annual_wage": 105040,
+          "share_pct": 4.04
         },
         "Retail Trade": {
-          "employment": 15083085,
+          "employment": 15241927,
           "avg_annual_wage": 43784,
-          "share_pct": 10.36
+          "share_pct": 10.31
         },
         "Information": {
-          "employment": 2853269,
-          "avg_annual_wage": 215644,
-          "share_pct": 1.96
+          "employment": 2821848,
+          "avg_annual_wage": 185796,
+          "share_pct": 1.91
         },
         "Financial Activities": {
-          "employment": 8679481,
-          "avg_annual_wage": 190679,
-          "share_pct": 5.96
+          "employment": 8772794,
+          "avg_annual_wage": 119521,
+          "share_pct": 5.94
         },
         "Prof. & Bus. Services": {
-          "employment": 22065087,
-          "avg_annual_wage": 119194,
-          "share_pct": 15.15
+          "employment": 22530925,
+          "avg_annual_wage": 107430,
+          "share_pct": 15.25
         },
         "Education & Health Services": {
-          "employment": 26618688,
-          "avg_annual_wage": 66703,
-          "share_pct": 18.28
+          "employment": 26632362,
+          "avg_annual_wage": 66508,
+          "share_pct": 18.02
         },
         "Leisure & Hospitality": {
-          "employment": 16452969,
-          "avg_annual_wage": 34121,
-          "share_pct": 11.3
+          "employment": 17553808,
+          "avg_annual_wage": 34399,
+          "share_pct": 11.88
         },
         "Other Services": {
-          "employment": 4625306,
-          "avg_annual_wage": 55484,
-          "share_pct": 3.18
+          "employment": 4751772,
+          "avg_annual_wage": 54964,
+          "share_pct": 3.22
         },
         "Government": {
-          "employment": 15073680,
-          "avg_annual_wage": 70856,
-          "share_pct": 10.35
+          "employment": 14497321,
+          "avg_annual_wage": 73446,
+          "share_pct": 9.81
         }
       },
       "totals": {
         "msa": 0,
-        "ga": 4574779,
-        "us": 145630325
+        "ga": 4611582,
+        "us": 147768858
       }
     },
     "qcew_yoy_changes": {
@@ -5159,54 +5169,54 @@
     },
     "health_check": {
       "quarters": [
-        "2024 Q4",
         "2025 Q1",
         "2025 Q2",
         "2025 Q3",
         "2025 Q4",
-        "2026 Q1"
+        "2026 Q1",
+        "2026 Q2"
       ],
       "employment_000s": [
-        94.8,
         94.3,
         94.9,
         96.2,
         97.4,
-        95.6
+        95.6,
+        96.8
       ],
       "avg_weekly_wage": [
-        1111,
         1103,
         1048,
         1065,
         1148,
-        1131
+        1130,
+        1104
       ],
       "establishments": [
-        6169,
         6133,
         6155,
         6145,
         6128,
-        6153
+        6153,
+        6214
       ],
       "unemployment_rate": [
-        3.9,
         3.9,
         3.8,
         4.0,
         4.0,
-        4.1
+        4.1,
+        3.8
       ],
       "labor_force_000s": [
-        98.1,
         98.7,
         98.4,
         98.8,
         99.1,
-        99.3
+        99.3,
+        99.5
       ],
-      "as_of_label": "2026 Q1",
+      "as_of_label": "2026 Q2",
       "source": "BLS QCEW (MSA totals) + LAUS (quarterly-averaged); Georgia Economics-assembled"
     },
     "census_bps_permits": {
@@ -5608,74 +5618,70 @@
       "source": "Census Business Dynamics Statistics (establishment entry rate, 2022); metro rate indexed to US=100"
     },
     "major_employers": {
-      "as_of": "2026-12-02",
+      "as_of": "2026-12-03",
       "employers": [
-        {
-          "name": "Mercer University",
-          "source_url": "https://www.macon.com/living/living-here-guide/article30131733.html"
-        },
-        {
-          "name": "Georgia College",
-          "source_url": "https://www.macon.com/living/living-here-guide/article30131733.html"
-        },
-        {
-          "name": "Houston Healthcare",
-          "source_url": "https://www.macon.com/living/living-here-guide/article30131733.html"
-        },
-        {
-          "name": "Blue Bird Corp",
-          "source_url": "https://www.macon.com/living/living-here-guide/article30131733.html"
-        },
-        {
-          "name": "Coliseum Health System",
-          "source_url": "https://www.macon.com/living/living-here-guide/article30131733.html"
-        },
-        {
-          "name": "The Medical Center of Central Georgia",
-          "source_url": "https://www.macon.com/living/living-here-guide/article30131733.html"
-        },
-        {
-          "name": "Academy Sports",
-          "source_url": "https://www.macon.com/living/living-here-guide/article30131733.html"
-        },
-        {
-          "name": "Fort Valley State University",
-          "source_url": "https://www.macon.com/living/living-here-guide/article30131733.html"
-        },
         {
           "name": "Atrium Health Navicent",
           "source_url": "https://en.wikipedia.org/wiki/Macon,_Georgia"
         },
         {
-          "name": "Houston County Development Authority",
-          "source_url": "https://www.macon.com/living/living-here-guide/article30131733.html"
-        },
-        {
-          "name": "Graphic Packaging Corp",
-          "source_url": "https://www.macon.com/living/living-here-guide/article39043491.html"
-        },
-        {
-          "name": "Navicent Health",
-          "source_url": "https://www.macon.com/news/local/article235905642.html"
-        },
-        {
-          "name": "Norfolk Southern Railway's Brosnan Yard",
+          "name": "Mercer University",
           "source_url": "https://en.wikipedia.org/wiki/Macon,_Georgia"
         },
         {
-          "name": "Northrop Grumman Corp",
-          "source_url": "https://www.macon.com/living/living-here-guide/article30131733.html"
+          "name": "Piedmont Healthcare Macon",
+          "source_url": "https://en.wikipedia.org/wiki/Macon,_Georgia"
+        },
+        {
+          "name": "Bibb Manufacturing Company",
+          "source_url": "https://en.wikipedia.org/wiki/Bibb_Manufacturing_Company"
+        },
+        {
+          "name": "Medical Center of Central Georgia",
+          "source_url": "https://en.wikipedia.org/wiki/Central_Georgia"
+        },
+        {
+          "name": "ArcelorMittal Building Solutions",
+          "source_url": "https://georgia.org/press-releases/2026/arcelormittal-building-solutions-brings-north-american-hq-macon-bibb"
+        },
+        {
+          "name": "Norfolk Southern Railway",
+          "source_url": null
+        },
+        {
+          "name": "Blue Bird Corporation",
+          "source_url": "https://en.wikipedia.org/wiki/Central_Georgia"
+        },
+        {
+          "name": "Central Georgia Technical College",
+          "source_url": "https://en.wikipedia.org/wiki/Central_Georgia"
+        },
+        {
+          "name": "Coliseum Health System",
+          "source_url": "https://en.wikipedia.org/wiki/Central_Georgia"
+        },
+        {
+          "name": "Cordele Manufacturing Company",
+          "source_url": "https://en.wikipedia.org/wiki/Bibb_Manufacturing_Company"
+        },
+        {
+          "name": "Fort Valley State University",
+          "source_url": "https://en.wikipedia.org/wiki/Central_Georgia"
+        },
+        {
+          "name": "Georgia College",
+          "source_url": "https://en.wikipedia.org/wiki/Central_Georgia"
+        },
+        {
+          "name": "Georgia Military College",
+          "source_url": "https://en.wikipedia.org/wiki/Central_Georgia"
         }
       ],
       "sources": [
-        "https://www.macon.com/living/living-here-guide/article30131733.html",
-        "https://www.macon.com/living/living-here-guide/article39043491.html",
         "https://en.wikipedia.org/wiki/Macon,_Georgia",
-        "https://www.macon.com/living/article300278809.html",
-        "https://www.selectgeorgia.com/about-us/our-team/regional-development/ryan-waldrep-central",
-        "https://www.macon.com/news/local/article235905642.html",
-        "https://www.macon.com/news/business/article258547393.html",
-        "https://www.macon.com/news/local/article317126713.html"
+        "https://en.wikipedia.org/wiki/Central_Georgia",
+        "https://georgia.org/press-releases/2026/arcelormittal-building-solutions-brings-north-american-hq-macon-bibb",
+        "https://en.wikipedia.org/wiki/Bibb_Manufacturing_Company"
       ],
       "method": "Representative list auto-discovered via Tavily web search across chamber-of-commerce, development-authority and local-news sources. Not exhaustive; ordering approximates source frequency, not headcount."
     },
@@ -5689,7 +5695,7 @@
         "ces_employment": 0.707,
         "laus_unemployment_neg": 0.707
       },
-      "correlation": 0.869,
+      "correlation": 0.868,
       "rebase_month": "2019-01",
       "rebase_value": 100.0,
       "smoothing": "3-month centered MA",
@@ -5786,146 +5792,148 @@
         "2026-06",
         "2026-07",
         "2026-08",
-        "2026-09"
+        "2026-09",
+        "2026-10"
       ],
       "values": [
         100.0,
         100.71,
-        102.58,
-        102.87,
-        102.1,
-        100.99,
+        102.59,
+        102.89,
+        102.11,
+        101.0,
         101.15,
-        103.04,
-        104.53,
-        105.31,
-        105.49,
-        105.08,
-        104.69,
-        102.44,
-        75.68,
-        54.84,
-        40.41,
-        51.44,
-        59.39,
-        63.62,
-        69.19,
-        72.93,
-        75.3,
-        76.21,
-        77.17,
-        79.01,
-        81.42,
-        82.95,
-        83.56,
-        86.11,
-        88.59,
-        93.35,
-        95.62,
-        98.35,
-        99.96,
-        99.3,
-        98.46,
-        96.83,
-        99.88,
-        101.75,
+        103.06,
+        104.55,
+        105.34,
+        105.52,
+        105.11,
+        104.71,
         102.46,
-        100.51,
-        98.74,
+        75.56,
+        54.62,
+        40.12,
+        51.2,
+        59.19,
+        63.44,
+        69.04,
+        72.8,
+        75.18,
+        76.09,
+        77.06,
+        78.91,
+        81.33,
+        82.87,
+        83.48,
+        86.04,
+        88.53,
+        93.33,
+        95.6,
+        98.35,
+        99.97,
+        99.3,
+        98.45,
+        96.82,
+        99.88,
+        101.76,
+        102.47,
+        100.52,
+        98.73,
         99.07,
-        98.71,
+        98.7,
         99.64,
-        99.99,
-        100.9,
-        100.67,
+        100.0,
+        100.91,
+        100.68,
         100.09,
         99.38,
-        98.11,
-        96.11,
-        96.21,
-        96.54,
-        98.59,
+        98.1,
+        96.1,
+        96.2,
+        96.53,
+        98.58,
         97.97,
         98.65,
         98.44,
         98.25,
-        97.5,
-        96.25,
-        97.21,
-        97.4,
-        97.33,
-        94.9,
-        93.36,
-        93.38,
-        94.63,
-        95.68,
-        96.21,
-        96.93,
-        98.15,
+        97.49,
+        96.24,
+        97.2,
+        97.39,
+        97.32,
+        94.88,
+        93.33,
+        93.35,
+        94.61,
+        95.67,
+        96.2,
+        96.92,
+        98.14,
         98.9,
-        100.75,
-        101.84,
-        101.8,
-        101.6,
+        100.76,
+        101.85,
+        101.81,
+        101.61,
         100.53,
-        100.93,
-        99.0,
+        100.94,
+        98.99,
         99.33,
-        98.81,
+        98.8,
         99.05,
         99.12,
         100.65,
-        101.72,
+        101.73,
         101.07,
-        99.87,
+        99.88,
         99.16,
         99.09,
-        98.71
+        98.5,
+        98.18
       ],
-      "latest_month": "2026-09",
-      "latest_value": 98.71,
+      "latest_month": "2026-10",
+      "latest_value": 98.18,
       "peak_month": "2019-11",
-      "peak_value": 105.49,
+      "peak_value": 105.52,
       "trough_month": "2020-05",
-      "trough_value": 40.41,
-      "n_months": 92,
+      "trough_value": 40.12,
+      "n_months": 93,
       "source": "Georgia Economics composite \u2014 computed from BLS CES + LAUS"
     },
     "forecast_arima": {
       "gmp": [
-        14.7,
-        14.9,
-        15.1,
-        15.3,
-        15.4
+        15.4,
+        15.8,
+        16.0,
+        16.3,
+        16.5
       ],
       "gmp_yoy": [
-        2.0,
-        1.6,
-        1.3,
-        1.0,
-        0.8
+        1.8,
+        2.3,
+        1.9,
+        1.5,
+        1.2
       ],
       "personal_income_yoy": [
-        3.5,
-        3.1,
-        2.8,
-        2.5,
-        2.3
+        2.6,
+        3.4,
+        3.0,
+        2.7,
+        2.5
       ],
       "median_hh_income": [
-        61.6,
-        63.5,
-        65.3,
-        66.9,
+        61.1,
+        63.2,
+        65.0,
+        66.8,
         68.5
       ],
       "median_hh_income_yoy": [
-        3.5,
-        3.1,
-        2.8,
-        2.5,
-        2.3
+        2.6,
+        3.4,
+        3.0,
+        2.7,
+        2.5
       ],
       "population": [
         236.6,
@@ -6000,10 +6008,10 @@
       "source": "Georgia Economics forecast composite \u2014 computed from BLS/BEA/Census/FHFA actuals"
     },
     "vitality": {
-      "value": 0.34,
-      "rank_estimate": 255,
+      "value": 0.32,
+      "rank_estimate": 263,
       "n_metros": 387,
-      "mean_z": -0.412,
+      "mean_z": -0.465,
       "components": {
         "labor_force_participation": {
           "value": 57.15,
@@ -6011,8 +6019,8 @@
           "weight": 1.0
         },
         "income_growth_yoy": {
-          "value": 4.93,
-          "z": -0.035,
+          "value": 4.5,
+          "z": -0.25,
           "weight": 1.0
         },
         "young_adult_share": {
@@ -6071,15 +6079,17 @@
         2021,
         2022,
         2023,
-        2024
+        2024,
+        2025
       ],
       "valuation_pct": [
-        3.9,
-        -4.1,
-        -10.3,
-        6.6,
-        3.5,
-        1.5
+        2.7,
+        -3.8,
+        -8.3,
+        8.5,
+        1.4,
+        0.8,
+        -0.5
       ],
       "hpi_index": [
         155.6,
@@ -6087,25 +6097,27 @@
         183.07,
         214.24,
         229.76,
-        246.54
+        246.54,
+        261.65
       ],
       "fair_value_index": [
-        149.76,
-        171.17,
-        204.16,
-        200.97,
-        222.09,
-        242.89
+        151.58,
+        170.6,
+        199.6,
+        197.38,
+        226.64,
+        244.55,
+        262.91
       ],
-      "latest_year": 2024,
-      "latest_valuation_pct": 1.5,
-      "income_elasticity": 1.86,
-      "r_squared": 0.883,
-      "n_obs": 6,
+      "latest_year": 2025,
+      "latest_valuation_pct": -0.5,
+      "income_elasticity": 1.646,
+      "r_squared": 0.933,
+      "n_obs": 7,
       "price_to_income_ratio": 3.16,
       "price_to_rent_ratio": 15.0,
       "method": "Log-log fair-value regression (Dallas Fed / IMF house-price-gap method): log(FHFA HPI) on log(per-capita income) by OLS over overlapping years; valuation = % deviation of actual HPI from the income-implied fair value.",
-      "note": "Fitted on 6 overlapping years (2019-2024); residuals are mean-zero over this window, so values read relative to the local income trend. Price-to-income / price-to-rent are current ACS-vintage cross-checks, not part of the fitted series.",
+      "note": "Fitted on 7 overlapping years (2019-2025); residuals are mean-zero over this window, so values read relative to the local income trend. Price-to-income / price-to-rent are current ACS-vintage cross-checks, not part of the fitted series.",
       "source": "Georgia Economics valuation model \u2014 FHFA HPI vs. BEA per-capita income (log-log OLS)"
     },
     "business_costs": {
@@ -6174,20 +6186,20 @@
       "source": "Georgia Economics composite \u2014 NAR-style affordability: ACS median household income (B19013) vs. income needed for the median home (ACS B25077 value scaled by FHFA HPI; Freddie Mac PMMS 30-yr rate via FRED). >100 = median household can afford the median home."
     },
     "credit_score": {
-      "score": 48,
+      "score": 46,
       "grade": "BBB-",
-      "outlook": "Stable",
+      "outlook": "Negative",
       "components": {
         "vitality": {
-          "score": 0.34,
+          "score": 0.32,
           "weight": 0.25
         },
         "business_cycle": {
-          "score": 0.449,
+          "score": 0.428,
           "weight": 0.2
         },
         "labor_market": {
-          "score": 0.469,
+          "score": 0.439,
           "weight": 0.2
         },
         "quality_of_life": {
@@ -6195,11 +6207,11 @@
           "weight": 0.15
         },
         "income_growth": {
-          "score": 0.486,
+          "score": 0.401,
           "weight": 0.1
         },
         "valuation_stability": {
-          "score": 0.95,
+          "score": 0.983,
           "weight": 0.1
         }
       },
