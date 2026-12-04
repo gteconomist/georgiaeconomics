@@ -3,7 +3,7 @@
   "short_name": "Augusta",
   "full_name": "Augusta-Richmond County, GA-SC",
   "population": 611000,
-  "as_of": "2026-12-03",
+  "as_of": "2026-12-04",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13122600000000001",
@@ -3195,7 +3195,8 @@
               "2026-07",
               "2026-08",
               "2026-09",
-              "2026-10"
+              "2026-10",
+              "2026-11"
             ],
             "values": [
               633.0,
@@ -3231,7 +3232,8 @@
               606.0,
               608.0,
               606.0,
-              605.0
+              607.0,
+              607.0
             ],
             "yoy_pct": [
               null,
@@ -3267,9 +3269,10 @@
               -0.66,
               0.16,
               0.17,
-              -0.17
+              0.17,
+              0.33
             ],
-            "latest_yoy": -0.17,
+            "latest_yoy": 0.33,
             "adjustment": "SA"
           },
           "Construction": {
@@ -3309,7 +3312,8 @@
               "2026-07",
               "2026-08",
               "2026-09",
-              "2026-10"
+              "2026-10",
+              "2026-11"
             ],
             "values": [
               8123.0,
@@ -3344,8 +3348,9 @@
               8319.0,
               8337.0,
               8354.0,
-              8370.0,
-              8367.0
+              8368.0,
+              8364.0,
+              8372.0
             ],
             "yoy_pct": [
               null,
@@ -3380,10 +3385,11 @@
               0.63,
               0.92,
               1.4,
-              1.39,
-              1.5
+              1.37,
+              1.47,
+              1.12
             ],
-            "latest_yoy": 1.5,
+            "latest_yoy": 1.12,
             "adjustment": "SA"
           },
           "Manufacturing": {
@@ -3423,7 +3429,8 @@
               "2026-07",
               "2026-08",
               "2026-09",
-              "2026-10"
+              "2026-10",
+              "2026-11"
             ],
             "values": [
               12875.0,
@@ -3458,8 +3465,9 @@
               12608.0,
               12628.0,
               12649.0,
-              12662.0,
-              12681.0
+              12664.0,
+              12684.0,
+              12697.0
             ],
             "yoy_pct": [
               null,
@@ -3494,10 +3502,11 @@
               -0.22,
               0.02,
               0.27,
-              0.4,
-              0.62
+              0.41,
+              0.64,
+              0.83
             ],
-            "latest_yoy": 0.62,
+            "latest_yoy": 0.83,
             "adjustment": "SA"
           },
           "Trade, transportation, and utilities": {
@@ -3537,7 +3546,8 @@
               "2026-07",
               "2026-08",
               "2026-09",
-              "2026-10"
+              "2026-10",
+              "2026-11"
             ],
             "values": [
               28799.0,
@@ -3572,8 +3582,9 @@
               28728.0,
               28751.0,
               28767.0,
-              28796.0,
-              28818.0
+              28778.0,
+              28790.0,
+              28769.0
             ],
             "yoy_pct": [
               null,
@@ -3608,10 +3619,11 @@
               -0.05,
               0.02,
               0.08,
-              0.25,
-              0.36
+              0.18,
+              0.26,
+              0.42
             ],
-            "latest_yoy": 0.36,
+            "latest_yoy": 0.42,
             "adjustment": "SA"
           },
           "Information": {
@@ -3651,7 +3663,8 @@
               "2026-07",
               "2026-08",
               "2026-09",
-              "2026-10"
+              "2026-10",
+              "2026-11"
             ],
             "values": [
               2963.0,
@@ -3686,8 +3699,9 @@
               2763.0,
               2767.0,
               2746.0,
-              2735.0,
-              2734.0
+              2736.0,
+              2738.0,
+              2739.0
             ],
             "yoy_pct": [
               null,
@@ -3722,10 +3736,11 @@
               -3.49,
               -3.29,
               -3.99,
-              -4.34,
-              -4.17
+              -4.3,
+              -4.03,
+              -3.83
             ],
-            "latest_yoy": -4.17,
+            "latest_yoy": -3.83,
             "adjustment": "SA"
           },
           "Financial activities": {
@@ -3765,7 +3780,8 @@
               "2026-07",
               "2026-08",
               "2026-09",
-              "2026-10"
+              "2026-10",
+              "2026-11"
             ],
             "values": [
               9165.0,
@@ -3800,8 +3816,9 @@
               9108.0,
               9098.0,
               9092.0,
-              9078.0,
-              9085.0
+              9079.0,
+              9087.0,
+              9082.0
             ],
             "yoy_pct": [
               null,
@@ -3836,10 +3853,11 @@
               -1.04,
               -1.15,
               -1.01,
-              -1.21,
-              -1.08
+              -1.2,
+              -1.06,
+              -1.12
             ],
-            "latest_yoy": -1.08,
+            "latest_yoy": -1.12,
             "adjustment": "SA"
           },
           "Professional and business services": {
@@ -3879,7 +3897,8 @@
               "2026-07",
               "2026-08",
               "2026-09",
-              "2026-10"
+              "2026-10",
+              "2026-11"
             ],
             "values": [
               22668.0,
@@ -3914,8 +3933,9 @@
               22502.0,
               22496.0,
               22526.0,
-              22534.0,
-              22604.0
+              22514.0,
+              22571.0,
+              22588.0
             ],
             "yoy_pct": [
               null,
@@ -3950,10 +3970,11 @@
               0.37,
               0.42,
               0.67,
-              0.78,
-              1.2
+              0.69,
+              1.06,
+              0.88
             ],
-            "latest_yoy": 1.2,
+            "latest_yoy": 0.88,
             "adjustment": "SA"
           },
           "Education and health services": {
@@ -3993,7 +4014,8 @@
               "2026-07",
               "2026-08",
               "2026-09",
-              "2026-10"
+              "2026-10",
+              "2026-11"
             ],
             "values": [
               26033.0,
@@ -4028,8 +4050,9 @@
               27933.0,
               27947.0,
               27984.0,
-              28005.0,
-              28058.0
+              27995.0,
+              28047.0,
+              28071.0
             ],
             "yoy_pct": [
               null,
@@ -4064,10 +4087,11 @@
               2.23,
               1.95,
               2.0,
-              1.88,
-              1.91
+              1.84,
+              1.87,
+              1.75
             ],
-            "latest_yoy": 1.91,
+            "latest_yoy": 1.75,
             "adjustment": "SA"
           },
           "Leisure and hospitality": {
@@ -4107,7 +4131,8 @@
               "2026-07",
               "2026-08",
               "2026-09",
-              "2026-10"
+              "2026-10",
+              "2026-11"
             ],
             "values": [
               16716.0,
@@ -4142,8 +4167,9 @@
               16960.0,
               16922.0,
               16964.0,
-              16977.0,
-              16964.0
+              16964.0,
+              16953.0,
+              16922.0
             ],
             "yoy_pct": [
               null,
@@ -4178,10 +4204,11 @@
               0.73,
               0.44,
               0.56,
-              0.41,
-              0.09
+              0.34,
+              0.03,
+              -0.08
             ],
-            "latest_yoy": 0.09,
+            "latest_yoy": -0.08,
             "adjustment": "SA"
           },
           "Other services": {
@@ -4221,7 +4248,8 @@
               "2026-07",
               "2026-08",
               "2026-09",
-              "2026-10"
+              "2026-10",
+              "2026-11"
             ],
             "values": [
               5917.0,
@@ -4256,7 +4284,8 @@
               6024.0,
               6030.0,
               6034.0,
-              6039.0,
+              6041.0,
+              6045.0,
               6045.0
             ],
             "yoy_pct": [
@@ -4292,10 +4321,11 @@
               0.67,
               0.68,
               0.43,
-              0.57,
-              0.77
+              0.6,
+              0.77,
+              0.5
             ],
-            "latest_yoy": 0.77,
+            "latest_yoy": 0.5,
             "adjustment": "SA"
           },
           "Government": {
@@ -4335,7 +4365,8 @@
               "2026-07",
               "2026-08",
               "2026-09",
-              "2026-10"
+              "2026-10",
+              "2026-11"
             ],
             "values": [
               23140.0,
@@ -4371,7 +4402,8 @@
               23300.0,
               23344.0,
               23326.0,
-              23332.0
+              23329.0,
+              23317.0
             ],
             "yoy_pct": [
               null,
@@ -4407,9 +4439,10 @@
               -1.21,
               -0.81,
               -0.92,
-              -0.25
+              -0.26,
+              -0.18
             ],
-            "latest_yoy": -0.25,
+            "latest_yoy": -0.18,
             "adjustment": "SA"
           }
         }
@@ -5599,74 +5632,74 @@
       "source": "Census Business Dynamics Statistics (establishment entry rate, 2022); metro rate indexed to US=100"
     },
     "major_employers": {
-      "as_of": "2026-12-03",
+      "as_of": "2026-12-04",
       "employers": [
         {
           "name": "Augusta University",
-          "source_url": "https://en.wikipedia.org/wiki/Augusta,_Georgia#Transportation"
-        },
-        {
-          "name": "Augusta Technical College",
-          "source_url": "https://en.wikipedia.org/wiki/Augusta,_Georgia,_metropolitan_area"
+          "source_url": "https://en.wikipedia.org/wiki/Augusta,_Georgia"
         },
         {
           "name": "Department of Energy",
-          "source_url": "https://en.wikipedia.org/wiki/Augusta,_Georgia#Transportation"
+          "source_url": "https://en.wikipedia.org/wiki/Augusta,_Georgia"
         },
         {
-          "name": "Paine College",
-          "source_url": "https://en.wikipedia.org/wiki/Augusta,_Georgia,_metropolitan_area"
-        },
-        {
-          "name": "East Georgia State College",
-          "source_url": "https://en.wikipedia.org/wiki/Augusta,_Georgia,_metropolitan_area"
-        },
-        {
-          "name": "Encompass Health Corporation",
-          "source_url": "https://en.wikipedia.org/wiki/Augusta,_Georgia,_metropolitan_area"
+          "name": "Augusta Technical College",
+          "source_url": "https://en.wikipedia.org/wiki/Augusta_metropolitan_area"
         },
         {
           "name": "FPL Food",
-          "source_url": "https://en.wikipedia.org/wiki/Augusta,_Georgia#Transportation"
+          "source_url": "https://en.wikipedia.org/wiki/Augusta,_Georgia"
+        },
+        {
+          "name": "Paine College",
+          "source_url": "https://en.wikipedia.org/wiki/Augusta_metropolitan_area"
+        },
+        {
+          "name": "East Georgia State College",
+          "source_url": "https://en.wikipedia.org/wiki/Augusta_metropolitan_area"
+        },
+        {
+          "name": "Encompass Health Corporation",
+          "source_url": "https://en.wikipedia.org/wiki/Augusta_metropolitan_area"
         },
         {
           "name": "Georgia Military College",
-          "source_url": "https://en.wikipedia.org/wiki/Augusta,_Georgia,_metropolitan_area"
+          "source_url": "https://en.wikipedia.org/wiki/Augusta_metropolitan_area"
         },
         {
           "name": "Richmond County School System",
-          "source_url": "https://en.wikipedia.org/wiki/Augusta,_Georgia,_metropolitan_area"
-        },
-        {
-          "name": "AU Health",
-          "source_url": "https://www.augustachronicle.com/story/business/2017/06/03/chamber-corner/14258946007"
-        },
-        {
-          "name": "Allstate Financial Services",
-          "source_url": "https://www.augustachronicle.com/story/business/2018/08/23/leadership-class-members-selected-for-augusta-columbia-county-chambers-of-commerce/10903391007"
-        },
-        {
-          "name": "Allstate Insurance Co",
-          "source_url": "https://www.augustachronicle.com/story/business/2007/04/09/yrb-123727-shtml/14717643007"
+          "source_url": "https://en.wikipedia.org/wiki/Augusta_metropolitan_area"
         },
         {
           "name": "Augusta Economic Development Authority",
-          "source_url": "https://en.wikipedia.org/wiki/Augusta,_Georgia#Transportation"
+          "source_url": "https://en.wikipedia.org/wiki/Augusta,_Georgia"
         },
         {
           "name": "Cardinal Health",
-          "source_url": "https://en.wikipedia.org/wiki/Augusta,_Georgia#Transportation"
+          "source_url": "https://en.wikipedia.org/wiki/Augusta,_Georgia"
+        },
+        {
+          "name": "Inpatient Rehabilitation Hospital Augusta",
+          "source_url": "https://en.wikipedia.org/wiki/Augusta,_Georgia,_metropolitan_area"
+        },
+        {
+          "name": "KSB Company",
+          "source_url": "https://en.wikipedia.org/wiki/Augusta,_Georgia"
+        },
+        {
+          "name": "Olin Corporation",
+          "source_url": "https://en.wikipedia.org/wiki/Augusta,_Georgia"
         }
       ],
       "sources": [
-        "https://en.wikipedia.org/wiki/Augusta,_Georgia#Transportation",
         "https://en.wikipedia.org/wiki/Augusta,_Georgia",
-        "https://en.wikipedia.org/wiki/Augusta,_Georgia,_metropolitan_area",
-        "https://en.wikipedia.org/wiki/Augusta,_Georgia_metropolitan_area",
         "https://en.wikipedia.org/wiki/Augusta_metropolitan_area",
-        "https://en.wikipedia.org/wiki/Augusta-Richmond_County,_GA-SC_Metro_Area",
-        "https://www.augustachronicle.com/story/business/2007/04/09/yrb-123727-shtml/14717643007",
-        "https://www.augustachronicle.com/story/business/2014/12/04/it-firm-edts-ceo-charles-johnson-named-augusta-metro-chamber/14387108007"
+        "https://en.wikipedia.org/wiki/History_of_Augusta,_Georgia",
+        "https://www.augustachronicle.com/story/business/2017/12/31/2017-year-growth-change-local-economy/14240441007",
+        "https://www.augustachronicle.com/story/business/2014/12/04/it-firm-edts-ceo-charles-johnson-named-augusta-metro-chamber/14387108007",
+        "https://www.augustachronicle.com/story/business/2021/01/23/news-augusta-area-chambers-commerce/4233078001",
+        "https://www.augustachronicle.com/story/business/2017/06/03/chamber-corner/14258946007",
+        "https://www.augustachronicle.com/story/business/2018/08/23/leadership-class-members-selected-for-augusta-columbia-county-chambers-of-commerce/10903391007"
       ],
       "method": "Representative list auto-discovered via Tavily web search across chamber-of-commerce, development-authority and local-news sources. Not exhaustive; ordering approximates source frequency, not headcount."
     },
