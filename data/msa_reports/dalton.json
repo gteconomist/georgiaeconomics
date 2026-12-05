@@ -3,7 +3,7 @@
   "short_name": "Dalton",
   "full_name": "Dalton, GA",
   "population": 143000,
-  "as_of": "2026-12-04",
+  "as_of": "2026-12-05",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13191400000000001",
@@ -5013,15 +5013,15 @@
       "source": "Census Business Dynamics Statistics (establishment entry rate, 2022); metro rate indexed to US=100"
     },
     "major_employers": {
-      "as_of": "2026-12-04",
+      "as_of": "2026-12-05",
       "employers": [
         {
           "name": "Shaw Industries",
-          "source_url": "https://valdostadailytimes.com/2018/01/01/engineered-floors-growth-varnell-drama-among-top-stories-in-dalton-area-in-2017"
+          "source_url": "https://www.selectgeorgia.com/about-us/our-team/regional-development/tamara-brock-nw"
         },
         {
-          "name": "Flooring",
-          "source_url": "https://valdostadailytimes.com/2018/01/01/engineered-floors-growth-varnell-drama-among-top-stories-in-dalton-area-in-2017"
+          "name": "Dalton Public Schools",
+          "source_url": "https://valdostadailytimes.com/2018/06/10/public-employers"
         },
         {
           "name": "Kobayashi Healthcare",
@@ -5032,28 +5032,20 @@
           "source_url": "https://valdostadailytimes.com/2018/06/14/japanese-consul-says-dalton-is-welcoming-to-businesses"
         },
         {
-          "name": "Beaulieu Group",
-          "source_url": "https://valdostadailytimes.com/2018/01/01/engineered-floors-growth-varnell-drama-among-top-stories-in-dalton-area-in-2017"
-        },
-        {
-          "name": "Power",
-          "source_url": "https://georgia.org/press-releases/2022/solar-energy-giant-qcells-power-470-new-jobs-new-whitfield-county-facility"
-        },
-        {
-          "name": "Company",
-          "source_url": "https://en.wikipedia.org/wiki/Shaw_Industries"
-        },
-        {
           "name": "Dalton-Whitfield Joint Development Authority",
-          "source_url": "https://valdostadailytimes.com/2019/08/05/hanwha-plant-up-to-more-than-750-employees-2"
+          "source_url": "https://valdostadailytimes.com/2018/06/10/public-employers"
+        },
+        {
+          "name": "Archbold Medical Center",
+          "source_url": "https://valdostadailytimes.com/2018/06/10/public-employers"
+        },
+        {
+          "name": "Berry College",
+          "source_url": "https://www.selectgeorgia.com/about-us/our-team/regional-development/tamara-brock-nw"
         },
         {
           "name": "Georgia Academy",
           "source_url": "https://www.selectgeorgia.com/about-us/our-team/regional-development/tamara-brock-nw"
-        },
-        {
-          "name": "Solar Energy Giant Qcells",
-          "source_url": "https://georgia.org/press-releases/2022/solar-energy-giant-qcells-power-470-new-jobs-new-whitfield-county-facility"
         },
         {
           "name": "University of Georgia",
@@ -5065,13 +5057,11 @@
         }
       ],
       "sources": [
-        "https://georgia.org/press-releases/2022/solar-energy-giant-qcells-power-470-new-jobs-new-whitfield-county-facility",
-        "https://valdostadailytimes.com/2018/01/01/engineered-floors-growth-varnell-drama-among-top-stories-in-dalton-area-in-2017",
+        "https://valdostadailytimes.com/2018/06/10/public-employers",
         "https://www.selectgeorgia.com/about-us/our-team/regional-development/tamara-brock-nw",
         "https://valdostadailytimes.com/2018/06/14/japanese-consul-says-dalton-is-welcoming-to-businesses",
         "https://valdostadailytimes.com/2017/09/11/questions-and-answers-with-shaw-industries-ceo-vance-bell",
-        "https://valdostadailytimes.com/2019/08/05/hanwha-plant-up-to-more-than-750-employees-2",
-        "https://en.wikipedia.org/wiki/Shaw_Industries"
+        "https://valdostadailytimes.com/2019/08/05/hanwha-plant-up-to-more-than-750-employees-2"
       ],
       "method": "Representative list auto-discovered via Tavily web search across chamber-of-commerce, development-authority and local-news sources. Not exhaustive; ordering approximates source frequency, not headcount."
     },

@@ -3,7 +3,7 @@
   "short_name": "Albany",
   "full_name": "Albany, GA",
   "population": 146000,
-  "as_of": "2026-12-04",
+  "as_of": "2026-12-05",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13105000000000001",
@@ -4621,22 +4621,18 @@
       "source": "Census Business Dynamics Statistics (establishment entry rate, 2022); metro rate indexed to US=100"
     },
     "major_employers": {
-      "as_of": "2026-12-04",
+      "as_of": "2026-12-05",
       "employers": [
         {
           "name": "Marine Corps Logistics Base Albany",
           "source_url": "https://en.wikipedia.org/wiki/Albany,_Georgia"
         },
         {
-          "name": "Manufacturing",
+          "name": "Health",
           "source_url": "https://en.wikipedia.org/wiki/Albany,_Georgia"
         },
         {
-          "name": "Albany State University",
-          "source_url": "https://albanyherald.com/news/local/business-leaders-get-economic-updates-at-uga-summit"
-        },
-        {
-          "name": "Health",
+          "name": "Manufacturing",
           "source_url": "https://en.wikipedia.org/wiki/Albany,_Georgia"
         },
         {
@@ -4672,23 +4668,27 @@
           "source_url": "https://albanyherald.com/news/new-growth-for-albany"
         },
         {
-          "name": "Union College",
-          "source_url": "https://en.wikipedia.org/wiki/Capital_District_(New_York)"
+          "name": "Albany's Marine Corps Logistics Base",
+          "source_url": "https://www.onlineathens.com/story/news/state/2013/07/12/local-businesses-help-furloughed-base-employees/15564683007"
         },
         {
-          "name": "Albany Medical Center",
-          "source_url": "https://en.wikipedia.org/wiki/Capital_District_(New_York)"
+          "name": "CEO of ComNet Technical Solutions",
+          "source_url": "https://albanyherald.com/news/local/albany-area-chamber-of-commerce-awarded-four-star-accreditation-by-u-s-chamber"
+        },
+        {
+          "name": "College Notes",
+          "source_url": "https://albanyherald.com/news/business-news-2/georgia-pacifics-albany-plant-produces-its-one-billionth-piece-of-lumber"
         }
       ],
       "sources": [
         "https://en.wikipedia.org/wiki/Albany,_Georgia",
-        "https://albanyherald.com/news/local/business-leaders-get-economic-updates-at-uga-summit",
         "https://albanyherald.com/news/new-growth-for-albany",
-        "https://albanyherald.com/news/business-news-2/georgia-pacifics-albany-plant-produces-its-one-billionth-piece-of-lumber",
-        "https://albanyherald.com/news/albany-tech-could-turn-out-more-mechanics-truck-drivers-with-proposed-project",
         "https://www.onlineathens.com/story/news/state/2013/07/12/local-businesses-help-furloughed-base-employees/15564683007",
+        "https://albanyherald.com/news/business-news-2/georgia-pacifics-albany-plant-produces-its-one-billionth-piece-of-lumber",
         "https://albanyherald.com/news/local/albany-area-chamber-of-commerce-awarded-four-star-accreditation-by-u-s-chamber",
-        "https://en.wikipedia.org/wiki/Albany,_New_York"
+        "https://en.wikipedia.org/wiki/Albany,_New_York",
+        "https://albanyherald.com/news/metro-albany-jobless-rate-hits-10-3-in-september",
+        "https://en.wikipedia.org/wiki/North_Albany,_Albany,_New_York"
       ],
       "method": "Representative list auto-discovered via Tavily web search across chamber-of-commerce, development-authority and local-news sources. Not exhaustive; ordering approximates source frequency, not headcount."
     },

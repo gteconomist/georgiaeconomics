@@ -3,7 +3,7 @@
   "short_name": "Atlanta",
   "full_name": "Atlanta-Sandy Springs-Alpharetta, GA",
   "population": 6307261,
-  "as_of": "2026-12-04",
+  "as_of": "2026-12-05",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13120600000000001",
@@ -5849,7 +5849,7 @@
       "source": "Census Business Dynamics Statistics (establishment entry rate, 2022); metro rate indexed to US=100"
     },
     "major_employers": {
-      "as_of": "2026-12-04",
+      "as_of": "2026-12-05",
       "employers": [
         {
           "name": "The Coca-Cola Company",
@@ -5860,12 +5860,12 @@
           "source_url": "https://en.wikipedia.org/wiki/Economy_of_Atlanta"
         },
         {
-          "name": "Southern Company",
-          "source_url": "https://www.selectgeorgia.com/discover-georgia/industries/fortune-500-list"
-        },
-        {
           "name": "Industries Growing Faster",
           "source_url": "https://www.selectgeorgia.com/sxsw/top-brands"
+        },
+        {
+          "name": "Southern Company",
+          "source_url": "https://www.selectgeorgia.com/discover-georgia/industries/fortune-500-list"
         },
         {
           "name": "Emory Healthcare",
@@ -5876,8 +5876,12 @@
           "source_url": "https://en.wikipedia.org/wiki/Economy_of_Atlanta"
         },
         {
-          "name": "Gentiva Health Services",
-          "source_url": "https://en.wikipedia.org/wiki/Economy_of_Atlanta"
+          "name": "Georgia Power Economic Development",
+          "source_url": "https://www.selectgeorgia.com/discover-georgia/industries/fortune-500-list"
+        },
+        {
+          "name": "Georgia's Top Industries",
+          "source_url": "https://www.selectgeorgia.com/discover-georgia/industries/fortune-500-list"
         },
         {
           "name": "Logistics",
@@ -5892,31 +5896,27 @@
           "source_url": "https://en.wikipedia.org/wiki/Economy_of_Atlanta"
         },
         {
-          "name": "Oxford Industries",
-          "source_url": "https://en.wikipedia.org/wiki/Economy_of_Atlanta"
-        },
-        {
           "name": "Piedmont Healthcare",
-          "source_url": "https://en.wikipedia.org/wiki/Economy_of_Atlanta"
-        },
-        {
-          "name": "Rheem Manufacturing Company",
           "source_url": "https://en.wikipedia.org/wiki/Economy_of_Atlanta"
         },
         {
           "name": "Southwest Airlines",
           "source_url": "https://en.wikipedia.org/wiki/Economy_of_Atlanta"
+        },
+        {
+          "name": "Wellstar Health System",
+          "source_url": "https://en.wikipedia.org/wiki/Economy_of_Atlanta"
         }
       ],
       "sources": [
         "https://en.wikipedia.org/wiki/Economy_of_Atlanta",
-        "https://en.wikipedia.org/wiki/Atlanta",
         "https://www.selectgeorgia.com/sxsw/top-brands",
         "https://www.selectgeorgia.com/landing-pages/san-fran-to-atl/top-brands",
-        "https://www.selectgeorgia.com/discover-georgia/industries/why-atlanta/top-companies",
+        "https://georgia.org/why-georgia/regions-georgia/metro-atlanta",
         "https://www.selectgeorgia.com/discover-georgia/industries/fortune-500-list",
+        "https://www.selectgeorgia.com/discover-georgia/industries/why-atlanta/top-companies",
         "https://www.selectgeorgia.com/discover-georgia/industries/why-atlanta/atl-is-culture",
-        "https://georgia.org/why-georgia/regions-georgia/metro-atlanta"
+        "https://en.wikipedia.org/wiki/Atlanta"
       ],
       "method": "Representative list auto-discovered via Tavily web search across chamber-of-commerce, development-authority and local-news sources. Not exhaustive; ordering approximates source frequency, not headcount."
     },
