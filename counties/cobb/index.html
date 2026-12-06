@@ -119,6 +119,8 @@
           <tr><td class="row-name">Average weekly wage</td><td class="numeric">$1,526</td><td class="numeric">5th-highest of 159</td><td class="numeric">$1,404</td></tr>
           <tr><td class="row-name">Unemployment rate</td><td class="numeric">3.4%</td><td class="numeric">40th-lowest of 159</td><td class="numeric">3.8% (county average)</td></tr>
           <tr><td class="row-name">Per capita personal income</td><td class="numeric">$81,475</td><td class="numeric">6th-highest of 159</td><td class="numeric">$65,111</td></tr>
+          <tr><td class="row-name">Bachelor&rsquo;s degree or higher</td><td class="numeric">50.8%</td><td class="numeric">4th-highest of 159</td><td class="numeric">34.9%</td></tr>
+          <tr><td class="row-name">Labor force participation</td><td class="numeric">70.5%</td><td class="numeric">3rd-highest of 159</td><td class="numeric">63.8%</td></tr>
           <tr><td class="row-name">Median household income</td><td class="numeric">$102,738</td><td class="numeric">6th-highest of 159</td><td class="numeric">—</td></tr>
           <tr><td class="row-name">Poverty rate</td><td class="numeric">8.7%</td><td class="numeric">14th-lowest of 159</td><td class="numeric">13.4%</td></tr>
           <tr><td class="row-name">GDP per capita</td><td class="numeric">$109,599</td><td class="numeric">6th-highest of 159</td><td class="numeric">$82,819</td></tr>
@@ -177,6 +179,60 @@
     <div class="chart-canvas-med"><canvas id="ur-trend"></canvas></div>
   </div>
 
+
+  <div class="chart-panel" style="margin-top: 22px;">
+    <h2>Commuting</h2>
+    <p class="sub">How Cobb County residents get to work, and where the county's workforce comes from.</p>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="label">Average commute</div><div class="value">29.4 min</div><div class="stat-sub">one way</div><div class="stat-sub">Georgia 28.3 min &middot; U.S. 26.4 min</div></div>
+      <div class="stat-card"><div class="label">Work in home county</div><div class="value">65.7%</div><div class="stat-sub">of working residents</div><div class="stat-sub">Georgia 62.8% &middot; U.S. 75.3%</div></div>
+      <div class="stat-card"><div class="label">Drive alone</div><div class="value">64.8%</div><div class="stat-sub">of workers</div><div class="stat-sub">Georgia 70.9% &middot; U.S. 68.8%</div></div>
+      <div class="stat-card"><div class="label">Work from home</div><div class="value">23.6%</div><div class="stat-sub">of workers</div><div class="stat-sub">Georgia 15.9% &middot; U.S. 15.1%</div></div>
+    </div>
+    <h3 class="cj-h">Worker flows, 2024</h3>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="label">Jobs in the county</div><div class="value">389,704</div><div class="stat-sub">primary jobs</div></div>
+      <div class="stat-card"><div class="label">Held by residents</div><div class="value">124,255</div><div class="stat-sub">31.9% of jobs</div></div>
+      <div class="stat-card"><div class="label">Held by in-commuters</div><div class="value">265,449</div><div class="stat-sub">68.1% of jobs</div></div>
+      <div class="stat-card"><div class="label">Residents commuting out</div><div class="value">217,127</div><div class="stat-sub">63.6% of working residents</div></div>
+      <div class="stat-card"><div class="label">Net commuter flow</div><div class="value">+48,322</div><div class="stat-sub">more workers arrive than leave</div></div>
+    </div>
+    <div class="cj-two">
+        <div>
+          <h3 class="cj-h">Where people who work in Cobb County live</h3>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead><tr><th>County</th><th class="numeric">Workers</th><th class="numeric">Share of jobs</th></tr></thead>
+              <tbody>
+            <tr><td class="row-name">Cobb (live and work here)</td><td class="numeric">124,255</td><td class="numeric">31.9%</td></tr>
+            <tr><td class="row-name">Fulton</td><td class="numeric">50,125</td><td class="numeric">12.9%</td></tr>
+            <tr><td class="row-name">Cherokee</td><td class="numeric">26,497</td><td class="numeric">6.8%</td></tr>
+            <tr><td class="row-name">Paulding</td><td class="numeric">25,764</td><td class="numeric">6.6%</td></tr>
+            <tr><td class="row-name">DeKalb</td><td class="numeric">23,342</td><td class="numeric">6.0%</td></tr>
+            <tr><td class="row-name">Gwinnett</td><td class="numeric">21,281</td><td class="numeric">5.5%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div>
+          <h3 class="cj-h">Where Cobb County residents work</h3>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead><tr><th>County</th><th class="numeric">Workers</th><th class="numeric">Share of working residents</th></tr></thead>
+              <tbody>
+            <tr><td class="row-name">Cobb (live and work here)</td><td class="numeric">124,255</td><td class="numeric">36.4%</td></tr>
+            <tr><td class="row-name">Fulton</td><td class="numeric">108,998</td><td class="numeric">31.9%</td></tr>
+            <tr><td class="row-name">DeKalb</td><td class="numeric">26,269</td><td class="numeric">7.7%</td></tr>
+            <tr><td class="row-name">Gwinnett</td><td class="numeric">15,995</td><td class="numeric">4.7%</td></tr>
+            <tr><td class="row-name">Cherokee</td><td class="numeric">9,649</td><td class="numeric">2.8%</td></tr>
+            <tr><td class="row-name">Clayton</td><td class="numeric">6,868</td><td class="numeric">2.0%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+    </div>
+    <p class="source-note">Commute time, mode and work-in-county share: Census ACS 5-year (2020-2024), based on where residents say they work. Worker flows: Census LEHD Origin-Destination Employment Statistics (2024), each worker's primary job, from employer payroll records, so the two sources will not match exactly.</p>
+  </div>
 
   <div class="chart-panel" style="margin-top: 22px;">
     <h2>Income</h2>
@@ -254,6 +310,19 @@
       </div>
   </div>
 
+
+  <div class="chart-panel" style="margin-top: 22px;">
+    <h2>People</h2>
+    <p class="sub">Age, education and labor force participation of Cobb County residents (Census ACS 5-year, 2020-2024).</p>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="label">Median age</div><div class="value">37.5</div><div class="stat-sub">years</div><div class="stat-sub">Georgia 37.6 &middot; U.S. 38.9</div></div>
+      <div class="stat-card"><div class="label">Under 18</div><div class="value">22.6%</div><div class="stat-sub">of residents</div><div class="stat-sub">Georgia 23.2% &middot; U.S. 22.0%</div></div>
+      <div class="stat-card"><div class="label">65 and older</div><div class="value">13.7%</div><div class="stat-sub">of residents</div><div class="stat-sub">Georgia 15.0% &middot; U.S. 17.2%</div></div>
+      <div class="stat-card"><div class="label">High school diploma or higher</div><div class="value">93.0%</div><div class="stat-sub">of adults 25+</div><div class="stat-sub">Georgia 89.2% &middot; U.S. 89.6%</div></div>
+      <div class="stat-card"><div class="label">Bachelor&rsquo;s degree or higher</div><div class="value">50.8%</div><div class="stat-sub">of adults 25+ &middot; 4th-highest of 159</div><div class="stat-sub">Georgia 34.9% &middot; U.S. 35.7%</div></div>
+      <div class="stat-card"><div class="label">Labor force participation</div><div class="value">70.5%</div><div class="stat-sub">of residents 16+ &middot; 3rd-highest of 159</div><div class="stat-sub">Georgia 63.8% &middot; U.S. 63.5%</div></div>
+    </div>
+  </div>
 
   <div class="chart-panel" style="margin-top: 22px;">
     <h2>Housing</h2>

@@ -119,6 +119,8 @@
           <tr><td class="row-name">Average weekly wage</td><td class="numeric">$1,101</td><td class="numeric">29th-highest of 159</td><td class="numeric">$1,404</td></tr>
           <tr><td class="row-name">Unemployment rate</td><td class="numeric">3.6%</td><td class="numeric">60th-lowest of 159</td><td class="numeric">3.8% (county average)</td></tr>
           <tr><td class="row-name">Per capita personal income</td><td class="numeric">$52,052</td><td class="numeric">61st-highest of 159</td><td class="numeric">$65,111</td></tr>
+          <tr><td class="row-name">Bachelor&rsquo;s degree or higher</td><td class="numeric">24.6%</td><td class="numeric">44th-highest of 159</td><td class="numeric">34.9%</td></tr>
+          <tr><td class="row-name">Labor force participation</td><td class="numeric">60.9%</td><td class="numeric">42nd-highest of 159</td><td class="numeric">63.8%</td></tr>
           <tr><td class="row-name">Median household income</td><td class="numeric">$74,378</td><td class="numeric">38th-highest of 159</td><td class="numeric">—</td></tr>
           <tr><td class="row-name">Poverty rate</td><td class="numeric">12.9%</td><td class="numeric">44th-lowest of 159</td><td class="numeric">13.4%</td></tr>
           <tr><td class="row-name">GDP per capita</td><td class="numeric">$48,004</td><td class="numeric">60th-highest of 159</td><td class="numeric">$82,819</td></tr>
@@ -177,6 +179,60 @@
     <div class="chart-canvas-med"><canvas id="ur-trend"></canvas></div>
   </div>
 
+
+  <div class="chart-panel" style="margin-top: 22px;">
+    <h2>Commuting</h2>
+    <p class="sub">How Camden County residents get to work, and where the county's workforce comes from.</p>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="label">Average commute</div><div class="value">28.3 min</div><div class="stat-sub">one way</div><div class="stat-sub">Georgia 28.3 min &middot; U.S. 26.4 min</div></div>
+      <div class="stat-card"><div class="label">Work in home county</div><div class="value">71.4%</div><div class="stat-sub">of working residents</div><div class="stat-sub">Georgia 62.8% &middot; U.S. 75.3%</div></div>
+      <div class="stat-card"><div class="label">Drive alone</div><div class="value">77.3%</div><div class="stat-sub">of workers</div><div class="stat-sub">Georgia 70.9% &middot; U.S. 68.8%</div></div>
+      <div class="stat-card"><div class="label">Work from home</div><div class="value">11.1%</div><div class="stat-sub">of workers</div><div class="stat-sub">Georgia 15.9% &middot; U.S. 15.1%</div></div>
+    </div>
+    <h3 class="cj-h">Worker flows, 2024</h3>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="label">Jobs in the county</div><div class="value">12,455</div><div class="stat-sub">primary jobs</div></div>
+      <div class="stat-card"><div class="label">Held by residents</div><div class="value">6,857</div><div class="stat-sub">55.1% of jobs</div></div>
+      <div class="stat-card"><div class="label">Held by in-commuters</div><div class="value">5,598</div><div class="stat-sub">44.9% of jobs</div></div>
+      <div class="stat-card"><div class="label">Residents commuting out</div><div class="value">10,345</div><div class="stat-sub">60.1% of working residents</div></div>
+      <div class="stat-card"><div class="label">Net commuter flow</div><div class="value">-4,747</div><div class="stat-sub">more workers leave than arrive</div></div>
+    </div>
+    <div class="cj-two">
+        <div>
+          <h3 class="cj-h">Where people who work in Camden County live</h3>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead><tr><th>County</th><th class="numeric">Workers</th><th class="numeric">Share of jobs</th></tr></thead>
+              <tbody>
+            <tr><td class="row-name">Camden (live and work here)</td><td class="numeric">6,857</td><td class="numeric">55.1%</td></tr>
+            <tr><td class="row-name">Nassau, Florida</td><td class="numeric">671</td><td class="numeric">5.4%</td></tr>
+            <tr><td class="row-name">Glynn</td><td class="numeric">657</td><td class="numeric">5.3%</td></tr>
+            <tr><td class="row-name">Duval, Florida</td><td class="numeric">488</td><td class="numeric">3.9%</td></tr>
+            <tr><td class="row-name">Charlton</td><td class="numeric">305</td><td class="numeric">2.4%</td></tr>
+            <tr><td class="row-name">Chatham</td><td class="numeric">210</td><td class="numeric">1.7%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div>
+          <h3 class="cj-h">Where Camden County residents work</h3>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead><tr><th>County</th><th class="numeric">Workers</th><th class="numeric">Share of working residents</th></tr></thead>
+              <tbody>
+            <tr><td class="row-name">Camden (live and work here)</td><td class="numeric">6,857</td><td class="numeric">39.9%</td></tr>
+            <tr><td class="row-name">Glynn</td><td class="numeric">2,035</td><td class="numeric">11.8%</td></tr>
+            <tr><td class="row-name">Nassau, Florida</td><td class="numeric">1,206</td><td class="numeric">7.0%</td></tr>
+            <tr><td class="row-name">Duval, Florida</td><td class="numeric">1,049</td><td class="numeric">6.1%</td></tr>
+            <tr><td class="row-name">Chatham</td><td class="numeric">945</td><td class="numeric">5.5%</td></tr>
+            <tr><td class="row-name">Fulton</td><td class="numeric">773</td><td class="numeric">4.5%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+    </div>
+    <p class="source-note">Commute time, mode and work-in-county share: Census ACS 5-year (2020-2024), based on where residents say they work. Worker flows: Census LEHD Origin-Destination Employment Statistics (2024), each worker's primary job, from employer payroll records, so the two sources will not match exactly.</p>
+  </div>
 
   <div class="chart-panel" style="margin-top: 22px;">
     <h2>Income</h2>
@@ -254,6 +310,19 @@
       </div>
   </div>
 
+
+  <div class="chart-panel" style="margin-top: 22px;">
+    <h2>People</h2>
+    <p class="sub">Age, education and labor force participation of Camden County residents (Census ACS 5-year, 2020-2024).</p>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="label">Median age</div><div class="value">34.7</div><div class="stat-sub">years</div><div class="stat-sub">Georgia 37.6 &middot; U.S. 38.9</div></div>
+      <div class="stat-card"><div class="label">Under 18</div><div class="value">24.1%</div><div class="stat-sub">of residents</div><div class="stat-sub">Georgia 23.2% &middot; U.S. 22.0%</div></div>
+      <div class="stat-card"><div class="label">65 and older</div><div class="value">15.3%</div><div class="stat-sub">of residents</div><div class="stat-sub">Georgia 15.0% &middot; U.S. 17.2%</div></div>
+      <div class="stat-card"><div class="label">High school diploma or higher</div><div class="value">93.7%</div><div class="stat-sub">of adults 25+</div><div class="stat-sub">Georgia 89.2% &middot; U.S. 89.6%</div></div>
+      <div class="stat-card"><div class="label">Bachelor&rsquo;s degree or higher</div><div class="value">24.6%</div><div class="stat-sub">of adults 25+ &middot; 44th-highest of 159</div><div class="stat-sub">Georgia 34.9% &middot; U.S. 35.7%</div></div>
+      <div class="stat-card"><div class="label">Labor force participation</div><div class="value">60.9%</div><div class="stat-sub">of residents 16+ &middot; 42nd-highest of 159</div><div class="stat-sub">Georgia 63.8% &middot; U.S. 63.5%</div></div>
+    </div>
+  </div>
 
   <div class="chart-panel" style="margin-top: 22px;">
     <h2>Housing</h2>

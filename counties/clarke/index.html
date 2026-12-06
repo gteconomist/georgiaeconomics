@@ -119,6 +119,8 @@
           <tr><td class="row-name">Average weekly wage</td><td class="numeric">$1,145</td><td class="numeric">20th-highest of 159</td><td class="numeric">$1,404</td></tr>
           <tr><td class="row-name">Unemployment rate</td><td class="numeric">3.8%</td><td class="numeric">84th-lowest of 159</td><td class="numeric">3.8% (county average)</td></tr>
           <tr><td class="row-name">Per capita personal income</td><td class="numeric">$49,143</td><td class="numeric">90th-highest of 159</td><td class="numeric">$65,111</td></tr>
+          <tr><td class="row-name">Bachelor&rsquo;s degree or higher</td><td class="numeric">47.4%</td><td class="numeric">6th-highest of 159</td><td class="numeric">34.9%</td></tr>
+          <tr><td class="row-name">Labor force participation</td><td class="numeric">62.5%</td><td class="numeric">33rd-highest of 159</td><td class="numeric">63.8%</td></tr>
           <tr><td class="row-name">Median household income</td><td class="numeric">$53,625</td><td class="numeric">100th-highest of 159</td><td class="numeric">—</td></tr>
           <tr><td class="row-name">Poverty rate</td><td class="numeric">26.0%</td><td class="numeric">150th-lowest of 159</td><td class="numeric">13.4%</td></tr>
           <tr><td class="row-name">GDP per capita</td><td class="numeric">$89,321</td><td class="numeric">9th-highest of 159</td><td class="numeric">$82,819</td></tr>
@@ -177,6 +179,60 @@
     <div class="chart-canvas-med"><canvas id="ur-trend"></canvas></div>
   </div>
 
+
+  <div class="chart-panel" style="margin-top: 22px;">
+    <h2>Commuting</h2>
+    <p class="sub">How Clarke County residents get to work, and where the county's workforce comes from.</p>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="label">Average commute</div><div class="value">20.7 min</div><div class="stat-sub">one way</div><div class="stat-sub">Georgia 28.3 min &middot; U.S. 26.4 min</div></div>
+      <div class="stat-card"><div class="label">Work in home county</div><div class="value">74.9%</div><div class="stat-sub">of working residents</div><div class="stat-sub">Georgia 62.8% &middot; U.S. 75.3%</div></div>
+      <div class="stat-card"><div class="label">Drive alone</div><div class="value">70.4%</div><div class="stat-sub">of workers</div><div class="stat-sub">Georgia 70.9% &middot; U.S. 68.8%</div></div>
+      <div class="stat-card"><div class="label">Work from home</div><div class="value">13.5%</div><div class="stat-sub">of workers</div><div class="stat-sub">Georgia 15.9% &middot; U.S. 15.1%</div></div>
+    </div>
+    <h3 class="cj-h">Worker flows, 2024</h3>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="label">Jobs in the county</div><div class="value">67,630</div><div class="stat-sub">primary jobs</div></div>
+      <div class="stat-card"><div class="label">Held by residents</div><div class="value">21,834</div><div class="stat-sub">32.3% of jobs</div></div>
+      <div class="stat-card"><div class="label">Held by in-commuters</div><div class="value">45,796</div><div class="stat-sub">67.7% of jobs</div></div>
+      <div class="stat-card"><div class="label">Residents commuting out</div><div class="value">24,426</div><div class="stat-sub">52.8% of working residents</div></div>
+      <div class="stat-card"><div class="label">Net commuter flow</div><div class="value">+21,370</div><div class="stat-sub">more workers arrive than leave</div></div>
+    </div>
+    <div class="cj-two">
+        <div>
+          <h3 class="cj-h">Where people who work in Clarke County live</h3>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead><tr><th>County</th><th class="numeric">Workers</th><th class="numeric">Share of jobs</th></tr></thead>
+              <tbody>
+            <tr><td class="row-name">Clarke (live and work here)</td><td class="numeric">21,834</td><td class="numeric">32.3%</td></tr>
+            <tr><td class="row-name">Oconee</td><td class="numeric">6,433</td><td class="numeric">9.5%</td></tr>
+            <tr><td class="row-name">Madison</td><td class="numeric">4,210</td><td class="numeric">6.2%</td></tr>
+            <tr><td class="row-name">Jackson</td><td class="numeric">3,630</td><td class="numeric">5.4%</td></tr>
+            <tr><td class="row-name">Barrow</td><td class="numeric">2,921</td><td class="numeric">4.3%</td></tr>
+            <tr><td class="row-name">Gwinnett</td><td class="numeric">2,858</td><td class="numeric">4.2%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div>
+          <h3 class="cj-h">Where Clarke County residents work</h3>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead><tr><th>County</th><th class="numeric">Workers</th><th class="numeric">Share of working residents</th></tr></thead>
+              <tbody>
+            <tr><td class="row-name">Clarke (live and work here)</td><td class="numeric">21,834</td><td class="numeric">47.2%</td></tr>
+            <tr><td class="row-name">Fulton</td><td class="numeric">3,088</td><td class="numeric">6.7%</td></tr>
+            <tr><td class="row-name">Gwinnett</td><td class="numeric">2,751</td><td class="numeric">5.9%</td></tr>
+            <tr><td class="row-name">Oconee</td><td class="numeric">2,622</td><td class="numeric">5.7%</td></tr>
+            <tr><td class="row-name">Jackson</td><td class="numeric">2,181</td><td class="numeric">4.7%</td></tr>
+            <tr><td class="row-name">Hall</td><td class="numeric">1,480</td><td class="numeric">3.2%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+    </div>
+    <p class="source-note">Commute time, mode and work-in-county share: Census ACS 5-year (2020-2024), based on where residents say they work. Worker flows: Census LEHD Origin-Destination Employment Statistics (2024), each worker's primary job, from employer payroll records, so the two sources will not match exactly.</p>
+  </div>
 
   <div class="chart-panel" style="margin-top: 22px;">
     <h2>Income</h2>
@@ -254,6 +310,19 @@
       </div>
   </div>
 
+
+  <div class="chart-panel" style="margin-top: 22px;">
+    <h2>People</h2>
+    <p class="sub">Age, education and labor force participation of Clarke County residents (Census ACS 5-year, 2020-2024).</p>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="label">Median age</div><div class="value">29.6</div><div class="stat-sub">years</div><div class="stat-sub">Georgia 37.6 &middot; U.S. 38.9</div></div>
+      <div class="stat-card"><div class="label">Under 18</div><div class="value">16.7%</div><div class="stat-sub">of residents</div><div class="stat-sub">Georgia 23.2% &middot; U.S. 22.0%</div></div>
+      <div class="stat-card"><div class="label">65 and older</div><div class="value">12.5%</div><div class="stat-sub">of residents</div><div class="stat-sub">Georgia 15.0% &middot; U.S. 17.2%</div></div>
+      <div class="stat-card"><div class="label">High school diploma or higher</div><div class="value">89.7%</div><div class="stat-sub">of adults 25+</div><div class="stat-sub">Georgia 89.2% &middot; U.S. 89.6%</div></div>
+      <div class="stat-card"><div class="label">Bachelor&rsquo;s degree or higher</div><div class="value">47.4%</div><div class="stat-sub">of adults 25+ &middot; 6th-highest of 159</div><div class="stat-sub">Georgia 34.9% &middot; U.S. 35.7%</div></div>
+      <div class="stat-card"><div class="label">Labor force participation</div><div class="value">62.5%</div><div class="stat-sub">of residents 16+ &middot; 33rd-highest of 159</div><div class="stat-sub">Georgia 63.8% &middot; U.S. 63.5%</div></div>
+    </div>
+  </div>
 
   <div class="chart-panel" style="margin-top: 22px;">
     <h2>Housing</h2>
