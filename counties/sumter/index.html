@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Sumter County, Georgia — Population, Jobs, GDP & Housing | Georgia Economics</title>
-<meta name="description" content="Sumter County, Georgia at a glance: population 28,801, unemployment 4.5%, GDP per capita $47,743, median home value $120,200. Live data from BLS, BEA, and Census.">
+<meta name="description" content="Sumter County, Georgia at a glance: population 28,801, unemployment 4.9%, GDP per capita $47,743, median home value $120,200. Live data from BLS, BEA, and Census.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- GEN:HEAD -->
 <link rel="stylesheet" href="/styles.css">
@@ -89,21 +89,66 @@
   <section class="page-header">
     <h1>Sumter County</h1>
     <p class="subtitle">Non-metro Georgia</p>
-    <div class="latest">Unemployment as of <strong>2026-09</strong> &middot; population vintage <strong>2025</strong> &middot; GDP <strong>2025</strong> &middot; ACS <strong>2024</strong></div>
+    <div class="latest">Unemployment as of <strong>2026-10</strong> &middot; population vintage <strong>2025</strong> &middot; GDP <strong>2025</strong> &middot; ACS <strong>2024</strong></div>
   </section>
 
-  <div class="kpi-grid">
+  <div class="kpi-grid kpi-grid-8">
     <div class="kpi"><div class="label">Population</div><div class="value">28,801</div><div class="delta up">-2.4% since 2020 (-717)</div></div>
-    <div class="kpi"><div class="label">Unemployment</div><div class="value">4.5%</div><div class="delta up">+0.7 pp vs state (3.8%)</div></div>
+    <div class="kpi"><div class="label">Unemployment</div><div class="value">4.9%</div><div class="delta up">+1.1 pp vs state (3.8%)</div></div>
     <div class="kpi"><div class="label">GDP / capita</div><div class="value">$47,743</div><div class="delta">Total $1.38bn</div></div>
     <div class="kpi"><div class="label">Median home value</div><div class="value">$120,200</div><div class="delta">Rent $857/mo</div></div>
     <div class="kpi"><div class="label">Median household income</div><div class="value">$42,653</div><div class="delta">Homeownership 56.6%</div></div>
-    <div class="kpi"><div class="label">Metro area</div><div class="value" style="font-size:16px; line-height:1.25;">Non-metro Georgia</div><div class="delta">142nd-lowest of 159 counties</div></div>
+    <div class="kpi"><div class="label">Metro area</div><div class="value" style="font-size:16px; line-height:1.25;">Non-metro Georgia</div><div class="delta">150th-lowest of 159 counties</div></div>
+    <div class="kpi"><div class="label">Jobs</div><div class="value">10,024</div><div class="delta down">+336 (+3.5%) vs year ago</div></div>
+    <div class="kpi"><div class="label">Avg weekly wage</div><div class="value">$881</div><div class="delta">63% of Georgia average ($1,404)</div></div>
+  </div>
+
+  <div class="chart-panel" style="margin-top: 22px;">
+    <h2>Jobs &amp; labor market</h2>
+    <p class="sub">Jobs located in Sumter County, wherever the workers live (BLS Quarterly Census of Employment and Wages, through 2026 Q2).</p>
+    <div class="stat-grid">
+        <div class="stat-card"><div class="label">Total jobs</div><div class="value">10,024</div><div class="stat-sub">June 2026</div></div>
+        <div class="stat-card"><div class="label">Change vs year ago</div><div class="value">+336</div><div class="stat-sub">+3.5%</div></div>
+        <div class="stat-card"><div class="label">Change 2015&ndash;2025</div><div class="value">-1,244</div><div class="stat-sub">-11.4%</div></div>
+        <div class="stat-card"><div class="label">Rank by jobs</div><div class="value">56th of 159</div><div class="stat-sub">Georgia counties</div></div>
+        <div class="stat-card"><div class="label">Establishments</div><div class="value">714</div><div class="stat-sub">2025 average</div></div>
+        <div class="stat-card"><div class="label">Avg annual pay</div><div class="value">$45,826</div><div class="stat-sub">2025 &middot; 128th-highest of 159</div></div>
+      </div>
+      <h3 class="cj-h">Jobs, annual average, 2015&ndash;2025</h3>
+      <div class="chart-canvas-med cj-chart"><canvas id="jobs-trend"></canvas></div>
+      <h3 class="cj-h">Jobs by industry, 2025</h3>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Sector</th><th class="numeric">Jobs</th><th class="numeric">Share of jobs</th><th class="numeric">Location quotient</th></tr></thead>
+          <tbody>
+          <tr><td class="row-name">Government</td><td class="numeric">2,176</td><td class="numeric cj-share">22.5%<span class="cj-bar"><span style="width:22.5%"></span></span></td><td class="numeric">—</td></tr>
+          <tr><td class="row-name">Trade, transportation & utilities</td><td class="numeric">1,907</td><td class="numeric cj-share">19.7%<span class="cj-bar"><span style="width:19.7%"></span></span></td><td class="numeric">1.07</td></tr>
+          <tr><td class="row-name">Education & health services</td><td class="numeric">1,803</td><td class="numeric cj-share">18.6%<span class="cj-bar"><span style="width:18.6%"></span></span></td><td class="numeric">1.11</td></tr>
+          <tr><td class="row-name">Leisure & hospitality</td><td class="numeric">986</td><td class="numeric cj-share">10.2%<span class="cj-bar"><span style="width:10.2%"></span></span></td><td class="numeric">0.94</td></tr>
+          <tr><td class="row-name">Manufacturing</td><td class="numeric">867</td><td class="numeric cj-share">9.0%<span class="cj-bar"><span style="width:9.0%"></span></span></td><td class="numeric">1.11</td></tr>
+          <tr><td class="row-name">Professional & business services</td><td class="numeric">758</td><td class="numeric cj-share">7.8%<span class="cj-bar"><span style="width:7.8%"></span></span></td><td class="numeric">0.54</td></tr>
+          <tr><td class="row-name">Natural resources & mining</td><td class="numeric">503</td><td class="numeric cj-share">5.2%<span class="cj-bar"><span style="width:5.2%"></span></span></td><td class="numeric">4.49</td></tr>
+          <tr><td class="row-name">Financial activities</td><td class="numeric">274</td><td class="numeric cj-share">2.8%<span class="cj-bar"><span style="width:2.8%"></span></span></td><td class="numeric">0.51</td></tr>
+          <tr><td class="row-name">Construction</td><td class="numeric">224</td><td class="numeric cj-share">2.3%<span class="cj-bar"><span style="width:2.3%"></span></span></td><td class="numeric">0.44</td></tr>
+          <tr><td class="row-name">Other services</td><td class="numeric">127</td><td class="numeric cj-share">1.3%<span class="cj-bar"><span style="width:1.3%"></span></span></td><td class="numeric">0.44</td></tr>
+          <tr><td class="row-name">Information</td><td class="numeric">36</td><td class="numeric cj-share">0.4%<span class="cj-bar"><span style="width:0.4%"></span></span></td><td class="numeric">0.20</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="source-note">Private-sector jobs by supersector plus all government (federal, state, local). Location quotient compares the sector's share of local jobs with its share nationally; above 1.00 means the county is more concentrated in that sector than the U.S.</p>
+      <h3 class="cj-h">Resident labor force, Oct 2026</h3>
+      <div class="stat-grid">
+        <div class="stat-card"><div class="label">Labor force</div><div class="value">12,297</div><div class="stat-sub"></div></div>
+        <div class="stat-card"><div class="label">Employed residents</div><div class="value">11,699</div><div class="stat-sub"></div></div>
+        <div class="stat-card"><div class="label">Unemployed</div><div class="value">598</div><div class="stat-sub">rate 4.9%</div></div>
+        <div class="stat-card"><div class="label">Jobs per employed resident</div><div class="value">0.92</div><div class="stat-sub">fewer jobs than working residents</div></div>
+      </div>
+    <p class="source-note">Jobs, establishments and wages: BLS QCEW, covered employment by place of work (excludes the self-employed). Labor force and employed residents: BLS LAUS, by place of residence, not seasonally adjusted. The two differ because people commute across county lines.</p>
   </div>
 
   <div class="chart-panel" style="margin-top: 22px;">
     <h2>Unemployment — last 12 months</h2>
-    <p class="sub">Monthly local-area unemployment rate (BLS LAUS), 2025-09 – 2026-09.</p>
+    <p class="sub">Monthly local-area unemployment rate (BLS LAUS), 2025-11 – 2026-10.</p>
     <div class="chart-canvas-med"><canvas id="ur-trend"></canvas></div>
   </div>
 
@@ -149,7 +194,7 @@
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-  var S = {"labels":["2025-09","2025-11","2025-12","2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09"],"values":[4.6,4.8,4.6,5.0,4.8,4.5,3.9,4.3,4.9,4.5,4.5,4.5]};
+  var S = {"labels":["2025-11","2025-12","2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10"],"values":[4.8,4.6,5.0,4.8,4.5,3.9,4.3,4.9,4.5,4.5,4.5,4.9]};
   var el = document.getElementById('ur-trend');
   if (!el || !window.Chart || !S.labels.length) return;
   new Chart(el.getContext('2d'), {
@@ -165,7 +210,7 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 });
 document.addEventListener('DOMContentLoaded', function () {
-  var J = null;
+  var J = {"labels":["2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"values":[10924,10793,10899,10817,11001,10362,10155,10248,10387,9902,9680]};
   var el = document.getElementById('jobs-trend');
   if (!el || !window.Chart || !J) return;
   var sc = GE.axes({ xTicks: 12 });

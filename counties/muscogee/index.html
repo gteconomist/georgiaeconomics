@@ -89,21 +89,66 @@
   <section class="page-header">
     <h1>Muscogee County</h1>
     <p class="subtitle">In the <a href="/msa/columbus/">Columbus metro</a> &middot; Georgia</p>
-    <div class="latest">Unemployment as of <strong>2026-09</strong> &middot; population vintage <strong>2025</strong> &middot; GDP <strong>2025</strong> &middot; ACS <strong>2024</strong></div>
+    <div class="latest">Unemployment as of <strong>2026-10</strong> &middot; population vintage <strong>2025</strong> &middot; GDP <strong>2025</strong> &middot; ACS <strong>2024</strong></div>
   </section>
 
-  <div class="kpi-grid">
+  <div class="kpi-grid kpi-grid-8">
     <div class="kpi"><div class="label">Population</div><div class="value">202,171</div><div class="delta up">-2.3% since 2020 (-4,845)</div></div>
     <div class="kpi"><div class="label">Unemployment</div><div class="value">4.4%</div><div class="delta up">+0.6 pp vs state (3.8%)</div></div>
     <div class="kpi"><div class="label">GDP / capita</div><div class="value">$72,022</div><div class="delta">Total $14.56bn</div></div>
     <div class="kpi"><div class="label">Median home value</div><div class="value">$193,900</div><div class="delta">Rent $1,106/mo</div></div>
     <div class="kpi"><div class="label">Median household income</div><div class="value">$58,073</div><div class="delta">Homeownership 50.8%</div></div>
-    <div class="kpi"><div class="label">Metro area</div><div class="value" style="font-size:16px; line-height:1.25;"><a href="/msa/columbus/">Columbus metro &rarr;</a></div><div class="delta">138th-lowest of 159 counties</div></div>
+    <div class="kpi"><div class="label">Metro area</div><div class="value" style="font-size:16px; line-height:1.25;"><a href="/msa/columbus/">Columbus metro &rarr;</a></div><div class="delta">136th-lowest of 159 counties</div></div>
+    <div class="kpi"><div class="label">Jobs</div><div class="value">88,580</div><div class="delta up">-894 (-1.0%) vs year ago</div></div>
+    <div class="kpi"><div class="label">Avg weekly wage</div><div class="value">$1,091</div><div class="delta">78% of Georgia average ($1,404)</div></div>
+  </div>
+
+  <div class="chart-panel" style="margin-top: 22px;">
+    <h2>Jobs &amp; labor market</h2>
+    <p class="sub">Jobs located in Muscogee County, wherever the workers live (BLS Quarterly Census of Employment and Wages, through 2026 Q2).</p>
+    <div class="stat-grid">
+        <div class="stat-card"><div class="label">Total jobs</div><div class="value">88,580</div><div class="stat-sub">June 2026</div></div>
+        <div class="stat-card"><div class="label">Change vs year ago</div><div class="value">-894</div><div class="stat-sub">-1.0%</div></div>
+        <div class="stat-card"><div class="label">Change 2015&ndash;2025</div><div class="value">-4,744</div><div class="stat-sub">-5.1%</div></div>
+        <div class="stat-card"><div class="label">Rank by jobs</div><div class="value">10th of 159</div><div class="stat-sub">Georgia counties</div></div>
+        <div class="stat-card"><div class="label">Establishments</div><div class="value">5,324</div><div class="stat-sub">2025 average</div></div>
+        <div class="stat-card"><div class="label">Avg annual pay</div><div class="value">$56,743</div><div class="stat-sub">2025 &middot; 33rd-highest of 159</div></div>
+      </div>
+      <h3 class="cj-h">Jobs, annual average, 2015&ndash;2025</h3>
+      <div class="chart-canvas-med cj-chart"><canvas id="jobs-trend"></canvas></div>
+      <h3 class="cj-h">Jobs by industry, 2025</h3>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Sector</th><th class="numeric">Jobs</th><th class="numeric">Share of jobs</th><th class="numeric">Location quotient</th></tr></thead>
+          <tbody>
+          <tr><td class="row-name">Government</td><td class="numeric">17,807</td><td class="numeric cj-share">20.0%<span class="cj-bar"><span style="width:20.0%"></span></span></td><td class="numeric">—</td></tr>
+          <tr><td class="row-name">Trade, transportation & utilities</td><td class="numeric">14,461</td><td class="numeric cj-share">16.2%<span class="cj-bar"><span style="width:16.2%"></span></span></td><td class="numeric">0.88</td></tr>
+          <tr><td class="row-name">Education & health services</td><td class="numeric">14,347</td><td class="numeric cj-share">16.1%<span class="cj-bar"><span style="width:16.1%"></span></span></td><td class="numeric">0.96</td></tr>
+          <tr><td class="row-name">Leisure & hospitality</td><td class="numeric">12,004</td><td class="numeric cj-share">13.5%<span class="cj-bar"><span style="width:13.5%"></span></span></td><td class="numeric">1.25</td></tr>
+          <tr><td class="row-name">Professional & business services</td><td class="numeric">10,450</td><td class="numeric cj-share">11.7%<span class="cj-bar"><span style="width:11.7%"></span></span></td><td class="numeric">0.82</td></tr>
+          <tr><td class="row-name">Financial activities</td><td class="numeric">7,802</td><td class="numeric cj-share">8.8%<span class="cj-bar"><span style="width:8.8%"></span></span></td><td class="numeric">1.56</td></tr>
+          <tr><td class="row-name">Manufacturing</td><td class="numeric">5,976</td><td class="numeric cj-share">6.7%<span class="cj-bar"><span style="width:6.7%"></span></span></td><td class="numeric">0.83</td></tr>
+          <tr><td class="row-name">Other services</td><td class="numeric">2,352</td><td class="numeric cj-share">2.6%<span class="cj-bar"><span style="width:2.6%"></span></span></td><td class="numeric">0.88</td></tr>
+          <tr><td class="row-name">Natural resources & mining</td><td class="numeric">(D)</td><td class="numeric">—</td><td class="numeric">—</td></tr>
+          <tr><td class="row-name">Construction</td><td class="numeric">(D)</td><td class="numeric">—</td><td class="numeric">—</td></tr>
+          <tr><td class="row-name">Information</td><td class="numeric">(D)</td><td class="numeric">—</td><td class="numeric">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="source-note">Private-sector jobs by supersector plus all government (federal, state, local). Location quotient compares the sector's share of local jobs with its share nationally; above 1.00 means the county is more concentrated in that sector than the U.S. (D) = withheld by BLS to protect employer confidentiality.</p>
+      <h3 class="cj-h">Resident labor force, Oct 2026</h3>
+      <div class="stat-grid">
+        <div class="stat-card"><div class="label">Labor force</div><div class="value">84,269</div><div class="stat-sub"></div></div>
+        <div class="stat-card"><div class="label">Employed residents</div><div class="value">80,528</div><div class="stat-sub"></div></div>
+        <div class="stat-card"><div class="label">Unemployed</div><div class="value">3,741</div><div class="stat-sub">rate 4.4%</div></div>
+        <div class="stat-card"><div class="label">Jobs per employed resident</div><div class="value">1.11</div><div class="stat-sub">more jobs than working residents</div></div>
+      </div>
+    <p class="source-note">Jobs, establishments and wages: BLS QCEW, covered employment by place of work (excludes the self-employed). Labor force and employed residents: BLS LAUS, by place of residence, not seasonally adjusted. The two differ because people commute across county lines.</p>
   </div>
 
   <div class="chart-panel" style="margin-top: 22px;">
     <h2>Unemployment — last 12 months</h2>
-    <p class="sub">Monthly local-area unemployment rate (BLS LAUS), 2025-09 – 2026-09.</p>
+    <p class="sub">Monthly local-area unemployment rate (BLS LAUS), 2025-11 – 2026-10.</p>
     <div class="chart-canvas-med"><canvas id="ur-trend"></canvas></div>
   </div>
 
@@ -149,7 +194,7 @@
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-  var S = {"labels":["2025-09","2025-11","2025-12","2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09"],"values":[4.2,4.4,4.0,4.7,4.3,4.6,3.5,3.9,4.3,4.0,4.2,4.4]};
+  var S = {"labels":["2025-11","2025-12","2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10"],"values":[4.4,4.0,4.7,4.3,4.6,3.5,3.9,4.3,4.0,4.2,4.4,4.4]};
   var el = document.getElementById('ur-trend');
   if (!el || !window.Chart || !S.labels.length) return;
   new Chart(el.getContext('2d'), {
@@ -165,7 +210,7 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 });
 document.addEventListener('DOMContentLoaded', function () {
-  var J = null;
+  var J = {"labels":["2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"values":[93857,93050,93428,93978,94362,90528,90866,90708,91013,89176,89113]};
   var el = document.getElementById('jobs-trend');
   if (!el || !window.Chart || !J) return;
   var sc = GE.axes({ xTicks: 12 });

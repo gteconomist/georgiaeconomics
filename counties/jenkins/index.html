@@ -89,21 +89,65 @@
   <section class="page-header">
     <h1>Jenkins County</h1>
     <p class="subtitle">Non-metro Georgia</p>
-    <div class="latest">Unemployment as of <strong>2026-09</strong> &middot; population vintage <strong>2025</strong> &middot; GDP <strong>2025</strong> &middot; ACS <strong>2024</strong></div>
+    <div class="latest">Unemployment as of <strong>2026-10</strong> &middot; population vintage <strong>2025</strong> &middot; GDP <strong>2025</strong> &middot; ACS <strong>2024</strong></div>
   </section>
 
-  <div class="kpi-grid">
+  <div class="kpi-grid kpi-grid-8">
     <div class="kpi"><div class="label">Population</div><div class="value">8,843</div><div class="delta down">2.1% since 2020 (+183)</div></div>
     <div class="kpi"><div class="label">Unemployment</div><div class="value">3.1%</div><div class="delta down">-0.7 pp vs state (3.8%)</div></div>
     <div class="kpi"><div class="label">GDP / capita</div><div class="value">$27,149</div><div class="delta">Total $0.24bn</div></div>
     <div class="kpi"><div class="label">Median home value</div><div class="value">$92,900</div><div class="delta">Rent $535/mo</div></div>
     <div class="kpi"><div class="label">Median household income</div><div class="value">$44,389</div><div class="delta">Homeownership 82.2%</div></div>
     <div class="kpi"><div class="label">Metro area</div><div class="value" style="font-size:16px; line-height:1.25;">Non-metro Georgia</div><div class="delta">20th-lowest of 159 counties</div></div>
+    <div class="kpi"><div class="label">Jobs</div><div class="value">1,718</div><div class="delta up">-20 (-1.2%) vs year ago</div></div>
+    <div class="kpi"><div class="label">Avg weekly wage</div><div class="value">$898</div><div class="delta">64% of Georgia average ($1,404)</div></div>
+  </div>
+
+  <div class="chart-panel" style="margin-top: 22px;">
+    <h2>Jobs &amp; labor market</h2>
+    <p class="sub">Jobs located in Jenkins County, wherever the workers live (BLS Quarterly Census of Employment and Wages, through 2026 Q2).</p>
+    <div class="stat-grid">
+        <div class="stat-card"><div class="label">Total jobs</div><div class="value">1,718</div><div class="stat-sub">June 2026</div></div>
+        <div class="stat-card"><div class="label">Change vs year ago</div><div class="value">-20</div><div class="stat-sub">-1.2%</div></div>
+        <div class="stat-card"><div class="label">Change 2015&ndash;2025</div><div class="value">+353</div><div class="stat-sub">+26.0%</div></div>
+        <div class="stat-card"><div class="label">Rank by jobs</div><div class="value">133rd of 159</div><div class="stat-sub">Georgia counties</div></div>
+        <div class="stat-card"><div class="label">Establishments</div><div class="value">136</div><div class="stat-sub">2025 average</div></div>
+        <div class="stat-card"><div class="label">Avg annual pay</div><div class="value">$46,718</div><div class="stat-sub">2025 &middot; 114th-highest of 159</div></div>
+      </div>
+      <h3 class="cj-h">Jobs, annual average, 2015&ndash;2025</h3>
+      <div class="chart-canvas-med cj-chart"><canvas id="jobs-trend"></canvas></div>
+      <h3 class="cj-h">Jobs by industry, 2025</h3>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Sector</th><th class="numeric">Jobs</th><th class="numeric">Share of jobs</th><th class="numeric">Location quotient</th></tr></thead>
+          <tbody>
+          <tr><td class="row-name">Government</td><td class="numeric">398</td><td class="numeric cj-share">23.3%<span class="cj-bar"><span style="width:23.3%"></span></span></td><td class="numeric">—</td></tr>
+          <tr><td class="row-name">Trade, transportation & utilities</td><td class="numeric">286</td><td class="numeric cj-share">16.7%<span class="cj-bar"><span style="width:16.7%"></span></span></td><td class="numeric">0.91</td></tr>
+          <tr><td class="row-name">Education & health services</td><td class="numeric">242</td><td class="numeric cj-share">14.2%<span class="cj-bar"><span style="width:14.2%"></span></span></td><td class="numeric">0.84</td></tr>
+          <tr><td class="row-name">Construction</td><td class="numeric">214</td><td class="numeric cj-share">12.5%<span class="cj-bar"><span style="width:12.5%"></span></span></td><td class="numeric">2.36</td></tr>
+          <tr><td class="row-name">Leisure & hospitality</td><td class="numeric">168</td><td class="numeric cj-share">9.8%<span class="cj-bar"><span style="width:9.8%"></span></span></td><td class="numeric">0.91</td></tr>
+          <tr><td class="row-name">Financial activities</td><td class="numeric">60</td><td class="numeric cj-share">3.5%<span class="cj-bar"><span style="width:3.5%"></span></span></td><td class="numeric">0.63</td></tr>
+          <tr><td class="row-name">Natural resources & mining</td><td class="numeric">(D)</td><td class="numeric">—</td><td class="numeric">—</td></tr>
+          <tr><td class="row-name">Manufacturing</td><td class="numeric">(D)</td><td class="numeric">—</td><td class="numeric">—</td></tr>
+          <tr><td class="row-name">Professional & business services</td><td class="numeric">(D)</td><td class="numeric">—</td><td class="numeric">—</td></tr>
+          <tr><td class="row-name">Other services</td><td class="numeric">(D)</td><td class="numeric">—</td><td class="numeric">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="source-note">Private-sector jobs by supersector plus all government (federal, state, local). Location quotient compares the sector's share of local jobs with its share nationally; above 1.00 means the county is more concentrated in that sector than the U.S. (D) = withheld by BLS to protect employer confidentiality.</p>
+      <h3 class="cj-h">Resident labor force, Oct 2026</h3>
+      <div class="stat-grid">
+        <div class="stat-card"><div class="label">Labor force</div><div class="value">3,935</div><div class="stat-sub"></div></div>
+        <div class="stat-card"><div class="label">Employed residents</div><div class="value">3,814</div><div class="stat-sub"></div></div>
+        <div class="stat-card"><div class="label">Unemployed</div><div class="value">121</div><div class="stat-sub">rate 3.1%</div></div>
+        <div class="stat-card"><div class="label">Jobs per employed resident</div><div class="value">0.47</div><div class="stat-sub">fewer jobs than working residents</div></div>
+      </div>
+    <p class="source-note">Jobs, establishments and wages: BLS QCEW, covered employment by place of work (excludes the self-employed). Labor force and employed residents: BLS LAUS, by place of residence, not seasonally adjusted. The two differ because people commute across county lines.</p>
   </div>
 
   <div class="chart-panel" style="margin-top: 22px;">
     <h2>Unemployment — last 12 months</h2>
-    <p class="sub">Monthly local-area unemployment rate (BLS LAUS), 2025-09 – 2026-09.</p>
+    <p class="sub">Monthly local-area unemployment rate (BLS LAUS), 2025-11 – 2026-10.</p>
     <div class="chart-canvas-med"><canvas id="ur-trend"></canvas></div>
   </div>
 
@@ -149,7 +193,7 @@
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-  var S = {"labels":["2025-09","2025-11","2025-12","2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09"],"values":[2.8,3.1,2.7,3.2,3.0,2.9,2.3,2.6,3.3,2.9,2.9,3.1]};
+  var S = {"labels":["2025-11","2025-12","2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10"],"values":[3.1,2.7,3.2,3.0,2.9,2.3,2.6,3.3,2.9,2.9,3.1,3.1]};
   var el = document.getElementById('ur-trend');
   if (!el || !window.Chart || !S.labels.length) return;
   new Chart(el.getContext('2d'), {
@@ -165,7 +209,7 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 });
 document.addEventListener('DOMContentLoaded', function () {
-  var J = null;
+  var J = {"labels":["2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"values":[1356,1377,1334,1354,1356,1358,1344,1459,1473,1641,1709]};
   var el = document.getElementById('jobs-trend');
   if (!el || !window.Chart || !J) return;
   var sc = GE.axes({ xTicks: 12 });
