@@ -97,6 +97,7 @@
     { path: "/migration/",                 label: "Migration",         axis: "topics" },
     { path: "/inflation/",                 label: "Inflation",         axis: "topics" },
     { path: "/outlook/",                   label: "Outlook",           axis: "topics" },
+    { path: "/consumer/",                  label: "Consumer",          axis: "topics" },
     { path: "/industries/agriculture/",   label: "Agriculture",       axis: "industries" },
     { path: "/industries/automotive/",    label: "Automotive & EV",   axis: "industries" },
     { path: "/industries/data-centers/",  label: "Data Centers",      axis: "industries" },
@@ -213,7 +214,7 @@
     nav.className = "breadcrumbs";
     nav.setAttribute("aria-label", "Breadcrumb");
     nav.innerHTML = trail.map(function (c, i) {
-      var sep = i ? '<span class="sep" aria-hidden="true">›</span>' : "";
+      var sep = i ? '<span class="sep" aria-hidden="true">/</span>' : "";
       var node = c.href ? '<a href="' + c.href + '">' + c.label + "</a>"
                         : '<span aria-current="page">' + c.label + "</span>";
       return sep + node;
@@ -231,7 +232,7 @@
     function load() {
       if (ready) return;
       ready = true;
-      data("search-index").then(function (j) { index = (j && j.items) || j || []; })
+      data("search-index").then(function (j) { index = (j && j.items) || j || []; query(); })   // re-run: the visitor may have typed while it loaded
         .catch(function () { index = PAGES.map(function (p) { return { title: p.label, url: p.path, kind: p.axis || "page" }; }); });
     }
     function score(q, it) {
@@ -275,6 +276,31 @@
     document.addEventListener("click", function (e) {
       if (!e.target.closest(".nav-search")) { box.hidden = true; input.setAttribute("aria-expanded", "false"); }
     });
+    // "/" jumps to the search field (the hint is printed inside it) — unless the
+    // visitor is already typing somewhere.
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey) return;
+      var t = e.target, tag = t && t.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (t && t.isContentEditable)) return;
+      e.preventDefault(); input.focus();
+    });
+  }
+
+  // Utility bar: "Data through October 2026 · Rebuilt Dec 6, 2026", from the
+  // two dates scripts/build_home.py writes to data/site.json. The partial
+  // carries plain fallback wording, so a failed fetch changes nothing.
+  function initUtilityBar() {
+    var el = document.getElementById("ge-fresh");
+    if (!el) return;
+    data("site").then(function (j) {
+      var parts = [];
+      if (j && j.dataThrough) parts.push("Data through " + fmt.monthLong(j.dataThrough));
+      if (j && /^\d{4}-\d{2}-\d{2}$/.test(j.rebuilt || "")) {
+        var p = j.rebuilt.split("-").map(Number);
+        parts.push("Rebuilt " + new Date(p[0], p[1] - 1, p[2]).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric" }));
+      }
+      if (parts.length) el.textContent = parts.join(" \u00b7 ");
+    }).catch(function () { /* keep the static wording */ });
   }
 
   /* =================================================================
@@ -530,6 +556,7 @@
     initNav();
     initBreadcrumbs();
     initSearch();
+    initUtilityBar();
     autoWireMaps();
   });
 })();

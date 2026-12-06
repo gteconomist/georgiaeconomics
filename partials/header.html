@@ -1,22 +1,23 @@
+<div class="ge-util">
+  <div class="wrap">
+    <span class="ge-util__fresh"><i aria-hidden="true"></i><span id="ge-fresh">Official Georgia data &middot; rebuilt every night</span></span>
+    <span class="ge-util__src">BLS &middot; BEA &middot; Census &middot; FHFA &middot; FRED &middot; USDA &middot; EIA &middot; IRS</span>
+  </div>
+</div>
 <header class="site-header">
   <div class="wrap">
-    <div class="brand"><a href="/">Georgia<span class="tag">Economics</span></a></div>
+    <div class="brand"><a href="/"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name"><b>Georgia</b> Economics</span></a></div>
     <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span class="nav-toggle-bars"></span></button>
     <nav class="site-nav" id="site-nav" aria-label="Primary">
-      <div class="nav-group" data-axis="places">
-        <button type="button" class="nav-top" aria-haspopup="true" aria-expanded="false">Places</button>
-        <div class="nav-menu">
-          <a href="/counties/">Counties</a>
-          <a href="/msa/">Metros</a>
-        </div>
-      </div>
+      <a class="nav-top nav-link" href="/counties/">Counties</a>
+      <a class="nav-top nav-link" href="/msa/">Metros</a>
+      <a class="nav-top nav-link" href="/labor/">Labor</a>
+      <a class="nav-top nav-link" href="/housing/">Housing</a>
+      <a class="nav-top nav-link" href="/gdp/">GDP</a>
+      <a class="nav-top nav-link" href="/population/">Population</a>
       <div class="nav-group" data-axis="topics">
-        <button type="button" class="nav-top" aria-haspopup="true" aria-expanded="false">Topics</button>
-        <div class="nav-menu nav-menu-cols">
-          <a href="/labor/">Labor</a>
-          <a href="/housing/">Housing</a>
-          <a href="/gdp/">GDP</a>
-          <a href="/population/">Population</a>
+        <button type="button" class="nav-top" aria-haspopup="true" aria-expanded="false">More topics</button>
+        <div class="nav-menu">
           <a href="/migration/">Migration</a>
           <a href="/inflation/">Inflation</a>
           <a href="/outlook/">Outlook</a>
@@ -26,18 +27,19 @@
       <div class="nav-group" data-axis="industries">
         <button type="button" class="nav-top" aria-haspopup="true" aria-expanded="false">Industries</button>
         <div class="nav-menu">
-          <a href="/industries/agriculture/">Agriculture</a>
-          <a href="/industries/automotive/">Automotive &amp; EV</a>
-          <a href="/industries/data-centers/">Data Centers</a>
-          <a href="/industries/film/">Film</a>
           <a href="/trade/">Trade &amp; Logistics</a>
+          <a href="/industries/data-centers/">Data Centers</a>
+          <a href="/industries/automotive/">Automotive &amp; EV</a>
+          <a href="/industries/film/">Film</a>
+          <a href="/industries/agriculture/">Agriculture</a>
         </div>
       </div>
-      <a class="nav-top nav-link" href="/directory/">Directory</a>
-      <a class="nav-top nav-link" href="/about/">About</a>
+      <a class="nav-top nav-link nav-link--quiet" href="/directory/">All data</a>
     </nav>
     <div class="nav-search" role="search">
-      <input type="search" id="site-search" placeholder="Search places &amp; topics…" autocomplete="off" aria-label="Search Georgia Economics" aria-expanded="false" aria-controls="site-search-results">
+      <svg class="nav-search__icon" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg>
+      <input type="search" id="site-search" placeholder="Search a county, metro or topic" autocomplete="off" aria-label="Search Georgia Economics" aria-expanded="false" aria-controls="site-search-results">
+      <kbd class="nav-search__key" aria-hidden="true">/</kbd>
       <div class="search-results" id="site-search-results" role="listbox" hidden></div>
     </div>
   </div>

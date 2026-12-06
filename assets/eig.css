@@ -1,123 +1,298 @@
-/* georgiaeconomics.com — EIG brand layer (site-wide)
+/* georgiaeconomics.com — brand + layout layer (site-wide)
  * ============================================================================
- * Loaded on EVERY page via partials/head.html. Companion to the token remap in
- * styles.css `:root`, which does the heavy lifting — ~600 `var(--navy)` /
- * `var(--peach-deep)` / … references across the site pick up EIG values from
- * there automatically. This file carries the pieces a token swap cannot
- * express: chrome that changes *structure* (a white header becoming a charcoal
- * one with an amber rule), and a handful of shared component tweaks.
+ * Loaded LAST on every page via partials/head.html, after styles.css (palette
+ * tokens) and assets/app.css (shared components), so its rules win.
  *
- * Landing-page-only styling (the full-bleed hero, KPI strip, section kickers)
- * lives in assets/eig-home.css, scoped to `body.home`, so it cannot leak into
- * the 190 inner pages.
+ * December 2026 redesign. The look: a white page, black hairline rules, square
+ * corners, no drop shadows, monospaced labels and figures, and amber used only
+ * where it marks something. It keeps the charcoal #231f20 + amber #f7941e
+ * palette and the Geist family, so the site still sits with its siblings.
  *
- * See EIG_REBRAND.md for the palette, the rollout history and the rationale.
+ * What lives here:
+ *   1. tokens for new code (`--ge-*`); the legacy `--eig-*` names are kept as
+ *      aliases because inner pages and maps still reference them
+ *   2. the page chrome — utility bar, header + navigation, search, footer
+ *   3. a "skin" over the shared components (page header, KPI rail, chart and
+ *      map panels, tables, stat cards, controls) so all ~190 inner pages pick
+ *      the look up without their markup changing
+ *
+ * The home page's own layout is in assets/home.css, scoped to `body.home`.
+ * The file keeps its old name (eig.css) because 190 pages link it; nothing in
+ * it is visitor-facing branding. See REDESIGN.md.
  * ============================================================================ */
 
 :root {
-  /* EIG names, for new code. The legacy `--navy`/`--peach-*` names in
-     styles.css resolve to these same values; prefer these going forward. */
+  --ge-ink:        #231f20;   /* text, rules, solid buttons */
+  --ge-ink-2:      #2e292a;
+  --ge-muted:      #4a4541;   /* body copy on white */
+  --ge-faint:      #6a6560;   /* labels; 5.6:1 on white */
+  --ge-hair:       #e4e2df;   /* row rules */
+  --ge-hair-2:     #dcd9d4;   /* cell dividers */
+  --ge-band:       #f6f5f2;   /* tinted bands and wells */
+  --ge-amber:      #f7941e;   /* marks only — never body text on white */
+  --ge-amber-text: #9a5400;   /* amber that passes contrast as text */
+  --ge-up:         #2f6b45;
+  --ge-dn:         #a8432f;
+  --ge-sans: "Geist", "Source Sans Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --ge-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --ge-wrap: 1320px;
+  --ge-gutter: 32px;
+
+  /* Legacy aliases (July 2026 names) — still referenced by inner pages. */
   --eig-charcoal:   #231f20;
   --eig-charcoal-2: #2e292a;
   --eig-charcoal-3: #39322f;
   --eig-amber:      #f7941e;
   --eig-amber-deep: #c9740f;
   --eig-amber-pale: #fde8cc;
-  --eig-cream:      #f7f6f4;
+  --eig-cream:      #f6f5f2;
   --eig-panel:      #f1efec;
   --eig-panel-2:    #eae7e3;
   --eig-hair:       #e4e2df;
   --eig-slate:      #5f646c;
-  --eig-muted:      #6d6e71;
-  --eig-faint:      #a7a9ac;
-  --eig-body:       #1f2226;
-  --eig-green:      #3f7d52;
+  --eig-muted:      #5f5a55;
+  --eig-faint:      #6a6560;
+  --eig-body:       #231f20;
+  --eig-green:      #2f6b45;
   --eig-brick:      #a8432f;
   --eig-green-on-dark: #7fbf95;
   --eig-brick-on-dark: #e08a76;
-  --eig-sans:  "Geist", "Source Sans Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-  --eig-mono:  "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  --eig-shadow-card: 0 1px 3px rgba(35,31,32,.06), 0 8px 24px rgba(60,42,16,.08);
-  --eig-shadow-lift: 0 10px 30px rgba(60,42,16,.13);
+  --eig-sans:  var(--ge-sans);
+  --eig-mono:  var(--ge-mono);
+  --eig-shadow-card: none;
+  --eig-shadow-lift: none;
 }
+@media (max-width: 700px) { :root { --ge-gutter: 20px; } }
 
-/* Geist is a tighter face than Source Sans; headings need negative tracking to
-   sit right, which the old serif display did not. */
-h1, h2, h3, h4 { letter-spacing: -.018em; }
+html, body { background: #fff; color: var(--ge-ink); }
+h1, h2, h3, h4 { letter-spacing: -.025em; }
+::selection { background: #fde8cc; color: var(--ge-ink); }
+a:hover { color: var(--ge-amber-text); }
+:focus-visible { outline: 2px solid var(--ge-ink); outline-offset: 2px; }
 
-::selection { background: var(--eig-amber-pale); color: var(--eig-charcoal); }
+/* Square corners and no shadows, everywhere. Inner pages carry ~300 inline
+   `border-radius` declarations of their own; this is the one rule that brings
+   them all into line. Exempt: legend dots (.swatch) and the Leaflet map on the
+   data-centers page, whose markers and controls need their own radii. */
+main *:not(.swatch):not(.leaflet-container):not(.leaflet-container *),
+.site-header *, .site-footer * { border-radius: 0 !important; }
+main *:not(.leaflet-container):not(.leaflet-container *) { box-shadow: none !important; }
+
+/* Utility classes for new markup. */
+.lbl { font: 500 11px/1.3 var(--ge-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ge-faint); }
+.num { font-family: var(--ge-mono); font-variant-numeric: tabular-nums; }
+.up { color: var(--ge-up); }
+.dn { color: var(--ge-dn); }
 
 /* ══════════════════════════════════════════════════════════════════════════
-   Header — the EIG app-shell pattern: charcoal ground, 4px amber rule.
-   The markup in partials/header.html is untouched; this is styling only.
+   Utility bar — how fresh the data is, and where it comes from
    ══════════════════════════════════════════════════════════════════════════ */
-.site-header {
-  background: var(--eig-charcoal);
-  border-bottom: 4px solid var(--eig-amber);
-  box-shadow: none;
+.ge-util { background: var(--ge-ink); color: #cfc8c0; }
+.ge-util .wrap {
+  max-width: var(--ge-wrap); margin: 0 auto; padding: 9px var(--ge-gutter);
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px;
+  font: 500 11px/1.3 var(--ge-mono); letter-spacing: .08em; text-transform: uppercase;
 }
-.site-header .brand a { color: #fff; font-family: var(--eig-sans); letter-spacing: -.02em; }
-.site-header .brand .tag { color: var(--eig-amber); }
-.site-header .nav-top,
-.site-header .nav-link { color: #d8d3cd; font-family: var(--eig-sans); }
-.site-header .nav-top:hover,
-.site-header .nav-top.active,
-.site-header .nav-link:hover,
-.site-header .nav-link.active { color: var(--eig-amber); background: transparent; }
-.site-header .nav-menu {
-  background: var(--eig-charcoal-2);
-  border: 1px solid #433c3a;
-  box-shadow: 0 14px 34px rgba(0,0,0,.34);
-}
-.site-header .nav-menu a { color: #ded8d1; }
-.site-header .nav-menu a:hover { background: var(--eig-charcoal-3); color: var(--eig-amber); }
-.site-header .nav-menu a.active { background: var(--eig-amber); color: #231603; }
-.nav-search input {
-  background: var(--eig-charcoal-2); border: 1px solid #433c3a; color: #ede8e2;
-}
-.nav-search input::placeholder { color: #8d857f; }
-.nav-search input:focus { background: var(--eig-charcoal-2); border-color: var(--eig-amber); }
-.search-results { background: var(--eig-charcoal-2); border: 1px solid #433c3a; }
-.search-results a, .search-results .sr-item { color: #ded8d1; }
-.search-results a:hover, .search-results .sr-item:hover,
-.search-results .is-active { background: var(--eig-charcoal-3); color: var(--eig-amber); }
-.nav-toggle-bars,
-.nav-toggle-bars::before,
-.nav-toggle-bars::after { background: #ded8d1; }
+.ge-util__fresh { display: inline-flex; align-items: center; gap: 9px; }
+.ge-util__fresh i { width: 7px; height: 7px; background: var(--ge-amber); flex: none; }
+.ge-util__src { color: #a49c94; }
+@media (max-width: 700px) { .ge-util__src { display: none; } }
 
-/* Breadcrumbs sit directly under the charcoal header on inner pages. */
-.breadcrumbs a { color: var(--eig-muted); }
-.breadcrumbs a:hover { color: var(--eig-amber-deep); }
+/* ══════════════════════════════════════════════════════════════════════════
+   Header + navigation — white ground, one black rule
+   ══════════════════════════════════════════════════════════════════════════ */
+.site-header { background: #fff; border-bottom: 1px solid var(--ge-ink); box-shadow: none; }
+.site-header .wrap {
+  max-width: var(--ge-wrap); margin: 0 auto; padding: 10px var(--ge-gutter);
+  display: flex; align-items: center; justify-content: flex-start; gap: 8px 32px;
+}
+.site-header .brand { font-family: var(--ge-sans); font-weight: 400; font-size: 21px; letter-spacing: -.03em; flex: none; }
+.site-header .brand a { display: inline-flex; align-items: center; gap: 10px; color: var(--ge-ink); min-height: 44px; }
+.site-header .brand a:hover { color: var(--ge-ink); text-decoration: none; }
+.site-header .brand b { font-weight: 700; }
+.brand-mark { display: inline-block; width: 12px; height: 12px; background: var(--ge-amber); flex: none; }
+
+.site-header .site-nav { gap: 0 4px; flex: 1 1 auto; }
+.site-header .nav-top,
+.site-header .nav-link {
+  font-family: var(--ge-sans); font-size: 15px; font-weight: 500; color: var(--ge-ink);
+  text-transform: none; letter-spacing: 0; padding: 14px 10px; line-height: 1.15; margin: 0;
+  background: transparent; white-space: nowrap;
+}
+.site-header nav a { margin-left: 0; }
+.site-header .nav-top:hover,
+.site-header .nav-link:hover { color: var(--ge-amber-text); background: transparent; text-decoration: none; }
+.site-header .nav-top.active,
+.site-header .nav-link.active { color: var(--ge-ink); background: transparent; box-shadow: inset 0 -3px 0 var(--ge-amber); }
+.site-header .nav-link--quiet { color: var(--ge-faint); }
+.site-header .nav-group > .nav-top::after { color: var(--ge-ink); font-size: 9px; }
+.site-header .nav-menu {
+  background: #fff; border: 1px solid var(--ge-ink); border-top: 1px solid var(--ge-ink);
+  box-shadow: none; padding: 6px; min-width: 220px;
+}
+.site-header .nav-menu a { color: var(--ge-ink); font-weight: 500; font-size: 15px; padding: 11px 12px; }
+.site-header .nav-menu a:hover { background: var(--ge-band); color: var(--ge-ink); }
+.site-header .nav-menu a.active { background: var(--ge-ink); color: #fff; }
+
+/* Search — a square field with the "/" shortcut hint. */
+.nav-search {
+  display: flex; align-items: center; gap: 10px; flex: 0 1 300px; min-width: 0;
+  height: 44px; padding: 0 12px; border: 1px solid var(--ge-ink); background: #fff; color: var(--ge-ink);
+}
+.nav-search:focus-within { box-shadow: inset 0 0 0 1px var(--ge-ink); }
+.nav-search__icon { flex: none; }
+.nav-search input, .nav-search input:focus {
+  flex: 1 1 auto; min-width: 0; width: auto; height: 100%; padding: 0; border: 0; outline: 0;
+  background: transparent; color: var(--ge-ink); font-family: var(--ge-sans); font-size: 14.5px;
+}
+.nav-search input::placeholder { color: var(--ge-faint); }
+.nav-search__key {
+  flex: none; font: 500 11px/1 var(--ge-mono); color: var(--ge-faint);
+  border: 1px solid #c9c5bf; padding: 3px 6px;
+}
+.search-results {
+  top: calc(100% + 1px); right: -1px; left: -1px; width: auto; max-width: none;
+  background: #fff; border: 1px solid var(--ge-ink); border-top: 1px solid var(--ge-ink);
+  box-shadow: none; padding: 4px;
+}
+.search-results a, .search-results .sr-item { color: var(--ge-ink); padding: 11px 10px; }
+.search-results a:hover, .search-results .sr-item:hover,
+.search-results .sr-item.active, .search-results .is-active { background: var(--ge-band); color: var(--ge-ink); text-decoration: none; }
+.search-results .sr-kind { font-family: var(--ge-mono); font-weight: 500; color: var(--ge-faint); letter-spacing: .08em; }
+.nav-toggle { min-width: 44px; min-height: 44px; justify-content: center; }
+.nav-toggle-bars, .nav-toggle-bars::before, .nav-toggle-bars::after { background: var(--ge-ink); }
+
+/* Below 1180px the one-line header no longer fits: brand + menu button on the
+   first row, search on the second, the menu as a full-width list when opened.
+   (Overrides the 1024px rules in app.css, which were sized for the old nav.) */
+@media (max-width: 1180px) {
+  .site-header .wrap { flex-wrap: wrap; row-gap: 8px; column-gap: 12px; }
+  .site-header .brand { flex: 1 1 auto; }
+  .nav-toggle { display: inline-flex; align-items: center; order: 1; margin-left: auto; }
+  .nav-search { order: 2; flex: 1 1 100%; }
+  .nav-search__key { display: none; }
+  .site-header .site-nav { order: 3; flex-basis: 100%; flex-direction: column; align-items: stretch; gap: 0; display: none; }
+  .site-header.nav-open .site-nav { display: flex; }
+  .site-header .nav-group { position: static; width: 100%; }
+  .site-header .nav-group > .nav-top, .site-header .nav-link {
+    display: flex; width: 100%; justify-content: space-between; align-items: center;
+    padding: 14px 2px; border-bottom: 1px solid var(--ge-hair); background: none;
+  }
+  .site-header .nav-top.active, .site-header .nav-link.active { box-shadow: inset 3px 0 0 var(--ge-amber); padding-left: 12px; }
+  .site-header .nav-group > .nav-top::after { margin-left: auto; }
+  .site-header .nav-menu, .site-header .nav-group:hover > .nav-menu {
+    position: static; opacity: 1; visibility: visible; transform: none;
+    border: 0; padding: 2px 0 8px 14px; min-width: 0; display: none;
+  }
+  .site-header .nav-group.open > .nav-menu { display: block; }
+}
 
 /* ══════════════════════════════════════════════════════════════════════════
    Footer
    ══════════════════════════════════════════════════════════════════════════ */
-.site-footer {
-  background: var(--eig-charcoal);
-  border-top: 0;
-  color: #a9a29b;
+.site-footer { background: var(--ge-ink); border-top: 0; color: #a49c94; margin-top: 64px; padding: 44px 0; font-size: 14px; line-height: 1.6; }
+.site-footer .wrap {
+  max-width: var(--ge-wrap); margin: 0 auto; padding: 0 var(--ge-gutter);
+  display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 32px 64px;
 }
 .site-footer a { color: #fff; }
-.site-footer a:hover { color: var(--eig-amber); }
+.site-footer a:hover { color: var(--ge-amber); text-decoration: none; }
+.ft-about { flex: 1.6 1 360px; min-width: 0; }
+.ft-brand { display: inline-flex; align-items: center; gap: 10px; font-size: 20px; letter-spacing: -.03em; font-weight: 400; }
+.ft-brand b { font-weight: 700; }
 .site-footer .footer-disclaimer {
-  color: #a9a29b;
-  background: rgba(247,148,30,.07);
-  border-left: 4px solid var(--eig-amber);
+  flex-basis: auto; margin: 16px 0 0; padding: 0; max-width: 62ch;
+  background: none; border: 0; color: #a49c94; font-size: 13.5px; line-height: 1.6;
 }
 .site-footer .footer-disclaimer strong { color: #fff; }
+.ft-copy { margin: 14px 0 0; font-size: 12.5px; color: #8d857f; }
+.ft-col { flex: 1 1 150px; display: flex; flex-direction: column; }
+.ft-col a { padding: 5px 0; }
+.ft-h { font: 500 11px/1.3 var(--ge-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ge-amber); margin-bottom: 8px; }
 
 /* ══════════════════════════════════════════════════════════════════════════
-   Shared components
+   Skin over the shared inner-page components
    ══════════════════════════════════════════════════════════════════════════ */
+main { max-width: var(--ge-wrap); padding: 28px var(--ge-gutter) 8px; }
 
-/* The hero EIG ribbon (used on inner pages that carry it) was navy-on-navy. */
-.eig-ribbon { background: var(--eig-charcoal); border-color: var(--eig-charcoal); }
-.eig-ribbon:hover { border-color: var(--eig-amber); }
-.eig-ribbon:hover .org { color: var(--eig-amber); }
+.breadcrumbs { font: 500 11px/1.3 var(--ge-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ge-faint); margin: -4px 0 22px; gap: 8px; }
+.breadcrumbs a { color: var(--ge-faint); font-weight: 500; }
+.breadcrumbs a:hover { color: var(--ge-amber-text); }
+.breadcrumbs .sep { color: #b5b0aa; }
+.breadcrumbs [aria-current="page"] { color: var(--ge-ink); font-weight: 500; }
 
-/* Shown only if a Plotly hero map fails to render (see GE.autoWireMaps). */
-.geo-nav-map.map-failed {
-  height: auto; display: flex; align-items: center; justify-content: center;
-  border: 1px dashed #4b433f; border-radius: 12px; padding: 40px 20px;
+.page-header { border-bottom: 1px solid var(--ge-ink); padding-bottom: 24px; margin-bottom: 24px; }
+.page-header h1 { font-size: clamp(36px, 4.8vw, 64px); font-weight: 600; letter-spacing: -.04em; line-height: 1; margin: 0 0 14px; color: var(--ge-ink); }
+.page-header .subtitle { font-size: 18px; line-height: 1.5; color: var(--ge-muted); max-width: 78ch; }
+.page-header .latest { margin-top: 14px; font: 500 11px/1.4 var(--ge-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ge-faint); }
+.page-header .latest strong { color: var(--ge-ink); font-weight: 600; }
+
+/* KPI rail — a tinted band between two black rules, cells split by hairlines. */
+.kpi-grid {
+  gap: 1px; margin: 0 0 32px; background: var(--ge-hair-2);
+  border: 0; border-top: 1px solid var(--ge-ink); border-bottom: 1px solid var(--ge-ink); overflow: visible;
 }
-.map-fallback { color: var(--eig-amber); font-weight: 700; font-size: 17px; }
+.kpi { background: var(--ge-band); padding: 18px 16px 16px; }
+.kpi .label { font: 500 11px/1.3 var(--ge-mono); letter-spacing: .08em; color: var(--ge-faint); }
+.kpi .value { font-size: 28px; font-weight: 600; letter-spacing: -.03em; color: var(--ge-ink); margin-top: 8px; line-height: 1; }
+.kpi .delta { font-family: var(--ge-mono); font-size: 11.5px; font-weight: 400; margin-top: 7px; color: var(--ge-faint); }
+
+/* Chart and map panels — a black top rule instead of a card. */
+.chart-grid { gap: 28px 32px; }
+.chart-panel, .map-panel {
+  border: 0; border-top: 2px solid var(--ge-ink); padding: 18px 0 8px; background: #fff;
+}
+.map-panel { margin-bottom: 32px; }
+.chart-panel h2, .map-panel h2 { font-size: 21px; font-weight: 600; letter-spacing: -.025em; color: var(--ge-ink); margin: 0 0 6px; }
+.chart-panel .sub, .map-panel .sub { font-size: 14px; line-height: 1.5; color: var(--ge-muted); margin: 0 0 14px; max-width: 90ch; }
+.chart-canvas, .chart-canvas-tall, .chart-canvas-med { padding: 0; }
+.map-controls { border-bottom: 1px solid var(--ge-hair); }
+.map-controls label, .panel-controls label { font: 500 11px/1.3 var(--ge-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ge-faint); }
+.map-controls select, .panel-controls select {
+  min-height: 40px; padding: 6px 12px; border: 1px solid var(--ge-ink); background: #fff;
+  color: var(--ge-ink); font-weight: 500;
+}
+.toggle-group { border: 1px solid var(--ge-ink); }
+.toggle-group button { min-height: 38px; padding: 6px 14px; color: var(--ge-ink); font-weight: 500; border-right: 1px solid var(--ge-ink); }
+.toggle-group button.active { background: var(--ge-ink); color: #fff; }
+.map-legend-note, .source-note { font-style: normal; font-size: 12.5px; color: var(--ge-faint); }
+.geo-nav-map, #county-map, .geo-map { background: #fff; }
+
+/* Tables — black rules above and below the header, mono figures. */
+table.data-table thead th {
+  background: #fff; border-top: 1px solid var(--ge-ink); border-bottom: 1px solid var(--ge-ink);
+  font: 500 11px/1.3 var(--ge-mono); letter-spacing: .08em; color: var(--ge-faint); padding: 10px;
+}
+table.data-table tbody td { padding: 11px 10px; border-bottom: 1px solid var(--ge-hair); }
+table.data-table tbody td.numeric { font-family: var(--ge-mono); font-size: 13.5px; }
+table.data-table tbody tr:hover { background: var(--ge-band); }
+table.data-table .row-name, table.data-table .metro-name { font-weight: 500; color: var(--ge-ink); }
+.pos, .yoy-up { color: var(--ge-up); font-weight: 500; }
+.neg, .yoy-down { color: var(--ge-dn); font-weight: 500; }
+
+.leaderboard { border: 0; border-top: 2px solid var(--ge-ink); padding: 14px 0 0; }
+.leaderboard h3 { font: 500 11px/1.3 var(--ge-mono); letter-spacing: .08em; color: var(--ge-faint); }
+.leaderboard td { border-bottom: 1px solid var(--ge-hair); padding: 8px 0; }
+.leaderboard td:last-child { font-family: var(--ge-mono); font-weight: 400; color: var(--ge-ink); }
+
+/* Small stat grids — one bordered block, cells split by hairlines. */
+.stat-grid, .nonmetro-grid { gap: 1px; background: var(--ge-hair-2); border-top: 1px solid var(--ge-ink); border-bottom: 1px solid var(--ge-hair-2); }
+.stat-card, .nonmetro-stat { background: var(--ge-band); border: 0; padding: 14px 16px; }
+.stat-card .label, .nonmetro-stat .label { font: 500 11px/1.3 var(--ge-mono); letter-spacing: .08em; color: var(--ge-faint); }
+.stat-card .value, .nonmetro-stat .value { font-size: 23px; font-weight: 600; letter-spacing: -.03em; color: var(--ge-ink); margin-top: 6px; }
+
+/* Notices — a plain tinted box; no coloured side stripe. */
+.notice, .pending, .disclaimer {
+  background: var(--ge-band); border: 1px solid var(--ge-hair-2); border-left: 1px solid var(--ge-hair-2);
+  color: var(--ge-muted); padding: 14px 16px;
+}
+.pending strong, .disclaimer strong { color: var(--ge-ink); }
+.stale-badge { font: 500 10.5px/1 var(--ge-mono); letter-spacing: .06em; text-transform: uppercase; background: var(--ge-ink); color: #fff; padding: 3px 6px; }
+
+.county-az a { color: var(--ge-ink); font-weight: 500; border-bottom: 1px solid var(--ge-hair); padding: 9px 0; }
+.county-az a:hover { color: var(--ge-amber-text); }
+.county-az .cx-metro { font-family: var(--ge-mono); font-weight: 400; color: var(--ge-faint); }
+
+/* Shown only if a Plotly map fails to render (see GE.autoWireMaps). */
+.geo-nav-map.map-failed { height: auto; display: flex; align-items: center; justify-content: center; border: 1px solid var(--ge-hair-2); padding: 40px 20px; }
+.map-fallback { color: var(--ge-ink); font-weight: 600; font-size: 17px; text-decoration: underline; }

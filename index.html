@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Georgia Economics — Live Georgia State Economic Data</title>
-<meta name="description" content="Live Georgia state economic data: county unemployment heat maps, MSA dashboards, Port of Savannah, film industry, agriculture. Updated from BLS, FRED, BEA, and Census.">
+<meta name="description" content="Live Georgia economic data: 159 county profiles, 14 metro reports, and statewide jobs, housing, GDP, population and industry dashboards. Rebuilt every night from BLS, BEA, Census, FHFA and FRED.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- GEN:HEAD -->
 <link rel="stylesheet" href="/styles.css">
@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="/assets/eig.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <!-- app.js is intentionally NOT deferred: it defines window.GE (palette + fmt
      helpers) with no dependencies, so it must be available to each page's
      end-of-body inline script, which runs during parse before deferred scripts. -->
@@ -24,38 +24,37 @@
      charts on white). Must load AFTER charts.js. -->
 <script defer src="/assets/ge-chart-overrides.js"></script>
 <!-- /GEN:HEAD -->
-<!-- Plotly + maps.js power the clickable hero metro map (page-specific). -->
-<script defer src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
-<script defer src="/maps.js"></script>
-<!-- Landing-page-only styling (full-bleed hero, KPI strip, section kickers).
-     Loaded OUTSIDE the GEN:HEAD markers so build_site.py won't strip it, and
-     scoped to body.home so it cannot leak into the inner pages. The site-wide
-     site-wide chrome now comes from the shared head partial. -->
-<link rel="stylesheet" href="/assets/eig-home.css">
+<!-- Home-page-only layout and behaviour. Loaded OUTSIDE the GEN:HEAD markers so
+     scripts/build_site.py won't strip them; every rule in home.css is scoped to
+     body.home. The page draws its own SVG map and chart, so it does not load
+     Plotly or maps.js. -->
+<link rel="stylesheet" href="/assets/home.css">
+<script defer src="/assets/home.js"></script>
 
 </head>
 <body class="home">
 
 <!-- GEN:HEADER -->
+<div class="ge-util">
+  <div class="wrap">
+    <span class="ge-util__fresh"><i aria-hidden="true"></i><span id="ge-fresh">Official Georgia data &middot; rebuilt every night</span></span>
+    <span class="ge-util__src">BLS &middot; BEA &middot; Census &middot; FHFA &middot; FRED &middot; USDA &middot; EIA &middot; IRS</span>
+  </div>
+</div>
 <header class="site-header">
   <div class="wrap">
-    <div class="brand"><a href="/">Georgia<span class="tag">Economics</span></a></div>
+    <div class="brand"><a href="/"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name"><b>Georgia</b> Economics</span></a></div>
     <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span class="nav-toggle-bars"></span></button>
     <nav class="site-nav" id="site-nav" aria-label="Primary">
-      <div class="nav-group" data-axis="places">
-        <button type="button" class="nav-top" aria-haspopup="true" aria-expanded="false">Places</button>
-        <div class="nav-menu">
-          <a href="/counties/">Counties</a>
-          <a href="/msa/">Metros</a>
-        </div>
-      </div>
+      <a class="nav-top nav-link" href="/counties/">Counties</a>
+      <a class="nav-top nav-link" href="/msa/">Metros</a>
+      <a class="nav-top nav-link" href="/labor/">Labor</a>
+      <a class="nav-top nav-link" href="/housing/">Housing</a>
+      <a class="nav-top nav-link" href="/gdp/">GDP</a>
+      <a class="nav-top nav-link" href="/population/">Population</a>
       <div class="nav-group" data-axis="topics">
-        <button type="button" class="nav-top" aria-haspopup="true" aria-expanded="false">Topics</button>
-        <div class="nav-menu nav-menu-cols">
-          <a href="/labor/">Labor</a>
-          <a href="/housing/">Housing</a>
-          <a href="/gdp/">GDP</a>
-          <a href="/population/">Population</a>
+        <button type="button" class="nav-top" aria-haspopup="true" aria-expanded="false">More topics</button>
+        <div class="nav-menu">
           <a href="/migration/">Migration</a>
           <a href="/inflation/">Inflation</a>
           <a href="/outlook/">Outlook</a>
@@ -65,18 +64,19 @@
       <div class="nav-group" data-axis="industries">
         <button type="button" class="nav-top" aria-haspopup="true" aria-expanded="false">Industries</button>
         <div class="nav-menu">
-          <a href="/industries/agriculture/">Agriculture</a>
-          <a href="/industries/automotive/">Automotive &amp; EV</a>
-          <a href="/industries/data-centers/">Data Centers</a>
-          <a href="/industries/film/">Film</a>
           <a href="/trade/">Trade &amp; Logistics</a>
+          <a href="/industries/data-centers/">Data Centers</a>
+          <a href="/industries/automotive/">Automotive &amp; EV</a>
+          <a href="/industries/film/">Film</a>
+          <a href="/industries/agriculture/">Agriculture</a>
         </div>
       </div>
-      <a class="nav-top nav-link" href="/directory/">Directory</a>
-      <a class="nav-top nav-link" href="/about/">About</a>
+      <a class="nav-top nav-link nav-link--quiet" href="/directory/">All data</a>
     </nav>
     <div class="nav-search" role="search">
-      <input type="search" id="site-search" placeholder="Search places &amp; topics…" autocomplete="off" aria-label="Search Georgia Economics" aria-expanded="false" aria-controls="site-search-results">
+      <svg class="nav-search__icon" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg>
+      <input type="search" id="site-search" placeholder="Search a county, metro or topic" autocomplete="off" aria-label="Search Georgia Economics" aria-expanded="false" aria-controls="site-search-results">
+      <kbd class="nav-search__key" aria-hidden="true">/</kbd>
       <div class="search-results" id="site-search-results" role="listbox" hidden></div>
     </div>
   </div>
@@ -84,91 +84,129 @@
 <!-- /GEN:HEADER -->
 
 <main>
-  <!-- ═══════════════════════════════════════════════════════════════════════
-       HERO — charcoal band, the clickable 159-county choropleth as the hero
-       image, and the "economy at a glance" scorecard welded to the bottom edge
-       as a KPI strip. Styling: /assets/eig-home.css (scoped to body.home).
-       ═══════════════════════════════════════════════════════════════════════ -->
-  <section class="eig-hero">
-    <div class="eig-wrap eig-hero__in">
-      <div>
-        <span class="eig-live"><i></i>Live &middot; refreshed nightly</span>
-        <h1>Georgia&rsquo;s economy,<br>county by county,<br><em>updated every night.</em></h1>
-        <p class="eig-lede">159 county profiles, 14 metro reports and nine statewide indicator dashboards &mdash; wired directly to BLS, Census, BEA, FHFA and FRED, and rebuilt every night with no analyst in the loop.</p>
-        <div class="eig-ctas">
-          <a class="eig-btn" href="/counties/">Open the county map &rarr;</a>
-          <a class="eig-btn-ghost" href="/msa/">Compare the metros</a>
+  <!-- KPI strip: eight statewide readings (filled by home.js from data/home.json) -->
+  <section class="hm-kpis" aria-label="Georgia at a glance">
+    <div class="hm-wrap" id="hm-kpis"></div>
+  </section>
+
+  <!-- Hero: the month's finding on the left, the county map on the right -->
+  <section class="hm-wrap hm-hero">
+    <div class="hm-lead">
+      <!-- The block between the HOME:LEAD markers is written by
+           scripts/build_home.py from the data. Do not edit it by hand. -->
+      <!-- HOME:LEAD -->
+      <span class="lbl hm-kicker">This month in Georgia &middot; October 2026</span>
+      <h1>Unemployment holds at <span class="hm-fig">3.3%</span> while hiring slows to a crawl.</h1>
+      <p class="hm-lede">Georgia employers carry 4.99 million jobs, up 0.4% from a year ago. Six of ten sectors are still growing; construction and leisure are not.</p>
+      <div class="hm-moved">
+        <div class="lbl hm-moved__h">What moved</div>
+        <a class="hm-moved__row" href="/labor/"><span class="num up">+5.0%</span><span>Information jobs, the fastest-growing sector</span></a>
+        <a class="hm-moved__row" href="/trade/"><span class="num up">+25%</span><span>Port of Savannah containers, 565K TEU in October</span></a>
+        <a class="hm-moved__row" href="/labor/"><span class="num dn">−2.7%</span><span>Construction jobs, the weakest sector</span></a>
+        <a class="hm-moved__row" href="/industries/film/"><span class="num dn">−21%</span><span>Film production spending, to $3.6B</span></a>
+      </div>
+      <!-- /HOME:LEAD -->
+      <form class="hm-find" id="hm-find" role="search" action="/directory/">
+        <label class="lbl" for="hm-place">Go straight to your place</label>
+        <div class="hm-find__box">
+          <input id="hm-place" type="text" autocomplete="off" placeholder="Type a county or metro, e.g. Hall County" aria-controls="hm-place-results" aria-expanded="false">
+          <button type="submit">Open profile</button>
+          <div class="hm-find__results" id="hm-place-results" role="listbox" hidden></div>
+        </div>
+        <p class="hm-find__pop">Popular:
+          <a href="/counties/fulton/">Fulton</a>
+          <a href="/counties/gwinnett/">Gwinnett</a>
+          <a href="/counties/chatham/">Chatham</a>
+          <a href="/msa/atlanta/">Atlanta metro</a>
+          <a href="/msa/savannah/">Savannah metro</a>
+        </p>
+      </form>
+    </div>
+
+    <div class="hm-map" id="hm-map">
+      <div class="hm-map__tabs" id="hm-map-tabs" role="group" aria-label="Map layer"></div>
+      <div class="hm-map__body">
+        <div class="hm-map__left">
+          <div class="hm-map__canvas" id="hm-map-canvas"><a class="hm-map__fallback" href="/counties/">Explore all 159 Georgia counties &rarr;</a></div>
+          <div class="hm-map__legend" id="hm-map-legend"></div>
+        </div>
+        <div class="hm-map__side">
+          <div>
+            <div class="hm-map__title" id="hm-map-title">Georgia, county by county</div>
+            <div class="lbl" id="hm-map-source"></div>
+          </div>
+          <div id="hm-map-lists"></div>
+          <a class="hm-more" href="/counties/">All 159 county profiles &rarr;</a>
         </div>
       </div>
-      <div class="eig-hero__map">
-        <div id="hero-county-map" class="geo-nav-map" data-ge-countymap data-ge-theme="eig-dark" data-ge-fallback data-metric-label="County unemployment"></div>
-        <div class="eig-mapcap">
-          <span>All 159 counties &middot; shaded by unemployment</span>
-          <span>Click a county to open its profile &rarr;</span>
+    </div>
+  </section>
+
+  <!-- Labor -->
+  <section class="hm-band" id="labor">
+    <div class="hm-wrap">
+      <div class="hm-sechead">
+        <div><div class="lbl" id="hm-labor-kicker">Labor market &middot; BLS LAUS and CES</div><h2 id="hm-labor-title">Georgia&rsquo;s labor market</h2></div>
+        <a class="hm-more" href="/labor/">Open the labor dashboard &rarr;</a>
+      </div>
+      <div class="hm-labor">
+        <div class="hm-chart">
+          <div class="hm-chart__head"><span>Unemployment rate, Georgia</span><span class="lbl">Monthly, seasonally adjusted</span></div>
+          <div id="hm-labor-chart" class="hm-chart__svg"></div>
+          <div class="hm-chart__stats" id="hm-labor-stats"></div>
+          <div class="lbl" id="hm-labor-source">Source: BLS Local Area Unemployment Statistics.</div>
+        </div>
+        <div class="hm-sectors">
+          <div class="hm-chart__head hm-chart__head--rule"><span>Jobs by sector, change from a year ago</span><span class="lbl">Jobs (K)</span></div>
+          <div id="hm-sectors"></div>
         </div>
       </div>
     </div>
-    <div class="eig-strip">
-      <div id="econ-scorecard" class="scorecard" data-ge-scorecard>
-        <p class="source-note">Loading headline indicators&hellip; <a href="/directory/">browse all indicators</a>.</p>
+  </section>
+
+  <!-- Metros -->
+  <section class="hm-wrap hm-metros" id="metros">
+    <div class="hm-metros__side">
+      <div class="lbl">Metros &middot; 14 areas &middot; 27 indicators</div>
+      <h2 id="hm-metro-title">Georgia&rsquo;s 14 metros, side by side</h2>
+      <p>Every Georgia metro on one table. Compare them on 27 indicators, then open a full report for each.</p>
+      <div id="hm-metro-callouts"></div>
+      <a class="hm-btn" href="/msa/">Compare the metros &rarr;</a>
+    </div>
+    <div class="hm-metros__table">
+      <div class="hm-scroll"><div id="hm-metro-rows" class="hm-mtable"></div></div>
+    </div>
+  </section>
+
+  <!-- Index of everything -->
+  <section class="hm-index" id="index">
+    <div class="hm-wrap">
+      <div class="lbl">The whole site, with the current reading for each</div>
+      <h2>Everything we track</h2>
+      <div class="hm-idx">
+        <div class="hm-idx__col hm-idx__col--wide">
+          <div class="lbl hm-idx__h">Statewide topics</div>
+          <a class="hm-idx__row" href="/labor/"><span><b>Labor market</b><small>Unemployment, payrolls and sector jobs</small></span><span class="num" data-read="/labor/"></span><span aria-hidden="true">&rarr;</span></a>
+          <a class="hm-idx__row" href="/housing/"><span><b>Housing</b><small>Home prices, affordability and building permits</small></span><span class="num" data-read="/housing/"></span><span aria-hidden="true">&rarr;</span></a>
+          <a class="hm-idx__row" href="/gdp/"><span><b>State GDP</b><small>Output, per capita and sector mix</small></span><span class="num" data-read="/gdp/"></span><span aria-hidden="true">&rarr;</span></a>
+          <a class="hm-idx__row" href="/population/"><span><b>Population</b><small>Growth, components of change, age and race</small></span><span class="num" data-read="/population/"></span><span aria-hidden="true">&rarr;</span></a>
+          <a class="hm-idx__row" href="/migration/"><span><b>Migration</b><small>Who is moving in and out, county by county</small></span><span class="num" data-read="/migration/"></span><span aria-hidden="true">&rarr;</span></a>
+          <a class="hm-idx__row" href="/inflation/"><span><b>Inflation</b><small>Atlanta and South CPI, gas prices, real wages</small></span><span class="num" data-read="/inflation/"></span><span aria-hidden="true">&rarr;</span></a>
+          <a class="hm-idx__row" href="/outlook/"><span><b>Economic outlook</b><small>Business-cycle index and a five-year forecast</small></span><span class="num" data-read="/outlook/"></span><span aria-hidden="true">&rarr;</span></a>
+          <a class="hm-idx__row" href="/consumer/"><span><b>Consumer</b><small>Spending, electricity demand, purchasing power</small></span><span class="num" data-read="/consumer/"></span><span aria-hidden="true">&rarr;</span></a>
+        </div>
+        <div class="hm-idx__col">
+          <div class="lbl hm-idx__h">Signature industries</div>
+          <a class="hm-idx__row" href="/trade/"><span><b>Trade &amp; logistics</b><small>Port of Savannah containers, latest month</small></span><span class="num" data-read="/trade/"></span><span aria-hidden="true">&rarr;</span></a>
+          <a class="hm-idx__row" href="/industries/data-centers/"><span><b>Data centers</b><small>Operating capacity statewide</small></span><span class="num" data-read="/industries/data-centers/"></span><span aria-hidden="true">&rarr;</span></a>
+          <a class="hm-idx__row" href="/industries/automotive/"><span><b>Automotive &amp; EV</b><small>Announced EV investment</small></span><span class="num" data-read="/industries/automotive/"></span><span aria-hidden="true">&rarr;</span></a>
+          <a class="hm-idx__row" href="/industries/film/"><span><b>Film</b><small>Production spending, latest year</small></span><span class="num" data-read="/industries/film/"></span><span aria-hidden="true">&rarr;</span></a>
+          <a class="hm-idx__row" href="/industries/agriculture/"><span><b>Agriculture</b><small>Total farm cash receipts</small></span><span class="num" data-read="/industries/agriculture/"></span><span aria-hidden="true">&rarr;</span></a>
+          <div class="lbl hm-idx__h hm-idx__h--gap">Places</div>
+          <a class="hm-idx__row" href="/counties/"><span><b>County profiles</b><small>Jobs, income, GDP, housing and population for each</small></span><span class="num">159</span><span aria-hidden="true">&rarr;</span></a>
+          <a class="hm-idx__row" href="/msa/"><span><b>Metro reports</b><small>A full economic report for each metro area</small></span><span class="num">14</span><span aria-hidden="true">&rarr;</span></a>
+        </div>
       </div>
-    </div>
-  </section>
-
-  <!-- ── 01 · The two interactive flagships ── -->
-  <section class="eig-wrap eig-sec">
-    <div class="eig-kick"><span class="no">01</span><h2>Start with a place</h2></div>
-    <p class="eig-sub">Two ways in: the whole state at county resolution, or the 14 metros ranked side by side.</p>
-    <div class="eig-flag">
-      <a class="eig-flagcard" href="/counties/">
-        <span class="eyebrow">Time slider &middot; 12 months &middot; 159 counties</span>
-        <h3>County heat map</h3>
-        <p>The map above, animated. Drag the time slider to watch unemployment ripple across the state month by month, with rankings for the best and worst performers.</p>
-        <span class="go">Explore the counties &rarr;</span>
-      </a>
-      <a class="eig-flagcard" href="/msa/">
-        <span class="eyebrow">Compare 14 metros &middot; 27 indicators</span>
-        <h3>Metro dashboard</h3>
-        <p>Every Georgia metro ranked side by side across jobs, housing, growth and output &mdash; with a full economic deep-dive report for each.</p>
-        <span class="go">Compare the metros &rarr;</span>
-      </a>
-    </div>
-  </section>
-
-  <!-- ── 02 · Statewide topics ── -->
-  <section class="eig-wrap eig-sec">
-    <div class="eig-kick"><span class="no">02</span><h2>Explore by topic</h2></div>
-    <p class="eig-sub">Statewide indicators, refreshed monthly from BLS, BEA and Census.</p>
-    <div class="eig-grid">
-      <a class="eig-card" href="/labor/"><h4>Labor market</h4><p>Unemployment, payrolls &amp; sector jobs with year-over-year change.</p></a>
-      <a class="eig-card" href="/housing/"><h4>Housing</h4><p>Home prices, affordability &amp; building permits, statewide and by metro.</p></a>
-      <a class="eig-card" href="/population/"><h4>Population &amp; growth</h4><p>Growth, components of change, age &amp; race. Census PEP.</p></a>
-      <a class="eig-card" href="/migration/"><h4>Migration</h4><p>Who&rsquo;s moving in and out, county by county. IRS SOI + Census.</p></a>
-      <a class="eig-card" href="/gdp/"><h4>State GDP</h4><p>Output, per-capita &amp; sector mix, with Southeast peers.</p></a>
-      <a class="eig-card" href="/outlook/"><h4>Economic outlook</h4><p>A business-cycle index plus a 5-year forecast.</p></a>
-      <a class="eig-card" href="/inflation/"><h4>Inflation</h4><p>Atlanta &amp; South CPI, gas prices, a real-wage tracker.</p></a>
-      <a class="eig-card" href="/consumer/"><h4>Consumer</h4><p>Spending, electricity demand &amp; purchasing power.</p></a>
-    </div>
-  </section>
-
-  <!-- ── 03 · Industries ── -->
-  <section class="eig-wrap eig-sec">
-    <div class="eig-kick"><span class="no">03</span><h2>Industries &amp; signature sectors</h2></div>
-    <p class="eig-sub">The industries that make Georgia&rsquo;s economy distinctive.</p>
-    <div class="eig-grid">
-      <a class="eig-card" href="/trade/"><h4>Trade &amp; logistics</h4><p>Port of Savannah, Brunswick autos, ATL cargo, exports.</p></a>
-      <a class="eig-card" href="/industries/automotive/"><h4>Automotive &amp; EV</h4><p>Kia, the Hyundai Metaplant, and the EV corridor.</p></a>
-      <a class="eig-card" href="/industries/data-centers/"><h4>Data centers</h4><p>Operating and proposed facilities, MW capacity, county rankings, water use.</p></a>
-      <a class="eig-card" href="/industries/film/"><h4>Film</h4><p>GA film spend, motion-picture jobs, productions shot here.</p></a>
-      <a class="eig-card" href="/industries/agriculture/"><h4>Agriculture</h4><p>Broilers, peanuts, pecans, cotton, blueberries. USDA.</p></a>
-    </div>
-  </section>
-
-  <!-- ── Source credibility band ── -->
-  <section class="eig-cred">
-    <div class="eig-wrap">
-      <div class="t">Built entirely from official statistical sources</div>
-      <div class="s"><span>BLS</span><span>Census Bureau</span><span>BEA</span><span>FHFA</span><span>FRED</span><span>USDA NASS</span><span>EIA</span><span>IRS SOI</span></div>
     </div>
   </section>
 </main>
@@ -176,9 +214,34 @@
 <!-- GEN:FOOTER -->
 <footer class="site-footer">
   <div class="wrap">
-    <p class="footer-disclaimer"><strong>Disclaimer.</strong> Charts and analysis are provided for informational purposes only. Data is pulled directly from official statistical agencies but is not independently validated by Georgia Economics; please consult the original source for any decisions that depend on accuracy.</p>
-    <div>&copy; <span id="yr"></span> Georgia Economics &middot; Sister site to <a href="https://economicsguru.com">economicsguru.com</a> &middot; <a href="/about/">Methodology</a></div>
-    <div>Built with public data from BLS, FRED, BEA, Census, and Georgia state agencies.</div>
+    <div class="ft-about">
+      <a class="ft-brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span><b>Georgia</b> Economics</span></a>
+      <p class="footer-disclaimer"><strong>Disclaimer.</strong> Charts and analysis are provided for informational purposes only. Data is pulled directly from official statistical agencies but is not independently validated by Georgia Economics; please consult the original source for any decisions that depend on accuracy.</p>
+      <p class="ft-copy">&copy; <span id="yr"></span> Georgia Economics &middot; Built with public data from BLS, FRED, BEA, Census, and Georgia state agencies.</p>
+    </div>
+    <nav class="ft-col" aria-label="Explore">
+      <span class="ft-h">Explore</span>
+      <a href="/counties/">Counties</a>
+      <a href="/msa/">Metros</a>
+      <a href="/labor/">Labor</a>
+      <a href="/housing/">Housing</a>
+      <a href="/gdp/">GDP</a>
+      <a href="/population/">Population</a>
+      <a href="/directory/">All data</a>
+    </nav>
+    <nav class="ft-col" aria-label="Industries">
+      <span class="ft-h">Industries</span>
+      <a href="/trade/">Trade &amp; Logistics</a>
+      <a href="/industries/data-centers/">Data Centers</a>
+      <a href="/industries/automotive/">Automotive &amp; EV</a>
+      <a href="/industries/film/">Film</a>
+      <a href="/industries/agriculture/">Agriculture</a>
+    </nav>
+    <nav class="ft-col" aria-label="About">
+      <span class="ft-h">About</span>
+      <a href="/about/">About &amp; methodology</a>
+      <a href="https://economicsguru.com">economicsguru.com</a>
+    </nav>
   </div>
 </footer>
 <!-- /GEN:FOOTER -->

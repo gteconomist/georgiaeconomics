@@ -37,16 +37,16 @@
   --peach-pale:  #fde8cc;   /* amber tint — chips, tags (was #f6e7df) */
 
   /* Surfaces — warm neutrals (LOCI/EIG), replacing the cool greys */
-  --page-bg:     #f7f6f4;   /* EIG cream (was #f5f6f8) */
+  --page-bg:     #ffffff;   /* white page (2026 redesign; was EIG cream #f7f6f4) */
   --surface:     #ffffff;   /* opaque chrome + cards */
   --chart-bg:    #ffffff;   /* charts sit on white */
   --panel-bg:    #ffffff;
-  --border:      #e4e2df;   /* warm hairline (was #e6e9ed) */
+  --border:      #dcd9d4;   /* warm hairline (was #e4e2df) */
   --grid:        #edebe8;   /* faint warm divider (was #e9edf1) */
   --ink:         #1f2226;   /* (was #16202c) */
-  --ink-soft:    #6d6e71;   /* (was #5b6675) */
-  --ink-faint:   #a7a9ac;   /* (was #8a94a0) */
-  --card-shadow: 0 1px 3px rgba(35, 31, 32, 0.06), 0 8px 24px rgba(60, 42, 16, 0.08);
+  --ink-soft:    #5f5a55;   /* warm grey, 6.6:1 on white (was #6d6e71) */
+  --ink-faint:   #6a6560;   /* label grey, 5.6:1 on white (was #a7a9ac, which failed contrast) */
+  --card-shadow: none;       /* 2026 redesign: flat, ruled panels (was a two-layer drop shadow) */
 
   /* Type — Geist throughout, matching housinganalytics. The old scheme paired a
      serif display with a sans body; EIG uses one sans with tight tracking on

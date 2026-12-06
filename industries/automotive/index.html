@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="/assets/eig.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <!-- app.js is intentionally NOT deferred: it defines window.GE (palette + fmt
      helpers) with no dependencies, so it must be available to each page's
      end-of-body inline script, which runs during parse before deferred scripts. -->
@@ -148,25 +148,26 @@
 <body>
 
 <!-- GEN:HEADER -->
+<div class="ge-util">
+  <div class="wrap">
+    <span class="ge-util__fresh"><i aria-hidden="true"></i><span id="ge-fresh">Official Georgia data &middot; rebuilt every night</span></span>
+    <span class="ge-util__src">BLS &middot; BEA &middot; Census &middot; FHFA &middot; FRED &middot; USDA &middot; EIA &middot; IRS</span>
+  </div>
+</div>
 <header class="site-header">
   <div class="wrap">
-    <div class="brand"><a href="/">Georgia<span class="tag">Economics</span></a></div>
+    <div class="brand"><a href="/"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name"><b>Georgia</b> Economics</span></a></div>
     <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span class="nav-toggle-bars"></span></button>
     <nav class="site-nav" id="site-nav" aria-label="Primary">
-      <div class="nav-group" data-axis="places">
-        <button type="button" class="nav-top" aria-haspopup="true" aria-expanded="false">Places</button>
-        <div class="nav-menu">
-          <a href="/counties/">Counties</a>
-          <a href="/msa/">Metros</a>
-        </div>
-      </div>
+      <a class="nav-top nav-link" href="/counties/">Counties</a>
+      <a class="nav-top nav-link" href="/msa/">Metros</a>
+      <a class="nav-top nav-link" href="/labor/">Labor</a>
+      <a class="nav-top nav-link" href="/housing/">Housing</a>
+      <a class="nav-top nav-link" href="/gdp/">GDP</a>
+      <a class="nav-top nav-link" href="/population/">Population</a>
       <div class="nav-group" data-axis="topics">
-        <button type="button" class="nav-top" aria-haspopup="true" aria-expanded="false">Topics</button>
-        <div class="nav-menu nav-menu-cols">
-          <a href="/labor/">Labor</a>
-          <a href="/housing/">Housing</a>
-          <a href="/gdp/">GDP</a>
-          <a href="/population/">Population</a>
+        <button type="button" class="nav-top" aria-haspopup="true" aria-expanded="false">More topics</button>
+        <div class="nav-menu">
           <a href="/migration/">Migration</a>
           <a href="/inflation/">Inflation</a>
           <a href="/outlook/">Outlook</a>
@@ -176,18 +177,19 @@
       <div class="nav-group" data-axis="industries">
         <button type="button" class="nav-top" aria-haspopup="true" aria-expanded="false">Industries</button>
         <div class="nav-menu">
-          <a href="/industries/agriculture/">Agriculture</a>
-          <a href="/industries/automotive/">Automotive &amp; EV</a>
-          <a href="/industries/data-centers/">Data Centers</a>
-          <a href="/industries/film/">Film</a>
           <a href="/trade/">Trade &amp; Logistics</a>
+          <a href="/industries/data-centers/">Data Centers</a>
+          <a href="/industries/automotive/">Automotive &amp; EV</a>
+          <a href="/industries/film/">Film</a>
+          <a href="/industries/agriculture/">Agriculture</a>
         </div>
       </div>
-      <a class="nav-top nav-link" href="/directory/">Directory</a>
-      <a class="nav-top nav-link" href="/about/">About</a>
+      <a class="nav-top nav-link nav-link--quiet" href="/directory/">All data</a>
     </nav>
     <div class="nav-search" role="search">
-      <input type="search" id="site-search" placeholder="Search places &amp; topics…" autocomplete="off" aria-label="Search Georgia Economics" aria-expanded="false" aria-controls="site-search-results">
+      <svg class="nav-search__icon" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg>
+      <input type="search" id="site-search" placeholder="Search a county, metro or topic" autocomplete="off" aria-label="Search Georgia Economics" aria-expanded="false" aria-controls="site-search-results">
+      <kbd class="nav-search__key" aria-hidden="true">/</kbd>
       <div class="search-results" id="site-search-results" role="listbox" hidden></div>
     </div>
   </div>
@@ -275,9 +277,34 @@
 <!-- GEN:FOOTER -->
 <footer class="site-footer">
   <div class="wrap">
-    <p class="footer-disclaimer"><strong>Disclaimer.</strong> Charts and analysis are provided for informational purposes only. Data is pulled directly from official statistical agencies but is not independently validated by Georgia Economics; please consult the original source for any decisions that depend on accuracy.</p>
-    <div>&copy; <span id="yr"></span> Georgia Economics &middot; Sister site to <a href="https://economicsguru.com">economicsguru.com</a> &middot; <a href="/about/">Methodology</a></div>
-    <div>Built with public data from BLS, FRED, BEA, Census, and Georgia state agencies.</div>
+    <div class="ft-about">
+      <a class="ft-brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span><b>Georgia</b> Economics</span></a>
+      <p class="footer-disclaimer"><strong>Disclaimer.</strong> Charts and analysis are provided for informational purposes only. Data is pulled directly from official statistical agencies but is not independently validated by Georgia Economics; please consult the original source for any decisions that depend on accuracy.</p>
+      <p class="ft-copy">&copy; <span id="yr"></span> Georgia Economics &middot; Built with public data from BLS, FRED, BEA, Census, and Georgia state agencies.</p>
+    </div>
+    <nav class="ft-col" aria-label="Explore">
+      <span class="ft-h">Explore</span>
+      <a href="/counties/">Counties</a>
+      <a href="/msa/">Metros</a>
+      <a href="/labor/">Labor</a>
+      <a href="/housing/">Housing</a>
+      <a href="/gdp/">GDP</a>
+      <a href="/population/">Population</a>
+      <a href="/directory/">All data</a>
+    </nav>
+    <nav class="ft-col" aria-label="Industries">
+      <span class="ft-h">Industries</span>
+      <a href="/trade/">Trade &amp; Logistics</a>
+      <a href="/industries/data-centers/">Data Centers</a>
+      <a href="/industries/automotive/">Automotive &amp; EV</a>
+      <a href="/industries/film/">Film</a>
+      <a href="/industries/agriculture/">Agriculture</a>
+    </nav>
+    <nav class="ft-col" aria-label="About">
+      <span class="ft-h">About</span>
+      <a href="/about/">About &amp; methodology</a>
+      <a href="https://economicsguru.com">economicsguru.com</a>
+    </nav>
   </div>
 </footer>
 <!-- /GEN:FOOTER -->
