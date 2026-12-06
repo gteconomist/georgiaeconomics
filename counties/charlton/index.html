@@ -327,6 +327,7 @@
   <div class="chart-panel" style="margin-top: 22px;">
     <h2>Housing</h2>
     <p class="sub">Median values from Census ACS (2024); permits from the Building Permits Survey (2025).</p>
+    <h3 class="cj-h">Housing snapshot</h3>
     <div class="data-table-wrap">
       <table class="data-table">
         <tbody>
@@ -391,6 +392,25 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   trend('jobs-trend', {"labels":["2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"values":[2036,2152,2061,1920,1925,1956,1944,2023,2020,2082,2171]}, 'jobs');
   trend('pcpi-trend', {"labels":["2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"values":[23192.0,24073.0,25511.0,25999.0,26638.0,29080.0,31060.0,31464.0,32976.0,34871.0,36365.0]}, '$');
+  trend('pop-trend', null, 'residents');
+  trend('hpi-trend', null, '');
+  trend('apps-trend', null, 'applications');
+  (function () {
+    var P = null;
+    var el = document.getElementById('permit-trend');
+    if (!el || !window.Chart || !P) return;
+    var sc = GE.axes({ xTicks: 12, zero: true });
+    sc.x.stacked = true; sc.y.stacked = true;
+    new Chart(el.getContext('2d'), {
+      type: 'bar',
+      data: { labels: P.labels, datasets: [
+        { label: 'Single-family', data: P.sf, backgroundColor: GE.BRAND.navy },
+        { label: 'Multi-family', data: P.mf, backgroundColor: '#f7941e' },
+      ] },
+      options: { responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { display: true, position: 'bottom' } }, scales: sc },
+    });
+  })();
 });
 </script>
 </body>

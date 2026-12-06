@@ -16,6 +16,8 @@ maintains:
                          income + GDP by industry; optional, from fetch_county_income.py)
   data/county_people.json  acs / commute layers (ACS demographics + LEHD commuting
                          flows; optional, from fetch_county_people.py)
+  data/county_trends.json  population / hpi / permits / business / apps layers
+                         (long-run trends + business base; optional, from fetch_county_trends.py)
 
 Values are baked into static HTML at build time (deterministic — unchanged data
 produces no git diff), so the pages need no client-side data fetch; only the
@@ -71,6 +73,14 @@ def load_records() -> tuple[list[dict], dict]:
     except Exception:
         ppl = {}
     pacs_l, com_l = ppl.get("acs") or {}, ppl.get("commute") or {}
+    try:
+        trn = json.loads((DATA / "county_trends.json").read_text())
+    except Exception:
+        trn = {}
+    def _tl(k):
+        return trn.get(k) or {}
+    def _tc(k, f):
+        return (_tl(k).get("counties") or {}).get(f)
     pacs_c, com_c = pacs_l.get("counties") or {}, com_l.get("counties") or {}
     inc_l, gdpi_l, rgdp_l = eco.get("income") or {}, eco.get("gdp_industry") or {}, eco.get("real_gdp") or {}
     inc_c, gdpi_c, rgdp_c = inc_l.get("counties") or {}, gdpi_l.get("counties") or {}, rgdp_l.get("counties") or {}
@@ -149,6 +159,13 @@ def load_records() -> tuple[list[dict], dict]:
             "bachelors": (pacs_c.get(f) or {}).get("pct_bachelors_plus"),
             "lfpr": (pacs_c.get(f) or {}).get("lfpr"),
             "com": com_c.get(f),
+            "t_pop": _tc("population", f),
+            "t_hpi": _tc("hpi", f),
+            "t_permits": _tc("permits", f),
+            "t_biz": _tc("business", f),
+            "t_apps": _tc("apps", f),
+            "apps_per_1k": (round(([v for v in (_tc("apps", f) or []) if v is not None] or [0])[-1] / c["pop_latest"] * 1000, 1)
+                            if (_tc("apps", f) and (_tc("apps", f) or [None])[-1] is not None and c.get("pop_latest")) else None),
             "rgdp": rgdp_c.get(f),
             "jobs_rank": jobs_rank.get(f),
             "wage_rank": wage_rank.get(f),
@@ -160,7 +177,7 @@ def load_records() -> tuple[list[dict], dict]:
         return {r["fips"]: i + 1 for i, r in enumerate(have)}, len(have)
     rank_specs = [("pop_latest", False), ("growth_pct", False), ("gdp_pc", False), ("income", False),
                   ("home_value", False), ("poverty", True), ("pcpi", False),
-                  ("bachelors", False), ("lfpr", False)]
+                  ("bachelors", False), ("lfpr", False), ("apps_per_1k", False)]
     rank_n = {}
     for key, low in rank_specs:
         rk, n = _rk(key, low)
@@ -193,6 +210,10 @@ def load_records() -> tuple[list[dict], dict]:
         "ppl_ga": (pacs_l.get("benchmarks") or {}).get("georgia") or {},
         "ppl_us": (pacs_l.get("benchmarks") or {}).get("us") or {},
         "com_year": com_l.get("year"),
+        "t_pop_years": _tl("population").get("years") or [],
+        "t_permit_years": _tl("permits").get("years") or [],
+        "t_biz_year": _tl("business").get("year"),
+        "t_apps_years": _tl("apps").get("years") or [],
         "inc_bench": inc_l.get("benchmarks") or {},
         "gdpi_year": gdpi_l.get("year"),
         "rgdp_year": rgdp_l.get("year"),
@@ -675,6 +696,133 @@ def render_commute(r: dict, meta: dict) -> str:
 """
 
 
+# ---------- long-run trends and business base ----------
+
+def _chg(now, then):
+    """('+1,234', '+5.6%') or None."""
+    if now is None or not then:
+        return None
+    d = now - then
+    return _sg(round(d)), f"{d / then * 100:+.1f}%"
+
+
+def render_pop_trend(r: dict, meta: dict) -> dict:
+    pairs = [(y, v) for y, v in zip(meta["t_pop_years"], r.get("t_pop") or []) if v is not None]
+    if len(pairs) < 2:
+        return {"html": "", "series": None}
+    by = dict(pairs)
+    last_y, last_v = pairs[-1]
+    cards = []
+    for base in (2000, 2010, 2020):
+        c = _chg(last_v, by.get(base))
+        if c and base < last_y:
+            cards.append(_card(f"Change since {base}", c[0], c[1]))
+    html = f"""
+    <h3 class="cj-h">Population, {pairs[0][0]}&ndash;{last_y}</h3>
+    {_cards(cards, 4) if cards else ''}
+    <div class="chart-canvas-med cj-chart" style="margin-top:12px;"><canvas id="pop-trend"></canvas></div>
+    <p class="source-note">Census Bureau midyear population estimates, as published by BEA.</p>"""
+    return {"html": html, "series": {"labels": [str(y) for y, _ in pairs], "values": [v for _, v in pairs]}}
+
+
+def render_housing_trend(r: dict, meta: dict) -> dict:
+    out = {"html": "", "hpi": None, "permits": None}
+    parts = []
+    h = r.get("t_hpi") or {}
+    if len(h.get("values") or []) >= 2:
+        ys, vs = h["years"], h["values"]
+        by = dict(zip(ys, vs))
+        last_y, last_v = ys[-1], vs[-1]
+        cards = []
+        for n, lab in ((1, "1 year"), (5, "5 years"), (10, "10 years")):
+            c = _chg(last_v, by.get(last_y - n))
+            if c:
+                cards.append(_card(f"Home prices, {lab}", c[1], f"{last_y - n}&ndash;{last_y}"))
+        parts.append(f"""
+    <h3 class="cj-h">Home price index, {ys[0]}&ndash;{last_y}</h3>
+    {_cards(cards, 4) if cards else ''}
+    <div class="chart-canvas-med cj-chart" style="margin-top:12px;"><canvas id="hpi-trend"></canvas></div>
+    <p class="source-note">FHFA all-transactions house price index for {r['name']} County (repeat sales and appraisals of the same homes; index level, not a dollar price).</p>""")
+        out["hpi"] = {"labels": [str(y) for y in ys], "values": vs}
+    pm = r.get("t_permits") or {}
+    yrs = meta["t_permit_years"]
+    if yrs and any(v is not None for v in (pm.get("sf") or []) + (pm.get("mf") or [])):
+        sf = [v or 0 for v in pm.get("sf") or []]
+        mf = [v or 0 for v in pm.get("mf") or []]
+        total = sum(sf) + sum(mf)
+        parts.append(f"""
+    <h3 class="cj-h">Housing units permitted, {yrs[0]}&ndash;{yrs[-1]}</h3>
+    <div class="chart-canvas-med cj-chart"><canvas id="permit-trend"></canvas></div>
+    <p class="source-note">{_num(total)} units permitted over {len(yrs)} years ({_num(sum(sf))} single-family, {_num(sum(mf))} multi-family). Census Building Permits Survey.</p>""")
+        out["permits"] = {"labels": [str(y) for y in yrs], "sf": sf, "mf": mf}
+    out["html"] = "".join(parts)
+    return out
+
+
+def render_business(r: dict, meta: dict) -> dict:
+    b = r.get("t_biz") or {}
+    apps = r.get("t_apps") or []
+    a_pairs = [(y, v) for y, v in zip(meta["t_apps_years"], apps) if v is not None]
+    if not b and not a_pairs:
+        return {"panel": "", "series": None}
+    name = r["name"]
+    cards = []
+    if b.get("estab") is not None:
+        cards.append(_card("Business establishments", _num(b["estab"]), f"with employees, {meta['t_biz_year']}"))
+        if b.get("emp") and b.get("estab"):
+            cards.append(_card("Average size", f"{b['emp'] / b['estab']:.1f}", "employees per establishment"))
+        small = next((x["n"] for x in b.get("buckets") or [] if x["label"].startswith("Fewer")), None)
+        if small is not None:
+            cards.append(_card("Small establishments", _pct(small / b["estab"] * 100), "have fewer than 10 employees"))
+    series = None
+    if a_pairs:
+        ly, lv = a_pairs[-1]
+        cards.append(_card("New business applications", _num(lv), f"{ly}"))
+        if r.get("apps_per_1k") is not None:
+            cards.append(_card("Applications per 1,000 residents", f"{r['apps_per_1k']:.1f}", _rank_txt(r, meta, "apps_per_1k")))
+        by = dict(a_pairs)
+        c = _chg(lv, by.get(2019))
+        if c and ly > 2019:
+            cards.append(_card("Applications vs 2019", c[1], f"{_num(by[2019])} in 2019"))
+        if len(a_pairs) > 1:
+            series = {"labels": [str(y) for y, _ in a_pairs], "values": [v for _, v in a_pairs]}
+    size_html = ""
+    bk = [x for x in (b.get("buckets") or [])]
+    if b.get("estab") and any(x["n"] is not None for x in bk):
+        rows = []
+        for x in bk:
+            if x["n"] is None:
+                rows.append(f'<tr><td class="row-name">{x["label"]}</td><td class="numeric">(D)</td><td class="numeric">—</td></tr>')
+            else:
+                sh = x["n"] / b["estab"] * 100
+                rows.append(f'<tr><td class="row-name">{x["label"]}</td><td class="numeric">{_num(x["n"])}</td>'
+                            f'<td class="numeric cj-share">{_pct(sh)}<span class="cj-bar"><span style="width:{min(sh, 100):.1f}%"></span></span></td></tr>')
+        size_html = f"""
+    <h3 class="cj-h">Establishments by size, {meta['t_biz_year']}</h3>
+    <div class="data-table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Employees</th><th class="numeric">Establishments</th><th class="numeric">Share</th></tr></thead>
+        <tbody>
+          {chr(10).join('          ' + x for x in rows).strip()}
+        </tbody>
+      </table>
+    </div>"""
+    chart = ""
+    if series:
+        chart = f"""
+    <h3 class="cj-h">New business applications, {a_pairs[0][0]}&ndash;{a_pairs[-1][0]}</h3>
+    <div class="chart-canvas-med cj-chart"><canvas id="apps-trend"></canvas></div>"""
+    panel = f"""
+  <div class="chart-panel" style="margin-top: 22px;">
+    <h2>Business</h2>
+    <p class="sub">The employer base in {name} County and how many new businesses are being started.</p>
+    {_cards(cards, 4)}{size_html}{chart}
+    <p class="source-note">Establishments: Census County Business Patterns (private employers; size classes with very few establishments are not published, so shares may not sum to 100%). Applications: Census Business Formation Statistics, applications for a federal employer ID number, a leading indicator of new business starts.</p>
+  </div>
+"""
+    return {"panel": panel, "series": series}
+
+
 # ---------- page template ----------
 
 def render_page(r: dict, meta: dict) -> str:
@@ -729,6 +877,10 @@ def render_page(r: dict, meta: dict) -> str:
     compare_panel = render_compare(r, meta)
     people_panel = render_people(r, meta)
     commute_panel = render_commute(r, meta)
+    pop_t = render_pop_trend(r, meta)
+    hou_t = render_housing_trend(r, meta)
+    biz = render_business(r, meta)
+    _js = lambda v: json.dumps(v, separators=(",", ":")) if v else "null"
 
     permits = "—"
     if r["permit_sf"] is not None or r["permit_mf"] is not None:
@@ -785,17 +937,18 @@ def render_page(r: dict, meta: dict) -> str:
     <div class="chart-canvas-med"><canvas id="ur-trend"></canvas></div>
   </div>
 
-{commute_panel}{inc_b["panel"]}{gdp_panel}
+{commute_panel}{inc_b["panel"]}{gdp_panel}{biz["panel"]}
   <div class="chart-panel" style="margin-top: 22px;">
     <h2>Population &amp; migration</h2>
     <p class="sub">Components of change behind {name} County's {_pct(r['growth_pct'])} growth (Census PEP, {meta['pop_year']}).</p>
-    {comp_cards or '<p class="source-note">County component-of-change detail not available.</p>'}
+    {comp_cards or '<p class="source-note">County component-of-change detail not available.</p>'}{pop_t["html"]}
   </div>
 
 {people_panel}
   <div class="chart-panel" style="margin-top: 22px;">
     <h2>Housing</h2>
-    <p class="sub">Median values from Census ACS ({meta['acs_year']}); permits from the Building Permits Survey ({meta['permit_year']}).</p>
+    <p class="sub">Median values from Census ACS ({meta['acs_year']}); permits from the Building Permits Survey ({meta['permit_year']}).</p>{hou_t["html"]}
+    <h3 class="cj-h">Housing snapshot</h3>
     <div class="data-table-wrap">
       <table class="data-table">
         <tbody>
@@ -853,6 +1006,25 @@ document.addEventListener('DOMContentLoaded', function () {{
   }}
   trend('jobs-trend', {jobs_series_json}, 'jobs');
   trend('pcpi-trend', {pcpi_series_json}, '$');
+  trend('pop-trend', {_js(pop_t["series"])}, 'residents');
+  trend('hpi-trend', {_js(hou_t["hpi"])}, '');
+  trend('apps-trend', {_js(biz["series"])}, 'applications');
+  (function () {{
+    var P = {_js(hou_t["permits"])};
+    var el = document.getElementById('permit-trend');
+    if (!el || !window.Chart || !P) return;
+    var sc = GE.axes({{ xTicks: 12, zero: true }});
+    sc.x.stacked = true; sc.y.stacked = true;
+    new Chart(el.getContext('2d'), {{
+      type: 'bar',
+      data: {{ labels: P.labels, datasets: [
+        {{ label: 'Single-family', data: P.sf, backgroundColor: GE.BRAND.navy }},
+        {{ label: 'Multi-family', data: P.mf, backgroundColor: '#f7941e' }},
+      ] }},
+      options: {{ responsive: true, maintainAspectRatio: false,
+        plugins: {{ legend: {{ display: true, position: 'bottom' }} }}, scales: sc }},
+    }});
+  }})();
 }});
 </script>
 </body>
