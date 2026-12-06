@@ -1,10 +1,11 @@
 {
-  "fetched_at": "2026-11-22",
+  "fetched_at": "2026-12-06",
   "kpis": {
     "employment_latest_k": 24.62,
     "employment_yoy_pct": 0.4,
     "avg_weekly_wage": 3304,
     "wage_vs_private_ratio": 2.32,
+    "establishments_latest": 2305,
     "n_filings": 19,
     "n_filings_with_mw": 13,
     "requested_mw": 12218.0
@@ -539,13 +540,13 @@
   ],
   "_meta": {
     "employment": {
-      "last_updated": "2026-11-22",
+      "last_updated": "2026-12-06",
       "source": "BLS QCEW annual averages, NAICS 518210 (computing infrastructure providers, data processing, web hosting and related services), Georgia",
+      "source_url": "https://www.bls.gov/cew/",
       "coverage_years": [
         2014,
         2025
       ],
-      "source_url": "https://www.bls.gov/cew/",
       "data_year": 2025,
       "stale_after": "2027-09-01"
     },
