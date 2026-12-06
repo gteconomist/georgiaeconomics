@@ -437,7 +437,7 @@ def render_income(r: dict, meta: dict) -> dict:
     extra_html = ""
     if extra:
         extra_html = f"""
-      <h3 class="cj-h">Commuting and self-employment</h3>
+      <h3 class="cj-h">{"Commuting and self-employment" if te is not None else "Commuting"}</h3>
       <div class="stat-grid">
         {chr(10).join('        ' + x for x in extra).strip()}
       </div>"""
@@ -449,7 +449,7 @@ def render_income(r: dict, meta: dict) -> dict:
     <div class="stat-grid">
       {chr(10).join('      ' + x for x in cards).strip()}
     </div>{trend}{src}{extra_html}
-    <p class="source-note">Personal income, its sources and total employment: BEA regional accounts (CAINC1, CAINC4). Median household income and poverty: Census ACS 5-year. Per capita personal income is total income divided by population, so it runs higher than what a typical household earns.</p>
+    <p class="source-note">Personal income and its sources: BEA regional accounts (CAINC1, CAINC4). Median household income and poverty: Census ACS 5-year. Per capita personal income is total income divided by population, so it runs higher than what a typical household earns.</p>
   </div>
 """
     return {"panel": panel, "series": series}
