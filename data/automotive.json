@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-11-20",
+  "fetched_at": "2026-12-06",
   "kpis": {
     "industry_gdp_latest_b": 5.04,
     "industry_gdp_yoy_pct": -0.7,
@@ -11,6 +11,7 @@
       "3363": 20440
     },
     "national_rank": 10,
+    "establishments_latest": 397,
     "n_plants_total": 6,
     "n_plants_operating": 4,
     "announced_investment_b": 24.2,
@@ -285,32 +286,32 @@
   ],
   "_meta": {
     "employment": {
-      "last_updated": "2026-11-20",
+      "last_updated": "2026-12-06",
       "source": "BLS QCEW annual averages, NAICS 3361 + 3362 + 3363 (motor vehicles, bodies and trailers, and parts manufacturing), Georgia",
+      "source_url": "https://www.bls.gov/cew/",
       "coverage_years": [
         2014,
         2025
       ],
-      "source_url": "https://www.bls.gov/cew/",
       "data_year": 2025,
       "stale_after": "2027-09-01"
     },
     "industry_gdp": {
-      "last_updated": "2026-11-20",
+      "last_updated": "2026-12-06",
       "source": "BEA Regional Economic Accounts, SAGDP2 — motor vehicles, bodies and trailers, and parts manufacturing, Georgia",
+      "source_url": "https://apps.bea.gov/itable/?ReqID=70&step=1",
       "coverage_years": [
         2014,
         2025
       ],
-      "source_url": "https://apps.bea.gov/itable/?ReqID=70&step=1",
       "data_year": 2025,
       "stale_after": "2027-12-01"
     },
     "state_comparison": {
-      "last_updated": "2026-11-20",
+      "last_updated": "2026-12-06",
       "source": "BEA Regional Economic Accounts, SAGDP2 — motor-vehicle manufacturing GDP by state",
-      "year": 2025,
       "source_url": "https://apps.bea.gov/itable/?ReqID=70&step=1",
+      "year": 2025,
       "data_year": 2025,
       "stale_after": "2027-12-01"
     },
