@@ -298,6 +298,34 @@
   </div>
 
   <div class="chart-panel" style="margin-top: 22px;">
+    <h2>Business</h2>
+    <p class="sub">The employer base in Glascock County and how many new businesses are being started.</p>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="label">Business establishments</div><div class="value">28</div><div class="stat-sub">with employees, 2023</div></div>
+      <div class="stat-card"><div class="label">Average size</div><div class="value">9.0</div><div class="stat-sub">employees per establishment</div></div>
+      <div class="stat-card"><div class="label">Small establishments</div><div class="value">78.6%</div><div class="stat-sub">have fewer than 10 employees</div></div>
+      <div class="stat-card"><div class="label">New business applications</div><div class="value">31</div><div class="stat-sub">2025</div></div>
+      <div class="stat-card"><div class="label">Applications per 1,000 residents</div><div class="value">9.9</div><div class="stat-sub">149th-highest of 159</div></div>
+      <div class="stat-card"><div class="label">Applications vs 2019</div><div class="value">+121.4%</div><div class="stat-sub">14 in 2019</div></div>
+    </div>
+    <h3 class="cj-h">Establishments by size, 2023</h3>
+    <div class="data-table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Employees</th><th class="numeric">Establishments</th><th class="numeric">Share</th></tr></thead>
+        <tbody>
+          <tr><td class="row-name">Fewer than 10 employees</td><td class="numeric">22</td><td class="numeric cj-share">78.6%<span class="cj-bar"><span style="width:78.6%"></span></span></td></tr>
+          <tr><td class="row-name">10 to 49</td><td class="numeric">(D)</td><td class="numeric">—</td></tr>
+          <tr><td class="row-name">50 to 249</td><td class="numeric">(D)</td><td class="numeric">—</td></tr>
+          <tr><td class="row-name">250 or more</td><td class="numeric">(D)</td><td class="numeric">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 class="cj-h">New business applications, 2005&ndash;2025</h3>
+    <div class="chart-canvas-med cj-chart"><canvas id="apps-trend"></canvas></div>
+    <p class="source-note">Establishments: Census County Business Patterns (private employers; size classes with very few establishments are not published, so shares may not sum to 100%). Applications: Census Business Formation Statistics, applications for a federal employer ID number, a leading indicator of new business starts.</p>
+  </div>
+
+  <div class="chart-panel" style="margin-top: 22px;">
     <h2>Population &amp; migration</h2>
     <p class="sub">Components of change behind Glascock County's 8.4% growth (Census PEP, 2025).</p>
     
@@ -307,6 +335,14 @@
         <div class="stat-card"><div class="label">Natural change</div><div class="value">-24</div></div>
         <div class="stat-card"><div class="label">Net population change</div><div class="value">+243</div></div>
       </div>
+    <h3 class="cj-h">Population, 2000&ndash;2025</h3>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="label">Change since 2000</div><div class="value">+567</div><div class="stat-sub">+22.0%</div></div>
+      <div class="stat-card"><div class="label">Change since 2010</div><div class="value">+64</div><div class="stat-sub">+2.1%</div></div>
+      <div class="stat-card"><div class="label">Change since 2020</div><div class="value">+243</div><div class="stat-sub">+8.4%</div></div>
+    </div>
+    <div class="chart-canvas-med cj-chart" style="margin-top:12px;"><canvas id="pop-trend"></canvas></div>
+    <p class="source-note">Census Bureau midyear population estimates, as published by BEA.</p>
   </div>
 
 
@@ -391,9 +427,9 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   trend('jobs-trend', {"labels":["2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"values":[413,425,427,417,410,396,388,396,374,387,391]}, 'jobs');
   trend('pcpi-trend', {"labels":["2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"values":[31163.0,32783.0,32981.0,34104.0,35856.0,39670.0,42241.0,40916.0,44188.0,44144.0,46861.0]}, '$');
-  trend('pop-trend', null, 'residents');
+  trend('pop-trend', {"labels":["2000","2001","2002","2003","2004","2005","2006","2007","2008","2009","2010","2011","2012","2013","2014","2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"values":[2574.0,2586.0,2618.0,2644.0,2720.0,2763.0,2893.0,2988.0,3010.0,3066.0,3077.0,3091.0,3086.0,3030.0,2968.0,2971.0,2917.0,2963.0,2890.0,2872.0,2898.0,2900.0,2925.0,2962.0,3052.0,3141.0]}, 'residents');
   trend('hpi-trend', null, '');
-  trend('apps-trend', null, 'applications');
+  trend('apps-trend', {"labels":["2005","2006","2007","2008","2009","2010","2011","2012","2013","2014","2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"values":[8,9,11,14,19,24,8,11,21,16,12,14,17,16,14,10,28,16,45,20,31]}, 'applications');
   (function () {
     var P = null;
     var el = document.getElementById('permit-trend');

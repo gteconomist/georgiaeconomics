@@ -299,6 +299,34 @@
   </div>
 
   <div class="chart-panel" style="margin-top: 22px;">
+    <h2>Business</h2>
+    <p class="sub">The employer base in Pierce County and how many new businesses are being started.</p>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="label">Business establishments</div><div class="value">371</div><div class="stat-sub">with employees, 2023</div></div>
+      <div class="stat-card"><div class="label">Average size</div><div class="value">10.0</div><div class="stat-sub">employees per establishment</div></div>
+      <div class="stat-card"><div class="label">Small establishments</div><div class="value">74.4%</div><div class="stat-sub">have fewer than 10 employees</div></div>
+      <div class="stat-card"><div class="label">New business applications</div><div class="value">235</div><div class="stat-sub">2025</div></div>
+      <div class="stat-card"><div class="label">Applications per 1,000 residents</div><div class="value">11.3</div><div class="stat-sub">137th-highest of 159</div></div>
+      <div class="stat-card"><div class="label">Applications vs 2019</div><div class="value">+91.1%</div><div class="stat-sub">123 in 2019</div></div>
+    </div>
+    <h3 class="cj-h">Establishments by size, 2023</h3>
+    <div class="data-table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Employees</th><th class="numeric">Establishments</th><th class="numeric">Share</th></tr></thead>
+        <tbody>
+          <tr><td class="row-name">Fewer than 10 employees</td><td class="numeric">276</td><td class="numeric cj-share">74.4%<span class="cj-bar"><span style="width:74.4%"></span></span></td></tr>
+          <tr><td class="row-name">10 to 49</td><td class="numeric">83</td><td class="numeric cj-share">22.4%<span class="cj-bar"><span style="width:22.4%"></span></span></td></tr>
+          <tr><td class="row-name">50 to 249</td><td class="numeric">12</td><td class="numeric cj-share">3.2%<span class="cj-bar"><span style="width:3.2%"></span></span></td></tr>
+          <tr><td class="row-name">250 or more</td><td class="numeric">(D)</td><td class="numeric">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 class="cj-h">New business applications, 2005&ndash;2025</h3>
+    <div class="chart-canvas-med cj-chart"><canvas id="apps-trend"></canvas></div>
+    <p class="source-note">Establishments: Census County Business Patterns (private employers; size classes with very few establishments are not published, so shares may not sum to 100%). Applications: Census Business Formation Statistics, applications for a federal employer ID number, a leading indicator of new business starts.</p>
+  </div>
+
+  <div class="chart-panel" style="margin-top: 22px;">
     <h2>Population &amp; migration</h2>
     <p class="sub">Components of change behind Pierce County's 5.1% growth (Census PEP, 2025).</p>
     
@@ -308,6 +336,14 @@
         <div class="stat-card"><div class="label">Natural change</div><div class="value">-264</div></div>
         <div class="stat-card"><div class="label">Net population change</div><div class="value">+1,015</div></div>
       </div>
+    <h3 class="cj-h">Population, 2000&ndash;2025</h3>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="label">Change since 2000</div><div class="value">+5,062</div><div class="stat-sub">+32.2%</div></div>
+      <div class="stat-card"><div class="label">Change since 2010</div><div class="value">+1,946</div><div class="stat-sub">+10.3%</div></div>
+      <div class="stat-card"><div class="label">Change since 2020</div><div class="value">+1,015</div><div class="stat-sub">+5.1%</div></div>
+    </div>
+    <div class="chart-canvas-med cj-chart" style="margin-top:12px;"><canvas id="pop-trend"></canvas></div>
+    <p class="source-note">Census Bureau midyear population estimates, as published by BEA.</p>
   </div>
 
 
@@ -327,6 +363,17 @@
   <div class="chart-panel" style="margin-top: 22px;">
     <h2>Housing</h2>
     <p class="sub">Median values from Census ACS (2024); permits from the Building Permits Survey (2025).</p>
+    <h3 class="cj-h">Home price index, 2000&ndash;2025</h3>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="label">Home prices, 1 year</div><div class="value">-3.5%</div><div class="stat-sub">2024&ndash;2025</div></div>
+      <div class="stat-card"><div class="label">Home prices, 5 years</div><div class="value">+67.6%</div><div class="stat-sub">2020&ndash;2025</div></div>
+      <div class="stat-card"><div class="label">Home prices, 10 years</div><div class="value">+93.9%</div><div class="stat-sub">2015&ndash;2025</div></div>
+    </div>
+    <div class="chart-canvas-med cj-chart" style="margin-top:12px;"><canvas id="hpi-trend"></canvas></div>
+    <p class="source-note">FHFA all-transactions house price index for Pierce County (repeat sales and appraisals of the same homes; index level, not a dollar price).</p>
+    <h3 class="cj-h">Housing units permitted, 2016&ndash;2025</h3>
+    <div class="chart-canvas-med cj-chart"><canvas id="permit-trend"></canvas></div>
+    <p class="source-note">685 units permitted over 10 years (615 single-family, 70 multi-family). Census Building Permits Survey.</p>
     <h3 class="cj-h">Housing snapshot</h3>
     <div class="data-table-wrap">
       <table class="data-table">
@@ -392,11 +439,11 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   trend('jobs-trend', {"labels":["2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"values":[3946,4079,4094,4063,4183,4160,4284,4473,4608,4532,4650]}, 'jobs');
   trend('pcpi-trend', {"labels":["2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"values":[32166.0,33343.0,34713.0,35227.0,36835.0,40184.0,42856.0,41911.0,43806.0,44753.0,47202.0]}, '$');
-  trend('pop-trend', null, 'residents');
-  trend('hpi-trend', null, '');
-  trend('apps-trend', null, 'applications');
+  trend('pop-trend', {"labels":["2000","2001","2002","2003","2004","2005","2006","2007","2008","2009","2010","2011","2012","2013","2014","2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"values":[15702.0,15811.0,15995.0,16278.0,16755.0,17179.0,17502.0,17933.0,18210.0,18564.0,18818.0,18796.0,18951.0,19086.0,19097.0,19203.0,19253.0,19358.0,19578.0,19645.0,19749.0,19987.0,20190.0,20426.0,20593.0,20764.0]}, 'residents');
+  trend('hpi-trend', {"labels":["2000","2001","2002","2003","2004","2005","2006","2007","2008","2009","2010","2011","2012","2013","2014","2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"values":[100.0,107.74,108.23,111.98,119.89,125.64,138.57,146.45,152.41,145.07,137.98,128.74,123.92,131.78,130.37,138.45,140.65,143.05,152.05,154.01,160.21,177.24,216.28,239.97,278.13,268.45]}, '');
+  trend('apps-trend', {"labels":["2005","2006","2007","2008","2009","2010","2011","2012","2013","2014","2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"values":[102,102,111,138,112,79,90,100,103,129,90,117,126,123,123,186,216,218,226,230,235]}, 'applications');
   (function () {
-    var P = null;
+    var P = {"labels":["2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"sf":[34,47,49,71,62,54,54,96,80,68],"mf":[0,4,3,0,2,35,4,14,8,0]};
     var el = document.getElementById('permit-trend');
     if (!el || !window.Chart || !P) return;
     var sc = GE.axes({ xTicks: 12, zero: true });

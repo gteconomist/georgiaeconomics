@@ -299,6 +299,34 @@
   </div>
 
   <div class="chart-panel" style="margin-top: 22px;">
+    <h2>Business</h2>
+    <p class="sub">The employer base in Mitchell County and how many new businesses are being started.</p>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="label">Business establishments</div><div class="value">360</div><div class="stat-sub">with employees, 2023</div></div>
+      <div class="stat-card"><div class="label">Average size</div><div class="value">13.9</div><div class="stat-sub">employees per establishment</div></div>
+      <div class="stat-card"><div class="label">Small establishments</div><div class="value">75.6%</div><div class="stat-sub">have fewer than 10 employees</div></div>
+      <div class="stat-card"><div class="label">New business applications</div><div class="value">269</div><div class="stat-sub">2025</div></div>
+      <div class="stat-card"><div class="label">Applications per 1,000 residents</div><div class="value">13.1</div><div class="stat-sub">103rd-highest of 159</div></div>
+      <div class="stat-card"><div class="label">Applications vs 2019</div><div class="value">+73.5%</div><div class="stat-sub">155 in 2019</div></div>
+    </div>
+    <h3 class="cj-h">Establishments by size, 2023</h3>
+    <div class="data-table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Employees</th><th class="numeric">Establishments</th><th class="numeric">Share</th></tr></thead>
+        <tbody>
+          <tr><td class="row-name">Fewer than 10 employees</td><td class="numeric">272</td><td class="numeric cj-share">75.6%<span class="cj-bar"><span style="width:75.6%"></span></span></td></tr>
+          <tr><td class="row-name">10 to 49</td><td class="numeric">74</td><td class="numeric cj-share">20.6%<span class="cj-bar"><span style="width:20.6%"></span></span></td></tr>
+          <tr><td class="row-name">50 to 249</td><td class="numeric">13</td><td class="numeric cj-share">3.6%<span class="cj-bar"><span style="width:3.6%"></span></span></td></tr>
+          <tr><td class="row-name">250 or more</td><td class="numeric">(D)</td><td class="numeric">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 class="cj-h">New business applications, 2005&ndash;2025</h3>
+    <div class="chart-canvas-med cj-chart"><canvas id="apps-trend"></canvas></div>
+    <p class="source-note">Establishments: Census County Business Patterns (private employers; size classes with very few establishments are not published, so shares may not sum to 100%). Applications: Census Business Formation Statistics, applications for a federal employer ID number, a leading indicator of new business starts.</p>
+  </div>
+
+  <div class="chart-panel" style="margin-top: 22px;">
     <h2>Population &amp; migration</h2>
     <p class="sub">Components of change behind Mitchell County's -5.6% growth (Census PEP, 2025).</p>
     
@@ -308,6 +336,14 @@
         <div class="stat-card"><div class="label">Natural change</div><div class="value">-344</div></div>
         <div class="stat-card"><div class="label">Net population change</div><div class="value">-1,209</div></div>
       </div>
+    <h3 class="cj-h">Population, 2000&ndash;2025</h3>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="label">Change since 2000</div><div class="value">-3,498</div><div class="stat-sub">-14.6%</div></div>
+      <div class="stat-card"><div class="label">Change since 2010</div><div class="value">-3,037</div><div class="stat-sub">-12.9%</div></div>
+      <div class="stat-card"><div class="label">Change since 2020</div><div class="value">-1,209</div><div class="stat-sub">-5.6%</div></div>
+    </div>
+    <div class="chart-canvas-med cj-chart" style="margin-top:12px;"><canvas id="pop-trend"></canvas></div>
+    <p class="source-note">Census Bureau midyear population estimates, as published by BEA.</p>
   </div>
 
 
@@ -327,6 +363,16 @@
   <div class="chart-panel" style="margin-top: 22px;">
     <h2>Housing</h2>
     <p class="sub">Median values from Census ACS (2024); permits from the Building Permits Survey (2025).</p>
+    <h3 class="cj-h">Home price index, 2000&ndash;2025</h3>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="label">Home prices, 5 years</div><div class="value">+53.9%</div><div class="stat-sub">2020&ndash;2025</div></div>
+      <div class="stat-card"><div class="label">Home prices, 10 years</div><div class="value">+61.0%</div><div class="stat-sub">2015&ndash;2025</div></div>
+    </div>
+    <div class="chart-canvas-med cj-chart" style="margin-top:12px;"><canvas id="hpi-trend"></canvas></div>
+    <p class="source-note">FHFA all-transactions house price index for Mitchell County (repeat sales and appraisals of the same homes; index level, not a dollar price).</p>
+    <h3 class="cj-h">Housing units permitted, 2016&ndash;2025</h3>
+    <div class="chart-canvas-med cj-chart"><canvas id="permit-trend"></canvas></div>
+    <p class="source-note">140 units permitted over 10 years (140 single-family, 0 multi-family). Census Building Permits Survey.</p>
     <h3 class="cj-h">Housing snapshot</h3>
     <div class="data-table-wrap">
       <table class="data-table">
@@ -392,11 +438,11 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   trend('jobs-trend', {"labels":["2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"values":[7513,7137,6809,6637,6834,6479,6424,6713,6637,6477,6497]}, 'jobs');
   trend('pcpi-trend', {"labels":["2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"values":[32618.0,32407.0,33830.0,33687.0,36147.0,41132.0,45418.0,45467.0,46572.0,49627.0,50558.0]}, '$');
-  trend('pop-trend', null, 'residents');
-  trend('hpi-trend', null, '');
-  trend('apps-trend', null, 'applications');
+  trend('pop-trend', {"labels":["2000","2001","2002","2003","2004","2005","2006","2007","2008","2009","2010","2011","2012","2013","2014","2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"values":[23965.0,23872.0,23698.0,23594.0,23520.0,23363.0,23579.0,23974.0,23840.0,23592.0,23504.0,23410.0,23106.0,23019.0,22749.0,22495.0,22498.0,22376.0,22228.0,21928.0,21676.0,21314.0,21198.0,20759.0,20345.0,20467.0]}, 'residents');
+  trend('hpi-trend', {"labels":["2000","2001","2002","2003","2004","2005","2006","2007","2008","2009","2010","2011","2012","2013","2014","2015","2016","2017","2018","2019","2020","2021","2022","2023","2025"],"values":[100.0,102.42,111.09,113.97,118.83,126.85,142.97,142.14,153.89,141.5,140.01,131.69,119.41,123.19,129.47,134.37,124.83,140.53,137.33,145.04,140.58,167.36,175.27,197.5,216.37]}, '');
+  trend('apps-trend', {"labels":["2005","2006","2007","2008","2009","2010","2011","2012","2013","2014","2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"values":[110,139,129,140,109,122,109,104,109,130,136,141,113,136,155,313,476,318,351,298,269]}, 'applications');
   (function () {
-    var P = null;
+    var P = {"labels":["2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"sf":[11,18,17,12,6,8,11,19,20,18],"mf":[0,0,0,0,0,0,0,0,0,0]};
     var el = document.getElementById('permit-trend');
     if (!el || !window.Chart || !P) return;
     var sc = GE.axes({ xTicks: 12, zero: true });

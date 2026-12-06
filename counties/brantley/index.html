@@ -299,6 +299,34 @@
   </div>
 
   <div class="chart-panel" style="margin-top: 22px;">
+    <h2>Business</h2>
+    <p class="sub">The employer base in Brantley County and how many new businesses are being started.</p>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="label">Business establishments</div><div class="value">224</div><div class="stat-sub">with employees, 2023</div></div>
+      <div class="stat-card"><div class="label">Average size</div><div class="value">7.1</div><div class="stat-sub">employees per establishment</div></div>
+      <div class="stat-card"><div class="label">Small establishments</div><div class="value">83.5%</div><div class="stat-sub">have fewer than 10 employees</div></div>
+      <div class="stat-card"><div class="label">New business applications</div><div class="value">229</div><div class="stat-sub">2025</div></div>
+      <div class="stat-card"><div class="label">Applications per 1,000 residents</div><div class="value">12.1</div><div class="stat-sub">127th-highest of 159</div></div>
+      <div class="stat-card"><div class="label">Applications vs 2019</div><div class="value">+209.5%</div><div class="stat-sub">74 in 2019</div></div>
+    </div>
+    <h3 class="cj-h">Establishments by size, 2023</h3>
+    <div class="data-table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Employees</th><th class="numeric">Establishments</th><th class="numeric">Share</th></tr></thead>
+        <tbody>
+          <tr><td class="row-name">Fewer than 10 employees</td><td class="numeric">187</td><td class="numeric cj-share">83.5%<span class="cj-bar"><span style="width:83.5%"></span></span></td></tr>
+          <tr><td class="row-name">10 to 49</td><td class="numeric">32</td><td class="numeric cj-share">14.3%<span class="cj-bar"><span style="width:14.3%"></span></span></td></tr>
+          <tr><td class="row-name">50 to 249</td><td class="numeric">5</td><td class="numeric cj-share">2.2%<span class="cj-bar"><span style="width:2.2%"></span></span></td></tr>
+          <tr><td class="row-name">250 or more</td><td class="numeric">(D)</td><td class="numeric">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 class="cj-h">New business applications, 2005&ndash;2025</h3>
+    <div class="chart-canvas-med cj-chart"><canvas id="apps-trend"></canvas></div>
+    <p class="source-note">Establishments: Census County Business Patterns (private employers; size classes with very few establishments are not published, so shares may not sum to 100%). Applications: Census Business Formation Statistics, applications for a federal employer ID number, a leading indicator of new business starts.</p>
+  </div>
+
+  <div class="chart-panel" style="margin-top: 22px;">
     <h2>Population &amp; migration</h2>
     <p class="sub">Components of change behind Brantley County's 4.9% growth (Census PEP, 2025).</p>
     
@@ -308,6 +336,14 @@
         <div class="stat-card"><div class="label">Natural change</div><div class="value">-272</div></div>
         <div class="stat-card"><div class="label">Net population change</div><div class="value">+890</div></div>
       </div>
+    <h3 class="cj-h">Population, 2000&ndash;2025</h3>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="label">Change since 2000</div><div class="value">+4,236</div><div class="stat-sub">+28.8%</div></div>
+      <div class="stat-card"><div class="label">Change since 2010</div><div class="value">+504</div><div class="stat-sub">+2.7%</div></div>
+      <div class="stat-card"><div class="label">Change since 2020</div><div class="value">+890</div><div class="stat-sub">+4.9%</div></div>
+    </div>
+    <div class="chart-canvas-med cj-chart" style="margin-top:12px;"><canvas id="pop-trend"></canvas></div>
+    <p class="source-note">Census Bureau midyear population estimates, as published by BEA.</p>
   </div>
 
 
@@ -327,6 +363,9 @@
   <div class="chart-panel" style="margin-top: 22px;">
     <h2>Housing</h2>
     <p class="sub">Median values from Census ACS (2024); permits from the Building Permits Survey (2025).</p>
+    <h3 class="cj-h">Housing units permitted, 2016&ndash;2025</h3>
+    <div class="chart-canvas-med cj-chart"><canvas id="permit-trend"></canvas></div>
+    <p class="source-note">394 units permitted over 10 years (311 single-family, 83 multi-family). Census Building Permits Survey.</p>
     <h3 class="cj-h">Housing snapshot</h3>
     <div class="data-table-wrap">
       <table class="data-table">
@@ -392,11 +431,11 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   trend('jobs-trend', {"labels":["2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"values":[2136,2249,2247,2399,2482,2515,2560,2644,2606,2574,2707]}, 'jobs');
   trend('pcpi-trend', {"labels":["2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"values":[26090.0,27174.0,27229.0,28554.0,29392.0,33099.0,36135.0,37105.0,38097.0,39241.0,41472.0]}, '$');
-  trend('pop-trend', null, 'residents');
+  trend('pop-trend', {"labels":["2000","2001","2002","2003","2004","2005","2006","2007","2008","2009","2010","2011","2012","2013","2014","2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"values":[14700.0,15093.0,15556.0,15911.0,16222.0,16535.0,16895.0,17198.0,17593.0,18129.0,18432.0,18399.0,18251.0,17862.0,17857.0,17811.0,17673.0,17976.0,18028.0,18010.0,18046.0,18119.0,18173.0,18391.0,18694.0,18936.0]}, 'residents');
   trend('hpi-trend', null, '');
-  trend('apps-trend', null, 'applications');
+  trend('apps-trend', {"labels":["2005","2006","2007","2008","2009","2010","2011","2012","2013","2014","2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"values":[76,78,87,81,65,68,80,72,102,80,83,86,98,103,74,126,156,170,173,161,229]}, 'applications');
   (function () {
-    var P = null;
+    var P = {"labels":["2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"sf":[2,2,4,4,32,67,53,51,51,45],"mf":[0,14,12,13,0,0,0,0,12,32]};
     var el = document.getElementById('permit-trend');
     if (!el || !window.Chart || !P) return;
     var sc = GE.axes({ xTicks: 12, zero: true });

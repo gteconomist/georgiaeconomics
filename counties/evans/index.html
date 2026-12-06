@@ -299,6 +299,34 @@
   </div>
 
   <div class="chart-panel" style="margin-top: 22px;">
+    <h2>Business</h2>
+    <p class="sub">The employer base in Evans County and how many new businesses are being started.</p>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="label">Business establishments</div><div class="value">236</div><div class="stat-sub">with employees, 2023</div></div>
+      <div class="stat-card"><div class="label">Average size</div><div class="value">17.4</div><div class="stat-sub">employees per establishment</div></div>
+      <div class="stat-card"><div class="label">Small establishments</div><div class="value">75.0%</div><div class="stat-sub">have fewer than 10 employees</div></div>
+      <div class="stat-card"><div class="label">New business applications</div><div class="value">140</div><div class="stat-sub">2025</div></div>
+      <div class="stat-card"><div class="label">Applications per 1,000 residents</div><div class="value">12.7</div><div class="stat-sub">112th-highest of 159</div></div>
+      <div class="stat-card"><div class="label">Applications vs 2019</div><div class="value">+29.6%</div><div class="stat-sub">108 in 2019</div></div>
+    </div>
+    <h3 class="cj-h">Establishments by size, 2023</h3>
+    <div class="data-table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Employees</th><th class="numeric">Establishments</th><th class="numeric">Share</th></tr></thead>
+        <tbody>
+          <tr><td class="row-name">Fewer than 10 employees</td><td class="numeric">177</td><td class="numeric cj-share">75.0%<span class="cj-bar"><span style="width:75.0%"></span></span></td></tr>
+          <tr><td class="row-name">10 to 49</td><td class="numeric">47</td><td class="numeric cj-share">19.9%<span class="cj-bar"><span style="width:19.9%"></span></span></td></tr>
+          <tr><td class="row-name">50 to 249</td><td class="numeric">11</td><td class="numeric cj-share">4.7%<span class="cj-bar"><span style="width:4.7%"></span></span></td></tr>
+          <tr><td class="row-name">250 or more</td><td class="numeric">(D)</td><td class="numeric">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 class="cj-h">New business applications, 2005&ndash;2025</h3>
+    <div class="chart-canvas-med cj-chart"><canvas id="apps-trend"></canvas></div>
+    <p class="source-note">Establishments: Census County Business Patterns (private employers; size classes with very few establishments are not published, so shares may not sum to 100%). Applications: Census Business Formation Statistics, applications for a federal employer ID number, a leading indicator of new business starts.</p>
+  </div>
+
+  <div class="chart-panel" style="margin-top: 22px;">
     <h2>Population &amp; migration</h2>
     <p class="sub">Components of change behind Evans County's 2.2% growth (Census PEP, 2025).</p>
     
@@ -308,6 +336,14 @@
         <div class="stat-card"><div class="label">Natural change</div><div class="value">-78</div></div>
         <div class="stat-card"><div class="label">Net population change</div><div class="value">+234</div></div>
       </div>
+    <h3 class="cj-h">Population, 2000&ndash;2025</h3>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="label">Change since 2000</div><div class="value">+497</div><div class="stat-sub">+4.7%</div></div>
+      <div class="stat-card"><div class="label">Change since 2010</div><div class="value">-2</div><div class="stat-sub">-0.0%</div></div>
+      <div class="stat-card"><div class="label">Change since 2020</div><div class="value">+234</div><div class="stat-sub">+2.2%</div></div>
+    </div>
+    <div class="chart-canvas-med cj-chart" style="margin-top:12px;"><canvas id="pop-trend"></canvas></div>
+    <p class="source-note">Census Bureau midyear population estimates, as published by BEA.</p>
   </div>
 
 
@@ -327,6 +363,9 @@
   <div class="chart-panel" style="margin-top: 22px;">
     <h2>Housing</h2>
     <p class="sub">Median values from Census ACS (2024); permits from the Building Permits Survey (2025).</p>
+    <h3 class="cj-h">Housing units permitted, 2016&ndash;2025</h3>
+    <div class="chart-canvas-med cj-chart"><canvas id="permit-trend"></canvas></div>
+    <p class="source-note">216 units permitted over 10 years (142 single-family, 74 multi-family). Census Building Permits Survey.</p>
     <h3 class="cj-h">Housing snapshot</h3>
     <div class="data-table-wrap">
       <table class="data-table">
@@ -392,11 +431,11 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   trend('jobs-trend', {"labels":["2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"values":[4360,4455,4487,4446,4460,4514,4638,4643,4470,4539,4626]}, 'jobs');
   trend('pcpi-trend', {"labels":["2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"values":[32230.0,32453.0,33008.0,33484.0,33940.0,37261.0,41469.0,41127.0,43074.0,45961.0,48402.0]}, '$');
-  trend('pop-trend', null, 'residents');
+  trend('pop-trend', {"labels":["2000","2001","2002","2003","2004","2005","2006","2007","2008","2009","2010","2011","2012","2013","2014","2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"values":[10531.0,10691.0,10885.0,11020.0,10889.0,10895.0,10889.0,10899.0,11020.0,11016.0,11030.0,10997.0,10705.0,10829.0,10858.0,10750.0,10705.0,10831.0,10772.0,10768.0,10794.0,10712.0,10682.0,10789.0,10946.0,11028.0]}, 'residents');
   trend('hpi-trend', null, '');
-  trend('apps-trend', null, 'applications');
+  trend('apps-trend', {"labels":["2005","2006","2007","2008","2009","2010","2011","2012","2013","2014","2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"values":[62,76,73,54,69,73,54,52,52,64,56,50,54,80,108,99,175,112,144,149,140]}, 'applications');
   (function () {
-    var P = null;
+    var P = {"labels":["2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"sf":[14,10,12,9,14,21,11,18,17,16],"mf":[0,0,14,22,4,4,6,6,9,9]};
     var el = document.getElementById('permit-trend');
     if (!el || !window.Chart || !P) return;
     var sc = GE.axes({ xTicks: 12, zero: true });

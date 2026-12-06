@@ -298,6 +298,34 @@
   </div>
 
   <div class="chart-panel" style="margin-top: 22px;">
+    <h2>Business</h2>
+    <p class="sub">The employer base in Atkinson County and how many new businesses are being started.</p>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="label">Business establishments</div><div class="value">94</div><div class="stat-sub">with employees, 2023</div></div>
+      <div class="stat-card"><div class="label">Average size</div><div class="value">13.2</div><div class="stat-sub">employees per establishment</div></div>
+      <div class="stat-card"><div class="label">Small establishments</div><div class="value">75.5%</div><div class="stat-sub">have fewer than 10 employees</div></div>
+      <div class="stat-card"><div class="label">New business applications</div><div class="value">113</div><div class="stat-sub">2025</div></div>
+      <div class="stat-card"><div class="label">Applications per 1,000 residents</div><div class="value">13.4</div><div class="stat-sub">95th-highest of 159</div></div>
+      <div class="stat-card"><div class="label">Applications vs 2019</div><div class="value">+91.5%</div><div class="stat-sub">59 in 2019</div></div>
+    </div>
+    <h3 class="cj-h">Establishments by size, 2023</h3>
+    <div class="data-table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Employees</th><th class="numeric">Establishments</th><th class="numeric">Share</th></tr></thead>
+        <tbody>
+          <tr><td class="row-name">Fewer than 10 employees</td><td class="numeric">71</td><td class="numeric cj-share">75.5%<span class="cj-bar"><span style="width:75.5%"></span></span></td></tr>
+          <tr><td class="row-name">10 to 49</td><td class="numeric">17</td><td class="numeric cj-share">18.1%<span class="cj-bar"><span style="width:18.1%"></span></span></td></tr>
+          <tr><td class="row-name">50 to 249</td><td class="numeric">6</td><td class="numeric cj-share">6.4%<span class="cj-bar"><span style="width:6.4%"></span></span></td></tr>
+          <tr><td class="row-name">250 or more</td><td class="numeric">(D)</td><td class="numeric">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 class="cj-h">New business applications, 2005&ndash;2025</h3>
+    <div class="chart-canvas-med cj-chart"><canvas id="apps-trend"></canvas></div>
+    <p class="source-note">Establishments: Census County Business Patterns (private employers; size classes with very few establishments are not published, so shares may not sum to 100%). Applications: Census Business Formation Statistics, applications for a federal employer ID number, a leading indicator of new business starts.</p>
+  </div>
+
+  <div class="chart-panel" style="margin-top: 22px;">
     <h2>Population &amp; migration</h2>
     <p class="sub">Components of change behind Atkinson County's 1.8% growth (Census PEP, 2025).</p>
     
@@ -307,6 +335,14 @@
         <div class="stat-card"><div class="label">Natural change</div><div class="value">+151</div></div>
         <div class="stat-card"><div class="label">Net population change</div><div class="value">+147</div></div>
       </div>
+    <h3 class="cj-h">Population, 2000&ndash;2025</h3>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="label">Change since 2000</div><div class="value">+863</div><div class="stat-sub">+11.4%</div></div>
+      <div class="stat-card"><div class="label">Change since 2010</div><div class="value">+93</div><div class="stat-sub">+1.1%</div></div>
+      <div class="stat-card"><div class="label">Change since 2020</div><div class="value">+147</div><div class="stat-sub">+1.8%</div></div>
+    </div>
+    <div class="chart-canvas-med cj-chart" style="margin-top:12px;"><canvas id="pop-trend"></canvas></div>
+    <p class="source-note">Census Bureau midyear population estimates, as published by BEA.</p>
   </div>
 
 
@@ -326,6 +362,9 @@
   <div class="chart-panel" style="margin-top: 22px;">
     <h2>Housing</h2>
     <p class="sub">Median values from Census ACS (2024); permits from the Building Permits Survey (2025).</p>
+    <h3 class="cj-h">Housing units permitted, 2016&ndash;2025</h3>
+    <div class="chart-canvas-med cj-chart"><canvas id="permit-trend"></canvas></div>
+    <p class="source-note">115 units permitted over 10 years (115 single-family, 0 multi-family). Census Building Permits Survey.</p>
     <h3 class="cj-h">Housing snapshot</h3>
     <div class="data-table-wrap">
       <table class="data-table">
@@ -391,11 +430,11 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   trend('jobs-trend', {"labels":["2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"values":[1997,2004,2097,2221,2509,2257,2259,2165,2149,2123,2166]}, 'jobs');
   trend('pcpi-trend', {"labels":["2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"values":[27468.0,26979.0,29154.0,29248.0,30597.0,32718.0,35961.0,36854.0,38027.0,39250.0,41393.0]}, '$');
-  trend('pop-trend', null, 'residents');
+  trend('pop-trend', {"labels":["2000","2001","2002","2003","2004","2005","2006","2007","2008","2009","2010","2011","2012","2013","2014","2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"values":[7591.0,7641.0,7748.0,7990.0,7985.0,8096.0,8197.0,8346.0,8366.0,8386.0,8361.0,8345.0,8230.0,8227.0,8163.0,8273.0,8224.0,8177.0,8253.0,8167.0,8307.0,8357.0,8220.0,8333.0,8489.0,8454.0]}, 'residents');
   trend('hpi-trend', null, '');
-  trend('apps-trend', null, 'applications');
+  trend('apps-trend', {"labels":["2005","2006","2007","2008","2009","2010","2011","2012","2013","2014","2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"values":[11,17,39,23,32,30,27,44,32,28,56,55,39,39,59,67,109,92,106,91,113]}, 'applications');
   (function () {
-    var P = null;
+    var P = {"labels":["2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"sf":[0,0,0,0,36,15,6,22,18,18],"mf":[0,0,0,0,0,0,0,0,0,0]};
     var el = document.getElementById('permit-trend');
     if (!el || !window.Chart || !P) return;
     var sc = GE.axes({ xTicks: 12, zero: true });

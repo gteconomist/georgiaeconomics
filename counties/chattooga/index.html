@@ -299,6 +299,34 @@
   </div>
 
   <div class="chart-panel" style="margin-top: 22px;">
+    <h2>Business</h2>
+    <p class="sub">The employer base in Chattooga County and how many new businesses are being started.</p>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="label">Business establishments</div><div class="value">319</div><div class="stat-sub">with employees, 2023</div></div>
+      <div class="stat-card"><div class="label">Average size</div><div class="value">14.0</div><div class="stat-sub">employees per establishment</div></div>
+      <div class="stat-card"><div class="label">Small establishments</div><div class="value">78.7%</div><div class="stat-sub">have fewer than 10 employees</div></div>
+      <div class="stat-card"><div class="label">New business applications</div><div class="value">212</div><div class="stat-sub">2025</div></div>
+      <div class="stat-card"><div class="label">Applications per 1,000 residents</div><div class="value">8.4</div><div class="stat-sub">156th-highest of 159</div></div>
+      <div class="stat-card"><div class="label">Applications vs 2019</div><div class="value">+65.6%</div><div class="stat-sub">128 in 2019</div></div>
+    </div>
+    <h3 class="cj-h">Establishments by size, 2023</h3>
+    <div class="data-table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Employees</th><th class="numeric">Establishments</th><th class="numeric">Share</th></tr></thead>
+        <tbody>
+          <tr><td class="row-name">Fewer than 10 employees</td><td class="numeric">251</td><td class="numeric cj-share">78.7%<span class="cj-bar"><span style="width:78.7%"></span></span></td></tr>
+          <tr><td class="row-name">10 to 49</td><td class="numeric">54</td><td class="numeric cj-share">16.9%<span class="cj-bar"><span style="width:16.9%"></span></span></td></tr>
+          <tr><td class="row-name">50 to 249</td><td class="numeric">12</td><td class="numeric cj-share">3.8%<span class="cj-bar"><span style="width:3.8%"></span></span></td></tr>
+          <tr><td class="row-name">250 or more</td><td class="numeric">(D)</td><td class="numeric">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 class="cj-h">New business applications, 2005&ndash;2025</h3>
+    <div class="chart-canvas-med cj-chart"><canvas id="apps-trend"></canvas></div>
+    <p class="source-note">Establishments: Census County Business Patterns (private employers; size classes with very few establishments are not published, so shares may not sum to 100%). Applications: Census Business Formation Statistics, applications for a federal employer ID number, a leading indicator of new business starts.</p>
+  </div>
+
+  <div class="chart-panel" style="margin-top: 22px;">
     <h2>Population &amp; migration</h2>
     <p class="sub">Components of change behind Chattooga County's 1.5% growth (Census PEP, 2025).</p>
     
@@ -308,6 +336,14 @@
         <div class="stat-card"><div class="label">Natural change</div><div class="value">-830</div></div>
         <div class="stat-card"><div class="label">Net population change</div><div class="value">+373</div></div>
       </div>
+    <h3 class="cj-h">Population, 2000&ndash;2025</h3>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="label">Change since 2000</div><div class="value">-119</div><div class="stat-sub">-0.5%</div></div>
+      <div class="stat-card"><div class="label">Change since 2010</div><div class="value">-661</div><div class="stat-sub">-2.5%</div></div>
+      <div class="stat-card"><div class="label">Change since 2020</div><div class="value">+373</div><div class="stat-sub">+1.5%</div></div>
+    </div>
+    <div class="chart-canvas-med cj-chart" style="margin-top:12px;"><canvas id="pop-trend"></canvas></div>
+    <p class="source-note">Census Bureau midyear population estimates, as published by BEA.</p>
   </div>
 
 
@@ -327,6 +363,17 @@
   <div class="chart-panel" style="margin-top: 22px;">
     <h2>Housing</h2>
     <p class="sub">Median values from Census ACS (2024); permits from the Building Permits Survey (2025).</p>
+    <h3 class="cj-h">Home price index, 2000&ndash;2025</h3>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="label">Home prices, 1 year</div><div class="value">+15.0%</div><div class="stat-sub">2024&ndash;2025</div></div>
+      <div class="stat-card"><div class="label">Home prices, 5 years</div><div class="value">+75.5%</div><div class="stat-sub">2020&ndash;2025</div></div>
+      <div class="stat-card"><div class="label">Home prices, 10 years</div><div class="value">+132.1%</div><div class="stat-sub">2015&ndash;2025</div></div>
+    </div>
+    <div class="chart-canvas-med cj-chart" style="margin-top:12px;"><canvas id="hpi-trend"></canvas></div>
+    <p class="source-note">FHFA all-transactions house price index for Chattooga County (repeat sales and appraisals of the same homes; index level, not a dollar price).</p>
+    <h3 class="cj-h">Housing units permitted, 2016&ndash;2025</h3>
+    <div class="chart-canvas-med cj-chart"><canvas id="permit-trend"></canvas></div>
+    <p class="source-note">87 units permitted over 10 years (19 single-family, 68 multi-family). Census Building Permits Survey.</p>
     <h3 class="cj-h">Housing snapshot</h3>
     <div class="data-table-wrap">
       <table class="data-table">
@@ -392,11 +439,11 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   trend('jobs-trend', {"labels":["2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"values":[6254,6200,6297,6252,5956,5072,5016,4886,4929,4989,5079]}, 'jobs');
   trend('pcpi-trend', {"labels":["2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"values":[27955.0,28101.0,29576.0,30236.0,31149.0,33948.0,37190.0,37113.0,38192.0,39286.0,40936.0]}, '$');
-  trend('pop-trend', null, 'residents');
-  trend('hpi-trend', null, '');
-  trend('apps-trend', null, 'applications');
+  trend('pop-trend', {"labels":["2000","2001","2002","2003","2004","2005","2006","2007","2008","2009","2010","2011","2012","2013","2014","2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"values":[25419.0,25675.0,25688.0,25981.0,25537.0,25506.0,25640.0,26230.0,26146.0,25894.0,25961.0,25701.0,25657.0,25094.0,24913.0,24970.0,24909.0,24828.0,24918.0,24938.0,24927.0,24856.0,24921.0,25167.0,25261.0,25300.0]}, 'residents');
+  trend('hpi-trend', {"labels":["2000","2001","2002","2003","2004","2005","2006","2007","2008","2009","2010","2011","2012","2013","2014","2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"values":[100.0,106.74,109.36,114.79,120.7,124.84,133.7,131.32,135.65,127.68,116.65,116.46,105.64,103.53,108.48,108.66,110.89,117.12,129.88,137.28,143.7,161.73,204.18,217.54,219.19,252.15]}, '');
+  trend('apps-trend', {"labels":["2005","2006","2007","2008","2009","2010","2011","2012","2013","2014","2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"values":[97,98,101,74,93,87,79,98,56,86,100,101,104,92,128,182,213,169,207,202,212]}, 'applications');
   (function () {
-    var P = null;
+    var P = {"labels":["2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"sf":[2,0,5,1,4,0,2,1,2,2],"mf":[0,0,68,0,0,0,0,0,0,0]};
     var el = document.getElementById('permit-trend');
     if (!el || !window.Chart || !P) return;
     var sc = GE.axes({ xTicks: 12, zero: true });

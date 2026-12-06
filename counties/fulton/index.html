@@ -299,6 +299,34 @@
   </div>
 
   <div class="chart-panel" style="margin-top: 22px;">
+    <h2>Business</h2>
+    <p class="sub">The employer base in Fulton County and how many new businesses are being started.</p>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="label">Business establishments</div><div class="value">40,949</div><div class="stat-sub">with employees, 2023</div></div>
+      <div class="stat-card"><div class="label">Average size</div><div class="value">22.7</div><div class="stat-sub">employees per establishment</div></div>
+      <div class="stat-card"><div class="label">Small establishments</div><div class="value">72.8%</div><div class="stat-sub">have fewer than 10 employees</div></div>
+      <div class="stat-card"><div class="label">New business applications</div><div class="value">49,873</div><div class="stat-sub">2025</div></div>
+      <div class="stat-card"><div class="label">Applications per 1,000 residents</div><div class="value">45.4</div><div class="stat-sub">1st-highest of 159</div></div>
+      <div class="stat-card"><div class="label">Applications vs 2019</div><div class="value">+48.1%</div><div class="stat-sub">33,672 in 2019</div></div>
+    </div>
+    <h3 class="cj-h">Establishments by size, 2023</h3>
+    <div class="data-table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Employees</th><th class="numeric">Establishments</th><th class="numeric">Share</th></tr></thead>
+        <tbody>
+          <tr><td class="row-name">Fewer than 10 employees</td><td class="numeric">29,802</td><td class="numeric cj-share">72.8%<span class="cj-bar"><span style="width:72.8%"></span></span></td></tr>
+          <tr><td class="row-name">10 to 49</td><td class="numeric">8,195</td><td class="numeric cj-share">20.0%<span class="cj-bar"><span style="width:20.0%"></span></span></td></tr>
+          <tr><td class="row-name">50 to 249</td><td class="numeric">2,436</td><td class="numeric cj-share">5.9%<span class="cj-bar"><span style="width:5.9%"></span></span></td></tr>
+          <tr><td class="row-name">250 or more</td><td class="numeric">516</td><td class="numeric cj-share">1.3%<span class="cj-bar"><span style="width:1.3%"></span></span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 class="cj-h">New business applications, 2005&ndash;2025</h3>
+    <div class="chart-canvas-med cj-chart"><canvas id="apps-trend"></canvas></div>
+    <p class="source-note">Establishments: Census County Business Patterns (private employers; size classes with very few establishments are not published, so shares may not sum to 100%). Applications: Census Business Formation Statistics, applications for a federal employer ID number, a leading indicator of new business starts.</p>
+  </div>
+
+  <div class="chart-panel" style="margin-top: 22px;">
     <h2>Population &amp; migration</h2>
     <p class="sub">Components of change behind Fulton County's 2.7% growth (Census PEP, 2025).</p>
     
@@ -308,6 +336,14 @@
         <div class="stat-card"><div class="label">Natural change</div><div class="value">+21,442</div></div>
         <div class="stat-card"><div class="label">Net population change</div><div class="value">+29,334</div></div>
       </div>
+    <h3 class="cj-h">Population, 2000&ndash;2025</h3>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="label">Change since 2000</div><div class="value">+282,601</div><div class="stat-sub">+34.6%</div></div>
+      <div class="stat-card"><div class="label">Change since 2010</div><div class="value">+173,376</div><div class="stat-sub">+18.7%</div></div>
+      <div class="stat-card"><div class="label">Change since 2020</div><div class="value">+29,334</div><div class="stat-sub">+2.7%</div></div>
+    </div>
+    <div class="chart-canvas-med cj-chart" style="margin-top:12px;"><canvas id="pop-trend"></canvas></div>
+    <p class="source-note">Census Bureau midyear population estimates, as published by BEA.</p>
   </div>
 
 
@@ -327,6 +363,17 @@
   <div class="chart-panel" style="margin-top: 22px;">
     <h2>Housing</h2>
     <p class="sub">Median values from Census ACS (2024); permits from the Building Permits Survey (2025).</p>
+    <h3 class="cj-h">Home price index, 2000&ndash;2025</h3>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="label">Home prices, 1 year</div><div class="value">+1.2%</div><div class="stat-sub">2024&ndash;2025</div></div>
+      <div class="stat-card"><div class="label">Home prices, 5 years</div><div class="value">+45.7%</div><div class="stat-sub">2020&ndash;2025</div></div>
+      <div class="stat-card"><div class="label">Home prices, 10 years</div><div class="value">+97.9%</div><div class="stat-sub">2015&ndash;2025</div></div>
+    </div>
+    <div class="chart-canvas-med cj-chart" style="margin-top:12px;"><canvas id="hpi-trend"></canvas></div>
+    <p class="source-note">FHFA all-transactions house price index for Fulton County (repeat sales and appraisals of the same homes; index level, not a dollar price).</p>
+    <h3 class="cj-h">Housing units permitted, 2016&ndash;2025</h3>
+    <div class="chart-canvas-med cj-chart"><canvas id="permit-trend"></canvas></div>
+    <p class="source-note">92,256 units permitted over 10 years (33,743 single-family, 58,513 multi-family). Census Building Permits Survey.</p>
     <h3 class="cj-h">Housing snapshot</h3>
     <div class="data-table-wrap">
       <table class="data-table">
@@ -392,11 +439,11 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   trend('jobs-trend', {"labels":["2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"values":[791562,823703,851423,875091,903005,844497,878223,933190,937810,948157,948768]}, 'jobs');
   trend('pcpi-trend', {"labels":["2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"values":[73996.0,77358.0,83366.0,87596.0,93294.0,93395.0,101531.0,101076.0,102273.0,107210.0,110960.0]}, '$');
-  trend('pop-trend', null, 'residents');
-  trend('hpi-trend', null, '');
-  trend('apps-trend', null, 'applications');
+  trend('pop-trend', {"labels":["2000","2001","2002","2003","2004","2005","2006","2007","2008","2009","2010","2011","2012","2013","2014","2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"values":[816190.0,820213.0,815224.0,812568.0,809481.0,818737.0,845181.0,869329.0,888694.0,905511.0,925415.0,946547.0,971598.0,979151.0,988799.0,1001401.0,1018635.0,1033987.0,1044679.0,1057353.0,1069457.0,1063193.0,1076385.0,1083022.0,1090468.0,1098791.0]}, 'residents');
+  trend('hpi-trend', {"labels":["2000","2001","2002","2003","2004","2005","2006","2007","2008","2009","2010","2011","2012","2013","2014","2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"values":[100.0,108.1,112.42,114.69,119.45,127.27,133.74,136.75,133.07,126.62,117.14,111.33,108.44,114.36,124.41,133.57,144.24,153.16,165.07,175.5,181.4,200.98,236.93,254.03,261.1,264.33]}, '');
+  trend('apps-trend', {"labels":["2005","2006","2007","2008","2009","2010","2011","2012","2013","2014","2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"values":[16750,18925,20338,20663,20440,20906,21446,21720,20789,22607,23035,25822,29338,33932,33672,52099,61050,50224,50831,47373,49873]}, 'applications');
   (function () {
-    var P = null;
+    var P = {"labels":["2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"sf":[3281,3766,4394,3817,2834,3513,3952,2905,2937,2344],"mf":[8130,5258,5657,2579,1455,1657,10625,7196,8640,7316]};
     var el = document.getElementById('permit-trend');
     if (!el || !window.Chart || !P) return;
     var sc = GE.axes({ xTicks: 12, zero: true });

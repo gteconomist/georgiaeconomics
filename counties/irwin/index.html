@@ -299,6 +299,34 @@
   </div>
 
   <div class="chart-panel" style="margin-top: 22px;">
+    <h2>Business</h2>
+    <p class="sub">The employer base in Irwin County and how many new businesses are being started.</p>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="label">Business establishments</div><div class="value">113</div><div class="stat-sub">with employees, 2023</div></div>
+      <div class="stat-card"><div class="label">Average size</div><div class="value">13.6</div><div class="stat-sub">employees per establishment</div></div>
+      <div class="stat-card"><div class="label">Small establishments</div><div class="value">75.2%</div><div class="stat-sub">have fewer than 10 employees</div></div>
+      <div class="stat-card"><div class="label">New business applications</div><div class="value">110</div><div class="stat-sub">2025</div></div>
+      <div class="stat-card"><div class="label">Applications per 1,000 residents</div><div class="value">12.2</div><div class="stat-sub">123rd-highest of 159</div></div>
+      <div class="stat-card"><div class="label">Applications vs 2019</div><div class="value">+107.5%</div><div class="stat-sub">53 in 2019</div></div>
+    </div>
+    <h3 class="cj-h">Establishments by size, 2023</h3>
+    <div class="data-table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Employees</th><th class="numeric">Establishments</th><th class="numeric">Share</th></tr></thead>
+        <tbody>
+          <tr><td class="row-name">Fewer than 10 employees</td><td class="numeric">85</td><td class="numeric cj-share">75.2%<span class="cj-bar"><span style="width:75.2%"></span></span></td></tr>
+          <tr><td class="row-name">10 to 49</td><td class="numeric">21</td><td class="numeric cj-share">18.6%<span class="cj-bar"><span style="width:18.6%"></span></span></td></tr>
+          <tr><td class="row-name">50 to 249</td><td class="numeric">6</td><td class="numeric cj-share">5.3%<span class="cj-bar"><span style="width:5.3%"></span></span></td></tr>
+          <tr><td class="row-name">250 or more</td><td class="numeric">(D)</td><td class="numeric">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 class="cj-h">New business applications, 2005&ndash;2025</h3>
+    <div class="chart-canvas-med cj-chart"><canvas id="apps-trend"></canvas></div>
+    <p class="source-note">Establishments: Census County Business Patterns (private employers; size classes with very few establishments are not published, so shares may not sum to 100%). Applications: Census Business Formation Statistics, applications for a federal employer ID number, a leading indicator of new business starts.</p>
+  </div>
+
+  <div class="chart-panel" style="margin-top: 22px;">
     <h2>Population &amp; migration</h2>
     <p class="sub">Components of change behind Irwin County's -6.5% growth (Census PEP, 2025).</p>
     
@@ -308,6 +336,14 @@
         <div class="stat-card"><div class="label">Natural change</div><div class="value">-245</div></div>
         <div class="stat-card"><div class="label">Net population change</div><div class="value">-626</div></div>
       </div>
+    <h3 class="cj-h">Population, 2000&ndash;2025</h3>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="label">Change since 2000</div><div class="value">-885</div><div class="stat-sub">-8.9%</div></div>
+      <div class="stat-card"><div class="label">Change since 2010</div><div class="value">-564</div><div class="stat-sub">-5.9%</div></div>
+      <div class="stat-card"><div class="label">Change since 2020</div><div class="value">-626</div><div class="stat-sub">-6.5%</div></div>
+    </div>
+    <div class="chart-canvas-med cj-chart" style="margin-top:12px;"><canvas id="pop-trend"></canvas></div>
+    <p class="source-note">Census Bureau midyear population estimates, as published by BEA.</p>
   </div>
 
 
@@ -327,6 +363,17 @@
   <div class="chart-panel" style="margin-top: 22px;">
     <h2>Housing</h2>
     <p class="sub">Median values from Census ACS (2024); permits from the Building Permits Survey (2025).</p>
+    <h3 class="cj-h">Home price index, 2000&ndash;2025</h3>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="label">Home prices, 1 year</div><div class="value">+4.4%</div><div class="stat-sub">2024&ndash;2025</div></div>
+      <div class="stat-card"><div class="label">Home prices, 5 years</div><div class="value">+56.8%</div><div class="stat-sub">2020&ndash;2025</div></div>
+      <div class="stat-card"><div class="label">Home prices, 10 years</div><div class="value">+91.9%</div><div class="stat-sub">2015&ndash;2025</div></div>
+    </div>
+    <div class="chart-canvas-med cj-chart" style="margin-top:12px;"><canvas id="hpi-trend"></canvas></div>
+    <p class="source-note">FHFA all-transactions house price index for Irwin County (repeat sales and appraisals of the same homes; index level, not a dollar price).</p>
+    <h3 class="cj-h">Housing units permitted, 2016&ndash;2025</h3>
+    <div class="chart-canvas-med cj-chart"><canvas id="permit-trend"></canvas></div>
+    <p class="source-note">257 units permitted over 10 years (257 single-family, 0 multi-family). Census Building Permits Survey.</p>
     <h3 class="cj-h">Housing snapshot</h3>
     <div class="data-table-wrap">
       <table class="data-table">
@@ -392,11 +439,11 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   trend('jobs-trend', {"labels":["2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"values":[1858,1882,1905,1967,1993,2038,2146,2127,2115,2044,1930]}, 'jobs');
   trend('pcpi-trend', {"labels":["2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"values":[30708.0,30262.0,31128.0,32340.0,34653.0,37759.0,43435.0,44533.0,51011.0,52827.0,56766.0]}, '$');
-  trend('pop-trend', null, 'residents');
-  trend('hpi-trend', null, '');
-  trend('apps-trend', null, 'applications');
+  trend('pop-trend', {"labels":["2000","2001","2002","2003","2004","2005","2006","2007","2008","2009","2010","2011","2012","2013","2014","2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"values":[9905.0,9953.0,9775.0,9777.0,9402.0,9779.0,9852.0,9493.0,9803.0,9536.0,9584.0,9711.0,9659.0,9433.0,9191.0,9278.0,9476.0,9558.0,9618.0,9692.0,9646.0,9356.0,9126.0,9118.0,9155.0,9020.0]}, 'residents');
+  trend('hpi-trend', {"labels":["2000","2001","2002","2003","2004","2005","2006","2007","2008","2009","2010","2011","2012","2013","2014","2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"values":[100.0,100.12,101.75,107.04,104.44,116.05,122.67,126.28,121.33,126.6,125.09,124.03,113.53,113.84,116.53,114.89,127.67,123.18,138.67,143.52,140.64,145.61,188.41,209.73,211.25,220.46]}, '');
+  trend('apps-trend', {"labels":["2005","2006","2007","2008","2009","2010","2011","2012","2013","2014","2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"values":[63,36,71,60,51,58,54,47,37,52,67,61,67,57,53,93,149,130,138,118,110]}, 'applications');
   (function () {
-    var P = null;
+    var P = {"labels":["2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"sf":[19,21,23,25,27,33,34,33,32,10],"mf":[0,0,0,0,0,0,0,0,0,0]};
     var el = document.getElementById('permit-trend');
     if (!el || !window.Chart || !P) return;
     var sc = GE.axes({ xTicks: 12, zero: true });

@@ -299,6 +299,34 @@
   </div>
 
   <div class="chart-panel" style="margin-top: 22px;">
+    <h2>Business</h2>
+    <p class="sub">The employer base in Gwinnett County and how many new businesses are being started.</p>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="label">Business establishments</div><div class="value">27,653</div><div class="stat-sub">with employees, 2023</div></div>
+      <div class="stat-card"><div class="label">Average size</div><div class="value">13.5</div><div class="stat-sub">employees per establishment</div></div>
+      <div class="stat-card"><div class="label">Small establishments</div><div class="value">77.0%</div><div class="stat-sub">have fewer than 10 employees</div></div>
+      <div class="stat-card"><div class="label">New business applications</div><div class="value">28,636</div><div class="stat-sub">2025</div></div>
+      <div class="stat-card"><div class="label">Applications per 1,000 residents</div><div class="value">28.1</div><div class="stat-sub">6th-highest of 159</div></div>
+      <div class="stat-card"><div class="label">Applications vs 2019</div><div class="value">+39.4%</div><div class="stat-sub">20,541 in 2019</div></div>
+    </div>
+    <h3 class="cj-h">Establishments by size, 2023</h3>
+    <div class="data-table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Employees</th><th class="numeric">Establishments</th><th class="numeric">Share</th></tr></thead>
+        <tbody>
+          <tr><td class="row-name">Fewer than 10 employees</td><td class="numeric">21,302</td><td class="numeric cj-share">77.0%<span class="cj-bar"><span style="width:77.0%"></span></span></td></tr>
+          <tr><td class="row-name">10 to 49</td><td class="numeric">4,961</td><td class="numeric cj-share">17.9%<span class="cj-bar"><span style="width:17.9%"></span></span></td></tr>
+          <tr><td class="row-name">50 to 249</td><td class="numeric">1,217</td><td class="numeric cj-share">4.4%<span class="cj-bar"><span style="width:4.4%"></span></span></td></tr>
+          <tr><td class="row-name">250 or more</td><td class="numeric">173</td><td class="numeric cj-share">0.6%<span class="cj-bar"><span style="width:0.6%"></span></span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 class="cj-h">New business applications, 2005&ndash;2025</h3>
+    <div class="chart-canvas-med cj-chart"><canvas id="apps-trend"></canvas></div>
+    <p class="source-note">Establishments: Census County Business Patterns (private employers; size classes with very few establishments are not published, so shares may not sum to 100%). Applications: Census Business Formation Statistics, applications for a federal employer ID number, a leading indicator of new business starts.</p>
+  </div>
+
+  <div class="chart-panel" style="margin-top: 22px;">
     <h2>Population &amp; migration</h2>
     <p class="sub">Components of change behind Gwinnett County's 6.2% growth (Census PEP, 2025).</p>
     
@@ -308,6 +336,14 @@
         <div class="stat-card"><div class="label">Natural change</div><div class="value">+27,231</div></div>
         <div class="stat-card"><div class="label">Net population change</div><div class="value">+59,782</div></div>
       </div>
+    <h3 class="cj-h">Population, 2000&ndash;2025</h3>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="label">Change since 2000</div><div class="value">+422,515</div><div class="stat-sub">+70.9%</div></div>
+      <div class="stat-card"><div class="label">Change since 2010</div><div class="value">+209,743</div><div class="stat-sub">+25.9%</div></div>
+      <div class="stat-card"><div class="label">Change since 2020</div><div class="value">+59,782</div><div class="stat-sub">+6.2%</div></div>
+    </div>
+    <div class="chart-canvas-med cj-chart" style="margin-top:12px;"><canvas id="pop-trend"></canvas></div>
+    <p class="source-note">Census Bureau midyear population estimates, as published by BEA.</p>
   </div>
 
 
@@ -327,6 +363,17 @@
   <div class="chart-panel" style="margin-top: 22px;">
     <h2>Housing</h2>
     <p class="sub">Median values from Census ACS (2024); permits from the Building Permits Survey (2025).</p>
+    <h3 class="cj-h">Home price index, 2000&ndash;2025</h3>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="label">Home prices, 1 year</div><div class="value">+1.7%</div><div class="stat-sub">2024&ndash;2025</div></div>
+      <div class="stat-card"><div class="label">Home prices, 5 years</div><div class="value">+66.9%</div><div class="stat-sub">2020&ndash;2025</div></div>
+      <div class="stat-card"><div class="label">Home prices, 10 years</div><div class="value">+137.4%</div><div class="stat-sub">2015&ndash;2025</div></div>
+    </div>
+    <div class="chart-canvas-med cj-chart" style="margin-top:12px;"><canvas id="hpi-trend"></canvas></div>
+    <p class="source-note">FHFA all-transactions house price index for Gwinnett County (repeat sales and appraisals of the same homes; index level, not a dollar price).</p>
+    <h3 class="cj-h">Housing units permitted, 2016&ndash;2025</h3>
+    <div class="chart-canvas-med cj-chart"><canvas id="permit-trend"></canvas></div>
+    <p class="source-note">45,557 units permitted over 10 years (37,766 single-family, 7,791 multi-family). Census Building Permits Survey.</p>
     <h3 class="cj-h">Housing snapshot</h3>
     <div class="data-table-wrap">
       <table class="data-table">
@@ -392,11 +439,11 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   trend('jobs-trend', {"labels":["2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"values":[334508,342828,352117,354014,361947,344862,358314,373486,380825,386500,390169]}, 'jobs');
   trend('pcpi-trend', {"labels":["2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"values":[37916.0,38549.0,39658.0,41198.0,42787.0,46160.0,50234.0,51709.0,54358.0,56839.0,58907.0]}, '$');
-  trend('pop-trend', null, 'residents');
-  trend('hpi-trend', null, '');
-  trend('apps-trend', null, 'applications');
+  trend('pop-trend', {"labels":["2000","2001","2002","2003","2004","2005","2006","2007","2008","2009","2010","2011","2012","2013","2014","2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"values":[595584.0,620025.0,641986.0,663391.0,687468.0,710978.0,740267.0,764129.0,780721.0,796276.0,808356.0,824293.0,840253.0,858404.0,877470.0,896524.0,914732.0,929631.0,940531.0,951368.0,958317.0,965016.0,979814.0,992058.0,1009864.0,1018099.0]}, 'residents');
+  trend('hpi-trend', {"labels":["2000","2001","2002","2003","2004","2005","2006","2007","2008","2009","2010","2011","2012","2013","2014","2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"values":[100.0,105.94,110.12,112.12,115.84,120.19,124.02,125.8,119.55,110.54,99.79,90.15,83.02,89.71,104.17,113.05,121.35,132.16,143.65,153.96,160.76,187.03,232.67,250.48,263.88,268.36]}, '');
+  trend('apps-trend', {"labels":["2005","2006","2007","2008","2009","2010","2011","2012","2013","2014","2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"values":[11309,12709,13887,13176,12665,12235,12517,12652,12560,13848,14281,15369,16988,19014,20541,29410,34993,30756,32133,28080,28636]}, 'applications');
   (function () {
-    var P = null;
+    var P = {"labels":["2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"sf":[3779,3599,3254,3412,4204,4266,3860,4142,4300,2950],"mf":[198,318,462,792,347,469,1625,1281,1303,996]};
     var el = document.getElementById('permit-trend');
     if (!el || !window.Chart || !P) return;
     var sc = GE.axes({ xTicks: 12, zero: true });

@@ -297,6 +297,34 @@
   </div>
 
   <div class="chart-panel" style="margin-top: 22px;">
+    <h2>Business</h2>
+    <p class="sub">The employer base in Taliaferro County and how many new businesses are being started.</p>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="label">Business establishments</div><div class="value">21</div><div class="stat-sub">with employees, 2023</div></div>
+      <div class="stat-card"><div class="label">Average size</div><div class="value">8.6</div><div class="stat-sub">employees per establishment</div></div>
+      <div class="stat-card"><div class="label">Small establishments</div><div class="value">90.5%</div><div class="stat-sub">have fewer than 10 employees</div></div>
+      <div class="stat-card"><div class="label">New business applications</div><div class="value">26</div><div class="stat-sub">2025</div></div>
+      <div class="stat-card"><div class="label">Applications per 1,000 residents</div><div class="value">15.6</div><div class="stat-sub">61st-highest of 159</div></div>
+      <div class="stat-card"><div class="label">Applications vs 2019</div><div class="value">+18.2%</div><div class="stat-sub">22 in 2019</div></div>
+    </div>
+    <h3 class="cj-h">Establishments by size, 2023</h3>
+    <div class="data-table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Employees</th><th class="numeric">Establishments</th><th class="numeric">Share</th></tr></thead>
+        <tbody>
+          <tr><td class="row-name">Fewer than 10 employees</td><td class="numeric">19</td><td class="numeric cj-share">90.5%<span class="cj-bar"><span style="width:90.5%"></span></span></td></tr>
+          <tr><td class="row-name">10 to 49</td><td class="numeric">(D)</td><td class="numeric">—</td></tr>
+          <tr><td class="row-name">50 to 249</td><td class="numeric">(D)</td><td class="numeric">—</td></tr>
+          <tr><td class="row-name">250 or more</td><td class="numeric">(D)</td><td class="numeric">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 class="cj-h">New business applications, 2005&ndash;2025</h3>
+    <div class="chart-canvas-med cj-chart"><canvas id="apps-trend"></canvas></div>
+    <p class="source-note">Establishments: Census County Business Patterns (private employers; size classes with very few establishments are not published, so shares may not sum to 100%). Applications: Census Business Formation Statistics, applications for a federal employer ID number, a leading indicator of new business starts.</p>
+  </div>
+
+  <div class="chart-panel" style="margin-top: 22px;">
     <h2>Population &amp; migration</h2>
     <p class="sub">Components of change behind Taliaferro County's 6.7% growth (Census PEP, 2025).</p>
     
@@ -306,6 +334,14 @@
         <div class="stat-card"><div class="label">Natural change</div><div class="value">-90</div></div>
         <div class="stat-card"><div class="label">Net population change</div><div class="value">+104</div></div>
       </div>
+    <h3 class="cj-h">Population, 2000&ndash;2025</h3>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="label">Change since 2000</div><div class="value">-414</div><div class="stat-sub">-19.9%</div></div>
+      <div class="stat-card"><div class="label">Change since 2010</div><div class="value">-41</div><div class="stat-sub">-2.4%</div></div>
+      <div class="stat-card"><div class="label">Change since 2020</div><div class="value">+104</div><div class="stat-sub">+6.7%</div></div>
+    </div>
+    <div class="chart-canvas-med cj-chart" style="margin-top:12px;"><canvas id="pop-trend"></canvas></div>
+    <p class="source-note">Census Bureau midyear population estimates, as published by BEA.</p>
   </div>
 
 
@@ -390,9 +426,9 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   trend('jobs-trend', {"labels":["2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"values":[190,189,189,210,239,207,197,210,232,212,192]}, 'jobs');
   trend('pcpi-trend', {"labels":["2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"values":[32527.0,30762.0,32840.0,34484.0,40214.0,39244.0,44182.0,49262.0,47968.0,53257.0,47335.0]}, '$');
-  trend('pop-trend', null, 'residents');
+  trend('pop-trend', {"labels":["2000","2001","2002","2003","2004","2005","2006","2007","2008","2009","2010","2011","2012","2013","2014","2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"values":[2076.0,2031.0,2040.0,1923.0,1903.0,1858.0,1863.0,1851.0,1820.0,1774.0,1703.0,1705.0,1673.0,1688.0,1692.0,1642.0,1618.0,1614.0,1612.0,1552.0,1558.0,1569.0,1602.0,1603.0,1627.0,1662.0]}, 'residents');
   trend('hpi-trend', null, '');
-  trend('apps-trend', null, 'applications');
+  trend('apps-trend', {"labels":["2005","2006","2007","2008","2009","2010","2011","2012","2013","2014","2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"values":[9,14,10,7,14,0,11,0,9,0,6,13,12,10,22,26,34,32,18,25,26]}, 'applications');
   (function () {
     var P = null;
     var el = document.getElementById('permit-trend');
