@@ -8,28 +8,28 @@
 <!-- GEN:HEAD -->
 <!-- ?v= is a cache-buster: bump it whenever these shared files change, so a
      returning visitor never gets new pages with an old cached stylesheet. -->
-<link rel="stylesheet" href="/styles.css?v=20261206">
-<link rel="stylesheet" href="/assets/app.css?v=20261206">
+<link rel="stylesheet" href="/styles.css?v=20261206c">
+<link rel="stylesheet" href="/assets/app.css?v=20261206c">
 <!-- Brand layer — site-wide chrome (charcoal + amber). Must load AFTER
      styles.css/app.css so its chrome rules win. -->
-<link rel="stylesheet" href="/assets/eig.css?v=20261206">
+<link rel="stylesheet" href="/assets/eig.css?v=20261206c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <!-- app.js is intentionally NOT deferred: it defines window.GE (palette + fmt
      helpers) with no dependencies, so it must be available to each page's
      end-of-body inline script, which runs during parse before deferred scripts. -->
-<script src="/assets/app.js?v=20261206"></script>
+<script src="/assets/app.js?v=20261206c"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/gh/gteconomist/economicsguru@main/assets/charts.js"></script>
 <!-- GA-only: disable the shared charts.js "creamBg" plugin (Modern Editorial =
      charts on white). Must load AFTER charts.js. -->
-<script defer src="/assets/ge-chart-overrides.js?v=20261206"></script>
+<script defer src="/assets/ge-chart-overrides.js?v=20261206c"></script>
 <!-- /GEN:HEAD -->
 <!-- County-profile layout and behaviour. Outside the GEN:HEAD markers so
      scripts/build_site.py keeps them; rules are scoped to body.county. -->
-<link rel="stylesheet" href="/assets/county.css?v=20261206">
-<script defer src="/assets/county.js?v=20261206"></script>
+<link rel="stylesheet" href="/assets/county.css?v=20261206b">
+<script defer src="/assets/county.js?v=20261206b"></script>
 </head>
 <body class="county" data-fips="13305">
 

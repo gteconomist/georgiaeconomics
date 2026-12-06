@@ -1,0 +1,95 @@
+/* georgiaeconomics.com — metro report pages (stage 3 of the 2026 redesign)
+ * ============================================================================
+ * Linked by msa/savannah/index.html straight after its inline <style> block, so
+ * these rules win, and carried to the other 13 reports by
+ * scripts/generate_msa_pages.py (Savannah is the template). It restyles the
+ * report to the site's look without touching its markup or scripts: flat boxes
+ * with a black top rule instead of coloured side stripes, sentence-case
+ * headings, monospaced labels, hairline tables. Several boxes are styled inline
+ * in the template or by its scripts, hence the !important on those.
+ * ============================================================================ */
+
+.print-actions button { min-height: 44px; padding: 0 16px; font: 600 13.5px var(--ge-sans); text-transform: none; letter-spacing: 0; background: var(--ge-ink); }
+.print-actions button:hover { background: #000; }
+.print-actions button.secondary { background: #fff; color: var(--ge-ink); border: 1px solid var(--ge-ink); }
+.print-actions button.secondary:hover { background: var(--ge-band); }
+
+.report-band { background: var(--ge-ink); padding: 28px 32px; }
+.report-band .title-block .eyebrow { font: 500 11px/1.3 var(--ge-mono); letter-spacing: .08em; color: var(--ge-amber); margin-bottom: 10px; }
+.report-band .title-block h1 { font-size: clamp(34px, 4.4vw, 56px); font-weight: 600; letter-spacing: -.04em; line-height: 1; }
+.report-band .title-block .sub { font-size: 14px; opacity: 1; color: #cfc8c0; margin-top: 10px; }
+.report-band .as-of-block { opacity: 1; color: #cfc8c0; }
+.report-band .as-of-block .stamp { font: 500 11px/1.3 var(--ge-mono); letter-spacing: .08em; border-color: #6b6158; }
+
+/* "Latest data" strip, data-status note, Georgia rank panel, forecast note:
+   one flat treatment — tinted band, black rule on top, no coloured stripe. */
+#live-strip, #ga-rank-panel, .preview-banner, #forecast-banner {
+  background: var(--ge-band) !important; border: 0 !important; border-top: 1px solid var(--ge-ink) !important;
+  border-bottom: 1px solid var(--ge-hair-2) !important; padding: 16px 18px !important; margin: 0 0 18px !important;
+  color: var(--ge-muted) !important;
+}
+#live-strip strong, #ga-rank-panel strong, .preview-banner strong { color: var(--ge-ink) !important; font-weight: 600; }
+#live-cells > div, #ga-rank-cells > div { border-left: 0 !important; padding-left: 0 !important; border-top: 1px solid var(--ge-hair-2); padding-top: 10px; }
+#live-asof, .as-of-stamp, #ga-rank-panel span[style] { font-style: normal !important; }
+
+.indicator-strip { border-bottom: 1px solid var(--ge-ink); border-top: 1px solid var(--ge-ink); background: #fff; }
+.indicator-cell { border-right: 1px solid var(--ge-hair-2); }
+.indicator-cell .ic-eyebrow, .indicator-cell .ic-label { font-family: var(--ge-mono); font-weight: 500; letter-spacing: .08em; color: var(--ge-faint); }
+.indicator-cell .ic-eyebrow { color: var(--ge-amber-text); }
+.indicator-cell .ic-value, .indicator-cell.dual .dual-pair > div span { font-weight: 600; letter-spacing: -.03em; color: var(--ge-ink); }
+
+.sidebar .box { border: 0; border-top: 2px solid var(--ge-ink); padding: 12px 0 0; background: #fff; }
+.sidebar .box h3,
+.sidebar .box.strengths h3, .sidebar .box.weaknesses h3, .sidebar .box.upside h3, .sidebar .box.downside h3 {
+  font: 500 11px/1.3 var(--ge-mono); letter-spacing: .08em; color: var(--ge-ink); border: 0; padding: 0; margin-bottom: 10px;
+}
+.sidebar .box.strengths h3::before, .sidebar .box.upside h3::before { content: "+ "; color: var(--ge-up); }
+.sidebar .box.weaknesses h3::before, .sidebar .box.downside h3::before { content: "\2212  "; color: var(--ge-dn); }
+.sidebar .box ul { font-size: 13.5px; line-height: 1.5; }
+.sidebar .box.rating .grade { font-weight: 600; letter-spacing: -.04em; }
+
+.analysis h2 { font-size: 21px; font-weight: 600; text-transform: none; letter-spacing: -.025em; border-bottom: 1px solid var(--ge-ink); padding-bottom: 8px; color: var(--ge-ink); }
+.analysis h3 { font: 500 11px/1.3 var(--ge-mono); letter-spacing: .08em; color: var(--ge-amber-text); margin: 20px 0 6px; }
+.analysis p { font-size: 15px; line-height: 1.6; color: var(--ge-muted); }
+.analysis p strong, .analysis p b { color: var(--ge-ink); }
+
+.section-header { margin: 44px 0 18px; padding: 16px 0 0; border-bottom: 0; border-top: 2px solid var(--ge-ink); }
+.section-header h2 { font-size: 26px; font-weight: 600; text-transform: none; letter-spacing: -.03em; color: var(--ge-ink); }
+.section-header .sub { font-style: normal; font-size: 14px; color: var(--ge-muted); margin-top: 6px; }
+
+.report-panel { border: 0; border-top: 1px solid var(--ge-ink); padding: 14px 0 6px; overflow-x: auto; }
+.report-panel h3 { font-size: 15.5px; font-weight: 600; text-transform: none; letter-spacing: -.01em; color: var(--ge-ink); }
+.report-panel .sub { font-size: 12.5px; text-transform: none; letter-spacing: 0; color: var(--ge-faint); }
+.report-panel .src, .src { font-style: normal !important; font-size: 11.5px; color: var(--ge-faint); }
+.canvas-sm, .canvas-md, .canvas-lg { padding: 0; }
+.chart-row { gap: 28px 32px; margin-bottom: 28px; }
+
+table.report-table thead th, .health-check thead th, .comp-emp thead th {
+  background: #fff; font: 500 11px/1.3 var(--ge-mono); letter-spacing: .04em; color: var(--ge-faint);
+  border-bottom: 1px solid var(--ge-ink); border-top: 1px solid var(--ge-ink); padding: 8px;
+}
+.comp-emp thead th.group-head { background: var(--ge-ink); color: #fff; border: 0; font-family: var(--ge-mono); }
+table.report-table thead th.forecast { color: var(--ge-amber-text); font-style: normal; }
+table.report-table tbody td, .health-check tbody td, .comp-emp tbody td, .employers-table td { border-bottom: 1px solid var(--ge-hair); padding: 7px 8px; }
+table.report-table tbody td.label, .health-check tbody td.label, .comp-emp tbody td.label { color: var(--ge-ink); font-weight: 500; }
+table.report-table tbody tr.pct td, .comp-emp tbody tr.sub td.label { font-style: normal; color: var(--ge-faint); }
+table.report-table tbody tr.major td { background: var(--ge-band); }
+table.report-table thead th.divider, table.report-table tbody td.divider { border-left: 1px solid var(--ge-ink); }
+.health-check tbody td.up { color: var(--ge-up); font-weight: 500; }
+.health-check tbody td.down { color: var(--ge-dn); font-weight: 500; }
+.employers-table td:last-child { color: var(--ge-ink); font-weight: 500; font-family: var(--ge-mono); }
+
+/* Source pills: small monospaced tags; "live" is the plain one. */
+.src-pill, .src-pill.live, .src-pill.proxy, .src-pill.partial, .src-pill.demo {
+  font: 500 10px/1.2 var(--ge-mono); letter-spacing: .06em; padding: 3px 6px; background: #fff; border: 1px solid var(--ge-hair-2); color: var(--ge-faint);
+}
+.src-pill.live { border-color: var(--ge-ink); color: var(--ge-ink); }
+.src-pill.proxy, .src-pill.partial { border-color: var(--ge-amber); color: var(--ge-amber-text); }
+.src-pill.demo { border-color: var(--ge-dn); color: var(--ge-dn); }
+
+.div-bar-wrap { border: 1px solid var(--ge-ink); background: #fff; }
+.div-bar { background: var(--ge-amber); }
+.forecast-arrows .fc { border: 0; border-top: 1px solid var(--ge-ink); }
+.forecast-arrows .fc .horizon { font-family: var(--ge-mono); letter-spacing: .08em; color: var(--ge-faint); }
+
+@media (max-width: 700px) { .report-band { padding: 22px 18px; } }

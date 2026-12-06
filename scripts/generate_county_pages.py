@@ -50,7 +50,7 @@ COUNTIES_DIR = ROOT / "counties"
 
 # Cache-buster for the county-only CSS/JS. Bump when assets/county.css or
 # assets/county.js changes (the shared files are versioned in partials/head.html).
-ASSET_V = "20261206"
+ASSET_V = "20261206b"
 
 
 def slugify(name: str) -> str:
@@ -1526,11 +1526,48 @@ def compare_payload(recs: list[dict], meta: dict) -> dict:
 # ---------- county A–Z index (filled into /counties/) ----------
 
 def render_county_index(recs: list[dict]) -> str:
+    """Sortable table of all 159 counties for /counties/ (sorting and the filter
+    box are wired up by assets/counties-index.js; data-v holds the raw value)."""
+    def cell(v, text, cls="numeric"):
+        return f'<td class="{cls}" data-v="{"" if v is None else v}">{text}</td>'
     rows = []
     for r in sorted(recs, key=lambda x: x["name"]):
-        metro = f' <span class="cx-metro">{r["metro"]["name"]}</span>' if r["metro"] else ""
-        rows.append(f'<a href="/counties/{r["slug"]}/"><span class="cx-name">{r["name"]}</span>{metro}</a>')
-    return '<div class="county-az">\n  ' + "\n  ".join(rows) + "\n</div>"
+        q = ((r.get("jobs") or {}).get("quarter") or {})
+        g = r.get("growth_pct")
+        metro = r["metro"]["name"] if r["metro"] else ""
+        rows.append(
+            f'<tr data-q="{r["name"].lower()} {metro.lower()}"><td class="row-name" data-v="{r["name"]}"><a href="/counties/{r["slug"]}/">{r["name"]}</a></td>'
+            f'<td class="ci-metro" data-v="{metro or "~"}">{metro or "&mdash;"}</td>'
+            + cell(r.get("pop_latest"), _num(r.get("pop_latest")))
+            + cell(g, _spct(g), "numeric" + ("" if g is None else (" up" if g > 0 else " dn" if g < 0 else "")))
+            + cell(q.get("jobs"), _num(q.get("jobs")))
+            + cell(r.get("ur_latest"), _pct(r.get("ur_latest")))
+            + cell(q.get("wage"), _usd(q.get("wage")))
+            + cell(r.get("income"), _usd(r.get("income")))
+            + cell(r.get("gdp_pc"), _usd(r.get("gdp_pc"))) + "</tr>")
+    head = "".join(f'<th{" class=numeric" if n else ""} data-sort="{"num" if n else "text"}" aria-sort="none"><button type="button">{t}</button></th>'
+                   for t, n in (("County", 0), ("Metro", 0), ("Population", 1), ("Pop. change", 1), ("Jobs", 1),
+                                ("Unemployment", 1), ("Weekly wage", 1), ("Household income", 1), ("GDP per capita", 1)))
+    return ('<div class="data-table-wrap">\n<table class="data-table ci-table" id="ci-table">\n<thead><tr>' + head + '</tr></thead>\n<tbody>\n'
+            + "\n".join(rows) + '\n</tbody>\n</table>\n</div>\n'
+            '<p class="source-note">Population and change: Census PEP. Jobs and weekly wage: BLS QCEW, by place of work. '
+            'Unemployment: BLS LAUS. Household income: Census ACS. GDP per capita: BEA. Dates are on each county&rsquo;s profile.</p>')
+
+
+def render_county_lead(recs: list[dict], meta: dict) -> str:
+    """The generated sentence under the /counties/ title."""
+    ur = sorted(((r["ur_latest"], r["name"]) for r in recs if r.get("ur_latest") is not None))
+    grow = sum(1 for r in recs if (r.get("growth_pct") or 0) > 0)
+    shrink = sum(1 for r in recs if (r.get("growth_pct") or 0) < 0)
+    base = (meta["pop_year"] - 5) if meta.get("pop_year") else None
+    parts = []
+    if ur:
+        parts.append(f"Unemployment runs from {_pct(ur[0][0])} in {ur[0][1]} to {_pct(ur[-1][0])} in {ur[-1][1]}.")
+    if base:
+        parts.append(f"{grow} counties have grown since {base} and {shrink} have shrunk.")
+    text = " ".join(parts) or "All 159 Georgia counties on one map and in one table."
+    return (f'    <p class="subtitle">{text}</p>\n'
+            f'    <div class="latest">Unemployment as of <strong>{_ym(meta["ur_label"])}</strong> &middot; population <strong>{meta["pop_year"]}</strong> &middot; Census ACS <strong>{meta["acs_year"]}</strong></div>')
 
 
 def fill_region(path: Path, name: str, body: str) -> bool:
@@ -1570,6 +1607,7 @@ def main(argv: list[str]) -> int:
                         "counties": idx}, ensure_ascii=False, indent=1) + "\n")
         (DATA / "county_compare.json").write_text(
             json.dumps(compare_payload(recs, meta), ensure_ascii=False, separators=(",", ":")) + "\n")
+        fill_region(COUNTIES_DIR / "index.html", "COUNTY_LEAD", render_county_lead(recs, meta))
         if fill_region(COUNTIES_DIR / "index.html", "COUNTY_INDEX", render_county_index(recs)):
             print("  filled GEN:COUNTY_INDEX on /counties/")
         else:

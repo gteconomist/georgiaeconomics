@@ -2,46 +2,37 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Georgia Counties — Unemployment Heat Map | Georgia Economics</title>
-<meta name="description" content="Interactive heat map of unemployment rates across all 159 Georgia counties. Updated monthly from BLS LAUS.">
+<title>Georgia Counties — Map and Data for All 159 | Georgia Economics</title>
+<meta name="description" content="All 159 Georgia counties on one map and in one sortable table: unemployment, jobs, wages, household income, home values, poverty, population change and GDP per capita.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- GEN:HEAD -->
 <!-- ?v= is a cache-buster: bump it whenever these shared files change, so a
      returning visitor never gets new pages with an old cached stylesheet. -->
-<link rel="stylesheet" href="/styles.css?v=20261206">
-<link rel="stylesheet" href="/assets/app.css?v=20261206">
+<link rel="stylesheet" href="/styles.css?v=20261206c">
+<link rel="stylesheet" href="/assets/app.css?v=20261206c">
 <!-- Brand layer — site-wide chrome (charcoal + amber). Must load AFTER
      styles.css/app.css so its chrome rules win. -->
-<link rel="stylesheet" href="/assets/eig.css?v=20261206">
+<link rel="stylesheet" href="/assets/eig.css?v=20261206c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <!-- app.js is intentionally NOT deferred: it defines window.GE (palette + fmt
      helpers) with no dependencies, so it must be available to each page's
      end-of-body inline script, which runs during parse before deferred scripts. -->
-<script src="/assets/app.js?v=20261206"></script>
+<script src="/assets/app.js?v=20261206c"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/gh/gteconomist/economicsguru@main/assets/charts.js"></script>
 <!-- GA-only: disable the shared charts.js "creamBg" plugin (Modern Editorial =
      charts on white). Must load AFTER charts.js. -->
-<script defer src="/assets/ge-chart-overrides.js?v=20261206"></script>
+<script defer src="/assets/ge-chart-overrides.js?v=20261206c"></script>
 <!-- /GEN:HEAD -->
-
-<!--
-  Script loading notes:
-  - Plotly is the only chart library the counties page needs (the map is a Plotly choropleth).
-    Chart.js and the shared economicsguru charts.js are intentionally NOT loaded here —
-    they were dead weight on this page and were slowing first paint.
-  - Both scripts use `defer` so the browser can keep parsing the HTML while they download in parallel.
-    Defer also preserves order, so Plotly is guaranteed to be defined before maps.js runs.
-  - The inline init() at the bottom of the body is wrapped in DOMContentLoaded, which fires
-    AFTER all deferred scripts have executed — so window.gaMaps is safely defined by then.
--->
-<script defer src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
-<script defer src="/maps.js"></script>
+<!-- Page-specific (outside GEN:HEAD so build_site.py keeps them): the SVG county
+     map and the county layout. This page needs neither Chart.js nor Plotly. -->
+<link rel="stylesheet" href="/assets/county.css?v=20261206b">
+<script defer src="/maps.js?v=20261206"></script>
+<script defer src="/assets/counties-index.js?v=20261206b"></script>
 </head>
-<body>
-
+<body class="county county-index">
 <!-- GEN:HEADER -->
 <div class="ge-util">
   <div class="wrap">
@@ -90,245 +81,208 @@
   </div>
 </header>
 <!-- /GEN:HEADER -->
-
 <main>
   <section class="page-header">
-    <h1>Georgia counties at a glance</h1>
-    <div class="subtitle">Hover any county for its unemployment rate. Drag the time slider to watch the last 12 months ripple across all 159.</div>
-    <div class="latest">Latest data: <strong id="latest-month">—</strong> &middot; <span id="state-avg-label">Statewide average</span>: <strong id="state-avg">—</strong></div>
+    <h1>Georgia, county by county</h1>
+    <!-- GEN:COUNTY_LEAD -->
+    <p class="subtitle">Unemployment runs from 2.8% in Echols to 7.4% in Chattahoochee. 121 counties have grown since 2020 and 38 have shrunk.</p>
+    <div class="latest">Unemployment as of <strong>Oct 2026</strong> &middot; population <strong>2025</strong> &middot; Census ACS <strong>2024</strong></div>
+<!-- /GEN:COUNTY_LEAD -->
+    <div class="cp-actions ci-actions">
+      <a class="cp-btn cp-btn--solid" href="#all-counties">Find a county &darr;</a>
+      <a class="cp-btn" href="/counties/compare/">Compare two counties</a>
+    </div>
   </section>
 
-  <div class="notice" id="fixture-banner" style="display:none;">
-    <strong>Seed data:</strong> This page is showing fixture values while the live BLS LAUS pipeline is being wired up. Color patterns reflect the rough GA distribution (metro Atlanta lower, rural southwest higher) but individual values are not yet authoritative.
-  </div>
+  <section class="ci-map" aria-label="County map">
+    <div class="ci-tabs" id="ci-tabs" role="group" aria-label="Map measure"></div>
+    <div class="ci-map__body">
+      <div class="ci-map__main"><div id="ga-county-map"><a class="map-fallback" href="#all-counties">See all 159 counties in the table below &darr;</a></div></div>
+      <div class="ci-map__side" id="county-leaderboards">
+        <div><div class="ci-map__title" id="ci-title">Choose a measure to map</div><div class="lbl" id="ci-source"></div></div>
+        <div class="leaderboard" data-role="best"><h3 id="ci-best">Highest</h3><table><tbody></tbody></table></div>
+        <div class="leaderboard" data-role="worst"><h3 id="ci-worst">Lowest</h3><table><tbody></tbody></table></div>
+        <p class="source-note">Click any county on the map to open its profile.</p>
+      </div>
+    </div>
+  </section>
 
-  <!-- KPI strip -->
-  <div class="kpi-grid">
-    <div class="kpi">
-      <div class="label" id="kpi-statewide-label">Statewide avg</div>
-      <div class="value" id="kpi-statewide">—</div>
-      <div class="delta" id="kpi-statewide-delta">All 159 counties, unweighted</div>
+  <section class="ci-all" id="all-counties">
+    <div class="ci-all__head">
+      <div><div class="lbl">Sort by any column</div><h2>All 159 counties</h2></div>
+      <label class="ci-filter"><span class="lbl">Filter</span><input type="search" id="ci-filter" placeholder="Type a county or metro" autocomplete="off"></label>
     </div>
-    <div class="kpi">
-      <div class="label">Lowest county</div>
-      <div class="value" id="kpi-lowest-val">—</div>
-      <div class="delta" id="kpi-lowest-name">—</div>
-    </div>
-    <div class="kpi">
-      <div class="label">Highest county</div>
-      <div class="value" id="kpi-highest-val">—</div>
-      <div class="delta" id="kpi-highest-name">—</div>
-    </div>
-    <div class="kpi">
-      <div class="label">Counties tracked</div>
-      <div class="value">159</div>
-      <div class="delta">All Georgia counties</div>
-    </div>
-    <div class="kpi">
-      <div class="label">Vintage</div>
-      <div class="value" id="kpi-period-val" style="font-size:15px; line-height:1.3;">12 mo</div>
-      <div class="delta" id="kpi-period-delta">Drag slider below</div>
-    </div>
-    <div class="kpi">
-      <div class="label">Data source</div>
-      <div class="value" id="kpi-source-val" style="font-size:14px; line-height:1.3;">BLS LAUS</div>
-      <div class="delta" id="kpi-source-delta">Local Area Unemp Stats</div>
-    </div>
-  </div>
-
-  <!-- County choropleth (unemployment animates; other metrics are static) -->
-  <div class="map-panel">
-    <h2 id="map-h2">Unemployment by County — 12-Month Animation</h2>
-    <p class="sub" id="map-sub">Each county shaded by its monthly unemployment rate. Click ▶ Play or drag the slider.</p>
-    <div class="map-controls">
-      <label for="metric-select">Metric</label>
-      <select id="metric-select"></select>
-    </div>
-    <div class="map-container" id="ga-county-map"></div>
-    <div class="map-legend-note" id="map-note">Color scale uses a global min/max across all 12 frames so colors stay comparable as you scrub through time.</div>
-  </div>
-
-  <!-- Best & worst leaderboards -->
-  <div class="leaderboard-grid" id="county-leaderboards">
-    <div class="leaderboard" data-role="best">
-      <h3>Lowest unemployment</h3>
-      <table><tbody></tbody></table>
-    </div>
-    <div class="leaderboard" data-role="worst">
-      <h3>Highest unemployment</h3>
-      <table><tbody></tbody></table>
-    </div>
-  </div>
-
-  <div class="map-panel" style="margin-top: 22px;">
-    <h2>All 159 counties</h2>
-    <p class="sub">Open any county for its population, jobs, GDP, and housing profile — or click it on the map above.</p>
     <!-- GEN:COUNTY_INDEX -->
-<div class="county-az">
-  <a href="/counties/appling/"><span class="cx-name">Appling</span></a>
-  <a href="/counties/atkinson/"><span class="cx-name">Atkinson</span></a>
-  <a href="/counties/bacon/"><span class="cx-name">Bacon</span></a>
-  <a href="/counties/baker/"><span class="cx-name">Baker</span> <span class="cx-metro">Albany</span></a>
-  <a href="/counties/baldwin/"><span class="cx-name">Baldwin</span></a>
-  <a href="/counties/banks/"><span class="cx-name">Banks</span></a>
-  <a href="/counties/barrow/"><span class="cx-name">Barrow</span> <span class="cx-metro">Atlanta</span></a>
-  <a href="/counties/bartow/"><span class="cx-name">Bartow</span> <span class="cx-metro">Atlanta</span></a>
-  <a href="/counties/ben-hill/"><span class="cx-name">Ben Hill</span></a>
-  <a href="/counties/berrien/"><span class="cx-name">Berrien</span></a>
-  <a href="/counties/bibb/"><span class="cx-name">Bibb</span> <span class="cx-metro">Macon</span></a>
-  <a href="/counties/bleckley/"><span class="cx-name">Bleckley</span></a>
-  <a href="/counties/brantley/"><span class="cx-name">Brantley</span> <span class="cx-metro">Brunswick</span></a>
-  <a href="/counties/brooks/"><span class="cx-name">Brooks</span> <span class="cx-metro">Valdosta</span></a>
-  <a href="/counties/bryan/"><span class="cx-name">Bryan</span> <span class="cx-metro">Savannah</span></a>
-  <a href="/counties/bulloch/"><span class="cx-name">Bulloch</span></a>
-  <a href="/counties/burke/"><span class="cx-name">Burke</span> <span class="cx-metro">Augusta</span></a>
-  <a href="/counties/butts/"><span class="cx-name">Butts</span> <span class="cx-metro">Atlanta</span></a>
-  <a href="/counties/calhoun/"><span class="cx-name">Calhoun</span></a>
-  <a href="/counties/camden/"><span class="cx-name">Camden</span></a>
-  <a href="/counties/candler/"><span class="cx-name">Candler</span></a>
-  <a href="/counties/carroll/"><span class="cx-name">Carroll</span> <span class="cx-metro">Atlanta</span></a>
-  <a href="/counties/catoosa/"><span class="cx-name">Catoosa</span></a>
-  <a href="/counties/charlton/"><span class="cx-name">Charlton</span></a>
-  <a href="/counties/chatham/"><span class="cx-name">Chatham</span> <span class="cx-metro">Savannah</span></a>
-  <a href="/counties/chattahoochee/"><span class="cx-name">Chattahoochee</span> <span class="cx-metro">Columbus</span></a>
-  <a href="/counties/chattooga/"><span class="cx-name">Chattooga</span></a>
-  <a href="/counties/cherokee/"><span class="cx-name">Cherokee</span> <span class="cx-metro">Atlanta</span></a>
-  <a href="/counties/clarke/"><span class="cx-name">Clarke</span> <span class="cx-metro">Athens</span></a>
-  <a href="/counties/clay/"><span class="cx-name">Clay</span></a>
-  <a href="/counties/clayton/"><span class="cx-name">Clayton</span> <span class="cx-metro">Atlanta</span></a>
-  <a href="/counties/clinch/"><span class="cx-name">Clinch</span></a>
-  <a href="/counties/cobb/"><span class="cx-name">Cobb</span> <span class="cx-metro">Atlanta</span></a>
-  <a href="/counties/coffee/"><span class="cx-name">Coffee</span></a>
-  <a href="/counties/colquitt/"><span class="cx-name">Colquitt</span></a>
-  <a href="/counties/columbia/"><span class="cx-name">Columbia</span> <span class="cx-metro">Augusta</span></a>
-  <a href="/counties/cook/"><span class="cx-name">Cook</span></a>
-  <a href="/counties/coweta/"><span class="cx-name">Coweta</span> <span class="cx-metro">Atlanta</span></a>
-  <a href="/counties/crawford/"><span class="cx-name">Crawford</span> <span class="cx-metro">Macon</span></a>
-  <a href="/counties/crisp/"><span class="cx-name">Crisp</span></a>
-  <a href="/counties/dade/"><span class="cx-name">Dade</span></a>
-  <a href="/counties/dawson/"><span class="cx-name">Dawson</span> <span class="cx-metro">Atlanta</span></a>
-  <a href="/counties/dekalb/"><span class="cx-name">DeKalb</span> <span class="cx-metro">Atlanta</span></a>
-  <a href="/counties/decatur/"><span class="cx-name">Decatur</span></a>
-  <a href="/counties/dodge/"><span class="cx-name">Dodge</span></a>
-  <a href="/counties/dooly/"><span class="cx-name">Dooly</span></a>
-  <a href="/counties/dougherty/"><span class="cx-name">Dougherty</span> <span class="cx-metro">Albany</span></a>
-  <a href="/counties/douglas/"><span class="cx-name">Douglas</span> <span class="cx-metro">Atlanta</span></a>
-  <a href="/counties/early/"><span class="cx-name">Early</span></a>
-  <a href="/counties/echols/"><span class="cx-name">Echols</span> <span class="cx-metro">Valdosta</span></a>
-  <a href="/counties/effingham/"><span class="cx-name">Effingham</span> <span class="cx-metro">Savannah</span></a>
-  <a href="/counties/elbert/"><span class="cx-name">Elbert</span></a>
-  <a href="/counties/emanuel/"><span class="cx-name">Emanuel</span></a>
-  <a href="/counties/evans/"><span class="cx-name">Evans</span></a>
-  <a href="/counties/fannin/"><span class="cx-name">Fannin</span></a>
-  <a href="/counties/fayette/"><span class="cx-name">Fayette</span> <span class="cx-metro">Atlanta</span></a>
-  <a href="/counties/floyd/"><span class="cx-name">Floyd</span> <span class="cx-metro">Rome</span></a>
-  <a href="/counties/forsyth/"><span class="cx-name">Forsyth</span> <span class="cx-metro">Atlanta</span></a>
-  <a href="/counties/franklin/"><span class="cx-name">Franklin</span></a>
-  <a href="/counties/fulton/"><span class="cx-name">Fulton</span> <span class="cx-metro">Atlanta</span></a>
-  <a href="/counties/gilmer/"><span class="cx-name">Gilmer</span></a>
-  <a href="/counties/glascock/"><span class="cx-name">Glascock</span></a>
-  <a href="/counties/glynn/"><span class="cx-name">Glynn</span> <span class="cx-metro">Brunswick</span></a>
-  <a href="/counties/gordon/"><span class="cx-name">Gordon</span></a>
-  <a href="/counties/grady/"><span class="cx-name">Grady</span></a>
-  <a href="/counties/greene/"><span class="cx-name">Greene</span></a>
-  <a href="/counties/gwinnett/"><span class="cx-name">Gwinnett</span> <span class="cx-metro">Atlanta</span></a>
-  <a href="/counties/habersham/"><span class="cx-name">Habersham</span></a>
-  <a href="/counties/hall/"><span class="cx-name">Hall</span> <span class="cx-metro">Gainesville</span></a>
-  <a href="/counties/hancock/"><span class="cx-name">Hancock</span></a>
-  <a href="/counties/haralson/"><span class="cx-name">Haralson</span> <span class="cx-metro">Atlanta</span></a>
-  <a href="/counties/harris/"><span class="cx-name">Harris</span> <span class="cx-metro">Columbus</span></a>
-  <a href="/counties/hart/"><span class="cx-name">Hart</span></a>
-  <a href="/counties/heard/"><span class="cx-name">Heard</span> <span class="cx-metro">Atlanta</span></a>
-  <a href="/counties/henry/"><span class="cx-name">Henry</span> <span class="cx-metro">Atlanta</span></a>
-  <a href="/counties/houston/"><span class="cx-name">Houston</span> <span class="cx-metro">Warner Robins</span></a>
-  <a href="/counties/irwin/"><span class="cx-name">Irwin</span></a>
-  <a href="/counties/jackson/"><span class="cx-name">Jackson</span></a>
-  <a href="/counties/jasper/"><span class="cx-name">Jasper</span> <span class="cx-metro">Atlanta</span></a>
-  <a href="/counties/jeff-davis/"><span class="cx-name">Jeff Davis</span></a>
-  <a href="/counties/jefferson/"><span class="cx-name">Jefferson</span></a>
-  <a href="/counties/jenkins/"><span class="cx-name">Jenkins</span></a>
-  <a href="/counties/johnson/"><span class="cx-name">Johnson</span></a>
-  <a href="/counties/jones/"><span class="cx-name">Jones</span> <span class="cx-metro">Macon</span></a>
-  <a href="/counties/lamar/"><span class="cx-name">Lamar</span> <span class="cx-metro">Atlanta</span></a>
-  <a href="/counties/lanier/"><span class="cx-name">Lanier</span> <span class="cx-metro">Valdosta</span></a>
-  <a href="/counties/laurens/"><span class="cx-name">Laurens</span></a>
-  <a href="/counties/lee/"><span class="cx-name">Lee</span> <span class="cx-metro">Albany</span></a>
-  <a href="/counties/liberty/"><span class="cx-name">Liberty</span> <span class="cx-metro">Hinesville</span></a>
-  <a href="/counties/lincoln/"><span class="cx-name">Lincoln</span> <span class="cx-metro">Augusta</span></a>
-  <a href="/counties/long/"><span class="cx-name">Long</span> <span class="cx-metro">Hinesville</span></a>
-  <a href="/counties/lowndes/"><span class="cx-name">Lowndes</span> <span class="cx-metro">Valdosta</span></a>
-  <a href="/counties/lumpkin/"><span class="cx-name">Lumpkin</span></a>
-  <a href="/counties/macon/"><span class="cx-name">Macon</span></a>
-  <a href="/counties/madison/"><span class="cx-name">Madison</span> <span class="cx-metro">Athens</span></a>
-  <a href="/counties/marion/"><span class="cx-name">Marion</span> <span class="cx-metro">Columbus</span></a>
-  <a href="/counties/mcduffie/"><span class="cx-name">McDuffie</span> <span class="cx-metro">Augusta</span></a>
-  <a href="/counties/mcintosh/"><span class="cx-name">McIntosh</span> <span class="cx-metro">Brunswick</span></a>
-  <a href="/counties/meriwether/"><span class="cx-name">Meriwether</span> <span class="cx-metro">Atlanta</span></a>
-  <a href="/counties/miller/"><span class="cx-name">Miller</span></a>
-  <a href="/counties/mitchell/"><span class="cx-name">Mitchell</span></a>
-  <a href="/counties/monroe/"><span class="cx-name">Monroe</span> <span class="cx-metro">Macon</span></a>
-  <a href="/counties/montgomery/"><span class="cx-name">Montgomery</span></a>
-  <a href="/counties/morgan/"><span class="cx-name">Morgan</span> <span class="cx-metro">Atlanta</span></a>
-  <a href="/counties/murray/"><span class="cx-name">Murray</span> <span class="cx-metro">Dalton</span></a>
-  <a href="/counties/muscogee/"><span class="cx-name">Muscogee</span> <span class="cx-metro">Columbus</span></a>
-  <a href="/counties/newton/"><span class="cx-name">Newton</span> <span class="cx-metro">Atlanta</span></a>
-  <a href="/counties/oconee/"><span class="cx-name">Oconee</span> <span class="cx-metro">Athens</span></a>
-  <a href="/counties/oglethorpe/"><span class="cx-name">Oglethorpe</span> <span class="cx-metro">Athens</span></a>
-  <a href="/counties/paulding/"><span class="cx-name">Paulding</span> <span class="cx-metro">Atlanta</span></a>
-  <a href="/counties/peach/"><span class="cx-name">Peach</span> <span class="cx-metro">Warner Robins</span></a>
-  <a href="/counties/pickens/"><span class="cx-name">Pickens</span> <span class="cx-metro">Atlanta</span></a>
-  <a href="/counties/pierce/"><span class="cx-name">Pierce</span></a>
-  <a href="/counties/pike/"><span class="cx-name">Pike</span> <span class="cx-metro">Atlanta</span></a>
-  <a href="/counties/polk/"><span class="cx-name">Polk</span></a>
-  <a href="/counties/pulaski/"><span class="cx-name">Pulaski</span> <span class="cx-metro">Warner Robins</span></a>
-  <a href="/counties/putnam/"><span class="cx-name">Putnam</span></a>
-  <a href="/counties/quitman/"><span class="cx-name">Quitman</span></a>
-  <a href="/counties/rabun/"><span class="cx-name">Rabun</span></a>
-  <a href="/counties/randolph/"><span class="cx-name">Randolph</span></a>
-  <a href="/counties/richmond/"><span class="cx-name">Richmond</span> <span class="cx-metro">Augusta</span></a>
-  <a href="/counties/rockdale/"><span class="cx-name">Rockdale</span> <span class="cx-metro">Atlanta</span></a>
-  <a href="/counties/schley/"><span class="cx-name">Schley</span></a>
-  <a href="/counties/screven/"><span class="cx-name">Screven</span></a>
-  <a href="/counties/seminole/"><span class="cx-name">Seminole</span></a>
-  <a href="/counties/spalding/"><span class="cx-name">Spalding</span> <span class="cx-metro">Atlanta</span></a>
-  <a href="/counties/stephens/"><span class="cx-name">Stephens</span></a>
-  <a href="/counties/stewart/"><span class="cx-name">Stewart</span> <span class="cx-metro">Columbus</span></a>
-  <a href="/counties/sumter/"><span class="cx-name">Sumter</span></a>
-  <a href="/counties/talbot/"><span class="cx-name">Talbot</span> <span class="cx-metro">Columbus</span></a>
-  <a href="/counties/taliaferro/"><span class="cx-name">Taliaferro</span></a>
-  <a href="/counties/tattnall/"><span class="cx-name">Tattnall</span></a>
-  <a href="/counties/taylor/"><span class="cx-name">Taylor</span></a>
-  <a href="/counties/telfair/"><span class="cx-name">Telfair</span></a>
-  <a href="/counties/terrell/"><span class="cx-name">Terrell</span> <span class="cx-metro">Albany</span></a>
-  <a href="/counties/thomas/"><span class="cx-name">Thomas</span></a>
-  <a href="/counties/tift/"><span class="cx-name">Tift</span></a>
-  <a href="/counties/toombs/"><span class="cx-name">Toombs</span></a>
-  <a href="/counties/towns/"><span class="cx-name">Towns</span></a>
-  <a href="/counties/treutlen/"><span class="cx-name">Treutlen</span></a>
-  <a href="/counties/troup/"><span class="cx-name">Troup</span></a>
-  <a href="/counties/turner/"><span class="cx-name">Turner</span></a>
-  <a href="/counties/twiggs/"><span class="cx-name">Twiggs</span> <span class="cx-metro">Macon</span></a>
-  <a href="/counties/union/"><span class="cx-name">Union</span></a>
-  <a href="/counties/upson/"><span class="cx-name">Upson</span></a>
-  <a href="/counties/walker/"><span class="cx-name">Walker</span></a>
-  <a href="/counties/walton/"><span class="cx-name">Walton</span> <span class="cx-metro">Atlanta</span></a>
-  <a href="/counties/ware/"><span class="cx-name">Ware</span></a>
-  <a href="/counties/warren/"><span class="cx-name">Warren</span></a>
-  <a href="/counties/washington/"><span class="cx-name">Washington</span></a>
-  <a href="/counties/wayne/"><span class="cx-name">Wayne</span></a>
-  <a href="/counties/webster/"><span class="cx-name">Webster</span></a>
-  <a href="/counties/wheeler/"><span class="cx-name">Wheeler</span></a>
-  <a href="/counties/white/"><span class="cx-name">White</span></a>
-  <a href="/counties/whitfield/"><span class="cx-name">Whitfield</span> <span class="cx-metro">Dalton</span></a>
-  <a href="/counties/wilcox/"><span class="cx-name">Wilcox</span></a>
-  <a href="/counties/wilkes/"><span class="cx-name">Wilkes</span></a>
-  <a href="/counties/wilkinson/"><span class="cx-name">Wilkinson</span></a>
-  <a href="/counties/worth/"><span class="cx-name">Worth</span> <span class="cx-metro">Albany</span></a>
+<div class="data-table-wrap">
+<table class="data-table ci-table" id="ci-table">
+<thead><tr><th data-sort="text" aria-sort="none"><button type="button">County</button></th><th data-sort="text" aria-sort="none"><button type="button">Metro</button></th><th class=numeric data-sort="num" aria-sort="none"><button type="button">Population</button></th><th class=numeric data-sort="num" aria-sort="none"><button type="button">Pop. change</button></th><th class=numeric data-sort="num" aria-sort="none"><button type="button">Jobs</button></th><th class=numeric data-sort="num" aria-sort="none"><button type="button">Unemployment</button></th><th class=numeric data-sort="num" aria-sort="none"><button type="button">Weekly wage</button></th><th class=numeric data-sort="num" aria-sort="none"><button type="button">Household income</button></th><th class=numeric data-sort="num" aria-sort="none"><button type="button">GDP per capita</button></th></tr></thead>
+<tbody>
+<tr data-q="appling "><td class="row-name" data-v="Appling"><a href="/counties/appling/">Appling</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="19100">19,100</td><td class="numeric up" data-v="3.94">+3.9%</td><td class="numeric" data-v="7830">7,830</td><td class="numeric" data-v="3.8">3.8%</td><td class="numeric" data-v="1236">$1,236</td><td class="numeric" data-v="46651.0">$46,651</td><td class="numeric" data-v="120486">$120,486</td></tr>
+<tr data-q="atkinson "><td class="row-name" data-v="Atkinson"><a href="/counties/atkinson/">Atkinson</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="8454">8,454</td><td class="numeric up" data-v="1.77">+1.8%</td><td class="numeric" data-v="2272">2,272</td><td class="numeric" data-v="3.5">3.5%</td><td class="numeric" data-v="953">$953</td><td class="numeric" data-v="42347.0">$42,347</td><td class="numeric" data-v="41942">$41,942</td></tr>
+<tr data-q="bacon "><td class="row-name" data-v="Bacon"><a href="/counties/bacon/">Bacon</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="11070">11,070</td><td class="numeric dn" data-v="-0.39">−0.4%</td><td class="numeric" data-v="3880">3,880</td><td class="numeric" data-v="3.6">3.6%</td><td class="numeric" data-v="998">$998</td><td class="numeric" data-v="44694.0">$44,694</td><td class="numeric" data-v="45852">$45,852</td></tr>
+<tr data-q="baker albany"><td class="row-name" data-v="Baker"><a href="/counties/baker/">Baker</a></td><td class="ci-metro" data-v="Albany">Albany</td><td class="numeric" data-v="2725">2,725</td><td class="numeric dn" data-v="-4.32">−4.3%</td><td class="numeric" data-v="454">454</td><td class="numeric" data-v="4.7">4.7%</td><td class="numeric" data-v="895">$895</td><td class="numeric" data-v="46012.0">$46,012</td><td class="numeric" data-v="34008">$34,008</td></tr>
+<tr data-q="baldwin "><td class="row-name" data-v="Baldwin"><a href="/counties/baldwin/">Baldwin</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="44029">44,029</td><td class="numeric up" data-v="0.55">+0.6%</td><td class="numeric" data-v="16504">16,504</td><td class="numeric" data-v="4.1">4.1%</td><td class="numeric" data-v="881">$881</td><td class="numeric" data-v="54403.0">$54,403</td><td class="numeric" data-v="45668">$45,668</td></tr>
+<tr data-q="banks "><td class="row-name" data-v="Banks"><a href="/counties/banks/">Banks</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="21273">21,273</td><td class="numeric up" data-v="17.34">+17.3%</td><td class="numeric" data-v="5344">5,344</td><td class="numeric" data-v="3.0">3.0%</td><td class="numeric" data-v="908">$908</td><td class="numeric" data-v="77063.0">$77,063</td><td class="numeric" data-v="31028">$31,028</td></tr>
+<tr data-q="barrow atlanta"><td class="row-name" data-v="Barrow"><a href="/counties/barrow/">Barrow</a></td><td class="ci-metro" data-v="Atlanta">Atlanta</td><td class="numeric" data-v="99773">99,773</td><td class="numeric up" data-v="18.68">+18.7%</td><td class="numeric" data-v="25580">25,580</td><td class="numeric" data-v="3.1">3.1%</td><td class="numeric" data-v="1086">$1,086</td><td class="numeric" data-v="80653.0">$80,653</td><td class="numeric" data-v="42296">$42,296</td></tr>
+<tr data-q="bartow atlanta"><td class="row-name" data-v="Bartow"><a href="/counties/bartow/">Bartow</a></td><td class="ci-metro" data-v="Atlanta">Atlanta</td><td class="numeric" data-v="120800">120,800</td><td class="numeric up" data-v="10.54">+10.5%</td><td class="numeric" data-v="49521">49,521</td><td class="numeric" data-v="3.4">3.4%</td><td class="numeric" data-v="1195">$1,195</td><td class="numeric" data-v="82243.0">$82,243</td><td class="numeric" data-v="72491">$72,491</td></tr>
+<tr data-q="ben hill "><td class="row-name" data-v="Ben Hill"><a href="/counties/ben-hill/">Ben Hill</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="17099">17,099</td><td class="numeric dn" data-v="-0.39">−0.4%</td><td class="numeric" data-v="5513">5,513</td><td class="numeric" data-v="4.4">4.4%</td><td class="numeric" data-v="905">$905</td><td class="numeric" data-v="41758.0">$41,758</td><td class="numeric" data-v="50162">$50,162</td></tr>
+<tr data-q="berrien "><td class="row-name" data-v="Berrien"><a href="/counties/berrien/">Berrien</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="18932">18,932</td><td class="numeric up" data-v="4.35">+4.3%</td><td class="numeric" data-v="3917">3,917</td><td class="numeric" data-v="3.3">3.3%</td><td class="numeric" data-v="932">$932</td><td class="numeric" data-v="52876.0">$52,876</td><td class="numeric" data-v="34167">$34,167</td></tr>
+<tr data-q="bibb macon"><td class="row-name" data-v="Bibb"><a href="/counties/bibb/">Bibb</a></td><td class="ci-metro" data-v="Macon">Macon</td><td class="numeric" data-v="157556">157,556</td><td class="numeric up" data-v="0.32">+0.3%</td><td class="numeric" data-v="80208">80,208</td><td class="numeric" data-v="4.6">4.6%</td><td class="numeric" data-v="1112">$1,112</td><td class="numeric" data-v="51234.0">$51,234</td><td class="numeric" data-v="75949">$75,949</td></tr>
+<tr data-q="bleckley "><td class="row-name" data-v="Bleckley"><a href="/counties/bleckley/">Bleckley</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="12866">12,866</td><td class="numeric up" data-v="2.8">+2.8%</td><td class="numeric" data-v="3257">3,257</td><td class="numeric" data-v="3.8">3.8%</td><td class="numeric" data-v="951">$951</td><td class="numeric" data-v="62008.0">$62,008</td><td class="numeric" data-v="30167">$30,167</td></tr>
+<tr data-q="brantley brunswick"><td class="row-name" data-v="Brantley"><a href="/counties/brantley/">Brantley</a></td><td class="ci-metro" data-v="Brunswick">Brunswick</td><td class="numeric" data-v="18936">18,936</td><td class="numeric up" data-v="4.93">+4.9%</td><td class="numeric" data-v="2742">2,742</td><td class="numeric" data-v="3.5">3.5%</td><td class="numeric" data-v="921">$921</td><td class="numeric" data-v="58239.0">$58,239</td><td class="numeric" data-v="19484">$19,484</td></tr>
+<tr data-q="brooks valdosta"><td class="row-name" data-v="Brooks"><a href="/counties/brooks/">Brooks</a></td><td class="ci-metro" data-v="Valdosta">Valdosta</td><td class="numeric" data-v="16101">16,101</td><td class="numeric dn" data-v="-1.04">−1.0%</td><td class="numeric" data-v="3504">3,504</td><td class="numeric" data-v="3.8">3.8%</td><td class="numeric" data-v="938">$938</td><td class="numeric" data-v="46807.0">$46,807</td><td class="numeric" data-v="44251">$44,251</td></tr>
+<tr data-q="bryan savannah"><td class="row-name" data-v="Bryan"><a href="/counties/bryan/">Bryan</a></td><td class="ci-metro" data-v="Savannah">Savannah</td><td class="numeric" data-v="52062">52,062</td><td class="numeric up" data-v="15.57">+15.6%</td><td class="numeric" data-v="17016">17,016</td><td class="numeric" data-v="3.2">3.2%</td><td class="numeric" data-v="1067">$1,067</td><td class="numeric" data-v="103408.0">$103,408</td><td class="numeric" data-v="43261">$43,261</td></tr>
+<tr data-q="bulloch "><td class="row-name" data-v="Bulloch"><a href="/counties/bulloch/">Bulloch</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="86949">86,949</td><td class="numeric up" data-v="8.8">+8.8%</td><td class="numeric" data-v="28025">28,025</td><td class="numeric" data-v="4.1">4.1%</td><td class="numeric" data-v="967">$967</td><td class="numeric" data-v="58810.0">$58,810</td><td class="numeric" data-v="45209">$45,209</td></tr>
+<tr data-q="burke augusta"><td class="row-name" data-v="Burke"><a href="/counties/burke/">Burke</a></td><td class="ci-metro" data-v="Augusta">Augusta</td><td class="numeric" data-v="24408">24,408</td><td class="numeric dn" data-v="-0.91">−0.9%</td><td class="numeric" data-v="7221">7,221</td><td class="numeric" data-v="4.7">4.7%</td><td class="numeric" data-v="1502">$1,502</td><td class="numeric" data-v="53014.0">$53,014</td><td class="numeric" data-v="186971">$186,971</td></tr>
+<tr data-q="butts atlanta"><td class="row-name" data-v="Butts"><a href="/counties/butts/">Butts</a></td><td class="ci-metro" data-v="Atlanta">Atlanta</td><td class="numeric" data-v="27218">27,218</td><td class="numeric up" data-v="6.53">+6.5%</td><td class="numeric" data-v="8434">8,434</td><td class="numeric" data-v="3.6">3.6%</td><td class="numeric" data-v="979">$979</td><td class="numeric" data-v="69241.0">$69,241</td><td class="numeric" data-v="39942">$39,942</td></tr>
+<tr data-q="calhoun "><td class="row-name" data-v="Calhoun"><a href="/counties/calhoun/">Calhoun</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="5413">5,413</td><td class="numeric dn" data-v="-2.85">−2.9%</td><td class="numeric" data-v="1207">1,207</td><td class="numeric" data-v="3.0">3.0%</td><td class="numeric" data-v="942">$942</td><td class="numeric" data-v="46940.0">$46,940</td><td class="numeric" data-v="26976">$26,976</td></tr>
+<tr data-q="camden "><td class="row-name" data-v="Camden"><a href="/counties/camden/">Camden</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="60143">60,143</td><td class="numeric up" data-v="9.49">+9.5%</td><td class="numeric" data-v="16549">16,549</td><td class="numeric" data-v="3.6">3.6%</td><td class="numeric" data-v="1202">$1,202</td><td class="numeric" data-v="74378.0">$74,378</td><td class="numeric" data-v="48004">$48,004</td></tr>
+<tr data-q="candler "><td class="row-name" data-v="Candler"><a href="/counties/candler/">Candler</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="11275">11,275</td><td class="numeric up" data-v="2.17">+2.2%</td><td class="numeric" data-v="3311">3,311</td><td class="numeric" data-v="3.7">3.7%</td><td class="numeric" data-v="840">$840</td><td class="numeric" data-v="49581.0">$49,581</td><td class="numeric" data-v="37339">$37,339</td></tr>
+<tr data-q="carroll atlanta"><td class="row-name" data-v="Carroll"><a href="/counties/carroll/">Carroll</a></td><td class="ci-metro" data-v="Atlanta">Atlanta</td><td class="numeric" data-v="131036">131,036</td><td class="numeric up" data-v="9.75">+9.8%</td><td class="numeric" data-v="46166">46,166</td><td class="numeric" data-v="3.6">3.6%</td><td class="numeric" data-v="1171">$1,171</td><td class="numeric" data-v="73714.0">$73,714</td><td class="numeric" data-v="72615">$72,615</td></tr>
+<tr data-q="catoosa "><td class="row-name" data-v="Catoosa"><a href="/counties/catoosa/">Catoosa</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="69628">69,628</td><td class="numeric up" data-v="2.34">+2.3%</td><td class="numeric" data-v="16706">16,706</td><td class="numeric" data-v="3.3">3.3%</td><td class="numeric" data-v="942">$942</td><td class="numeric" data-v="74639.0">$74,639</td><td class="numeric" data-v="33361">$33,361</td></tr>
+<tr data-q="charlton "><td class="row-name" data-v="Charlton"><a href="/counties/charlton/">Charlton</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="13121">13,121</td><td class="numeric up" data-v="4.74">+4.7%</td><td class="numeric" data-v="2391">2,391</td><td class="numeric" data-v="3.5">3.5%</td><td class="numeric" data-v="1008">$1,008</td><td class="numeric" data-v="61276.0">$61,276</td><td class="numeric" data-v="22388">$22,388</td></tr>
+<tr data-q="chatham savannah"><td class="row-name" data-v="Chatham"><a href="/counties/chatham/">Chatham</a></td><td class="ci-metro" data-v="Savannah">Savannah</td><td class="numeric" data-v="311855">311,855</td><td class="numeric up" data-v="5.67">+5.7%</td><td class="numeric" data-v="175112">175,112</td><td class="numeric" data-v="3.1">3.1%</td><td class="numeric" data-v="1252">$1,252</td><td class="numeric" data-v="71097.0">$71,097</td><td class="numeric" data-v="97167">$97,167</td></tr>
+<tr data-q="chattahoochee columbus"><td class="row-name" data-v="Chattahoochee"><a href="/counties/chattahoochee/">Chattahoochee</a></td><td class="ci-metro" data-v="Columbus">Columbus</td><td class="numeric" data-v="8465">8,465</td><td class="numeric dn" data-v="-10.59">−10.6%</td><td class="numeric" data-v="2259">2,259</td><td class="numeric" data-v="7.4">7.4%</td><td class="numeric" data-v="1134">$1,134</td><td class="numeric" data-v="61042.0">$61,042</td><td class="numeric" data-v="288798">$288,798</td></tr>
+<tr data-q="chattooga "><td class="row-name" data-v="Chattooga"><a href="/counties/chattooga/">Chattooga</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="25300">25,300</td><td class="numeric up" data-v="1.5">+1.5%</td><td class="numeric" data-v="5173">5,173</td><td class="numeric" data-v="4.2">4.2%</td><td class="numeric" data-v="877">$877</td><td class="numeric" data-v="50285.0">$50,285</td><td class="numeric" data-v="28627">$28,627</td></tr>
+<tr data-q="cherokee atlanta"><td class="row-name" data-v="Cherokee"><a href="/counties/cherokee/">Cherokee</a></td><td class="ci-metro" data-v="Atlanta">Atlanta</td><td class="numeric" data-v="299273">299,273</td><td class="numeric up" data-v="11.61">+11.6%</td><td class="numeric" data-v="73643">73,643</td><td class="numeric" data-v="3.1">3.1%</td><td class="numeric" data-v="1080">$1,080</td><td class="numeric" data-v="108115.0">$108,115</td><td class="numeric" data-v="45623">$45,623</td></tr>
+<tr data-q="clarke athens"><td class="row-name" data-v="Clarke"><a href="/counties/clarke/">Clarke</a></td><td class="ci-metro" data-v="Athens">Athens</td><td class="numeric" data-v="129921">129,921</td><td class="numeric up" data-v="1.03">+1.0%</td><td class="numeric" data-v="71705">71,705</td><td class="numeric" data-v="3.8">3.8%</td><td class="numeric" data-v="1225">$1,225</td><td class="numeric" data-v="53625.0">$53,625</td><td class="numeric" data-v="89321">$89,321</td></tr>
+<tr data-q="clay "><td class="row-name" data-v="Clay"><a href="/counties/clay/">Clay</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="2815">2,815</td><td class="numeric dn" data-v="-0.53">−0.5%</td><td class="numeric" data-v="579">579</td><td class="numeric" data-v="5.5">5.5%</td><td class="numeric" data-v="745">$745</td><td class="numeric" data-v="49147.0">$49,147</td><td class="numeric" data-v="35926">$35,926</td></tr>
+<tr data-q="clayton atlanta"><td class="row-name" data-v="Clayton"><a href="/counties/clayton/">Clayton</a></td><td class="ci-metro" data-v="Atlanta">Atlanta</td><td class="numeric" data-v="297471">297,471</td><td class="numeric dn" data-v="-0.63">−0.6%</td><td class="numeric" data-v="130731">130,731</td><td class="numeric" data-v="4.6">4.6%</td><td class="numeric" data-v="1540">$1,540</td><td class="numeric" data-v="59806.0">$59,806</td><td class="numeric" data-v="89637">$89,637</td></tr>
+<tr data-q="clinch "><td class="row-name" data-v="Clinch"><a href="/counties/clinch/">Clinch</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="6847">6,847</td><td class="numeric up" data-v="1.75">+1.8%</td><td class="numeric" data-v="2394">2,394</td><td class="numeric" data-v="3.8">3.8%</td><td class="numeric" data-v="935">$935</td><td class="numeric" data-v="45847.0">$45,847</td><td class="numeric" data-v="48334">$48,334</td></tr>
+<tr data-q="cobb atlanta"><td class="row-name" data-v="Cobb"><a href="/counties/cobb/">Cobb</a></td><td class="ci-metro" data-v="Atlanta">Atlanta</td><td class="numeric" data-v="793345">793,345</td><td class="numeric up" data-v="3.52">+3.5%</td><td class="numeric" data-v="384768">384,768</td><td class="numeric" data-v="3.4">3.4%</td><td class="numeric" data-v="1534">$1,534</td><td class="numeric" data-v="102738.0">$102,738</td><td class="numeric" data-v="109599">$109,599</td></tr>
+<tr data-q="coffee "><td class="row-name" data-v="Coffee"><a href="/counties/coffee/">Coffee</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="44407">44,407</td><td class="numeric up" data-v="3.16">+3.2%</td><td class="numeric" data-v="18056">18,056</td><td class="numeric" data-v="3.7">3.7%</td><td class="numeric" data-v="989">$989</td><td class="numeric" data-v="50683.0">$50,683</td><td class="numeric" data-v="54136">$54,136</td></tr>
+<tr data-q="colquitt "><td class="row-name" data-v="Colquitt"><a href="/counties/colquitt/">Colquitt</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="47438">47,438</td><td class="numeric up" data-v="3.33">+3.3%</td><td class="numeric" data-v="16200">16,200</td><td class="numeric" data-v="3.1">3.1%</td><td class="numeric" data-v="988">$988</td><td class="numeric" data-v="49341.0">$49,341</td><td class="numeric" data-v="44347">$44,347</td></tr>
+<tr data-q="columbia augusta"><td class="row-name" data-v="Columbia"><a href="/counties/columbia/">Columbia</a></td><td class="ci-metro" data-v="Augusta">Augusta</td><td class="numeric" data-v="169189">169,189</td><td class="numeric up" data-v="7.86">+7.9%</td><td class="numeric" data-v="45153">45,153</td><td class="numeric" data-v="3.5">3.5%</td><td class="numeric" data-v="998">$998</td><td class="numeric" data-v="95592.0">$95,592</td><td class="numeric" data-v="39486">$39,486</td></tr>
+<tr data-q="cook "><td class="row-name" data-v="Cook"><a href="/counties/cook/">Cook</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="18232">18,232</td><td class="numeric up" data-v="5.77">+5.8%</td><td class="numeric" data-v="4457">4,457</td><td class="numeric" data-v="3.7">3.7%</td><td class="numeric" data-v="1008">$1,008</td><td class="numeric" data-v="53651.0">$53,651</td><td class="numeric" data-v="31174">$31,174</td></tr>
+<tr data-q="coweta atlanta"><td class="row-name" data-v="Coweta"><a href="/counties/coweta/">Coweta</a></td><td class="ci-metro" data-v="Atlanta">Atlanta</td><td class="numeric" data-v="160240">160,240</td><td class="numeric up" data-v="9.2">+9.2%</td><td class="numeric" data-v="50337">50,337</td><td class="numeric" data-v="3.3">3.3%</td><td class="numeric" data-v="1120">$1,120</td><td class="numeric" data-v="95548.0">$95,548</td><td class="numeric" data-v="51729">$51,729</td></tr>
+<tr data-q="crawford macon"><td class="row-name" data-v="Crawford"><a href="/counties/crawford/">Crawford</a></td><td class="ci-metro" data-v="Macon">Macon</td><td class="numeric" data-v="12206">12,206</td><td class="numeric up" data-v="0.93">+0.9%</td><td class="numeric" data-v="1272">1,272</td><td class="numeric" data-v="3.6">3.6%</td><td class="numeric" data-v="798">$798</td><td class="numeric" data-v="67116.0">$67,116</td><td class="numeric" data-v="17875">$17,875</td></tr>
+<tr data-q="crisp "><td class="row-name" data-v="Crisp"><a href="/counties/crisp/">Crisp</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="19237">19,237</td><td class="numeric dn" data-v="-4.09">−4.1%</td><td class="numeric" data-v="8334">8,334</td><td class="numeric" data-v="3.8">3.8%</td><td class="numeric" data-v="941">$941</td><td class="numeric" data-v="45105.0">$45,105</td><td class="numeric" data-v="72749">$72,749</td></tr>
+<tr data-q="dade "><td class="row-name" data-v="Dade"><a href="/counties/dade/">Dade</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="16154">16,154</td><td class="numeric dn" data-v="-0.49">−0.5%</td><td class="numeric" data-v="4615">4,615</td><td class="numeric" data-v="3.5">3.5%</td><td class="numeric" data-v="927">$927</td><td class="numeric" data-v="64568.0">$64,568</td><td class="numeric" data-v="40547">$40,547</td></tr>
+<tr data-q="dawson atlanta"><td class="row-name" data-v="Dawson"><a href="/counties/dawson/">Dawson</a></td><td class="ci-metro" data-v="Atlanta">Atlanta</td><td class="numeric" data-v="35365">35,365</td><td class="numeric up" data-v="30.68">+30.7%</td><td class="numeric" data-v="11408">11,408</td><td class="numeric" data-v="3.0">3.0%</td><td class="numeric" data-v="873">$873</td><td class="numeric" data-v="92991.0">$92,991</td><td class="numeric" data-v="47409">$47,409</td></tr>
+<tr data-q="dekalb atlanta"><td class="row-name" data-v="DeKalb"><a href="/counties/dekalb/">DeKalb</a></td><td class="ci-metro" data-v="Atlanta">Atlanta</td><td class="numeric" data-v="774394">774,394</td><td class="numeric up" data-v="1.28">+1.3%</td><td class="numeric" data-v="313997">313,997</td><td class="numeric" data-v="3.7">3.7%</td><td class="numeric" data-v="1549">$1,549</td><td class="numeric" data-v="80644.0">$80,644</td><td class="numeric" data-v="80869">$80,869</td></tr>
+<tr data-q="decatur "><td class="row-name" data-v="Decatur"><a href="/counties/decatur/">Decatur</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="29432">29,432</td><td class="numeric dn" data-v="-0.01">−0.0%</td><td class="numeric" data-v="9432">9,432</td><td class="numeric" data-v="3.6">3.6%</td><td class="numeric" data-v="890">$890</td><td class="numeric" data-v="53317.0">$53,317</td><td class="numeric" data-v="46183">$46,183</td></tr>
+<tr data-q="dodge "><td class="row-name" data-v="Dodge"><a href="/counties/dodge/">Dodge</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="19663">19,663</td><td class="numeric dn" data-v="-1.43">−1.4%</td><td class="numeric" data-v="4904">4,904</td><td class="numeric" data-v="3.3">3.3%</td><td class="numeric" data-v="828">$828</td><td class="numeric" data-v="51587.0">$51,587</td><td class="numeric" data-v="32694">$32,694</td></tr>
+<tr data-q="dooly "><td class="row-name" data-v="Dooly"><a href="/counties/dooly/">Dooly</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="11156">11,156</td><td class="numeric dn" data-v="-0.09">−0.1%</td><td class="numeric" data-v="2581">2,581</td><td class="numeric" data-v="3.9">3.9%</td><td class="numeric" data-v="919">$919</td><td class="numeric" data-v="60987.0">$60,987</td><td class="numeric" data-v="35645">$35,645</td></tr>
+<tr data-q="dougherty albany"><td class="row-name" data-v="Dougherty"><a href="/counties/dougherty/">Dougherty</a></td><td class="ci-metro" data-v="Albany">Albany</td><td class="numeric" data-v="82616">82,616</td><td class="numeric dn" data-v="-3.0">−3.0%</td><td class="numeric" data-v="44205">44,205</td><td class="numeric" data-v="5.3">5.3%</td><td class="numeric" data-v="1078">$1,078</td><td class="numeric" data-v="49044.0">$49,044</td><td class="numeric" data-v="78812">$78,812</td></tr>
+<tr data-q="douglas atlanta"><td class="row-name" data-v="Douglas"><a href="/counties/douglas/">Douglas</a></td><td class="ci-metro" data-v="Atlanta">Atlanta</td><td class="numeric" data-v="154293">154,293</td><td class="numeric up" data-v="6.63">+6.6%</td><td class="numeric" data-v="49671">49,671</td><td class="numeric" data-v="4.0">4.0%</td><td class="numeric" data-v="1113">$1,113</td><td class="numeric" data-v="82984.0">$82,984</td><td class="numeric" data-v="57365">$57,365</td></tr>
+<tr data-q="early "><td class="row-name" data-v="Early"><a href="/counties/early/">Early</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="10455">10,455</td><td class="numeric dn" data-v="-3.13">−3.1%</td><td class="numeric" data-v="3110">3,110</td><td class="numeric" data-v="5.1">5.1%</td><td class="numeric" data-v="1013">$1,013</td><td class="numeric" data-v="54083.0">$54,083</td><td class="numeric" data-v="61187">$61,187</td></tr>
+<tr data-q="echols valdosta"><td class="row-name" data-v="Echols"><a href="/counties/echols/">Echols</a></td><td class="ci-metro" data-v="Valdosta">Valdosta</td><td class="numeric" data-v="3685">3,685</td><td class="numeric dn" data-v="-0.83">−0.8%</td><td class="numeric" data-v="542">542</td><td class="numeric" data-v="2.8">2.8%</td><td class="numeric" data-v="1225">$1,225</td><td class="numeric" data-v="59489.0">$59,489</td><td class="numeric" data-v="16570">$16,570</td></tr>
+<tr data-q="effingham savannah"><td class="row-name" data-v="Effingham"><a href="/counties/effingham/">Effingham</a></td><td class="ci-metro" data-v="Savannah">Savannah</td><td class="numeric" data-v="74397">74,397</td><td class="numeric up" data-v="14.14">+14.1%</td><td class="numeric" data-v="15211">15,211</td><td class="numeric" data-v="3.0">3.0%</td><td class="numeric" data-v="1092">$1,092</td><td class="numeric" data-v="88438.0">$88,438</td><td class="numeric" data-v="43900">$43,900</td></tr>
+<tr data-q="elbert "><td class="row-name" data-v="Elbert"><a href="/counties/elbert/">Elbert</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="20072">20,072</td><td class="numeric up" data-v="2.06">+2.1%</td><td class="numeric" data-v="5919">5,919</td><td class="numeric" data-v="4.1">4.1%</td><td class="numeric" data-v="1154">$1,154</td><td class="numeric" data-v="58450.0">$58,450</td><td class="numeric" data-v="46361">$46,361</td></tr>
+<tr data-q="emanuel "><td class="row-name" data-v="Emanuel"><a href="/counties/emanuel/">Emanuel</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="23147">23,147</td><td class="numeric up" data-v="1.18">+1.2%</td><td class="numeric" data-v="7127">7,127</td><td class="numeric" data-v="3.8">3.8%</td><td class="numeric" data-v="894">$894</td><td class="numeric" data-v="52772.0">$52,772</td><td class="numeric" data-v="47263">$47,263</td></tr>
+<tr data-q="evans "><td class="row-name" data-v="Evans"><a href="/counties/evans/">Evans</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="11028">11,028</td><td class="numeric up" data-v="2.17">+2.2%</td><td class="numeric" data-v="4552">4,552</td><td class="numeric" data-v="3.1">3.1%</td><td class="numeric" data-v="868">$868</td><td class="numeric" data-v="53259.0">$53,259</td><td class="numeric" data-v="53747">$53,747</td></tr>
+<tr data-q="fannin "><td class="row-name" data-v="Fannin"><a href="/counties/fannin/">Fannin</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="26111">26,111</td><td class="numeric up" data-v="2.59">+2.6%</td><td class="numeric" data-v="7946">7,946</td><td class="numeric" data-v="3.1">3.1%</td><td class="numeric" data-v="886">$886</td><td class="numeric" data-v="57073.0">$57,073</td><td class="numeric" data-v="51430">$51,430</td></tr>
+<tr data-q="fayette atlanta"><td class="row-name" data-v="Fayette"><a href="/counties/fayette/">Fayette</a></td><td class="ci-metro" data-v="Atlanta">Atlanta</td><td class="numeric" data-v="125156">125,156</td><td class="numeric up" data-v="4.73">+4.7%</td><td class="numeric" data-v="50577">50,577</td><td class="numeric" data-v="3.7">3.7%</td><td class="numeric" data-v="1201">$1,201</td><td class="numeric" data-v="111978.0">$111,978</td><td class="numeric" data-v="71078">$71,078</td></tr>
+<tr data-q="floyd rome"><td class="row-name" data-v="Floyd"><a href="/counties/floyd/">Floyd</a></td><td class="ci-metro" data-v="Rome">Rome</td><td class="numeric" data-v="101378">101,378</td><td class="numeric up" data-v="2.82">+2.8%</td><td class="numeric" data-v="44550">44,550</td><td class="numeric" data-v="3.8">3.8%</td><td class="numeric" data-v="991">$991</td><td class="numeric" data-v="65565.0">$65,565</td><td class="numeric" data-v="59477">$59,477</td></tr>
+<tr data-q="forsyth atlanta"><td class="row-name" data-v="Forsyth"><a href="/counties/forsyth/">Forsyth</a></td><td class="ci-metro" data-v="Atlanta">Atlanta</td><td class="numeric" data-v="282805">282,805</td><td class="numeric up" data-v="11.84">+11.8%</td><td class="numeric" data-v="91567">91,567</td><td class="numeric" data-v="3.1">3.1%</td><td class="numeric" data-v="1293">$1,293</td><td class="numeric" data-v="143784.0">$143,784</td><td class="numeric" data-v="61565">$61,565</td></tr>
+<tr data-q="franklin "><td class="row-name" data-v="Franklin"><a href="/counties/franklin/">Franklin</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="25948">25,948</td><td class="numeric up" data-v="10.53">+10.5%</td><td class="numeric" data-v="8183">8,183</td><td class="numeric" data-v="4.0">4.0%</td><td class="numeric" data-v="964">$964</td><td class="numeric" data-v="53046.0">$53,046</td><td class="numeric" data-v="50707">$50,707</td></tr>
+<tr data-q="fulton atlanta"><td class="row-name" data-v="Fulton"><a href="/counties/fulton/">Fulton</a></td><td class="ci-metro" data-v="Atlanta">Atlanta</td><td class="numeric" data-v="1098791">1,098,791</td><td class="numeric up" data-v="2.74">+2.7%</td><td class="numeric" data-v="946985">946,985</td><td class="numeric" data-v="3.8">3.8%</td><td class="numeric" data-v="1912">$1,912</td><td class="numeric" data-v="95292.0">$95,292</td><td class="numeric" data-v="243240">$243,240</td></tr>
+<tr data-q="gilmer "><td class="row-name" data-v="Gilmer"><a href="/counties/gilmer/">Gilmer</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="33894">33,894</td><td class="numeric up" data-v="7.87">+7.9%</td><td class="numeric" data-v="8705">8,705</td><td class="numeric" data-v="2.9">2.9%</td><td class="numeric" data-v="867">$867</td><td class="numeric" data-v="74499.0">$74,499</td><td class="numeric" data-v="40998">$40,998</td></tr>
+<tr data-q="glascock "><td class="row-name" data-v="Glascock"><a href="/counties/glascock/">Glascock</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="3141">3,141</td><td class="numeric up" data-v="8.39">+8.4%</td><td class="numeric" data-v="401">401</td><td class="numeric" data-v="3.6">3.6%</td><td class="numeric" data-v="766">$766</td><td class="numeric" data-v="54934.0">$54,934</td><td class="numeric" data-v="15699">$15,699</td></tr>
+<tr data-q="glynn brunswick"><td class="row-name" data-v="Glynn"><a href="/counties/glynn/">Glynn</a></td><td class="ci-metro" data-v="Brunswick">Brunswick</td><td class="numeric" data-v="87599">87,599</td><td class="numeric up" data-v="3.69">+3.7%</td><td class="numeric" data-v="45328">45,328</td><td class="numeric" data-v="3.2">3.2%</td><td class="numeric" data-v="1132">$1,132</td><td class="numeric" data-v="69799.0">$69,799</td><td class="numeric" data-v="75521">$75,521</td></tr>
+<tr data-q="gordon "><td class="row-name" data-v="Gordon"><a href="/counties/gordon/">Gordon</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="61701">61,701</td><td class="numeric up" data-v="6.88">+6.9%</td><td class="numeric" data-v="25295">25,295</td><td class="numeric" data-v="3.5">3.5%</td><td class="numeric" data-v="1133">$1,133</td><td class="numeric" data-v="63650.0">$63,650</td><td class="numeric" data-v="55702">$55,702</td></tr>
+<tr data-q="grady "><td class="row-name" data-v="Grady"><a href="/counties/grady/">Grady</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="26590">26,590</td><td class="numeric up" data-v="1.44">+1.4%</td><td class="numeric" data-v="5329">5,329</td><td class="numeric" data-v="3.3">3.3%</td><td class="numeric" data-v="904">$904</td><td class="numeric" data-v="58980.0">$58,980</td><td class="numeric" data-v="32800">$32,800</td></tr>
+<tr data-q="greene "><td class="row-name" data-v="Greene"><a href="/counties/greene/">Greene</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="21367">21,367</td><td class="numeric up" data-v="12.28">+12.3%</td><td class="numeric" data-v="7848">7,848</td><td class="numeric" data-v="3.7">3.7%</td><td class="numeric" data-v="1090">$1,090</td><td class="numeric" data-v="86272.0">$86,272</td><td class="numeric" data-v="61351">$61,351</td></tr>
+<tr data-q="gwinnett atlanta"><td class="row-name" data-v="Gwinnett"><a href="/counties/gwinnett/">Gwinnett</a></td><td class="ci-metro" data-v="Atlanta">Atlanta</td><td class="numeric" data-v="1018099">1,018,099</td><td class="numeric up" data-v="6.24">+6.2%</td><td class="numeric" data-v="389364">389,364</td><td class="numeric" data-v="3.5">3.5%</td><td class="numeric" data-v="1315">$1,315</td><td class="numeric" data-v="87890.0">$87,890</td><td class="numeric" data-v="75521">$75,521</td></tr>
+<tr data-q="habersham "><td class="row-name" data-v="Habersham"><a href="/counties/habersham/">Habersham</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="50416">50,416</td><td class="numeric up" data-v="9.33">+9.3%</td><td class="numeric" data-v="15866">15,866</td><td class="numeric" data-v="3.1">3.1%</td><td class="numeric" data-v="966">$966</td><td class="numeric" data-v="67309.0">$67,309</td><td class="numeric" data-v="43939">$43,939</td></tr>
+<tr data-q="hall gainesville"><td class="row-name" data-v="Hall"><a href="/counties/hall/">Hall</a></td><td class="ci-metro" data-v="Gainesville">Gainesville</td><td class="numeric" data-v="226568">226,568</td><td class="numeric up" data-v="11.4">+11.4%</td><td class="numeric" data-v="103359">103,359</td><td class="numeric" data-v="3.0">3.0%</td><td class="numeric" data-v="1257">$1,257</td><td class="numeric" data-v="80901.0">$80,901</td><td class="numeric" data-v="84356">$84,356</td></tr>
+<tr data-q="hancock "><td class="row-name" data-v="Hancock"><a href="/counties/hancock/">Hancock</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="8682">8,682</td><td class="numeric dn" data-v="-0.33">−0.3%</td><td class="numeric" data-v="1517">1,517</td><td class="numeric" data-v="4.7">4.7%</td><td class="numeric" data-v="947">$947</td><td class="numeric" data-v="40082.0">$40,082</td><td class="numeric" data-v="25750">$25,750</td></tr>
+<tr data-q="haralson atlanta"><td class="row-name" data-v="Haralson"><a href="/counties/haralson/">Haralson</a></td><td class="ci-metro" data-v="Atlanta">Atlanta</td><td class="numeric" data-v="33066">33,066</td><td class="numeric up" data-v="10.04">+10.0%</td><td class="numeric" data-v="8834">8,834</td><td class="numeric" data-v="3.4">3.4%</td><td class="numeric" data-v="1087">$1,087</td><td class="numeric" data-v="72127.0">$72,127</td><td class="numeric" data-v="46535">$46,535</td></tr>
+<tr data-q="harris columbus"><td class="row-name" data-v="Harris"><a href="/counties/harris/">Harris</a></td><td class="ci-metro" data-v="Columbus">Columbus</td><td class="numeric" data-v="37280">37,280</td><td class="numeric up" data-v="6.8">+6.8%</td><td class="numeric" data-v="7179">7,179</td><td class="numeric" data-v="3.4">3.4%</td><td class="numeric" data-v="994">$994</td><td class="numeric" data-v="97302.0">$97,302</td><td class="numeric" data-v="24835">$24,835</td></tr>
+<tr data-q="hart "><td class="row-name" data-v="Hart"><a href="/counties/hart/">Hart</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="28639">28,639</td><td class="numeric up" data-v="10.69">+10.7%</td><td class="numeric" data-v="8563">8,563</td><td class="numeric" data-v="3.8">3.8%</td><td class="numeric" data-v="1028">$1,028</td><td class="numeric" data-v="59385.0">$59,385</td><td class="numeric" data-v="42964">$42,964</td></tr>
+<tr data-q="heard atlanta"><td class="row-name" data-v="Heard"><a href="/counties/heard/">Heard</a></td><td class="ci-metro" data-v="Atlanta">Atlanta</td><td class="numeric" data-v="12149">12,149</td><td class="numeric up" data-v="6.15">+6.2%</td><td class="numeric" data-v="2008">2,008</td><td class="numeric" data-v="3.8">3.8%</td><td class="numeric" data-v="1096">$1,096</td><td class="numeric" data-v="65868.0">$65,868</td><td class="numeric" data-v="131885">$131,885</td></tr>
+<tr data-q="henry atlanta"><td class="row-name" data-v="Henry"><a href="/counties/henry/">Henry</a></td><td class="ci-metro" data-v="Atlanta">Atlanta</td><td class="numeric" data-v="264922">264,922</td><td class="numeric up" data-v="9.53">+9.5%</td><td class="numeric" data-v="75357">75,357</td><td class="numeric" data-v="4.1">4.1%</td><td class="numeric" data-v="1018">$1,018</td><td class="numeric" data-v="83146.0">$83,146</td><td class="numeric" data-v="43587">$43,587</td></tr>
+<tr data-q="houston warner robins"><td class="row-name" data-v="Houston"><a href="/counties/houston/">Houston</a></td><td class="ci-metro" data-v="Warner Robins">Warner Robins</td><td class="numeric" data-v="178214">178,214</td><td class="numeric up" data-v="8.45">+8.4%</td><td class="numeric" data-v="65191">65,191</td><td class="numeric" data-v="3.4">3.4%</td><td class="numeric" data-v="1228">$1,228</td><td class="numeric" data-v="80698.0">$80,698</td><td class="numeric" data-v="56999">$56,999</td></tr>
+<tr data-q="irwin "><td class="row-name" data-v="Irwin"><a href="/counties/irwin/">Irwin</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="9020">9,020</td><td class="numeric dn" data-v="-6.49">−6.5%</td><td class="numeric" data-v="2154">2,154</td><td class="numeric" data-v="3.8">3.8%</td><td class="numeric" data-v="825">$825</td><td class="numeric" data-v="51384.0">$51,384</td><td class="numeric" data-v="32743">$32,743</td></tr>
+<tr data-q="jackson "><td class="row-name" data-v="Jackson"><a href="/counties/jackson/">Jackson</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="99265">99,265</td><td class="numeric up" data-v="29.31">+29.3%</td><td class="numeric" data-v="42148">42,148</td><td class="numeric" data-v="3.3">3.3%</td><td class="numeric" data-v="1090">$1,090</td><td class="numeric" data-v="89544.0">$89,544</td><td class="numeric" data-v="70680">$70,680</td></tr>
+<tr data-q="jasper atlanta"><td class="row-name" data-v="Jasper"><a href="/counties/jasper/">Jasper</a></td><td class="ci-metro" data-v="Atlanta">Atlanta</td><td class="numeric" data-v="17632">17,632</td><td class="numeric up" data-v="20.18">+20.2%</td><td class="numeric" data-v="2650">2,650</td><td class="numeric" data-v="3.6">3.6%</td><td class="numeric" data-v="870">$870</td><td class="numeric" data-v="60134.0">$60,134</td><td class="numeric" data-v="23881">$23,881</td></tr>
+<tr data-q="jeff davis "><td class="row-name" data-v="Jeff Davis"><a href="/counties/jeff-davis/">Jeff Davis</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="15219">15,219</td><td class="numeric up" data-v="2.83">+2.8%</td><td class="numeric" data-v="4296">4,296</td><td class="numeric" data-v="4.4">4.4%</td><td class="numeric" data-v="915">$915</td><td class="numeric" data-v="40283.0">$40,283</td><td class="numeric" data-v="48720">$48,720</td></tr>
+<tr data-q="jefferson "><td class="row-name" data-v="Jefferson"><a href="/counties/jefferson/">Jefferson</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="15011">15,011</td><td class="numeric dn" data-v="-4.25">−4.2%</td><td class="numeric" data-v="4991">4,991</td><td class="numeric" data-v="4.1">4.1%</td><td class="numeric" data-v="989">$989</td><td class="numeric" data-v="53014.0">$53,014</td><td class="numeric" data-v="52559">$52,559</td></tr>
+<tr data-q="jenkins "><td class="row-name" data-v="Jenkins"><a href="/counties/jenkins/">Jenkins</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="8843">8,843</td><td class="numeric up" data-v="2.11">+2.1%</td><td class="numeric" data-v="1718">1,718</td><td class="numeric" data-v="3.1">3.1%</td><td class="numeric" data-v="895">$895</td><td class="numeric" data-v="44389.0">$44,389</td><td class="numeric" data-v="27149">$27,149</td></tr>
+<tr data-q="johnson "><td class="row-name" data-v="Johnson"><a href="/counties/johnson/">Johnson</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="9310">9,310</td><td class="numeric up" data-v="1.42">+1.4%</td><td class="numeric" data-v="1364">1,364</td><td class="numeric" data-v="3.5">3.5%</td><td class="numeric" data-v="863">$863</td><td class="numeric" data-v="51028.0">$51,028</td><td class="numeric" data-v="21367">$21,367</td></tr>
+<tr data-q="jones macon"><td class="row-name" data-v="Jones"><a href="/counties/jones/">Jones</a></td><td class="ci-metro" data-v="Macon">Macon</td><td class="numeric" data-v="29171">29,171</td><td class="numeric up" data-v="2.83">+2.8%</td><td class="numeric" data-v="4688">4,688</td><td class="numeric" data-v="3.6">3.6%</td><td class="numeric" data-v="997">$997</td><td class="numeric" data-v="75500.0">$75,500</td><td class="numeric" data-v="22564">$22,564</td></tr>
+<tr data-q="lamar atlanta"><td class="row-name" data-v="Lamar"><a href="/counties/lamar/">Lamar</a></td><td class="ci-metro" data-v="Atlanta">Atlanta</td><td class="numeric" data-v="20941">20,941</td><td class="numeric up" data-v="12.86">+12.9%</td><td class="numeric" data-v="4414">4,414</td><td class="numeric" data-v="4.6">4.6%</td><td class="numeric" data-v="1039">$1,039</td><td class="numeric" data-v="67062.0">$67,062</td><td class="numeric" data-v="31582">$31,582</td></tr>
+<tr data-q="lanier valdosta"><td class="row-name" data-v="Lanier"><a href="/counties/lanier/">Lanier</a></td><td class="ci-metro" data-v="Valdosta">Valdosta</td><td class="numeric" data-v="10623">10,623</td><td class="numeric up" data-v="7.12">+7.1%</td><td class="numeric" data-v="1370">1,370</td><td class="numeric" data-v="3.6">3.6%</td><td class="numeric" data-v="884">$884</td><td class="numeric" data-v="47186.0">$47,186</td><td class="numeric" data-v="18191">$18,191</td></tr>
+<tr data-q="laurens "><td class="row-name" data-v="Laurens"><a href="/counties/laurens/">Laurens</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="51041">51,041</td><td class="numeric up" data-v="3.02">+3.0%</td><td class="numeric" data-v="20964">20,964</td><td class="numeric" data-v="3.9">3.9%</td><td class="numeric" data-v="1055">$1,055</td><td class="numeric" data-v="55010.0">$55,010</td><td class="numeric" data-v="55269">$55,269</td></tr>
+<tr data-q="lee albany"><td class="row-name" data-v="Lee"><a href="/counties/lee/">Lee</a></td><td class="ci-metro" data-v="Albany">Albany</td><td class="numeric" data-v="34179">34,179</td><td class="numeric up" data-v="2.91">+2.9%</td><td class="numeric" data-v="7585">7,585</td><td class="numeric" data-v="3.2">3.2%</td><td class="numeric" data-v="919">$919</td><td class="numeric" data-v="89168.0">$89,168</td><td class="numeric" data-v="33130">$33,130</td></tr>
+<tr data-q="liberty hinesville"><td class="row-name" data-v="Liberty"><a href="/counties/liberty/">Liberty</a></td><td class="ci-metro" data-v="Hinesville">Hinesville</td><td class="numeric" data-v="70313">70,313</td><td class="numeric up" data-v="7.63">+7.6%</td><td class="numeric" data-v="19482">19,482</td><td class="numeric" data-v="4.3">4.3%</td><td class="numeric" data-v="998">$998</td><td class="numeric" data-v="60456.0">$60,456</td><td class="numeric" data-v="77953">$77,953</td></tr>
+<tr data-q="lincoln augusta"><td class="row-name" data-v="Lincoln"><a href="/counties/lincoln/">Lincoln</a></td><td class="ci-metro" data-v="Augusta">Augusta</td><td class="numeric" data-v="8112">8,112</td><td class="numeric up" data-v="5.32">+5.3%</td><td class="numeric" data-v="1424">1,424</td><td class="numeric" data-v="4.2">4.2%</td><td class="numeric" data-v="859">$859</td><td class="numeric" data-v="56907.0">$56,907</td><td class="numeric" data-v="24259">$24,259</td></tr>
+<tr data-q="long hinesville"><td class="row-name" data-v="Long"><a href="/counties/long/">Long</a></td><td class="ci-metro" data-v="Hinesville">Hinesville</td><td class="numeric" data-v="21557">21,557</td><td class="numeric up" data-v="32.61">+32.6%</td><td class="numeric" data-v="1412">1,412</td><td class="numeric" data-v="3.9">3.9%</td><td class="numeric" data-v="858">$858</td><td class="numeric" data-v="68808.0">$68,808</td><td class="numeric" data-v="12522">$12,522</td></tr>
+<tr data-q="lowndes valdosta"><td class="row-name" data-v="Lowndes"><a href="/counties/lowndes/">Lowndes</a></td><td class="ci-metro" data-v="Valdosta">Valdosta</td><td class="numeric" data-v="122867">122,867</td><td class="numeric up" data-v="3.74">+3.7%</td><td class="numeric" data-v="50510">50,510</td><td class="numeric" data-v="4.2">4.2%</td><td class="numeric" data-v="971">$971</td><td class="numeric" data-v="58541.0">$58,541</td><td class="numeric" data-v="61684">$61,684</td></tr>
+<tr data-q="lumpkin "><td class="row-name" data-v="Lumpkin"><a href="/counties/lumpkin/">Lumpkin</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="36178">36,178</td><td class="numeric up" data-v="7.54">+7.5%</td><td class="numeric" data-v="8668">8,668</td><td class="numeric" data-v="4.0">4.0%</td><td class="numeric" data-v="974">$974</td><td class="numeric" data-v="77448.0">$77,448</td><td class="numeric" data-v="39573">$39,573</td></tr>
+<tr data-q="macon "><td class="row-name" data-v="Macon"><a href="/counties/macon/">Macon</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="11756">11,756</td><td class="numeric dn" data-v="-2.18">−2.2%</td><td class="numeric" data-v="2829">2,829</td><td class="numeric" data-v="4.7">4.7%</td><td class="numeric" data-v="1167">$1,167</td><td class="numeric" data-v="41031.0">$41,031</td><td class="numeric" data-v="48727">$48,727</td></tr>
+<tr data-q="madison athens"><td class="row-name" data-v="Madison"><a href="/counties/madison/">Madison</a></td><td class="ci-metro" data-v="Athens">Athens</td><td class="numeric" data-v="32919">32,919</td><td class="numeric up" data-v="8.77">+8.8%</td><td class="numeric" data-v="4340">4,340</td><td class="numeric" data-v="3.3">3.3%</td><td class="numeric" data-v="1015">$1,015</td><td class="numeric" data-v="61963.0">$61,963</td><td class="numeric" data-v="25503">$25,503</td></tr>
+<tr data-q="marion columbus"><td class="row-name" data-v="Marion"><a href="/counties/marion/">Marion</a></td><td class="ci-metro" data-v="Columbus">Columbus</td><td class="numeric" data-v="7676">7,676</td><td class="numeric up" data-v="1.95">+1.9%</td><td class="numeric" data-v="1261">1,261</td><td class="numeric" data-v="3.7">3.7%</td><td class="numeric" data-v="814">$814</td><td class="numeric" data-v="51667.0">$51,667</td><td class="numeric" data-v="20643">$20,643</td></tr>
+<tr data-q="mcduffie augusta"><td class="row-name" data-v="McDuffie"><a href="/counties/mcduffie/">McDuffie</a></td><td class="ci-metro" data-v="Augusta">Augusta</td><td class="numeric" data-v="21640">21,640</td><td class="numeric up" data-v="0.14">+0.1%</td><td class="numeric" data-v="7416">7,416</td><td class="numeric" data-v="4.4">4.4%</td><td class="numeric" data-v="906">$906</td><td class="numeric" data-v="56733.0">$56,733</td><td class="numeric" data-v="41528">$41,528</td></tr>
+<tr data-q="mcintosh brunswick"><td class="row-name" data-v="McIntosh"><a href="/counties/mcintosh/">McIntosh</a></td><td class="ci-metro" data-v="Brunswick">Brunswick</td><td class="numeric" data-v="11989">11,989</td><td class="numeric up" data-v="9.18">+9.2%</td><td class="numeric" data-v="1785">1,785</td><td class="numeric" data-v="3.7">3.7%</td><td class="numeric" data-v="839">$839</td><td class="numeric" data-v="50273.0">$50,273</td><td class="numeric" data-v="27813">$27,813</td></tr>
+<tr data-q="meriwether atlanta"><td class="row-name" data-v="Meriwether"><a href="/counties/meriwether/">Meriwether</a></td><td class="ci-metro" data-v="Atlanta">Atlanta</td><td class="numeric" data-v="21516">21,516</td><td class="numeric up" data-v="4.4">+4.4%</td><td class="numeric" data-v="5281">5,281</td><td class="numeric" data-v="4.0">4.0%</td><td class="numeric" data-v="989">$989</td><td class="numeric" data-v="57340.0">$57,340</td><td class="numeric" data-v="46428">$46,428</td></tr>
+<tr data-q="miller "><td class="row-name" data-v="Miller"><a href="/counties/miller/">Miller</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="5812">5,812</td><td class="numeric dn" data-v="-3.05">−3.0%</td><td class="numeric" data-v="1944">1,944</td><td class="numeric" data-v="3.3">3.3%</td><td class="numeric" data-v="1014">$1,014</td><td class="numeric" data-v="51425.0">$51,425</td><td class="numeric" data-v="43686">$43,686</td></tr>
+<tr data-q="mitchell "><td class="row-name" data-v="Mitchell"><a href="/counties/mitchell/">Mitchell</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="20467">20,467</td><td class="numeric dn" data-v="-5.58">−5.6%</td><td class="numeric" data-v="6386">6,386</td><td class="numeric" data-v="4.0">4.0%</td><td class="numeric" data-v="919">$919</td><td class="numeric" data-v="57613.0">$57,613</td><td class="numeric" data-v="48308">$48,308</td></tr>
+<tr data-q="monroe macon"><td class="row-name" data-v="Monroe"><a href="/counties/monroe/">Monroe</a></td><td class="ci-metro" data-v="Macon">Macon</td><td class="numeric" data-v="32023">32,023</td><td class="numeric up" data-v="14.1">+14.1%</td><td class="numeric" data-v="8956">8,956</td><td class="numeric" data-v="3.1">3.1%</td><td class="numeric" data-v="1163">$1,163</td><td class="numeric" data-v="83183.0">$83,183</td><td class="numeric" data-v="59818">$59,818</td></tr>
+<tr data-q="montgomery "><td class="row-name" data-v="Montgomery"><a href="/counties/montgomery/">Montgomery</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="8635">8,635</td><td class="numeric up" data-v="0.82">+0.8%</td><td class="numeric" data-v="1457">1,457</td><td class="numeric" data-v="4.5">4.5%</td><td class="numeric" data-v="861">$861</td><td class="numeric" data-v="51941.0">$51,941</td><td class="numeric" data-v="33388">$33,388</td></tr>
+<tr data-q="morgan atlanta"><td class="row-name" data-v="Morgan"><a href="/counties/morgan/">Morgan</a></td><td class="ci-metro" data-v="Atlanta">Atlanta</td><td class="numeric" data-v="22095">22,095</td><td class="numeric up" data-v="9.37">+9.4%</td><td class="numeric" data-v="10015">10,015</td><td class="numeric" data-v="3.1">3.1%</td><td class="numeric" data-v="1081">$1,081</td><td class="numeric" data-v="78111.0">$78,111</td><td class="numeric" data-v="71103">$71,103</td></tr>
+<tr data-q="murray dalton"><td class="row-name" data-v="Murray"><a href="/counties/murray/">Murray</a></td><td class="ci-metro" data-v="Dalton">Dalton</td><td class="numeric" data-v="41607">41,607</td><td class="numeric up" data-v="4.03">+4.0%</td><td class="numeric" data-v="8042">8,042</td><td class="numeric" data-v="3.9">3.9%</td><td class="numeric" data-v="930">$930</td><td class="numeric" data-v="69253.0">$69,253</td><td class="numeric" data-v="46149">$46,149</td></tr>
+<tr data-q="muscogee columbus"><td class="row-name" data-v="Muscogee"><a href="/counties/muscogee/">Muscogee</a></td><td class="ci-metro" data-v="Columbus">Columbus</td><td class="numeric" data-v="202171">202,171</td><td class="numeric dn" data-v="-2.34">−2.3%</td><td class="numeric" data-v="88580">88,580</td><td class="numeric" data-v="4.4">4.4%</td><td class="numeric" data-v="1095">$1,095</td><td class="numeric" data-v="58073.0">$58,073</td><td class="numeric" data-v="72022">$72,022</td></tr>
+<tr data-q="newton atlanta"><td class="row-name" data-v="Newton"><a href="/counties/newton/">Newton</a></td><td class="ci-metro" data-v="Atlanta">Atlanta</td><td class="numeric" data-v="125583">125,583</td><td class="numeric up" data-v="11.23">+11.2%</td><td class="numeric" data-v="28618">28,618</td><td class="numeric" data-v="4.3">4.3%</td><td class="numeric" data-v="1176">$1,176</td><td class="numeric" data-v="77179.0">$77,179</td><td class="numeric" data-v="38598">$38,598</td></tr>
+<tr data-q="oconee athens"><td class="row-name" data-v="Oconee"><a href="/counties/oconee/">Oconee</a></td><td class="ci-metro" data-v="Athens">Athens</td><td class="numeric" data-v="44893">44,893</td><td class="numeric up" data-v="6.88">+6.9%</td><td class="numeric" data-v="17869">17,869</td><td class="numeric" data-v="2.9">2.9%</td><td class="numeric" data-v="1026">$1,026</td><td class="numeric" data-v="121217.0">$121,217</td><td class="numeric" data-v="62575">$62,575</td></tr>
+<tr data-q="oglethorpe athens"><td class="row-name" data-v="Oglethorpe"><a href="/counties/oglethorpe/">Oglethorpe</a></td><td class="ci-metro" data-v="Athens">Athens</td><td class="numeric" data-v="16415">16,415</td><td class="numeric up" data-v="10.4">+10.4%</td><td class="numeric" data-v="2105">2,105</td><td class="numeric" data-v="2.8">2.8%</td><td class="numeric" data-v="1001">$1,001</td><td class="numeric" data-v="75034.0">$75,034</td><td class="numeric" data-v="30480">$30,480</td></tr>
+<tr data-q="paulding atlanta"><td class="row-name" data-v="Paulding"><a href="/counties/paulding/">Paulding</a></td><td class="ci-metro" data-v="Atlanta">Atlanta</td><td class="numeric" data-v="190996">190,996</td><td class="numeric up" data-v="12.67">+12.7%</td><td class="numeric" data-v="31320">31,320</td><td class="numeric" data-v="3.6">3.6%</td><td class="numeric" data-v="1003">$1,003</td><td class="numeric" data-v="98031.0">$98,031</td><td class="numeric" data-v="27229">$27,229</td></tr>
+<tr data-q="peach warner robins"><td class="row-name" data-v="Peach"><a href="/counties/peach/">Peach</a></td><td class="ci-metro" data-v="Warner Robins">Warner Robins</td><td class="numeric" data-v="29877">29,877</td><td class="numeric up" data-v="6.48">+6.5%</td><td class="numeric" data-v="11001">11,001</td><td class="numeric" data-v="4.4">4.4%</td><td class="numeric" data-v="1030">$1,030</td><td class="numeric" data-v="71293.0">$71,293</td><td class="numeric" data-v="46784">$46,784</td></tr>
+<tr data-q="pickens atlanta"><td class="row-name" data-v="Pickens"><a href="/counties/pickens/">Pickens</a></td><td class="ci-metro" data-v="Atlanta">Atlanta</td><td class="numeric" data-v="37167">37,167</td><td class="numeric up" data-v="11.44">+11.4%</td><td class="numeric" data-v="9982">9,982</td><td class="numeric" data-v="3.0">3.0%</td><td class="numeric" data-v="1113">$1,113</td><td class="numeric" data-v="78930.0">$78,930</td><td class="numeric" data-v="44170">$44,170</td></tr>
+<tr data-q="pierce "><td class="row-name" data-v="Pierce"><a href="/counties/pierce/">Pierce</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="20764">20,764</td><td class="numeric up" data-v="5.14">+5.1%</td><td class="numeric" data-v="4590">4,590</td><td class="numeric" data-v="3.9">3.9%</td><td class="numeric" data-v="959">$959</td><td class="numeric" data-v="60517.0">$60,517</td><td class="numeric" data-v="35243">$35,243</td></tr>
+<tr data-q="pike atlanta"><td class="row-name" data-v="Pike"><a href="/counties/pike/">Pike</a></td><td class="ci-metro" data-v="Atlanta">Atlanta</td><td class="numeric" data-v="20932">20,932</td><td class="numeric up" data-v="10.47">+10.5%</td><td class="numeric" data-v="4052">4,052</td><td class="numeric" data-v="3.2">3.2%</td><td class="numeric" data-v="1076">$1,076</td><td class="numeric" data-v="86719.0">$86,719</td><td class="numeric" data-v="25776">$25,776</td></tr>
+<tr data-q="polk "><td class="row-name" data-v="Polk"><a href="/counties/polk/">Polk</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="45514">45,514</td><td class="numeric up" data-v="6.02">+6.0%</td><td class="numeric" data-v="11438">11,438</td><td class="numeric" data-v="3.6">3.6%</td><td class="numeric" data-v="1001">$1,001</td><td class="numeric" data-v="58515.0">$58,515</td><td class="numeric" data-v="39464">$39,464</td></tr>
+<tr data-q="pulaski warner robins"><td class="row-name" data-v="Pulaski"><a href="/counties/pulaski/">Pulaski</a></td><td class="ci-metro" data-v="Warner Robins">Warner Robins</td><td class="numeric" data-v="10172">10,172</td><td class="numeric up" data-v="3.04">+3.0%</td><td class="numeric" data-v="2846">2,846</td><td class="numeric" data-v="3.9">3.9%</td><td class="numeric" data-v="919">$919</td><td class="numeric" data-v="50406.0">$50,406</td><td class="numeric" data-v="35668">$35,668</td></tr>
+<tr data-q="putnam "><td class="row-name" data-v="Putnam"><a href="/counties/putnam/">Putnam</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="23722">23,722</td><td class="numeric up" data-v="7.03">+7.0%</td><td class="numeric" data-v="6608">6,608</td><td class="numeric" data-v="3.7">3.7%</td><td class="numeric" data-v="972">$972</td><td class="numeric" data-v="72096.0">$72,096</td><td class="numeric" data-v="39644">$39,644</td></tr>
+<tr data-q="quitman "><td class="row-name" data-v="Quitman"><a href="/counties/quitman/">Quitman</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="2254">2,254</td><td class="numeric up" data-v="1.3">+1.3%</td><td class="numeric" data-v="326">326</td><td class="numeric" data-v="6.5">6.5%</td><td class="numeric" data-v="792">$792</td><td class="numeric" data-v="40179.0">$40,179</td><td class="numeric" data-v="24189">$24,189</td></tr>
+<tr data-q="rabun "><td class="row-name" data-v="Rabun"><a href="/counties/rabun/">Rabun</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="17764">17,764</td><td class="numeric up" data-v="4.95">+5.0%</td><td class="numeric" data-v="5989">5,989</td><td class="numeric" data-v="3.1">3.1%</td><td class="numeric" data-v="823">$823</td><td class="numeric" data-v="67493.0">$67,493</td><td class="numeric" data-v="51499">$51,499</td></tr>
+<tr data-q="randolph "><td class="row-name" data-v="Randolph"><a href="/counties/randolph/">Randolph</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="6156">6,156</td><td class="numeric dn" data-v="-3.3">−3.3%</td><td class="numeric" data-v="1531">1,531</td><td class="numeric" data-v="4.0">4.0%</td><td class="numeric" data-v="857">$857</td><td class="numeric" data-v="28380.0">$28,380</td><td class="numeric" data-v="40520">$40,520</td></tr>
+<tr data-q="richmond augusta"><td class="row-name" data-v="Richmond"><a href="/counties/richmond/">Richmond</a></td><td class="ci-metro" data-v="Augusta">Augusta</td><td class="numeric" data-v="206559">206,559</td><td class="numeric dn" data-v="-0.01">−0.0%</td><td class="numeric" data-v="103517">103,517</td><td class="numeric" data-v="5.0">5.0%</td><td class="numeric" data-v="1225">$1,225</td><td class="numeric" data-v="55637.0">$55,637</td><td class="numeric" data-v="84976">$84,976</td></tr>
+<tr data-q="rockdale atlanta"><td class="row-name" data-v="Rockdale"><a href="/counties/rockdale/">Rockdale</a></td><td class="ci-metro" data-v="Atlanta">Atlanta</td><td class="numeric" data-v="98416">98,416</td><td class="numeric up" data-v="5.17">+5.2%</td><td class="numeric" data-v="35843">35,843</td><td class="numeric" data-v="4.3">4.3%</td><td class="numeric" data-v="1187">$1,187</td><td class="numeric" data-v="77247.0">$77,247</td><td class="numeric" data-v="62043">$62,043</td></tr>
+<tr data-q="schley "><td class="row-name" data-v="Schley"><a href="/counties/schley/">Schley</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="4593">4,593</td><td class="numeric up" data-v="1.23">+1.2%</td><td class="numeric" data-v="1235">1,235</td><td class="numeric" data-v="3.5">3.5%</td><td class="numeric" data-v="913">$913</td><td class="numeric" data-v="56875.0">$56,875</td><td class="numeric" data-v="34616">$34,616</td></tr>
+<tr data-q="screven "><td class="row-name" data-v="Screven"><a href="/counties/screven/">Screven</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="14408">14,408</td><td class="numeric up" data-v="2.39">+2.4%</td><td class="numeric" data-v="2843">2,843</td><td class="numeric" data-v="4.1">4.1%</td><td class="numeric" data-v="888">$888</td><td class="numeric" data-v="52792.0">$52,792</td><td class="numeric" data-v="30410">$30,410</td></tr>
+<tr data-q="seminole "><td class="row-name" data-v="Seminole"><a href="/counties/seminole/">Seminole</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="9162">9,162</td><td class="numeric up" data-v="0.36">+0.4%</td><td class="numeric" data-v="2182">2,182</td><td class="numeric" data-v="4.5">4.5%</td><td class="numeric" data-v="873">$873</td><td class="numeric" data-v="49495.0">$49,495</td><td class="numeric" data-v="44145">$44,145</td></tr>
+<tr data-q="spalding atlanta"><td class="row-name" data-v="Spalding"><a href="/counties/spalding/">Spalding</a></td><td class="ci-metro" data-v="Atlanta">Atlanta</td><td class="numeric" data-v="70775">70,775</td><td class="numeric up" data-v="4.92">+4.9%</td><td class="numeric" data-v="22630">22,630</td><td class="numeric" data-v="4.0">4.0%</td><td class="numeric" data-v="1026">$1,026</td><td class="numeric" data-v="62071.0">$62,071</td><td class="numeric" data-v="44889">$44,889</td></tr>
+<tr data-q="stephens "><td class="row-name" data-v="Stephens"><a href="/counties/stephens/">Stephens</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="27854">27,854</td><td class="numeric up" data-v="3.83">+3.8%</td><td class="numeric" data-v="8280">8,280</td><td class="numeric" data-v="4.3">4.3%</td><td class="numeric" data-v="944">$944</td><td class="numeric" data-v="54754.0">$54,754</td><td class="numeric" data-v="47468">$47,468</td></tr>
+<tr data-q="stewart columbus"><td class="row-name" data-v="Stewart"><a href="/counties/stewart/">Stewart</a></td><td class="ci-metro" data-v="Columbus">Columbus</td><td class="numeric" data-v="4631">4,631</td><td class="numeric dn" data-v="-12.54">−12.5%</td><td class="numeric" data-v="1718">1,718</td><td class="numeric" data-v="5.1">5.1%</td><td class="numeric" data-v="1111">$1,111</td><td class="numeric" data-v="33250.0">$33,250</td><td class="numeric" data-v="45827">$45,827</td></tr>
+<tr data-q="sumter "><td class="row-name" data-v="Sumter"><a href="/counties/sumter/">Sumter</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="28801">28,801</td><td class="numeric dn" data-v="-2.43">−2.4%</td><td class="numeric" data-v="10024">10,024</td><td class="numeric" data-v="4.9">4.9%</td><td class="numeric" data-v="905">$905</td><td class="numeric" data-v="42653.0">$42,653</td><td class="numeric" data-v="47743">$47,743</td></tr>
+<tr data-q="talbot columbus"><td class="row-name" data-v="Talbot"><a href="/counties/talbot/">Talbot</a></td><td class="ci-metro" data-v="Columbus">Columbus</td><td class="numeric" data-v="5709">5,709</td><td class="numeric dn" data-v="-0.35">−0.3%</td><td class="numeric" data-v="887">887</td><td class="numeric" data-v="4.1">4.1%</td><td class="numeric" data-v="961">$961</td><td class="numeric" data-v="41597.0">$41,597</td><td class="numeric" data-v="33520">$33,520</td></tr>
+<tr data-q="taliaferro "><td class="row-name" data-v="Taliaferro"><a href="/counties/taliaferro/">Taliaferro</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="1662">1,662</td><td class="numeric up" data-v="6.68">+6.7%</td><td class="numeric" data-v="194">194</td><td class="numeric" data-v="4.0">4.0%</td><td class="numeric" data-v="691">$691</td><td class="numeric" data-v="52500.0">$52,500</td><td class="numeric" data-v="31132">$31,132</td></tr>
+<tr data-q="tattnall "><td class="row-name" data-v="Tattnall"><a href="/counties/tattnall/">Tattnall</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="24376">24,376</td><td class="numeric up" data-v="0.2">+0.2%</td><td class="numeric" data-v="5678">5,678</td><td class="numeric" data-v="3.7">3.7%</td><td class="numeric" data-v="925">$925</td><td class="numeric" data-v="50747.0">$50,747</td><td class="numeric" data-v="33814">$33,814</td></tr>
+<tr data-q="taylor "><td class="row-name" data-v="Taylor"><a href="/counties/taylor/">Taylor</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="7818">7,818</td><td class="numeric dn" data-v="-0.03">−0.0%</td><td class="numeric" data-v="1699">1,699</td><td class="numeric" data-v="4.1">4.1%</td><td class="numeric" data-v="1047">$1,047</td><td class="numeric" data-v="41788.0">$41,788</td><td class="numeric" data-v="36357">$36,357</td></tr>
+<tr data-q="telfair "><td class="row-name" data-v="Telfair"><a href="/counties/telfair/">Telfair</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="11195">11,195</td><td class="numeric dn" data-v="-10.07">−10.1%</td><td class="numeric" data-v="2090">2,090</td><td class="numeric" data-v="4.8">4.8%</td><td class="numeric" data-v="908">$908</td><td class="numeric" data-v="50929.0">$50,929</td><td class="numeric" data-v="38770">$38,770</td></tr>
+<tr data-q="terrell albany"><td class="row-name" data-v="Terrell"><a href="/counties/terrell/">Terrell</a></td><td class="ci-metro" data-v="Albany">Albany</td><td class="numeric" data-v="8656">8,656</td><td class="numeric dn" data-v="-5.29">−5.3%</td><td class="numeric" data-v="2114">2,114</td><td class="numeric" data-v="5.3">5.3%</td><td class="numeric" data-v="894">$894</td><td class="numeric" data-v="46171.0">$46,171</td><td class="numeric" data-v="34958">$34,958</td></tr>
+<tr data-q="thomas "><td class="row-name" data-v="Thomas"><a href="/counties/thomas/">Thomas</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="46368">46,368</td><td class="numeric up" data-v="1.28">+1.3%</td><td class="numeric" data-v="21478">21,478</td><td class="numeric" data-v="3.5">3.5%</td><td class="numeric" data-v="1033">$1,033</td><td class="numeric" data-v="60736.0">$60,736</td><td class="numeric" data-v="70935">$70,935</td></tr>
+<tr data-q="tift "><td class="row-name" data-v="Tift"><a href="/counties/tift/">Tift</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="42254">42,254</td><td class="numeric up" data-v="2.11">+2.1%</td><td class="numeric" data-v="21357">21,357</td><td class="numeric" data-v="3.5">3.5%</td><td class="numeric" data-v="1008">$1,008</td><td class="numeric" data-v="53255.0">$53,255</td><td class="numeric" data-v="66747">$66,747</td></tr>
+<tr data-q="toombs "><td class="row-name" data-v="Toombs"><a href="/counties/toombs/">Toombs</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="27545">27,545</td><td class="numeric up" data-v="1.72">+1.7%</td><td class="numeric" data-v="11918">11,918</td><td class="numeric" data-v="4.2">4.2%</td><td class="numeric" data-v="872">$872</td><td class="numeric" data-v="52621.0">$52,621</td><td class="numeric" data-v="55725">$55,725</td></tr>
+<tr data-q="towns "><td class="row-name" data-v="Towns"><a href="/counties/towns/">Towns</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="13285">13,285</td><td class="numeric up" data-v="5.84">+5.8%</td><td class="numeric" data-v="3533">3,533</td><td class="numeric" data-v="3.7">3.7%</td><td class="numeric" data-v="930">$930</td><td class="numeric" data-v="59135.0">$59,135</td><td class="numeric" data-v="47657">$47,657</td></tr>
+<tr data-q="treutlen "><td class="row-name" data-v="Treutlen"><a href="/counties/treutlen/">Treutlen</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="6466">6,466</td><td class="numeric up" data-v="1.06">+1.1%</td><td class="numeric" data-v="1165">1,165</td><td class="numeric" data-v="4.0">4.0%</td><td class="numeric" data-v="971">$971</td><td class="numeric" data-v="55518.0">$55,518</td><td class="numeric" data-v="24781">$24,781</td></tr>
+<tr data-q="troup "><td class="row-name" data-v="Troup"><a href="/counties/troup/">Troup</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="72844">72,844</td><td class="numeric up" data-v="4.99">+5.0%</td><td class="numeric" data-v="42071">42,071</td><td class="numeric" data-v="3.1">3.1%</td><td class="numeric" data-v="1162">$1,162</td><td class="numeric" data-v="56776.0">$56,776</td><td class="numeric" data-v="77568">$77,568</td></tr>
+<tr data-q="turner "><td class="row-name" data-v="Turner"><a href="/counties/turner/">Turner</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="8983">8,983</td><td class="numeric dn" data-v="-0.07">−0.1%</td><td class="numeric" data-v="1874">1,874</td><td class="numeric" data-v="4.0">4.0%</td><td class="numeric" data-v="874">$874</td><td class="numeric" data-v="36799.0">$36,799</td><td class="numeric" data-v="29462">$29,462</td></tr>
+<tr data-q="twiggs macon"><td class="row-name" data-v="Twiggs"><a href="/counties/twiggs/">Twiggs</a></td><td class="ci-metro" data-v="Macon">Macon</td><td class="numeric" data-v="7597">7,597</td><td class="numeric dn" data-v="-5.14">−5.1%</td><td class="numeric" data-v="1644">1,644</td><td class="numeric" data-v="5.1">5.1%</td><td class="numeric" data-v="935">$935</td><td class="numeric" data-v="56324.0">$56,324</td><td class="numeric" data-v="47041">$47,041</td></tr>
+<tr data-q="union "><td class="row-name" data-v="Union"><a href="/counties/union/">Union</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="27859">27,859</td><td class="numeric up" data-v="12.3">+12.3%</td><td class="numeric" data-v="8097">8,097</td><td class="numeric" data-v="3.8">3.8%</td><td class="numeric" data-v="929">$929</td><td class="numeric" data-v="66176.0">$66,176</td><td class="numeric" data-v="48176">$48,176</td></tr>
+<tr data-q="upson "><td class="row-name" data-v="Upson"><a href="/counties/upson/">Upson</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="28500">28,500</td><td class="numeric up" data-v="2.72">+2.7%</td><td class="numeric" data-v="7059">7,059</td><td class="numeric" data-v="3.9">3.9%</td><td class="numeric" data-v="965">$965</td><td class="numeric" data-v="55429.0">$55,429</td><td class="numeric" data-v="34382">$34,382</td></tr>
+<tr data-q="walker "><td class="row-name" data-v="Walker"><a href="/counties/walker/">Walker</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="70250">70,250</td><td class="numeric up" data-v="3.68">+3.7%</td><td class="numeric" data-v="15075">15,075</td><td class="numeric" data-v="3.4">3.4%</td><td class="numeric" data-v="933">$933</td><td class="numeric" data-v="59469.0">$59,469</td><td class="numeric" data-v="31426">$31,426</td></tr>
+<tr data-q="walton atlanta"><td class="row-name" data-v="Walton"><a href="/counties/walton/">Walton</a></td><td class="ci-metro" data-v="Atlanta">Atlanta</td><td class="numeric" data-v="112696">112,696</td><td class="numeric up" data-v="16.04">+16.0%</td><td class="numeric" data-v="26450">26,450</td><td class="numeric" data-v="3.4">3.4%</td><td class="numeric" data-v="1097">$1,097</td><td class="numeric" data-v="84945.0">$84,945</td><td class="numeric" data-v="37343">$37,343</td></tr>
+<tr data-q="ware "><td class="row-name" data-v="Ware"><a href="/counties/ware/">Ware</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="36906">36,906</td><td class="numeric up" data-v="1.85">+1.9%</td><td class="numeric" data-v="14515">14,515</td><td class="numeric" data-v="4.5">4.5%</td><td class="numeric" data-v="948">$948</td><td class="numeric" data-v="47448.0">$47,448</td><td class="numeric" data-v="53386">$53,386</td></tr>
+<tr data-q="warren "><td class="row-name" data-v="Warren"><a href="/counties/warren/">Warren</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="5269">5,269</td><td class="numeric up" data-v="1.17">+1.2%</td><td class="numeric" data-v="1485">1,485</td><td class="numeric" data-v="4.1">4.1%</td><td class="numeric" data-v="1038">$1,038</td><td class="numeric" data-v="44289.0">$44,289</td><td class="numeric" data-v="48035">$48,035</td></tr>
+<tr data-q="washington "><td class="row-name" data-v="Washington"><a href="/counties/washington/">Washington</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="19453">19,453</td><td class="numeric dn" data-v="-2.49">−2.5%</td><td class="numeric" data-v="6491">6,491</td><td class="numeric" data-v="3.9">3.9%</td><td class="numeric" data-v="1023">$1,023</td><td class="numeric" data-v="46023.0">$46,023</td><td class="numeric" data-v="53534">$53,534</td></tr>
+<tr data-q="wayne "><td class="row-name" data-v="Wayne"><a href="/counties/wayne/">Wayne</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="32481">32,481</td><td class="numeric up" data-v="7.75">+7.8%</td><td class="numeric" data-v="9200">9,200</td><td class="numeric" data-v="3.5">3.5%</td><td class="numeric" data-v="1015">$1,015</td><td class="numeric" data-v="53427.0">$53,427</td><td class="numeric" data-v="49280">$49,280</td></tr>
+<tr data-q="webster "><td class="row-name" data-v="Webster"><a href="/counties/webster/">Webster</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="2369">2,369</td><td class="numeric up" data-v="0.72">+0.7%</td><td class="numeric" data-v="400">400</td><td class="numeric" data-v="3.9">3.9%</td><td class="numeric" data-v="1233">$1,233</td><td class="numeric" data-v="46792.0">$46,792</td><td class="numeric" data-v="37035">$37,035</td></tr>
+<tr data-q="wheeler "><td class="row-name" data-v="Wheeler"><a href="/counties/wheeler/">Wheeler</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="7570">7,570</td><td class="numeric up" data-v="1.65">+1.6%</td><td class="numeric" data-v="1055">1,055</td><td class="numeric" data-v="2.8">2.8%</td><td class="numeric" data-v="878">$878</td><td class="numeric" data-v="40539.0">$40,539</td><td class="numeric" data-v="18295">$18,295</td></tr>
+<tr data-q="white "><td class="row-name" data-v="White"><a href="/counties/white/">White</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="29802">29,802</td><td class="numeric up" data-v="6.03">+6.0%</td><td class="numeric" data-v="9798">9,798</td><td class="numeric" data-v="3.1">3.1%</td><td class="numeric" data-v="796">$796</td><td class="numeric" data-v="70666.0">$70,666</td><td class="numeric" data-v="42811">$42,811</td></tr>
+<tr data-q="whitfield dalton"><td class="row-name" data-v="Whitfield"><a href="/counties/whitfield/">Whitfield</a></td><td class="ci-metro" data-v="Dalton">Dalton</td><td class="numeric" data-v="106212">106,212</td><td class="numeric up" data-v="3.33">+3.3%</td><td class="numeric" data-v="55419">55,419</td><td class="numeric" data-v="4.0">4.0%</td><td class="numeric" data-v="1096">$1,096</td><td class="numeric" data-v="67070.0">$67,070</td><td class="numeric" data-v="73859">$73,859</td></tr>
+<tr data-q="wilcox "><td class="row-name" data-v="Wilcox"><a href="/counties/wilcox/">Wilcox</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="8797">8,797</td><td class="numeric up" data-v="0.11">+0.1%</td><td class="numeric" data-v="1198">1,198</td><td class="numeric" data-v="3.3">3.3%</td><td class="numeric" data-v="916">$916</td><td class="numeric" data-v="54138.0">$54,138</td><td class="numeric" data-v="24214">$24,214</td></tr>
+<tr data-q="wilkes "><td class="row-name" data-v="Wilkes"><a href="/counties/wilkes/">Wilkes</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="9540">9,540</td><td class="numeric dn" data-v="-0.15">−0.1%</td><td class="numeric" data-v="2542">2,542</td><td class="numeric" data-v="4.1">4.1%</td><td class="numeric" data-v="975">$975</td><td class="numeric" data-v="52043.0">$52,043</td><td class="numeric" data-v="44910">$44,910</td></tr>
+<tr data-q="wilkinson "><td class="row-name" data-v="Wilkinson"><a href="/counties/wilkinson/">Wilkinson</a></td><td class="ci-metro" data-v="~">&mdash;</td><td class="numeric" data-v="8650">8,650</td><td class="numeric dn" data-v="-2.06">−2.1%</td><td class="numeric" data-v="2788">2,788</td><td class="numeric" data-v="4.5">4.5%</td><td class="numeric" data-v="1190">$1,190</td><td class="numeric" data-v="45465.0">$45,465</td><td class="numeric" data-v="80000">$80,000</td></tr>
+<tr data-q="worth albany"><td class="row-name" data-v="Worth"><a href="/counties/worth/">Worth</a></td><td class="ci-metro" data-v="Albany">Albany</td><td class="numeric" data-v="20059">20,059</td><td class="numeric dn" data-v="-3.19">−3.2%</td><td class="numeric" data-v="3006">3,006</td><td class="numeric" data-v="3.9">3.9%</td><td class="numeric" data-v="849">$849</td><td class="numeric" data-v="58694.0">$58,694</td><td class="numeric" data-v="22911">$22,911</td></tr>
+</tbody>
+</table>
 </div>
+<p class="source-note">Population and change: Census PEP. Jobs and weekly wage: BLS QCEW, by place of work. Unemployment: BLS LAUS. Household income: Census ACS. GDP per capita: BEA. Dates are on each county&rsquo;s profile.</p>
 <!-- /GEN:COUNTY_INDEX -->
-  </div>
+  </section>
 </main>
-
 <!-- GEN:FOOTER -->
 <footer class="site-footer">
   <div class="wrap">
@@ -363,146 +317,6 @@
   </div>
 </footer>
 <!-- /GEN:FOOTER -->
-
-<script>
-document.getElementById('yr').textContent = new Date().getFullYear();
-
-let FRAMES = null, URKPI = null, URLABEL = 'Unemployment rate', CM = { metrics: [], counties: {} };
-
-function fval(v, fmt) {
-  if (v == null || isNaN(v)) return '—';
-  switch (fmt) {
-    case 'usd0': return '$' + Math.round(v).toLocaleString();
-    case 'pct1': return v.toFixed(1) + '%';
-    case 'pct1signed': return (v > 0 ? '+' : '') + v.toFixed(1) + '%';
-    case 'num0signed': return (v > 0 ? '+' : '') + Math.round(v).toLocaleString();
-    case 'num0': return Math.round(v).toLocaleString();
-    default: return v.toLocaleString();
-  }
-}
-function setLb(role, text) {
-  const el = document.querySelector('#county-leaderboards [data-role="' + role + '"] h3');
-  if (el) el.textContent = text;
-}
-const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-
-async function init() {
-  // Daily cache-bust so the CDN can serve cached copies for up to 24h.
-  const day = new Date().toISOString().slice(0, 10);
-  const cRes = await fetch('/data/counties.json?v=' + day);
-  const cdata = await cRes.json();
-  FRAMES = cdata.frames;
-  URKPI = cdata.kpis;
-  URLABEL = cdata.metric_label || 'Unemployment rate';
-  if (cdata._fixture) document.getElementById('fixture-banner').style.display = '';
-  setT('latest-month', cdata.latest_label || '—');
-
-  // Static per-county metrics (median income, poverty, population change, …).
-  // Degrades gracefully: if the file is missing, only the unemployment view shows.
-  try {
-    const mRes = await fetch('/data/county_metrics.json?v=' + day);
-    if (mRes.ok) CM = await mRes.json();
-  } catch (e) { /* leave CM empty */ }
-
-  // Build the metric selector: unemployment (animated) + live static metrics.
-  const sel = document.getElementById('metric-select');
-  sel.innerHTML = '';
-  const urOpt = document.createElement('option');
-  urOpt.value = 'unemployment_rate';
-  urOpt.textContent = 'Unemployment rate (%) — monthly';
-  sel.appendChild(urOpt);
-  (CM.metrics || []).forEach(m => {
-    const o = document.createElement('option');
-    o.value = m.key; o.textContent = m.label;
-    sel.appendChild(o);
-  });
-  sel.value = 'unemployment_rate';
-  sel.addEventListener('change', () => renderMetric(sel.value));
-
-  renderMetric('unemployment_rate');
-}
-
-async function renderUnemployment() {
-  await window.gaMaps.drawGATimeChoropleth('ga-county-map', FRAMES, {
-    metricLabel: URLABEL, unit: '%', colorscale: 'sequential', frameDuration: 600,
-  });
-  setT('map-h2', 'Unemployment by County — 12-Month Animation');
-  setT('map-sub', 'Each county shaded by its monthly unemployment rate. Click ▶ Play or drag the slider.');
-  setT('map-note', 'Color scale uses a global min/max across all 12 frames so colors stay comparable as you scrub through time.');
-  setLb('best', 'Lowest unemployment');
-  setLb('worst', 'Highest unemployment');
-  window.gaMaps.renderLeaderboards('county-leaderboards', FRAMES[FRAMES.length - 1].points, { topN: 8, unit: '%', lowerIsBetter: true });
-  setT('kpi-statewide-label', 'Statewide avg');
-  setT('kpi-statewide', (URKPI.statewide_avg_unemp ?? '—') + '%');
-  setT('kpi-statewide-delta', 'All 159 counties, unweighted');
-  setT('state-avg-label', 'Statewide average');
-  setT('state-avg', (URKPI.statewide_avg_unemp ?? '—') + '%');
-  setT('kpi-lowest-val', URKPI.lowest.value + '%');
-  setT('kpi-lowest-name', URKPI.lowest.county + ' County');
-  setT('kpi-highest-val', URKPI.highest.value + '%');
-  setT('kpi-highest-name', URKPI.highest.county + ' County');
-  setT('kpi-period-val', '12 mo');
-  setT('kpi-period-delta', 'Drag slider below');
-  setT('kpi-source-val', 'BLS LAUS');
-  setT('kpi-source-delta', 'Local Area Unemp Stats');
-}
-
-async function renderMetric(key) {
-  if (key === 'unemployment_rate') { await renderUnemployment(); return; }
-  const m = (CM.metrics || []).find(x => x.key === key);
-  if (!m) return;
-  const points = [];
-  for (const fips in CM.counties) {
-    const v = CM.counties[fips][key];
-    if (v == null) continue;
-    points.push({ fips, value: v, label: CM.counties[fips].name });
-  }
-  if (!points.length) return;
-  const lowerBetter = m.polarity === 'good_low';
-  const vf = v => fval(v, m.fmt);
-
-  await window.gaMaps.drawGAChoropleth('ga-county-map', points, {
-    metricLabel: m.label, unit: m.unit, colorscale: m.colorscale, valueFormatter: vf,
-  });
-
-  setT('map-h2', m.label + ' by County');
-  setT('map-sub', 'Each county shaded by its ' + m.label.toLowerCase() + '.'
-       + (m.colorscale === 'diverging' ? ' Diverging scale centred on zero (blue below, red above).' : ''));
-  setT('map-note', 'Source: ' + m.source + '. Static county map, latest available vintage.');
-
-  setLb('best', (lowerBetter ? 'Lowest ' : 'Highest ') + m.label.toLowerCase());
-  setLb('worst', (lowerBetter ? 'Highest ' : 'Lowest ') + m.label.toLowerCase());
-  window.gaMaps.renderLeaderboards('county-leaderboards', points, { topN: 8, lowerIsBetter: lowerBetter, valueFormatter: vf });
-
-  const vals = points.map(p => p.value);
-  const isSum = key === 'net_migration';
-  const agg = isSum ? vals.reduce((a, b) => a + b, 0) : vals.reduce((a, b) => a + b, 0) / vals.length;
-  setT('kpi-statewide-label', isSum ? 'Statewide total' : 'Statewide avg');
-  setT('kpi-statewide', fval(agg, m.fmt));
-  setT('kpi-statewide-delta', isSum ? 'Sum of 159 counties' : 'Mean of 159 counties');
-  setT('state-avg-label', isSum ? 'Statewide net' : 'Statewide average');
-  setT('state-avg', fval(agg, m.fmt));
-  const asc = points.slice().sort((a, b) => a.value - b.value);
-  const lo = asc[0], hi = asc[asc.length - 1];
-  setT('kpi-lowest-val', fval(lo.value, m.fmt));
-  setT('kpi-lowest-name', lo.label + ' County');
-  setT('kpi-highest-val', fval(hi.value, m.fmt));
-  setT('kpi-highest-name', hi.label + ' County');
-  setT('kpi-period-val', (m.source.indexOf('ACS') >= 0 && CM.acs_vintage) ? CM.acs_vintage : 'Latest');
-  setT('kpi-period-delta', 'Single vintage');
-  setT('kpi-source-val', m.source.split('(')[0].trim());
-  setT('kpi-source-delta', m.label);
-}
-
-// Wait for DOMContentLoaded so deferred scripts (Plotly, maps.js) have finished executing —
-// that's what makes window.gaMaps safe to call below.
-document.addEventListener('DOMContentLoaded', () => {
-  init().catch(err => {
-    console.error('counties page init failed:', err);
-    document.getElementById('ga-county-map').innerHTML =
-      '<div style="padding:24px; color:var(--coral); font-weight:600;">Failed to load county data. Check console.</div>';
-  });
-});
-</script>
+<script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
 </body>
 </html>

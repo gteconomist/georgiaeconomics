@@ -6,7 +6,7 @@ A new look and a new home page, rolled out in three stages.
 |---|---|---|
 | 1 | Shared look on every page; new home page with a generated headline | done |
 | 2 | County profiles: new layout, ranks, takeaways, CSV download, compare, previous/next | done |
-| 3 | Metro reports, topic pages and industry pages | planned |
+| 3 | Counties index, every map, metro reports, topic and industry lead blocks | done |
 
 ## The look
 
@@ -73,3 +73,28 @@ generated page.
   the generator (and the two links in `counties/compare/index.html`).
 - The section renderers still return the old `.chart-panel` wrapper; `_unwrap()`
   strips it. If a renderer's opening markup changes, `_unwrap()` raises.
+
+## Stage 3: maps, the counties index, metro reports, topic pages
+
+- **Maps.** `maps.js` no longer uses Plotly. `drawGAChoropleth` and
+  `drawGATimeChoropleth` keep their signatures but draw classed SVG maps from
+  `data/ga_county_shapes.json`: five shades, a legend with county counts, hover
+  label, click-through to the county profile. Classes sit at the data's
+  quintiles, rounded to two significant figures (`_breaks`). `colorscale:
+  'diverging'` greys out negative values. The Plotly `<script>` tags were removed
+  from the seven pages that had them. Map styles are the `.gm` rules in
+  `assets/eig.css`.
+- **/counties/.** Rebuilt: a tab per measure (unemployment keeps its 12-month
+  slider), lowest/highest lists, and a sortable, filterable table of all 159
+  counties. The table and the sentence under the title are written into the page
+  by `generate_county_pages.py` (`GEN:COUNTY_INDEX`, `GEN:COUNTY_LEAD`);
+  behaviour is `assets/counties-index.js`.
+- **Metro reports.** `assets/report.css`, linked from the Savannah template
+  after its inline `<style>` and carried to the other 13 by
+  `generate_msa_pages.py`. Styling only; markup and scripts untouched.
+- **Topic and industry pages.** The six per-page "hero" boxes share one flat
+  treatment in `assets/eig.css` (`main :is(.pop-hero, …)`). KPI rails and stat
+  grids draw their own cell borders, so a short last row stays clean.
+- **Not done:** chart colours inside the topic pages are still set page by page
+  in their inline scripts, and the home page map (`assets/home.js`) is a
+  separate, earlier copy of the map code with hand-picked classes.

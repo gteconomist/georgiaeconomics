@@ -431,7 +431,7 @@
   function countyMap(elId, opts) {
     opts = opts || {};
     var el = document.getElementById(elId);
-    if (!el || !window.gaMaps || !window.Plotly) return Promise.resolve(false);
+    if (!el || !window.gaMaps) return Promise.resolve(false);
     return data("counties").then(function (j) {
       var frames = (j && j.frames) || [];
       if (!frames.length) return false;
@@ -465,7 +465,7 @@
   function metroMap(elId, opts) {
     opts = opts || {};
     var el = document.getElementById(elId);
-    if (!el || !window.gaMaps || !window.Plotly) return Promise.resolve(false);
+    if (!el || !window.gaMaps) return Promise.resolve(false);
     return Promise.all([metroLookup(), data("msa")]).then(function (res) {
       var lk = res[0], msa = res[1];
       var byCbsa = {};
