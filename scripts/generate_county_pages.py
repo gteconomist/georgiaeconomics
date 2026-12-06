@@ -9,6 +9,9 @@ maintains:
   data/housing.json      county_acs.counties{fips}  (home value/rent/income/ownership)
                          county_permits.counties{fips} (SF/MF permits)
   data/ga_msa_counties.json  msas{}  (which metro a county belongs to)
+  data/county_jobs.json  counties{fips}  (QCEW jobs/wages/industry mix + LAUS
+                         resident labor force; optional — section is omitted
+                         until scripts/fetch_county_jobs.py has produced it)
 
 Values are baked into static HTML at build time (deterministic — unchanged data
 produces no git diff), so the pages need no client-side data fetch; only the
@@ -50,6 +53,11 @@ def load_records() -> tuple[list[dict], dict]:
     gdp = json.loads((DATA / "gdp.json").read_text())
     hou = json.loads((DATA / "housing.json").read_text())
     msa = json.loads((DATA / "ga_msa_counties.json").read_text())
+    try:
+        jobs = json.loads((DATA / "county_jobs.json").read_text())
+    except Exception:
+        jobs = {}
+    jobs_c = jobs.get("counties") or {}
 
     gdp_c = gdp["county_gdp"]["counties"]
     acs_c = hou["county_acs"]["counties"]
@@ -74,6 +82,20 @@ def load_records() -> tuple[list[dict], dict]:
     ranked = sorted([f for f in ur_latest if isinstance(ur_latest[f], (int, float))], key=lambda f: ur_latest[f])
     ur_rank = {f: i + 1 for i, f in enumerate(ranked)}
     n_ranked = len(ranked)
+
+    # jobs / wage ranks (1 = most jobs / highest wage)
+    def _rank(getter):
+        vals = {f: getter(j) for f, j in jobs_c.items()}
+        order = sorted([f for f, v in vals.items() if isinstance(v, (int, float))], key=lambda f: -vals[f])
+        return {f: i + 1 for i, f in enumerate(order)}, len(order)
+    def _latest_jobs(j):
+        q = (j.get("quarter") or {}).get("jobs")
+        if q is not None:
+            return q
+        a = [v for v in ((j.get("annual") or {}).get("jobs") or []) if v is not None]
+        return a[-1] if a else None
+    jobs_rank, n_jobs_ranked = _rank(_latest_jobs)
+    wage_rank, n_wage_ranked = _rank(lambda j: (j.get("annual") or {}).get("avg_wkly_wage"))
 
     recs = []
     for c in pop["counties"]:
@@ -102,6 +124,9 @@ def load_records() -> tuple[list[dict], dict]:
             "ownership": (acs_c.get(f) or {}).get("pct_owner_occupied"),
             "permit_sf": (perm_c.get(f) or {}).get("single_family"),
             "permit_mf": (perm_c.get(f) or {}).get("multi_family"),
+            "jobs": jobs_c.get(f),
+            "jobs_rank": jobs_rank.get(f),
+            "wage_rank": wage_rank.get(f),
         })
     meta = {
         "ur_label": cou.get("latest_label"),
@@ -111,6 +136,13 @@ def load_records() -> tuple[list[dict], dict]:
         "gdp_year": gdp["county_gdp"].get("year"),
         "acs_year": hou["county_acs"].get("year"),
         "permit_year": hou["county_permits"].get("year"),
+        "jobs_years": jobs.get("annual_years") or [],
+        "jobs_quarter": jobs.get("latest_quarter") or {},
+        "jobs_industry_year": jobs.get("industry_year"),
+        "jobs_laus_label": jobs.get("laus_label"),
+        "jobs_ga": (jobs.get("benchmarks") or {}).get("georgia") or {},
+        "n_jobs_ranked": n_jobs_ranked,
+        "n_wage_ranked": n_wage_ranked,
     }
     return recs, meta
 
@@ -128,6 +160,150 @@ def _ord(n):
     if n is None: return "—"
     s = "th" if 10 <= n % 100 <= 20 else {1: "st", 2: "nd", 3: "rd"}.get(n % 10, "th")
     return f"{n}{s}"
+
+
+# ---------- jobs & labor market section ----------
+
+_MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+
+def _ym(label):
+    try:
+        y, m = label.split("-")
+        return f"{_MON[int(m) - 1]} {y}"
+    except Exception:
+        return label or ""
+
+
+def render_jobs(r: dict, meta: dict) -> dict:
+    """Return {'kpis','panel','series'} HTML/JSON fragments ('' when no data yet)."""
+    empty = {"kpis": "", "panel": "", "series": None}
+    j = r.get("jobs") or {}
+    ann = j.get("annual") or {}
+    qtr = j.get("quarter") or {}
+    res = j.get("residents") or {}
+    years = meta["jobs_years"]
+    a_jobs = ann.get("jobs") or []
+    pairs = [(y, v) for y, v in zip(years, a_jobs) if v is not None]
+    if not pairs and qtr.get("jobs") is None and not res:
+        return empty
+    name = r["name"]
+    q = meta["jobs_quarter"]
+    ga = meta["jobs_ga"]
+
+    # headline: latest quarter (3rd month) if published, else latest annual average
+    if qtr.get("jobs") is not None:
+        head, head_when = qtr["jobs"], q.get("month_label", "")
+        yoy_abs, yoy_pct = qtr.get("yoy_abs"), qtr.get("yoy_pct")
+    elif pairs:
+        head, head_when = pairs[-1][1], f"{pairs[-1][0]} average"
+        yoy_abs = (pairs[-1][1] - pairs[-2][1]) if len(pairs) > 1 else None
+        yoy_pct = (yoy_abs / pairs[-2][1] * 100) if (yoy_abs is not None and pairs[-2][1]) else None
+    else:
+        head, head_when, yoy_abs, yoy_pct = None, "", None, None
+    # .delta.down is teal (good) — job growth is good
+    yoy_cls = "flat" if yoy_abs is None or yoy_abs == 0 else ("down" if yoy_abs > 0 else "up")
+    yoy_txt = "—" if yoy_abs is None else f"{_sg(round(yoy_abs))}" + (f" ({yoy_pct:+.1f}%)" if yoy_pct is not None else "")
+
+    wage = ann.get("avg_wkly_wage")
+    ga_wage = (ga.get("annual") or {}).get("avg_wkly_wage")
+    if wage is not None and ga_wage:
+        wage_vs = f"{wage / ga_wage * 100:.0f}% of Georgia average ({_usd(ga_wage)})"
+    else:
+        wage_vs = "per job, all industries"
+
+    kpis = ""
+    if head is not None:
+        kpis = (f'<div class="kpi"><div class="label">Jobs</div><div class="value">{_num(head)}</div>'
+                f'<div class="delta {yoy_cls}">{yoy_txt} vs year ago</div></div>\n    '
+                f'<div class="kpi"><div class="label">Avg weekly wage</div><div class="value">{_usd(wage)}</div>'
+                f'<div class="delta">{wage_vs}</div></div>')
+
+    ten = ""
+    if len(pairs) > 1 and pairs[0][1]:
+        d = pairs[-1][1] - pairs[0][1]
+        ten = (f'<div class="stat-card"><div class="label">Change {pairs[0][0]}&ndash;{pairs[-1][0]}</div>'
+               f'<div class="value">{_sg(round(d))}</div><div class="stat-sub">{d / pairs[0][1] * 100:+.1f}%</div></div>')
+    rank = (f'{_ord(r["jobs_rank"])} of {meta["n_jobs_ranked"]}' if r.get("jobs_rank") else "—")
+    wrank = (f'{_ord(r["wage_rank"])}-highest of {meta["n_wage_ranked"]}' if r.get("wage_rank") else "")
+    ann_year = pairs[-1][0] if pairs else ""
+
+    stats = f"""
+      <div class="stat-grid">
+        <div class="stat-card"><div class="label">Total jobs</div><div class="value">{_num(head)}</div><div class="stat-sub">{head_when}</div></div>
+        <div class="stat-card"><div class="label">Change vs year ago</div><div class="value">{yoy_txt.split(' (')[0]}</div><div class="stat-sub">{(f'{yoy_pct:+.1f}%' if yoy_pct is not None else '')}</div></div>
+        {ten}
+        <div class="stat-card"><div class="label">Rank by jobs</div><div class="value">{rank}</div><div class="stat-sub">Georgia counties</div></div>
+        <div class="stat-card"><div class="label">Establishments</div><div class="value">{_num(ann.get('estabs'))}</div><div class="stat-sub">{ann_year} average</div></div>
+        <div class="stat-card"><div class="label">Avg annual pay</div><div class="value">{_usd(ann.get('avg_annual_pay'))}</div><div class="stat-sub">{ann_year}{(' &middot; ' + wrank) if wrank else ''}</div></div>
+      </div>"""
+
+    trend = ""
+    series = None
+    if len(pairs) > 1:
+        series = {"labels": [str(y) for y, _ in pairs], "values": [v for _, v in pairs]}
+        trend = f"""
+      <h3 class="cj-h">Jobs, annual average, {pairs[0][0]}&ndash;{pairs[-1][0]}</h3>
+      <div class="chart-canvas-med cj-chart"><canvas id="jobs-trend"></canvas></div>"""
+
+    ind_html = ""
+    inds = j.get("industries") or []
+    total = pairs[-1][1] if pairs else None
+    if inds:
+        shown = sorted([i for i in inds if i.get("jobs") is not None], key=lambda i: -i["jobs"])
+        hidden = [i for i in inds if i.get("jobs") is None]
+        rows = []
+        for i in shown:
+            share = (i["jobs"] / total * 100) if total else None
+            bar = (f'<span class="cj-bar"><span style="width:{min(share, 100):.1f}%"></span></span>' if share is not None else "")
+            lq = "—" if i.get("lq") is None else f'{i["lq"]:.2f}'
+            rows.append(f'<tr><td class="row-name">{i["label"]}</td><td class="numeric">{_num(i["jobs"])}</td>'
+                        f'<td class="numeric cj-share">{_pct(share)}{bar}</td><td class="numeric">{lq}</td></tr>')
+        for i in hidden:
+            rows.append(f'<tr><td class="row-name">{i["label"]}</td><td class="numeric">(D)</td>'
+                        f'<td class="numeric">—</td><td class="numeric">—</td></tr>')
+        note_d = " (D) = withheld by BLS to protect employer confidentiality." if hidden else ""
+        ind_html = f"""
+      <h3 class="cj-h">Jobs by industry, {meta['jobs_industry_year']}</h3>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Sector</th><th class="numeric">Jobs</th><th class="numeric">Share of jobs</th><th class="numeric">Location quotient</th></tr></thead>
+          <tbody>
+          {chr(10).join('          ' + x for x in rows).strip()}
+          </tbody>
+        </table>
+      </div>
+      <p class="source-note">Private-sector jobs by supersector plus all government (federal, state, local). Location quotient compares the sector's share of local jobs with its share nationally; above 1.00 means the county is more concentrated in that sector than the U.S.{note_d}</p>"""
+
+    res_html = ""
+    if res:
+        ratio = j.get("jobs_per_employed_resident")
+        if ratio is None:
+            ratio_txt, ratio_sub = "—", ""
+        else:
+            ratio_txt = f"{ratio:.2f}"
+            ratio_sub = "more jobs than working residents" if ratio > 1.02 else ("fewer jobs than working residents" if ratio < 0.98 else "jobs and working residents in balance")
+        def _yoy(k):
+            v = res.get(k)
+            return "" if v is None else f"{_sg(v)} vs year ago"
+        res_html = f"""
+      <h3 class="cj-h">Resident labor force, {_ym(meta['jobs_laus_label'])}</h3>
+      <div class="stat-grid">
+        <div class="stat-card"><div class="label">Labor force</div><div class="value">{_num(res.get('labor_force'))}</div><div class="stat-sub">{_yoy('labor_force_yoy')}</div></div>
+        <div class="stat-card"><div class="label">Employed residents</div><div class="value">{_num(res.get('employed'))}</div><div class="stat-sub">{_yoy('employed_yoy')}</div></div>
+        <div class="stat-card"><div class="label">Unemployed</div><div class="value">{_num(res.get('unemployed'))}</div><div class="stat-sub">rate {_pct(r['ur_latest'])}</div></div>
+        <div class="stat-card"><div class="label">Jobs per employed resident</div><div class="value">{ratio_txt}</div><div class="stat-sub">{ratio_sub}</div></div>
+      </div>"""
+
+    panel = f"""
+  <div class="chart-panel" style="margin-top: 22px;">
+    <h2>Jobs &amp; labor market</h2>
+    <p class="sub">Jobs located in {name} County, wherever the workers live (BLS Quarterly Census of Employment and Wages{', through ' + q['label'] if q.get('label') else ''}).</p>
+    {stats.strip()}{trend}{ind_html}{res_html}
+    <p class="source-note">Jobs, establishments and wages: BLS QCEW, covered employment by place of work (excludes the self-employed). Labor force and employed residents: BLS LAUS, by place of residence, not seasonally adjusted. The two differ because people commute across county lines.</p>
+  </div>
+"""
+    return {"kpis": kpis, "panel": panel, "series": series}
 
 
 # ---------- page template ----------
@@ -173,6 +349,11 @@ def render_page(r: dict, meta: dict) -> str:
         <div class="stat-card"><div class="label">Net population change</div><div class="value">{_sg(r['growth_abs'])}</div></div>
       </div>"""
 
+    jb = render_jobs(r, meta)
+    kpi_cls = "kpi-grid kpi-grid-8" if jb["kpis"] else "kpi-grid"
+    jobs_kpis = ("\n    " + jb["kpis"]) if jb["kpis"] else ""
+    jobs_series_json = json.dumps(jb["series"], separators=(",", ":")) if jb["series"] else "null"
+
     permits = "—"
     if r["permit_sf"] is not None or r["permit_mf"] is not None:
         permits = f"{(r['permit_sf'] or 0) + (r['permit_mf'] or 0):,} ({_num(r['permit_sf'])} SF / {_num(r['permit_mf'])} MF)"
@@ -186,6 +367,17 @@ def render_page(r: dict, meta: dict) -> str:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- GEN:HEAD -->
 <!-- /GEN:HEAD -->
+<style>
+.kpi-grid.kpi-grid-8 {{ grid-template-columns: repeat(4, 1fr); }}
+@media (max-width: 600px) {{ .kpi-grid.kpi-grid-8 {{ grid-template-columns: repeat(2, 1fr); }} }}
+.stat-sub {{ font-size: 12px; color: var(--ink-soft); margin-top: 2px; min-height: 1em; }}
+.cj-h {{ font-size: 15px; font-weight: 700; color: var(--ink); margin: 24px 0 8px; }}
+.cj-chart {{ height: 280px; }}
+.cj-share {{ white-space: nowrap; }}
+.cj-bar {{ display: inline-block; width: 90px; height: 8px; margin-left: 10px; background: var(--border); border-radius: 4px; overflow: hidden; vertical-align: middle; }}
+.cj-bar span {{ display: block; height: 100%; background: var(--peach-deep); }}
+@media (max-width: 600px) {{ .cj-bar {{ display: none; }} }}
+</style>
 </head>
 <body>
 
@@ -199,15 +391,15 @@ def render_page(r: dict, meta: dict) -> str:
     <div class="latest">Unemployment as of <strong>{meta['ur_label']}</strong> &middot; population vintage <strong>{meta['pop_year']}</strong> &middot; GDP <strong>{meta['gdp_year']}</strong> &middot; ACS <strong>{meta['acs_year']}</strong></div>
   </section>
 
-  <div class="kpi-grid">
+  <div class="{kpi_cls}">
     <div class="kpi"><div class="label">Population</div><div class="value">{_num(r['pop_latest'])}</div><div class="delta {growth_cls}">{_pct(r['growth_pct'])} since {base_year} ({_sg(r['growth_abs'])})</div></div>
     <div class="kpi"><div class="label">Unemployment</div><div class="value">{_pct(r['ur_latest'])}</div>{ur_delta}</div>
     <div class="kpi"><div class="label">GDP / capita</div><div class="value">{_usd(r['gdp_pc'])}</div><div class="delta">Total {_bn(r['gdp_bn'])}</div></div>
     <div class="kpi"><div class="label">Median home value</div><div class="value">{_usd(r['home_value'])}</div><div class="delta">Rent {_usd(r['rent'])}/mo</div></div>
     <div class="kpi"><div class="label">Median household income</div><div class="value">{_usd(r['income'])}</div><div class="delta">Homeownership {_pct(r['ownership'])}</div></div>
-    <div class="kpi"><div class="label">Metro area</div><div class="value" style="font-size:16px; line-height:1.25;">{metro_card}</div><div class="delta">{rank_line}</div></div>
+    <div class="kpi"><div class="label">Metro area</div><div class="value" style="font-size:16px; line-height:1.25;">{metro_card}</div><div class="delta">{rank_line}</div></div>{jobs_kpis}
   </div>
-
+{jb["panel"]}
   <div class="chart-panel" style="margin-top: 22px;">
     <h2>Unemployment — last 12 months</h2>
     <p class="sub">Monthly local-area unemployment rate (BLS LAUS), {labels[0] if labels else ''} – {labels[-1] if labels else ''}.</p>
@@ -256,6 +448,25 @@ document.addEventListener('DOMContentLoaded', function () {{
     options: {{ responsive: true, maintainAspectRatio: false,
       plugins: {{ legend: {{ display: false }} }},
       scales: GE.axes({{ xTicks: 12 }}) }},
+  }});
+}});
+document.addEventListener('DOMContentLoaded', function () {{
+  var J = {jobs_series_json};
+  var el = document.getElementById('jobs-trend');
+  if (!el || !window.Chart || !J) return;
+  var sc = GE.axes({{ xTicks: 12 }});
+  sc.y.ticks.callback = function (v) {{ return Number(v).toLocaleString('en-US'); }};
+  new Chart(el.getContext('2d'), {{
+    type: 'line',
+    data: {{ labels: J.labels, datasets: [{{
+      label: 'Jobs', data: J.values,
+      borderColor: GE.BRAND.navy, backgroundColor: 'rgba(247,148,30,0.14)',
+      borderWidth: 2, fill: true, tension: 0.25, pointRadius: 3,
+    }}] }},
+    options: {{ responsive: true, maintainAspectRatio: false,
+      plugins: {{ legend: {{ display: false }},
+        tooltip: {{ callbacks: {{ label: function (c) {{ return Number(c.parsed.y).toLocaleString('en-US') + ' jobs'; }} }} }} }},
+      scales: sc }},
   }});
 }});
 </script>

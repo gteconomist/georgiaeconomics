@@ -12,6 +12,8 @@ on:
     paths:
       - 'scripts/fetch_bls_laus.py'
       - 'scripts/fetch_labor_state.py'
+      - 'scripts/fetch_county_jobs.py'
+      - 'scripts/generate_county_pages.py'
       - 'scripts/_ga_counties.py'
       - '.github/workflows/update-labor.yml'
 
@@ -44,19 +46,28 @@ jobs:
         run: |
           python scripts/fetch_labor_state.py
 
+      - name: Fetch county jobs (BLS QCEW jobs/wages/industry mix + LAUS labor force)
+        # Powers the "Jobs & labor market" section of the 159 county profiles.
+        # QCEW needs no key; LAUS levels use BLS_API_KEY. Each layer keeps its
+        # previous values on failure, so a BLS outage never blanks the pages.
+        env:
+          BLS_API_KEY: ${{ secrets.BLS_API_KEY }}
+        run: |
+          python scripts/fetch_county_jobs.py || echo "::warning::county jobs fetch failed; keeping existing data"
+
+      - name: Regenerate county profiles
+        run: |
+          python scripts/generate_county_pages.py
+          python scripts/build_site.py
+
       - name: Commit any updated data
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          changed=0
-          for f in data/counties.json data/labor.json; do
-            if ! git diff --quiet -- "$f"; then
-              git add "$f"
-              changed=1
-            fi
-          done
-          if [ $changed -eq 1 ]; then
-            git commit -m "data: refresh GA labor (BLS LAUS counties + state, BLS CES sectors) [skip ci]"
+          git add data/counties.json data/labor.json data/county_index.json counties/
+          [ -f data/county_jobs.json ] && git add data/county_jobs.json
+          if ! git diff --cached --quiet; then
+            git commit -m "data: refresh GA labor (BLS LAUS counties + state, CES sectors, QCEW county jobs) [skip ci]"
             pushed=false
             for attempt in 1 2 3 4 5; do
               if git pull --rebase --autostash origin main && git push; then pushed=true; break; fi

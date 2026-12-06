@@ -24,6 +24,17 @@
      charts on white). Must load AFTER charts.js. -->
 <script defer src="/assets/ge-chart-overrides.js"></script>
 <!-- /GEN:HEAD -->
+<style>
+.kpi-grid.kpi-grid-8 { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 600px) { .kpi-grid.kpi-grid-8 { grid-template-columns: repeat(2, 1fr); } }
+.stat-sub { font-size: 12px; color: var(--ink-soft); margin-top: 2px; min-height: 1em; }
+.cj-h { font-size: 15px; font-weight: 700; color: var(--ink); margin: 24px 0 8px; }
+.cj-chart { height: 280px; }
+.cj-share { white-space: nowrap; }
+.cj-bar { display: inline-block; width: 90px; height: 8px; margin-left: 10px; background: var(--border); border-radius: 4px; overflow: hidden; vertical-align: middle; }
+.cj-bar span { display: block; height: 100%; background: var(--peach-deep); }
+@media (max-width: 600px) { .cj-bar { display: none; } }
+</style>
 </head>
 <body>
 
@@ -151,6 +162,25 @@ document.addEventListener('DOMContentLoaded', function () {
     options: { responsive: true, maintainAspectRatio: false,
       plugins: { legend: { display: false } },
       scales: GE.axes({ xTicks: 12 }) },
+  });
+});
+document.addEventListener('DOMContentLoaded', function () {
+  var J = null;
+  var el = document.getElementById('jobs-trend');
+  if (!el || !window.Chart || !J) return;
+  var sc = GE.axes({ xTicks: 12 });
+  sc.y.ticks.callback = function (v) { return Number(v).toLocaleString('en-US'); };
+  new Chart(el.getContext('2d'), {
+    type: 'line',
+    data: { labels: J.labels, datasets: [{
+      label: 'Jobs', data: J.values,
+      borderColor: GE.BRAND.navy, backgroundColor: 'rgba(247,148,30,0.14)',
+      borderWidth: 2, fill: true, tension: 0.25, pointRadius: 3,
+    }] },
+    options: { responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false },
+        tooltip: { callbacks: { label: function (c) { return Number(c.parsed.y).toLocaleString('en-US') + ' jobs'; } } } },
+      scales: sc },
   });
 });
 </script>
