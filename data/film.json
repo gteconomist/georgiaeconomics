@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-11-08",
+  "fetched_at": "2026-12-06",
   "kpis": {
     "industry_gdp_latest_b": 3.585,
     "industry_gdp_yoy_pct": -21.2,
@@ -73,58 +73,58 @@
     {
       "state": "California",
       "abbr": "CA",
+      "gdp_b": 57.63,
       "rank": 1,
-      "color": "#231f20",
-      "gdp_b": 57.63
+      "color": "#231f20"
     },
     {
       "state": "New York",
       "abbr": "NY",
+      "gdp_b": 21.39,
       "rank": 2,
-      "color": "#3f7d52",
-      "gdp_b": 21.39
+      "color": "#3f7d52"
     },
     {
       "state": "Georgia",
       "abbr": "GA",
+      "gdp_b": 3.58,
       "rank": 3,
-      "color": "#c9740f",
-      "gdp_b": 3.58
+      "color": "#c9740f"
     },
     {
       "state": "Tennessee",
       "abbr": "TN",
+      "gdp_b": 3.54,
       "rank": 4,
-      "color": "#9c867a",
-      "gdp_b": 3.54
+      "color": "#9c867a"
     },
     {
       "state": "Texas",
       "abbr": "TX",
+      "gdp_b": 3.18,
       "rank": 5,
-      "color": "#9c867a",
-      "gdp_b": 3.18
+      "color": "#9c867a"
     },
     {
       "state": "Florida",
       "abbr": "FL",
+      "gdp_b": 2.95,
       "rank": 6,
-      "color": "#9c867a",
-      "gdp_b": 2.95
+      "color": "#9c867a"
     },
     {
       "state": "New Jersey",
       "abbr": "NJ",
+      "gdp_b": 1.81,
       "rank": 7,
-      "color": "#9c867a",
-      "gdp_b": 1.81
+      "color": "#9c867a"
     },
     {
       "state": "Illinois",
       "abbr": "IL",
+      "gdp_b": 1.78,
       "rank": 8,
-      "color": "#9c867a",
-      "gdp_b": 1.78
+      "color": "#9c867a"
     }
   ],
   "direct_spend": [
@@ -161,32 +161,32 @@
   ],
   "_meta": {
     "employment": {
-      "last_updated": "2026-11-08",
+      "last_updated": "2026-12-06",
       "source": "BLS QCEW annual averages, NAICS 5121 (motion picture and video industries), Georgia",
+      "source_url": "https://www.bls.gov/cew/",
       "coverage_years": [
         2014,
         2025
       ],
-      "source_url": "https://www.bls.gov/cew/",
       "data_year": 2025,
       "stale_after": "2027-09-01"
     },
     "industry_gdp": {
-      "last_updated": "2026-11-08",
+      "last_updated": "2026-12-06",
       "source": "BEA Regional Economic Accounts, SAGDP2 \u2014 motion picture and sound recording industries (NAICS 512), Georgia",
+      "source_url": "https://apps.bea.gov/itable/?ReqID=70&step=1",
       "coverage_years": [
         2014,
         2025
       ],
-      "source_url": "https://apps.bea.gov/itable/?ReqID=70&step=1",
       "data_year": 2025,
       "stale_after": "2027-12-01"
     },
     "state_comparison": {
-      "last_updated": "2026-11-08",
+      "last_updated": "2026-12-06",
       "source": "BEA Regional Economic Accounts, SAGDP2 \u2014 NAICS 512 GDP by state",
-      "year": 2025,
       "source_url": "https://apps.bea.gov/itable/?ReqID=70&step=1",
+      "year": 2025,
       "data_year": 2025,
       "stale_after": "2027-12-01"
     },
