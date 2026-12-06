@@ -11,7 +11,7 @@
  * ============================================================================ */
 
 body.home main { max-width: none; margin: 0; padding: 0; }
-body.home .hm-wrap { max-width: var(--ge-wrap); margin: 0 auto; padding: 0 var(--ge-gutter); }
+body.home .hm-wrap { max-width: var(--ge-wrap, 1320px); margin: 0 auto; padding: 0 var(--ge-gutter, 32px); }
 body.home .site-footer { margin-top: 0; }
 body.home h2 { margin: 8px 0 0; font-size: clamp(26px, 2.6vw, 32px); font-weight: 600; letter-spacing: -.03em; line-height: 1.1; color: var(--ge-ink); }
 body.home a:hover { text-decoration: none; }

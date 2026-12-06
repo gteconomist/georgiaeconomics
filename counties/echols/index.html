@@ -6,23 +6,25 @@
 <meta name="description" content="Echols County, Georgia at a glance: population 3,685, unemployment 2.8%, GDP per capita $16,570, median home value $124,100. Live data from BLS, BEA, and Census.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- GEN:HEAD -->
-<link rel="stylesheet" href="/styles.css">
-<link rel="stylesheet" href="/assets/app.css">
+<!-- ?v= is a cache-buster: bump it whenever these shared files change, so a
+     returning visitor never gets new pages with an old cached stylesheet. -->
+<link rel="stylesheet" href="/styles.css?v=20261205b">
+<link rel="stylesheet" href="/assets/app.css?v=20261205b">
 <!-- Brand layer — site-wide chrome (charcoal + amber). Must load AFTER
      styles.css/app.css so its chrome rules win. -->
-<link rel="stylesheet" href="/assets/eig.css">
+<link rel="stylesheet" href="/assets/eig.css?v=20261205b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <!-- app.js is intentionally NOT deferred: it defines window.GE (palette + fmt
      helpers) with no dependencies, so it must be available to each page's
      end-of-body inline script, which runs during parse before deferred scripts. -->
-<script src="/assets/app.js"></script>
+<script src="/assets/app.js?v=20261205b"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/gh/gteconomist/economicsguru@main/assets/charts.js"></script>
 <!-- GA-only: disable the shared charts.js "creamBg" plugin (Modern Editorial =
      charts on white). Must load AFTER charts.js. -->
-<script defer src="/assets/ge-chart-overrides.js"></script>
+<script defer src="/assets/ge-chart-overrides.js?v=20261205b"></script>
 <!-- /GEN:HEAD -->
 <style>
 .kpi-grid.kpi-grid-8 { grid-template-columns: repeat(4, 1fr); }

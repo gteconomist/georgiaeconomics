@@ -50,3 +50,4 @@ script stamps the result between the `<!-- HOME:LEAD -->` markers in
   1024px rules in `assets/app.css`, which were sized for the old grouped menu.
 - **Page-specific tags still go outside the GEN markers** in `index.html`.
 - `assets/eig-home.css` is gone; `assets/home.css` replaces it.
+- **Cache-buster.** The shared CSS and JS links in `partials/head.html` (and the two home files in `index.html`) carry `?v=...`. Bump it whenever those files change, then run `scripts/build_site.py`.
