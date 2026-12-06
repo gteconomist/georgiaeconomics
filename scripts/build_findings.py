@@ -243,73 +243,90 @@ def trade():
     return head, " ".join(parts)
 
 
+def _list(names):
+    return names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
+
+
+def _last_year(trends, key):
+    ys = trends.get(key) or []
+    if not ys:
+        raise ValueError("no years")
+    return ys[-1]
+
+
 def agriculture():
-    k = _k("agriculture")
-    _need(k.get("total_cash_receipts_b"))
-    head = f"Georgia farms bring in ${k['total_cash_receipts_b']:.1f} billion a year"
-    n = k.get("n1_commodities")
-    if isinstance(n, int) and n > 0:
-        head += f" and lead the nation in {_w(n)} commodit{'y' if n == 1 else 'ies'}"
-    head += "."
-    lede = ""
-    if _num(k.get("broilers_lbs_b")) and _num(k.get("peanuts_lbs_b")):
-        lede = (f"The latest year brought {k['broilers_lbs_b']:.1f} billion pounds of broiler chicken and "
-                f"{k['peanuts_lbs_b']:.1f} billion pounds of peanuts.")
-    return head, lede
+    # USDA NASS survey estimates only; every figure carries its own year.
+    cs = {c.get("key"): c for c in (_load("agriculture").get("commodities") or [])}
+    b = cs.get("broilers") or {}
+    _need(b.get("latest_value"), b.get("latest_year"))
+    head = f"Georgia produced {b['latest_value']:.1f} billion pounds of broiler chicken in {b['latest_year']}."
+    parts = []
+    first = [c["label"].lower() for c in cs.values() if c.get("national_rank") == 1]
+    if first:
+        parts.append(f"Georgia ranks first among the states in {_list(first)}.")
+    p = cs.get("peanuts") or {}
+    if _num(p.get("latest_value")) and p.get("latest_year"):
+        sent = f"The {p['latest_year']} peanut crop was {p['latest_value']:.1f} billion pounds"
+        if _num(p.get("share_pct")):
+            sent += f", {p['share_pct']:.0f}% of the U.S. total"
+        parts.append(sent + ".")
+    return head, " ".join(parts)
 
 
 def automotive():
-    k = _k("automotive")
-    _need(k.get("ev_investment_total_b"))
-    head = f"Automakers and battery makers have committed ${k['ev_investment_total_b']:.1f} billion to Georgia plants."
+    d = _load("automotive")
+    k = d.get("kpis") or {}
+    e, y = k.get("employment_latest_k"), k.get("employment_yoy_pct")
+    _need(e, y)
+    yr = _last_year(d.get("trends") or {}, "employment_k_years")
+    head = (f"Auto manufacturing employed {round(e * 1000, -2):,.0f} people in Georgia in {yr}, "
+            f"{_updown(y)} {abs(y):.1f}% in a year.")
     parts = []
-    if _num(k.get("employment_latest_k")) and _num(k.get("employment_yoy_pct")):
-        e = k["employment_yoy_pct"]
-        parts.append(f"Auto manufacturing employs {round(k['employment_latest_k'] * 1000, -2):,.0f} people, {_updown(e)} {abs(e):.1f}% in a year.")
+    if _num(k.get("announced_investment_b")) and isinstance(k.get("announced_investment_n"), int):
+        parts.append(f"Automakers and battery makers have announced ${k['announced_investment_b']:.1f} billion of "
+                     f"investment across {_w(k['announced_investment_n'])} Georgia plants.")
     if isinstance(k.get("n_plants_total"), int) and isinstance(k.get("n_plants_operating"), int):
         rest = k["n_plants_total"] - k["n_plants_operating"]
-        parts.append(f"Of {_w(k['n_plants_total'])} major plants, {_w(k['n_plants_operating'])} are operating"
-                     + (f" and {_w(rest)} are under construction or announced." if rest > 0 else "."))
+        parts.append(f"Of {_w(k['n_plants_total'])} assembly and battery plants, {_w(k['n_plants_operating'])} are operating"
+                     + (f" and {_w(rest)} {'is' if rest == 1 else 'are'} under construction or announced." if rest > 0 else "."))
     return head, " ".join(parts)
 
 
 def data_centers():
-    k = _k("data_centers")
-    op, pipe = k.get("operating_mw"), k.get("pipeline_mw")
-    _need(op, pipe)
-    if 0.8 <= pipe / op <= 1.25:
-        head = f"Georgia has {op:,.0f} megawatts of data centers running and about as much again on the way."
-    else:
-        head = f"Georgia has {op:,.0f} megawatts of data centers running and {pipe:,.0f} more on the way."
-    parts = []
-    if _num(k.get("n_facilities_existing")) and _num(k.get("n_facilities_pipeline")):
-        parts.append(f"{k['n_facilities_existing']} facilities are operating and {k['n_facilities_pipeline']} are under "
-                     "construction or announced.")
-    if _num(k.get("n_facilities_proposed")) and _num(k.get("proposed_mw")) and k["n_facilities_proposed"] > 0:
-        parts.append(f"Another {k['n_facilities_proposed']} proposals filed for state review ask for "
-                     f"{k['proposed_mw'] / 1000:.1f} gigawatts of power.")
+    d = _load("data_centers")
+    k = d.get("kpis") or {}
+    n, n_mw, mw = k.get("n_filings"), k.get("n_filings_with_mw"), k.get("requested_mw")
+    _need(n, n_mw, mw)
+    if mw <= 0:
+        raise ValueError("no requested power")
+    head = f"Data center projects filed for state review in Georgia ask for {mw / 1000:.1f} gigawatts of power."
+    parts = [f"That is the total for the {n_mw} of {n} filings that state a figure."]
+    if _num(k.get("employment_latest_k")):
+        yr = _last_year(d.get("trends") or {}, "employment_k_years")
+        parts.append(f"Data processing and hosting employed {round(k['employment_latest_k'] * 1000, -2):,.0f} "
+                     f"people in Georgia in {yr}.")
     return head, " ".join(parts)
 
 
 def film():
-    k = _k("film")
-    # NOTE: despite its name, production_spend_latest_b is the industry's GDP
-    # (BEA, NAICS 512). The state's production-spend figure is decd_production_spend_b.
-    g, y = k.get("production_spend_latest_b"), k.get("production_spend_yoy_pct")
-    _need(g, y)
-    if abs(y) < 1:
-        head = f"Georgia’s film industry output held at ${g:.1f} billion."
-    else:
-        head = f"Georgia’s film industry output {'rose' if y > 0 else 'fell'} {abs(y):.0f}%, to ${g:.1f} billion."
+    d = _load("film")
+    k = d.get("kpis") or {}
+    s, fy = k.get("direct_spend_latest_b"), k.get("direct_spend_fy")
+    _need(s, fy)
+    head = f"Film and television productions spent ${s:.1f} billion in Georgia in fiscal {fy}"
+    y = k.get("direct_spend_yoy_pct")
+    if _num(y) and abs(y) >= 1:
+        head += f", {_updown(y)} {abs(y):.0f}% from the year before"
+    head += "."
     parts = []
-    if _num(k.get("employment_latest_k")) and _num(k.get("employment_yoy_pct")):
+    t = d.get("trends") or {}
+    if _num(k.get("employment_latest_k")) and _num(k.get("employment_yoy_pct")) and t.get("employment_k_years"):
         e = k["employment_yoy_pct"]
-        parts.append(f"The industry employs {round(k['employment_latest_k'] * 1000, -2):,.0f} people, {_updown(e)} {abs(e):.1f}% in a year.")
-    if _num(k.get("decd_production_spend_b")) and k.get("decd_production_spend_fy"):
-        parts.append(f"Productions spent ${k['decd_production_spend_b']:.1f} billion in the state in fiscal {k['decd_production_spend_fy']}.")
+        parts.append(f"The industry employed {round(k['employment_latest_k'] * 1000, -2):,.0f} people in "
+                     f"{t['employment_k_years'][-1]}, {_updown(e)} {abs(e):.1f}% in a year.")
     r = k.get("national_rank")
     if r in _ORD:
-        parts.append(f"Georgia ranks {_ORD[r]} among the states by industry output.")
+        parts.append(f"Georgia ranks {_ORD[r]} among the states by industry GDP.")
     return head, " ".join(parts)
 
 

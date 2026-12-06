@@ -1,7 +1,7 @@
 {
   "_source": "Georgia DCA Developments of Regional Impact (DRI) filings — https://apps.dca.ga.gov/DRI/Submissions.aspx",
   "_reviewed_at": "2026-11-20",
-  "_note": "Data-center projects filed for regional review that are NOT already in the CoStar facility export. Merged into data/data_centers.json by scripts/fetch_data_centers.py on every refresh. 'proposed' = filing only; capacity_total_utility_kw is the peak load the filing requests, not built capacity. Reviewed by hand (the DRI site disallows automated crawling). Skipped as already covered by CoStar: #4882 ATL1-C (DC Blox, N River Rd — CoStar 'Atlanta West' Bldg 3), #4860 ATL80 (Microsoft, Huffaker Rd — CoStar 'Project Firecracker'). Withdrawn/terminated filings (#4794, #4617, #4606) excluded.",
+  "_note": "Data-center projects filed with Georgia DCA for Developments of Regional Impact (DRI) review, read by hand from the public filings (the DRI site disallows automated crawling). capacity_total_utility_kw is the peak electric load the filing requests, not built capacity. NOT a complete list: #4882 (ATL1-C, DC Blox) and #4860 (ATL80, Microsoft) were left out when this list was first built, and withdrawn or terminated filings (#4794, #4617, #4606) are excluded. The page shows only what the filing itself states (name, applicant, location, size, requested load, filed value, jobs, water, completion); 'operator', 'status' and 'note' are reviewer annotations and are not published. Re-review the DRI list at least every three months and bump _reviewed_at.",
   "facilities": [
     {
       "dri_id": 4443,
@@ -334,7 +334,7 @@
       "dri_id": 4797,
       "dri_url": "https://apps.dca.ga.gov/DRI/AppSummary.aspx?driid=4797",
       "dri_filed": "2026-07-22",
-      "property_name": "PRL2 (Google LaGrange expansion)",
+      "property_name": "PRL2",
       "operator": "Google",
       "developer": "KDC",
       "address": null,

@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Georgia Agriculture — #1 in Broilers, Peanuts, Pecans & Vidalia | Georgia Economics</title>
-<meta name="description" content="Live Georgia agriculture data: broilers (#1 nationally), peanuts (#1, 50% of US), pecans (#1, 32% of US), cotton, and Vidalia onions. Production trends and county-level heatmaps.">
+<title>Georgia Agriculture — Production, U.S. Share and Rank | Georgia Economics</title>
+<meta name="description" content="Georgia agriculture data from USDA NASS: annual production of broilers, peanuts, pecans and cotton, Georgia's share of U.S. output, rank among states, and production by county.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- GEN:HEAD -->
 <!-- ?v= is a cache-buster: bump it whenever these shared files change, so a
@@ -26,82 +26,67 @@
      charts on white). Must load AFTER charts.js. -->
 <script defer src="/assets/ge-chart-overrides.js?v=20261206d"></script>
 <!-- /GEN:HEAD -->
+<!-- Page-specific (outside the GEN markers so build_site.py keeps it): shared
+     helpers for the industry pages. Not deferred - the inline script needs it. -->
+<script src="/assets/industry.js?v=20261206e"></script>
 
 <!-- Plotly for choropleth, Chart.js for the rest -->
 <script defer src="/maps.js?v=20261206"></script>
 
 <style>
-  /* Rank hero — distinctive to the agriculture page */
   .rank-hero {
     background: linear-gradient(135deg, var(--peach-pale) 0%, #fff5e8 100%);
-    border-left: 6px solid var(--peach-deep);
-    padding: 24px 28px; margin-bottom: 26px; border-radius: 4px;
+    border-left: 6px solid var(--peach-deep); padding: 24px 28px; margin-bottom: 26px; border-radius: 4px;
   }
-  .rank-hero h2 {
-    font-family: var(--font-display); color: var(--navy); font-size: 22px;
-    margin: 0 0 6px; font-weight: 800; letter-spacing: -0.01em;
-  }
+  .rank-hero h2 { font-family: var(--font-display); color: var(--navy); font-size: 22px; margin: 0 0 6px; font-weight: 800; letter-spacing: -0.01em; }
   .rank-hero .deck { font-size: 14px; color: var(--ink-soft); margin: 0 0 18px; }
-  .rank-cards {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
-  }
-  @media (max-width: 880px) { .rank-cards { grid-template-columns: repeat(2, 1fr); } }
-  .rank-card {
-    background: var(--panel-bg); padding: 14px 16px; border: 1px solid var(--border);
-    border-top: 4px solid var(--peach-deep);
-  }
-  .rank-card .badge {
-    display: inline-block; background: var(--peach-deep); color: white;
-    font-size: 11px; font-weight: 700; letter-spacing: 0.06em;
-    padding: 3px 8px; margin-bottom: 8px;
-  }
-  .rank-card .commodity {
-    font-family: var(--font-display); font-size: 18px; font-weight: 700;
-    color: var(--navy); margin: 0 0 4px;
-  }
-  .rank-card .stat {
-    font-size: 13px; color: var(--ink-soft); line-height: 1.45;
-  }
+  .rank-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+  .rank-card { background: var(--panel-bg); padding: 14px 16px; border: 1px solid var(--border); border-top: 4px solid var(--peach-deep); }
+  .rank-card .badge { display: inline-block; background: var(--peach-deep); color: white; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; padding: 3px 8px; margin-bottom: 8px; text-transform: uppercase; }
+  .rank-card .badge.plain { background: var(--chart-bg); color: var(--ink-soft); border: 1px solid var(--border); }
+  .rank-card .commodity { font-family: var(--font-display); font-size: 18px; font-weight: 700; color: var(--navy); margin: 0 0 2px; }
+  .rank-card .big { font-family: var(--font-display); font-size: 24px; font-weight: 700; color: var(--ink); line-height: 1.15; }
+  .rank-card .big small { font-size: 13px; font-weight: 500; color: var(--ink-soft); }
+  .rank-card .stat { font-size: 13px; color: var(--ink-soft); line-height: 1.45; margin-top: 6px; }
   .rank-card .stat strong { color: var(--navy); }
 
-  /* Mini-trend panels (2x2 grid) */
-  .trends-grid {
-    display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px;
-  }
+  .trends-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
   @media (max-width: 880px) { .trends-grid { grid-template-columns: 1fr; } }
-  .trend-canvas { position: relative; height: 200px; background: var(--chart-bg); padding: 4px; }
+  .trends-grid h3 { font-size: 13px; color: var(--navy); margin: 0 0 4px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .trend-canvas { position: relative; height: 210px; background: var(--chart-bg); padding: 4px; }
 
-  /* Donut + table side-by-side */
-  .receipts-grid {
-    display: grid; grid-template-columns: 1fr 1.2fr; gap: 18px;
-  }
-  @media (max-width: 980px) { .receipts-grid { grid-template-columns: 1fr; } }
-  .donut-canvas { position: relative; height: 360px; background: var(--chart-bg); padding: 6px; }
-
-  /* Rankings table */
   .rank-table-wrap { overflow-x: auto; }
-  table.rank-table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 580px; }
-  table.rank-table thead th {
-    text-align: left; padding: 8px 10px; background: var(--chart-bg);
-    border-bottom: 2px solid var(--navy); color: var(--navy);
-    font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; font-size: 11px;
-  }
+  table.rank-table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 620px; }
+  table.rank-table thead th { text-align: left; padding: 8px 10px; background: var(--chart-bg); color: var(--navy); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid var(--border); }
   table.rank-table thead th.numeric { text-align: right; }
   table.rank-table tbody td { padding: 7px 10px; border-bottom: 1px dotted var(--border); }
   table.rank-table tbody td.numeric { text-align: right; font-variant-numeric: tabular-nums; }
   table.rank-table tbody tr:hover { background: var(--peach-pale); }
   table.rank-table .commodity { font-weight: 600; color: var(--navy); }
-  table.rank-table .rank-pill {
-    display: inline-block; min-width: 26px; padding: 2px 8px; text-align: center;
-    background: var(--silver); color: white; font-weight: 700; font-size: 13px;
-  }
-  table.rank-table .rank-pill.r1 { background: var(--peach-deep); }
-  table.rank-table .rank-pill.r2,
-  table.rank-table .rank-pill.r3 { background: var(--mustard); }
-  table.rank-table .rank-pill.r4,
-  table.rank-table .rank-pill.r5 { background: var(--teal); }
+  .chart-canvas-tall  { position: relative; height: 380px; background: var(--chart-bg); padding: 6px; }
+  .chart-canvas-med   { position: relative; height: 320px; background: var(--chart-bg); padding: 6px; }
+  .chart-canvas-bench { position: relative; height: 360px; background: var(--chart-bg); padding: 6px; }
+  .source-note { font-size: 12px; color: var(--ink-soft); margin-top: 8px; }
+  .source-note a, .src-list a { color: var(--peach-deep); font-weight: 600; }
 
-  .source-note { font-size: 12px; color: var(--ink-soft); margin-top: 8px; font-style: italic; }
+  /* Data-vintage chip beside a heading: "2025 data". Orange once a newer release is due. */
+  .as-of {
+    display: inline-block; margin-left: 8px; padding: 2px 8px; font-size: 11px; font-weight: 600;
+    letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-soft);
+    background: var(--chart-bg); border: 1px solid var(--border); border-radius: 3px; vertical-align: middle;
+  }
+  .as-of.stale { background: rgba(196, 107, 58, 0.12); color: var(--peach-deep); border-color: var(--peach-deep); }
+  .stale-banner {
+    margin-bottom: 22px; padding: 12px 16px; background: rgba(247,148,30, 0.10);
+    border-left: 4px solid var(--mustard); font-size: 14px; color: var(--ink);
+  }
+  .method-note {
+    margin-top: 22px; padding: 14px 18px; border: 1px solid var(--border); background: var(--chart-bg);
+    font-size: 13.5px; line-height: 1.55; color: var(--ink-soft);
+  }
+  .method-note strong { color: var(--navy); }
+  .src-list { margin: 10px 0 0; padding: 0; list-style: none; font-size: 12.5px; color: var(--ink-soft);
+              display: flex; flex-wrap: wrap; gap: 4px 16px; }
 </style>
 </head>
 <body>
@@ -160,118 +145,62 @@
   <section class="page-header">
     <!-- GEN:FINDING -->
     <div class="lbl ph-kicker">Georgia agriculture</div>
-    <h1 class="ph-finding">Georgia farms bring in $11.5 billion a year and lead the nation in four commodities.</h1>
-    <p class="ph-lede">The latest year brought 8.2 billion pounds of broiler chicken and 2.7 billion pounds of peanuts.</p>
+    <h1 class="ph-finding">Georgia produced 8.2 billion pounds of broiler chicken in 2025.</h1>
+    <p class="ph-lede">The 2025 peanut crop was 3.7 billion pounds.</p>
     <!-- /GEN:FINDING -->
-    <div class="subtitle">The Peach State is also the Broiler State, the Peanut State, the Pecan State, and the Vidalia State. Georgia leads the nation in four major commodities and ranks top-5 in several more.</div>
-    <div class="latest">Latest data: <strong id="latest-label">—</strong></div>
+    <div class="subtitle">Annual production of Georgia's major farm commodities, the state's share of U.S. output and its rank among the states, from USDA's National Agricultural Statistics Service.</div>
+    <div class="latest">USDA data last retrieved <strong id="latest-label">—</strong></div>
   </section>
 
-  <div class="notice" id="fixture-banner" style="display:none;">
-    <strong>Seed data:</strong> Production figures are calibrated to the most recent USDA NASS reporting (Georgia really is #1 nationally in broilers, peanuts, pecans, and Vidalia onions). Live wiring via the USDA NASS Quick Stats API is queued for the next iteration — needs a free API key from quickstats.nass.usda.gov/api.
+  <div class="stale-banner" id="stale-banner" style="display:none;">
+    <strong>Heads-up:</strong> <span id="stale-banner-text"></span>
   </div>
 
-  <!-- Rank hero -->
   <section class="rank-hero">
-    <h2>Georgia leads the nation in 4 commodities.</h2>
-    <p class="deck">Production share of total US output, latest reporting year:</p>
-    <div class="rank-cards">
-      <div class="rank-card">
-        <span class="badge">#1 IN US</span>
-        <div class="commodity">Broilers</div>
-        <div class="stat"><strong>17%</strong> of US broiler production · 7.5 billion lbs/yr · concentrated in north GA poultry counties (Hall, Habersham)</div>
-      </div>
-      <div class="rank-card">
-        <span class="badge">#1 IN US</span>
-        <div class="commodity">Peanuts</div>
-        <div class="stat"><strong>50%</strong> of the US peanut crop · 1.5 billion lbs/yr · southwest GA belt (Worth, Mitchell, Decatur)</div>
-      </div>
-      <div class="rank-card">
-        <span class="badge">#1 IN US</span>
-        <div class="commodity">Pecans</div>
-        <div class="stat"><strong>32%</strong> of US pecan production · 95M lbs in 2025 · cyclical (alternate-bearing trees)</div>
-      </div>
-      <div class="rank-card">
-        <span class="badge">#1 IN US</span>
-        <div class="commodity">Vidalia Onions</div>
-        <div class="stat"><strong>100%</strong> — federally protected appellation, grown only in 20 GA counties around Vidalia</div>
-      </div>
-    </div>
+    <h2>Georgia's major farm commodities</h2>
+    <p class="deck">Latest final annual estimate for each commodity. The year is shown on each card because USDA publishes crops and poultry on different schedules.</p>
+    <div class="rank-cards" id="rank-cards"></div>
   </section>
 
-  <!-- KPI strip -->
-  <div class="kpi-grid">
-    <div class="kpi"><div class="label">Broilers (latest year)</div><div class="value" id="kpi-broilers">—</div><div class="delta">Billion lbs of meat</div></div>
-    <div class="kpi"><div class="label">Peanuts (latest year)</div><div class="value" id="kpi-peanuts">—</div><div class="delta">Billion lbs harvested</div></div>
-    <div class="kpi"><div class="label">Pecans (latest year)</div><div class="value" id="kpi-pecans">—</div><div class="delta">Million lbs (cyclical)</div></div>
-    <div class="kpi"><div class="label">Cotton (latest year)</div><div class="value" id="kpi-cotton">—</div><div class="delta">Thousand bales</div></div>
-    <div class="kpi"><div class="label">Total ag cash receipts</div><div class="value" id="kpi-receipts">—</div><div class="delta">All commodities, $B</div></div>
-    <div class="kpi"><div class="label">#1 commodities</div><div class="value" id="kpi-n1">—</div><div class="delta">Broilers, peanuts, pecans, Vidalia</div></div>
+  <div class="chart-panel" id="panel-trends">
+    <h2>Production Trends <span class="as-of" id="badge-trends"></span></h2>
+    <p class="sub">Georgia's annual production of each commodity. Final annual survey estimates only; in-season forecasts for the current year are not shown.</p>
+    <div class="trends-grid" id="trends-grid"></div>
+    <div class="source-note" id="src-trends"></div>
   </div>
 
-  <!-- 4-up production trends -->
-  <div class="chart-panel">
-    <h2>Production Trends — Last 10 Years</h2>
-    <p class="sub">Annual production for Georgia's four headline commodities. Broilers and peanuts are remarkably steady; pecans cycle on alternate-bearing tree biology; cotton softens as acreage shifts.</p>
-    <div class="trends-grid">
-      <div><h3 style="font-size:13px; color:var(--navy); margin:0 0 4px; text-transform:uppercase; letter-spacing:0.05em;">Broilers (billion lbs)</h3><div class="trend-canvas"><canvas id="t-broilers"></canvas></div></div>
-      <div><h3 style="font-size:13px; color:var(--navy); margin:0 0 4px; text-transform:uppercase; letter-spacing:0.05em;">Peanuts (billion lbs)</h3><div class="trend-canvas"><canvas id="t-peanuts"></canvas></div></div>
-      <div><h3 style="font-size:13px; color:var(--navy); margin:0 0 4px; text-transform:uppercase; letter-spacing:0.05em;">Pecans (million lbs)</h3><div class="trend-canvas"><canvas id="t-pecans"></canvas></div></div>
-      <div><h3 style="font-size:13px; color:var(--navy); margin:0 0 4px; text-transform:uppercase; letter-spacing:0.05em;">Cotton (thousand bales)</h3><div class="trend-canvas"><canvas id="t-cotton"></canvas></div></div>
+  <div class="chart-panel" id="panel-table" style="margin-top: 22px;">
+    <h2>Georgia and the Nation</h2>
+    <p class="sub">Georgia's production beside the U.S. total for the same year. Rank is Georgia's position among the states for which USDA publishes a figure; states whose figures are withheld to avoid disclosing individual operations are not ranked.</p>
+    <div class="rank-table-wrap">
+      <table class="rank-table">
+        <thead><tr><th>Commodity</th><th>Year</th><th class="numeric">Georgia</th><th class="numeric">United States</th><th class="numeric">Georgia's share</th><th class="numeric">Rank among states</th></tr></thead>
+        <tbody id="rank-tbody"></tbody>
+      </table>
     </div>
-    <div class="source-note">Source: USDA NASS Quick Stats (target). Currently fixture data calibrated to NASS scale.</div>
+    <div class="source-note" id="src-table"></div>
   </div>
 
-  <!-- County-level production heatmap (THE CENTERPIECE) -->
-  <div class="map-panel" style="margin-top: 22px;">
-    <h2>Where in Georgia? — Production by County</h2>
-    <p class="sub">Pick a commodity. The map shades each county by its share of statewide production. Notice the geographic specialization: poultry is concentrated in north GA, while peanuts, pecans, and cotton are clustered in the southwest agricultural belt.</p>
+  <div class="map-panel" id="panel-map" style="margin-top: 22px;">
+    <h2>Production by County <span class="as-of" id="badge-map"></span></h2>
+    <p class="sub">Each county's share of Georgia's production, for commodities where USDA publishes county estimates. Counties with no published estimate show as zero; USDA withholds some counties to avoid disclosing individual farms.</p>
     <div class="map-controls">
       <label for="commodity-select">Commodity</label>
-      <select id="commodity-select">
-        <option value="broilers" selected>Broilers (chickens for meat)</option>
-        <option value="peanuts">Peanuts</option>
-        <option value="pecans">Pecans</option>
-        <option value="cotton">Cotton</option>
-      </select>
+      <select id="commodity-select"></select>
     </div>
     <div class="map-container" id="ag-county-map"></div>
-    <div class="leaderboard-grid" id="ag-leaderboards">
+    <div class="leaderboard-grid" id="ag-leaderboards" style="grid-template-columns: 1fr;">
       <div class="leaderboard" data-role="best">
-        <h3>Top 8 producing counties</h3>
-        <table><tbody></tbody></table>
-      </div>
-      <div class="leaderboard" data-role="worst">
-        <h3>Bottom 8 (negligible production)</h3>
+        <h3>Top 10 producing counties</h3>
         <table><tbody></tbody></table>
       </div>
     </div>
+    <div class="source-note" id="src-map"></div>
   </div>
 
-  <!-- Cash receipts donut + rankings table -->
-  <div class="receipts-grid" style="margin-top: 22px;">
-    <div class="chart-panel">
-      <h2>Cash Receipts — What Pays the Farm Bills</h2>
-      <p class="sub">Share of total Georgia agricultural cash receipts by category. Poultry/eggs alone account for nearly half.</p>
-      <div class="donut-canvas"><canvas id="receipts-donut"></canvas></div>
-    </div>
-    <div class="chart-panel">
-      <h2>National Rankings — All Commodities</h2>
-      <p class="sub">Click any column to sort. A #1 pill means Georgia leads the nation.</p>
-      <div class="rank-table-wrap">
-        <table class="rank-table">
-          <thead><tr>
-            <th>Commodity</th>
-            <th class="numeric">GA Production</th>
-            <th class="numeric">Share of US</th>
-            <th class="numeric">National Rank</th>
-          </tr></thead>
-          <tbody id="rankings-body"></tbody>
-        </table>
-      </div>
-    </div>
+  <div class="method-note">
+    <strong>What is on this page.</strong> Only annual survey estimates from USDA's National Agricultural Statistics Service, pulled from its Quick Stats database each month. Shares and ranks are calculated from USDA's own figures for the same year. Earlier versions of this page showed cash receipts and rankings for other commodities; those were removed in December 2026 because they were not tied to a current published source.
   </div>
-
 </main>
 
 <!-- GEN:FOOTER -->
@@ -312,126 +241,88 @@
 <script>
 document.getElementById('yr').textContent = new Date().getFullYear();
 
-const BRAND_COLORS = {
-  navy: '#231f20', peachDeep: '#c9740f', peach: '#f7b45c',
-  mustard: '#f7941e', teal: '#3f7d52', coral: '#a8432f',
-  green: '#6f8f4a', grid: '#b8b0a4', inkSoft: '#6d6e71',
-};
+const ORD = n => n + (n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
+const SERIES_COLORS = ['#c9740f', '#3f7d52', '#231f20', '#a8432f'];
+let COMMODITIES = [];
 
-let DATA = null;
-
-async function init() {
-  const res = await fetch('/data/agriculture.json?v=' + new Date().toISOString().slice(0, 10));
-  DATA = await res.json();
-  if (DATA._fixture) document.getElementById('fixture-banner').style.display = '';
-
-  document.getElementById('latest-label').textContent = DATA.latest_year;
-
-  // KPIs — null-safe so a missing value can't kill the whole page render
-  const k = DATA.kpis;
-  const setText = (id, val) => { document.getElementById(id).textContent = val ?? '—'; };
-  setText('kpi-broilers', k.broilers_lbs_b != null ? k.broilers_lbs_b.toFixed(1) : null);
-  setText('kpi-peanuts',  k.peanuts_lbs_b  != null ? k.peanuts_lbs_b.toFixed(2)  : null);
-  setText('kpi-pecans',   k.pecans_lbs_m   != null ? Math.round(k.pecans_lbs_m).toLocaleString() : null);
-  setText('kpi-cotton',   k.cotton_bales_k != null ? k.cotton_bales_k.toLocaleString() : null);
-  setText('kpi-receipts', k.total_cash_receipts_b != null ? '$' + k.total_cash_receipts_b.toFixed(1) + 'B' : null);
-  setText('kpi-n1',       k.n1_commodities);
-
-  renderTrends();
-  renderDonut();
-  renderRankings();
-  await renderCountyMap('broilers');
-
-  document.getElementById('commodity-select').addEventListener('change', e => renderCountyMap(e.target.value));
+function fmtVal(c, v) {
+  return Number(v).toLocaleString(undefined, { minimumFractionDigits: c.decimals, maximumFractionDigits: c.decimals });
 }
 
-function renderTrends() {
-  const t = DATA.trends;
-  const opts = (color, fillRgba, suffix='') => ({
-    responsive: true, maintainAspectRatio: false,
-    scales: {
-      x: { grid: { display: false }, ticks: { color: BRAND_COLORS.navy, font: { size: 10 } } },
-      y: { beginAtZero: false, grid: { color: BRAND_COLORS.grid, borderDash: [3,4] }, ticks: { color: BRAND_COLORS.navy, font: { size: 10 } } },
-    },
-    plugins: {
-      legend: { display: false },
-      tooltip: { callbacks: { label: (it) => it.parsed.y + (suffix ? ' ' + suffix : '') } },
-    },
+GEI.boot(async function () {
+  const d = await GEI.load('agriculture');
+  const m = d._meta || {};
+  COMMODITIES = (Array.isArray(d.commodities) ? d.commodities : [])
+    .filter(c => c && Array.isArray(c.years) && c.years.length >= 3 && c.latest_value != null);
+  GEI.text('latest-label', GEI.fmtDate(d.fetched_at) || '—');
+  if (!COMMODITIES.length) throw new Error('no commodity data');
+
+  const stale = COMMODITIES.filter(c => GEI.isStale(c)).map(c => c.label.toLowerCase());
+  if (stale.length) {
+    GEI.text('stale-banner-text', 'A newer USDA estimate may be available for: ' + stale.join(', ') +
+      '. The figures shown are the latest this site has retrieved; each is labelled with its year.');
+    GEI.show('stale-banner');
+  }
+  const prod = m.production || {};
+
+  // ----- Hero cards -----
+  GEI.$('rank-cards').innerHTML = COMMODITIES.map(c => {
+    const e = GEI.esc;
+    const badge = c.national_rank
+      ? '<span class="badge' + (c.national_rank === 1 ? '' : ' plain') + '">' + (c.national_rank === 1 ? '#1 among states' : ORD(c.national_rank) + ' among states') + '</span>'
+      : '';
+    const bits = [];
+    if (c.share_pct != null) bits.push('<strong>' + c.share_pct.toFixed(1) + '%</strong> of U.S. production');
+    if (c.yoy_pct != null) bits.push((c.yoy_pct >= 0 ? 'up ' : 'down ') + Math.abs(c.yoy_pct).toFixed(1) + '% from ' + (c.latest_year - 1));
+    return '<div class="rank-card">' + badge + '<div class="commodity">' + e(c.label) + '</div>' +
+      '<div class="big">' + fmtVal(c, c.latest_value) + ' <small>' + e(c.unit) + ', ' + c.latest_year + '</small></div>' +
+      (bits.length ? '<div class="stat">' + bits.join(' · ') + '</div>' : '') + '</div>';
+  }).join('');
+
+  // ----- Trend charts -----
+  GEI.$('trends-grid').innerHTML = COMMODITIES.map(c =>
+    '<div><h3>' + GEI.esc(c.label) + ' (' + GEI.esc(c.unit) + ') <span class="as-of' + (GEI.isStale(c) ? ' stale' : '') +
+    '">Through ' + c.latest_year + '</span></h3><div class="trend-canvas"><canvas id="t-' + GEI.esc(c.key) + '"></canvas></div></div>').join('');
+  COMMODITIES.forEach((c, i) => {
+    GEI.series('t-' + c.key, 'line', c.years, c.values, SERIES_COLORS[i % SERIES_COLORS.length],
+      v => Number(v).toLocaleString(), v => fmtVal(c, v) + ' ' + c.unit);
   });
-  const mkBar = (id, data, color, fill, suffix) => {
-    new Chart(document.getElementById(id).getContext('2d'), {
-      type: 'bar',
-      data: { labels: t.years, datasets: [{ data, backgroundColor: color, borderWidth: 0 }] },
-      options: opts(color, fill, suffix),
-    });
-  };
-  mkBar('t-broilers', t.broilers_lbs_b,    BRAND_COLORS.navy,      'rgba(60, 42, 16,0.15)',     'B lbs');
-  mkBar('t-peanuts',  t.peanuts_lbs_b,     BRAND_COLORS.peachDeep, 'rgba(196,107,58,0.15)',   'B lbs');
-  mkBar('t-pecans',   t.pecans_lbs_m,      BRAND_COLORS.green,     'rgba(111,143,74,0.15)',   'M lbs');
-  mkBar('t-cotton',   t.cotton_bales_k,    BRAND_COLORS.mustard,   'rgba(247,148,30,0.15)',   'K bales');
+  GEI.badge('badge-trends', prod, y => 'Through ' + y);
+  GEI.source('src-trends', prod);
+
+  // ----- Georgia vs U.S. table (only commodities with a U.S. figure) -----
+  const withUS = COMMODITIES.filter(c => c.us_value != null && c.share_pct != null);
+  if (withUS.length) {
+    GEI.$('rank-tbody').innerHTML = withUS.map(c =>
+      '<tr><td class="commodity">' + GEI.esc(c.label) + '</td><td>' + c.latest_year + '</td>' +
+      '<td class="numeric">' + fmtVal(c, c.latest_value) + ' ' + GEI.esc(c.unit) + '</td>' +
+      '<td class="numeric">' + fmtVal(c, c.us_value) + ' ' + GEI.esc(c.unit) + '</td>' +
+      '<td class="numeric">' + c.share_pct.toFixed(1) + '%</td>' +
+      '<td class="numeric">' + (c.national_rank ? ORD(c.national_rank) + ' of ' + c.n_states_ranked : '—') + '</td></tr>').join('');
+    GEI.source('src-table', prod);
+  } else GEI.hide('panel-table');
+
+  // ----- County map (only commodities with county estimates) -----
+  const mapped = COMMODITIES.filter(c => c.county && Array.isArray(c.county.points) && c.county.points.length);
+  if (mapped.length && window.gaMaps) {
+    const sel = GEI.$('commodity-select');
+    sel.innerHTML = mapped.map(c => '<option value="' + GEI.esc(c.key) + '">' + GEI.esc(c.label) + ' (' + c.county.year + ')</option>').join('');
+    sel.addEventListener('change', () => drawCounty(sel.value));
+    GEI.source('src-map', prod, 'County estimates.');
+    await drawCounty(mapped[0].key);
+  } else GEI.hide('panel-map');
+}, 'agriculture');
+
+async function drawCounty(key) {
+  const c = COMMODITIES.find(x => x.key === key);
+  if (!c || !c.county) return;
+  const b = GEI.$('badge-map');
+  b.textContent = c.county.year + ' data · ' + c.county.n_counties + ' counties with estimates';
+  await window.gaMaps.drawGAChoropleth('ag-county-map', c.county.points, {
+    metricLabel: c.county.metric_label, unit: c.county.unit, colorscale: 'sequential',
+  });
+  window.gaMaps.renderLeaderboards('ag-leaderboards', c.county.points, { topN: 10, unit: c.county.unit, lowerIsBetter: false });
 }
-
-function renderDonut() {
-  const labels = DATA.cash_receipts_breakdown.map(r => r.category);
-  const values = DATA.cash_receipts_breakdown.map(r => r.pct);
-  const colors = DATA.cash_receipts_breakdown.map(r => r.color);
-
-  const ctx = document.getElementById('receipts-donut').getContext('2d');
-  new Chart(ctx, {
-    type: 'doughnut',
-    data: { labels, datasets: [{ data: values, backgroundColor: colors, borderWidth: 1, borderColor: '#fff' }] },
-    options: {
-      responsive: true, maintainAspectRatio: false, cutout: '55%',
-      plugins: {
-        legend: { position: 'right', labels: { color: BRAND_COLORS.navy, font: { size: 12 }, boxWidth: 12, padding: 8 } },
-        tooltip: { callbacks: { label: (it) => it.label + ': ' + it.parsed.toFixed(1) + '%' } },
-      },
-    },
-  });
-}
-
-function renderRankings() {
-  const tbody = document.getElementById('rankings-body');
-  // Sort by rank, then by share
-  const sorted = DATA.rankings.slice().sort((a,b) => a.national_rank - b.national_rank || b.ga_share_pct - a.ga_share_pct);
-  tbody.innerHTML = '';
-  sorted.forEach(r => {
-    const tr = document.createElement('tr');
-    const pillClass = 'rank-pill r' + Math.min(5, r.national_rank);
-    tr.innerHTML = `
-      <td class="commodity">${r.commodity}</td>
-      <td class="numeric">${r.ga_value}</td>
-      <td class="numeric">${r.ga_share_pct.toFixed(1)}%</td>
-      <td class="numeric"><span class="${pillClass}">#${r.national_rank}</span></td>
-    `;
-    tbody.appendChild(tr);
-  });
-}
-
-async function renderCountyMap(commodity) {
-  const block = DATA.county_production[commodity];
-  if (!block) return;
-  await window.gaMaps.drawGAChoropleth('ag-county-map', block.points, {
-    metricLabel: block.metric_label,
-    unit: block.unit,
-    colorscale: 'sequential',
-  });
-  window.gaMaps.renderLeaderboards('ag-leaderboards', block.points, {
-    topN: 8,
-    unit: block.unit,
-    lowerIsBetter: false,
-  });
-}
-
-// Wait for DOMContentLoaded so deferred scripts have finished executing
-// before init() touches Chart / Plotly / window.gaMaps.
-document.addEventListener('DOMContentLoaded', () => {
-  init().catch(err => {
-    console.error('agriculture init failed:', err);
-    document.querySelector('main').insertAdjacentHTML('beforeend',
-      '<div style="padding:20px; color:var(--coral); font-weight:600;">Failed to load agriculture data. Check console.</div>');
-  });
-});
 </script>
 </body>
 </html>

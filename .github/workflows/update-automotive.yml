@@ -1,4 +1,4 @@
-name: Update GA automotive & EV data (BLS QCEW + BEA + Census + Tavily)
+name: Update GA automotive & EV data (BLS QCEW + BEA + plant seed)
 
 on:
   workflow_dispatch:
@@ -6,16 +6,16 @@ on:
     # Monthly on the 15th at 18:00 UTC. (Staggered from update-film.yml on the
     # 8th and update-population.yml on the 12th, to spread cron-driven commits
     # across the month.)
-    # Most data this pipeline pulls refreshes on a quarterly-or-annual cadence:
-    # BLS QCEW annuals publish ~9 months after year-end; BEA SAGDP2N updates in
-    # late spring/fall; Census CBP lags ~18 months. Monthly cadence is cheap
-    # insurance against missing a refresh + lets Tavily plant-milestone hints
-    # update more responsively.
+    # BLS QCEW annual averages publish around June; BEA state GDP by industry in
+    # the fall. Monthly is cheap insurance against missing a release.
+    # The plant scorecard is NOT fetched: it is kept by hand, with a source link
+    # per plant, in data/seeds/auto_plants.json. No web scraping.
     - cron: '0 18 15 * *'
   push:
     branches: [main]
     paths:
       - 'scripts/fetch_automotive.py'
+      - 'data/seeds/auto_plants.json'
       - '.github/workflows/update-automotive.yml'
 
 permissions:
@@ -37,10 +37,7 @@ jobs:
 
       - name: Fetch GA automotive & EV data
         env:
-          BLS_API_KEY:    ${{ secrets.BLS_API_KEY }}
-          BEA_API_KEY:    ${{ secrets.BEA_API_KEY }}
-          CENSUS_API_KEY: ${{ secrets.CENSUS_API_KEY }}
-          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          BEA_API_KEY: ${{ secrets.BEA_API_KEY }}
         run: |
           python scripts/fetch_automotive.py
 
@@ -50,7 +47,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if ! git diff --quiet -- data/automotive.json; then
             git add data/automotive.json
-            git commit -m "data: refresh GA automotive & EV (QCEW + BEA + CBP + Tavily) [skip ci]"
+            git commit -m "data: refresh GA automotive & EV (QCEW + BEA) [skip ci]"
             pushed=false
             for attempt in 1 2 3 4 5; do
               if git pull --rebase --autostash origin main && git push; then pushed=true; break; fi

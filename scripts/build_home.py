@@ -200,10 +200,11 @@ def _moved(labor, trade, film, auto):
     if _num(tk.get("atl_cargo_yoy")):
         pool.append((tk["atl_cargo_yoy"], "Air cargo through Atlanta’s airport", "/trade/"))
     fk = film.get("kpis") or {}
-    # NOTE: despite its name, production_spend_latest_b is the film industry's
-    # GDP (BEA, NAICS 512), not the state's production-spend figure.
-    if _num(fk.get("production_spend_yoy_pct")) and _num(fk.get("production_spend_latest_b")):
-        pool.append((fk["production_spend_yoy_pct"], f"Film industry output, to ${fk['production_spend_latest_b']:.1f}B", "/industries/film/"))
+    # Georgia Film Office direct spend (state fiscal year), not BEA industry GDP.
+    if _num(fk.get("direct_spend_yoy_pct")) and _num(fk.get("direct_spend_latest_b")) and fk.get("direct_spend_fy"):
+        pool.append((fk["direct_spend_yoy_pct"],
+                     f"Film production spending in fiscal {fk['direct_spend_fy']}, to ${fk['direct_spend_latest_b']:.1f}B",
+                     "/industries/film/"))
     ak = auto.get("kpis") or {}
     if _num(ak.get("employment_yoy_pct")):
         pool.append((ak["employment_yoy_pct"], "Auto manufacturing jobs", "/industries/automotive/"))
@@ -377,13 +378,13 @@ def _readings(score):
     tr = (_try_load("trade").get("kpis") or {})
     put("/trade/", lambda: f"{tr['savannah_teu_latest']:.0f}K TEU")
     dc = (_try_load("data_centers").get("kpis") or {})
-    put("/industries/data-centers/", lambda: f"{dc['operating_mw']:,.0f} MW")
+    put("/industries/data-centers/", lambda: f"{dc['requested_mw'] / 1000:.1f} GW")
     au = (_try_load("automotive").get("kpis") or {})
-    put("/industries/automotive/", lambda: f"${au['ev_investment_total_b']:.1f}B")
+    put("/industries/automotive/", lambda: f"{au['employment_latest_k']:.1f}K")
     fi = (_try_load("film").get("kpis") or {})
-    put("/industries/film/", lambda: f"${fi['production_spend_latest_b']:.1f}B")
-    ag = (_try_load("agriculture").get("kpis") or {})
-    put("/industries/agriculture/", lambda: f"${ag['total_cash_receipts_b']:.1f}B")
+    put("/industries/film/", lambda: f"${fi['direct_spend_latest_b']:.1f}B")
+    ag = {c.get("key"): c for c in (_try_load("agriculture").get("commodities") or [])}
+    put("/industries/agriculture/", lambda: f"{ag['broilers']['latest_value']:.1f}B lbs")
     return dict(sorted(out.items()))
 
 

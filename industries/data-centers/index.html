@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Georgia Data Centers | Georgia Economics</title>
-<meta name="description" content="Live Georgia data center data: operating, under-construction and proposed facilities including Microsoft Lithia Springs, Meta Newton, Google Atlanta. Operating + pipeline MW capacity, jobs, GDP, county rankings, Georgia Power load forecast, sales-tax exemption tracker, water use.">
+<title>Georgia Data Centers — Proposed Projects, Jobs and Wages | Georgia Economics</title>
+<meta name="description" content="Georgia data-center data: projects filed for state regional review with requested power by county, and data-processing and hosting jobs and wages from BLS.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- GEN:HEAD -->
 <!-- ?v= is a cache-buster: bump it whenever these shared files change, so a
@@ -26,6 +26,9 @@
      charts on white). Must load AFTER charts.js. -->
 <script defer src="/assets/ge-chart-overrides.js?v=20261206d"></script>
 <!-- /GEN:HEAD -->
+<!-- Page-specific (outside the GEN markers so build_site.py keeps it): shared
+     helpers for the industry pages. Not deferred - the inline script needs it. -->
+<script src="/assets/industry.js?v=20261206e"></script>
 
 
 <!-- Leaflet for the facility map (Section B). Loaded synchronously so we can init in the main script. -->
@@ -33,279 +36,78 @@
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 
 <style>
-  /* Data-center hero — navy-to-coral gradient (heat/cooling theme) */
   .dc-hero {
     background: linear-gradient(135deg, #231f20 0%, #a8432f 100%);
-    color: #fff; padding: 32px 30px; margin-bottom: 26px; border-radius: 4px;
-    position: relative; overflow: hidden;
+    color: #fff; padding: 32px 30px; margin-bottom: 26px; border-radius: 4px; position: relative; overflow: hidden;
   }
   .dc-hero::after {
     content: ''; position: absolute; top: 0; right: -20px; width: 240px; height: 100%;
-    background: linear-gradient(135deg, transparent 30%, var(--peach-deep) 100%);
-    opacity: 0.22;
+    background: linear-gradient(135deg, transparent 30%, var(--peach-deep) 100%); opacity: 0.22;
   }
-  .dc-hero h2 {
-    font-family: var(--font-display); font-size: 32px; font-weight: 800;
-    letter-spacing: -0.01em; margin: 0 0 6px; position: relative; z-index: 1;
-  }
+  .dc-hero h2 { font-family: var(--font-display); font-size: 30px; font-weight: 800; letter-spacing: -0.01em; margin: 0 0 6px; position: relative; z-index: 1; }
   .dc-hero p { margin: 0; font-size: 16px; opacity: 0.92; max-width: 720px; position: relative; z-index: 1; }
   .dc-hero .stat-strip {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px;
-    margin-top: 20px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.18);
-    position: relative; z-index: 1;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px;
+    margin-top: 20px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.18); position: relative; z-index: 1;
   }
-  @media (max-width: 900px) { .dc-hero .stat-strip { grid-template-columns: repeat(2,1fr); gap: 16px; } }
-  @media (max-width: 540px) { .dc-hero .stat-strip { grid-template-columns: 1fr; gap: 14px; } }
+  @media (max-width: 720px) { .dc-hero .stat-strip { grid-template-columns: 1fr; gap: 14px; } }
   .dc-hero .stat-strip .stat .num { font-family: var(--font-display); font-size: 28px; font-weight: 800; color: var(--peach); display: block; }
   .dc-hero .stat-strip .stat .lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.78; line-height: 1.3; display: block; margin-top: 2px; }
 
-  .chart-canvas-tall { position: relative; height: 380px; background: var(--chart-bg); padding: 6px; }
-  .chart-canvas-med  { position: relative; height: 320px; background: var(--chart-bg); padding: 6px; }
-  .chart-canvas-bench{ position: relative; height: 400px; background: var(--chart-bg); padding: 6px; }
-  .chart-canvas-counties { position: relative; height: 480px; background: var(--chart-bg); padding: 6px; }
-
-  /* Facility map (Leaflet) */
-  .dc-map-wrap {
-    position: relative; height: 540px; background: var(--chart-bg);
-    border: 1px solid var(--border); padding: 0; margin-top: 6px;
-  }
+  /* Filings map (Leaflet) */
+  .dc-map-wrap { position: relative; height: 520px; background: var(--chart-bg); border: 1px solid var(--border); padding: 0; margin-top: 6px; }
   #dc-map { width: 100%; height: 100%; background: var(--chart-bg); }
   .dc-map-legend {
-    background: rgba(255, 255, 255, 0.96); border: 1px solid var(--border);
-    padding: 10px 14px; font-size: 12px; line-height: 1.6; color: var(--ink);
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08); border-radius: 3px;
+    background: rgba(255, 255, 255, 0.96); border: 1px solid var(--border); padding: 10px 14px; font-size: 12px;
+    line-height: 1.6; color: var(--ink); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08); border-radius: 3px; max-width: 210px;
   }
-  .dc-map-legend h4 {
-    font-family: var(--font-display); font-size: 11px; font-weight: 800;
-    color: var(--navy); text-transform: uppercase; letter-spacing: 0.06em;
-    margin: 0 0 6px;
-  }
+  .dc-map-legend h4 { font-family: var(--font-display); font-size: 11px; font-weight: 800; color: var(--navy); text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 6px; }
   .dc-map-legend .row { display: flex; align-items: center; gap: 8px; }
-  .dc-map-legend .swatch {
-    display: inline-block; width: 12px; height: 12px; border-radius: 50%;
-    border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,0.15);
-  }
-  .dc-map-legend .size-note { font-size: 11px; color: var(--ink-soft); margin-top: 6px; font-style: italic; }
-  .dc-map-popup {
-    font-family: var(--font-body); font-size: 13px; line-height: 1.45; color: var(--ink);
-    min-width: 220px;
-  }
-  .dc-map-popup .pop-name {
-    font-family: var(--font-display); font-weight: 700; color: var(--navy); font-size: 14px;
-  }
-  .dc-map-popup .pop-status {
-    display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: 0.06em;
-    text-transform: uppercase; padding: 2px 6px; border-radius: 2px; margin-top: 4px;
-  }
-  .dc-map-popup .pop-status.operating          { background: rgba(111,143,74,0.18); color: var(--green); }
-  .dc-map-popup .pop-status.under-construction { background: rgba(247,148,30,0.18); color: var(--mustard); }
-  .dc-map-popup .pop-status.announced          { background: rgba(63,125,82,0.18); color: var(--teal); }
-  .dc-map-popup .pop-status.deferred           { background: rgba(168,67,47,0.18);  color: var(--coral); }
-  .dc-map-popup .pop-status.proposed           { background: #fff; color: var(--navy); border: 1px dashed var(--navy); }
-  .dc-map-popup .pop-dri { margin-top: 6px; font-size: 12px; }
-  .dc-map-controls .swatch.hollow, .dc-map-legend .swatch.hollow { background: #fff !important; border: 2px dashed #231f20; box-sizing: border-box; }
-  .dc-map-popup .pop-meta { color: var(--ink-soft); margin-top: 6px; font-size: 12px; }
-  .dc-map-popup .pop-stats {
-    margin-top: 8px; padding-top: 8px; border-top: 1px dotted var(--border);
-    display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px;
-  }
+  .dc-map-legend .swatch { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: #c9740f; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,0.15); }
+  .dc-map-legend .swatch.nomw { background: #fff; border: 2px dashed #231f20; box-sizing: border-box; box-shadow: none; }
+  .dc-map-legend .size-note { font-size: 11px; color: var(--ink-soft); margin-top: 6px; }
+  .dc-map-popup { font-family: var(--font-body); font-size: 13px; line-height: 1.45; color: var(--ink); min-width: 220px; }
+  .dc-map-popup .pop-name { font-family: var(--font-display); font-weight: 700; color: var(--navy); font-size: 14px; }
+  .dc-map-popup .pop-meta { color: var(--ink-soft); margin-top: 4px; font-size: 12px; }
+  .dc-map-popup .pop-stats { margin-top: 8px; padding-top: 8px; border-top: 1px dotted var(--border); display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; }
   .dc-map-popup .pop-stats strong { color: var(--navy); }
+  .dc-map-popup .pop-dri { margin-top: 8px; font-size: 12px; }
+  .dc-map-popup .pop-dri a { color: var(--peach-deep); font-weight: 600; }
 
-  /* Layer toggle row above the map */
-  .dc-map-controls {
-    display: flex; gap: 14px; align-items: center; flex-wrap: wrap;
-    padding: 8px 12px; background: var(--chart-bg); border: 1px solid var(--border);
-    border-bottom: none; font-size: 13px;
-  }
-  .dc-map-controls label {
-    display: flex; align-items: center; gap: 6px; cursor: pointer;
-    color: var(--ink); font-weight: 600;
-  }
-  .dc-map-controls .swatch {
-    display: inline-block; width: 11px; height: 11px; border-radius: 50%;
-    border: 1.5px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,0.15);
-  }
-  .dc-map-controls .count { margin-left: auto; font-size: 12px; color: var(--ink-soft); }
+  /* Filings table */
+  .fil-table-wrap { overflow-x: auto; margin-top: 10px; }
+  .fil-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 760px; }
+  .fil-table th, .fil-table td { padding: 7px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+  .fil-table th { background: var(--chart-bg); color: var(--navy); font-weight: 700; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; }
+  .fil-table .num-cell { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .fil-table tbody tr:hover td { background: var(--peach-pale); }
+  .fil-table a { color: var(--peach-deep); font-weight: 600; white-space: nowrap; }
+  .fil-table .sub { display: block; font-size: 11.5px; color: var(--ink-soft); }
+  .caveat-note { margin-top: 12px; padding: 10px 14px; background: rgba(247,148,30,0.10); border-left: 4px solid var(--mustard); font-size: 13px; line-height: 1.5; color: var(--ink); }
+  .chart-canvas-tall  { position: relative; height: 380px; background: var(--chart-bg); padding: 6px; }
+  .chart-canvas-med   { position: relative; height: 320px; background: var(--chart-bg); padding: 6px; }
+  .chart-canvas-bench { position: relative; height: 360px; background: var(--chart-bg); padding: 6px; }
+  .source-note { font-size: 12px; color: var(--ink-soft); margin-top: 8px; }
+  .source-note a, .src-list a { color: var(--peach-deep); font-weight: 600; }
 
-  /* Section heading + Costar freshness badge */
-  .costar-badge {
-    display: inline-block; margin-left: 10px; padding: 3px 10px;
-    font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
-    color: var(--ink-soft); background: var(--peach-pale);
-    border: 1px solid var(--peach-deep); border-radius: 3px; vertical-align: middle;
-  }
-  .costar-badge.stale {
-    background: rgba(168,67,47, 0.12); color: var(--coral); border-color: var(--coral);
-  }
-
-  /* Spotlight facility cards */
-  .facility-grid {
-    display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 14px;
-  }
-  @media (max-width: 900px) { .facility-grid { grid-template-columns: 1fr; } }
-  .facility-card {
-    background: var(--panel-bg); border: 1px solid var(--border);
-    border-left: 5px solid var(--silver); padding: 14px 16px 12px;
-    display: flex; flex-direction: column;
-  }
-  .facility-card.status-operating          { border-left-color: var(--green); }
-  .facility-card.status-under-construction { border-left-color: var(--mustard); }
-  .facility-card.status-announced          { border-left-color: var(--teal); }
-  .facility-card.status-deferred           { border-left-color: var(--coral); }
-  .facility-card .head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-  .facility-card .name {
-    font-family: var(--font-display); font-size: 16px; font-weight: 700;
-    color: var(--navy); margin: 0; line-height: 1.25;
-  }
-  .facility-card .status-pill {
-    font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em;
-    padding: 3px 8px; border-radius: 3px; white-space: nowrap;
-    background: var(--chart-bg); color: var(--silver);
-  }
-  .facility-card.status-operating          .status-pill { background: rgba(111,143,74,0.18); color: var(--green); }
-  .facility-card.status-under-construction .status-pill { background: rgba(247,148,30,0.18); color: var(--mustard); }
-  .facility-card.status-announced          .status-pill { background: rgba(63,125,82,0.18); color: var(--teal); }
-  .facility-card.status-deferred           .status-pill { background: rgba(168,67,47,0.18);  color: var(--coral); }
-  .facility-card .city {
-    font-size: 12px; color: var(--peach-deep); font-weight: 700;
-    text-transform: uppercase; letter-spacing: 0.05em; margin-top: 2px;
-  }
-  .facility-card .operator { font-size: 12px; color: var(--ink-soft); margin-top: 2px; }
-  .facility-card .footprint {
-    display: flex; flex-wrap: wrap; gap: 16px; padding: 10px 0 0;
-    margin-top: 10px; border-top: 1px dotted var(--border); font-size: 12px;
-  }
-  .facility-card .footprint .stat { color: var(--ink-soft); }
-  .facility-card .footprint .stat strong { color: var(--navy); font-size: 14px; }
-  .facility-card .typeline { font-size: 12px; color: var(--ink-soft); margin-top: 6px; }
-
-  /* Filterable / sortable facility table */
-  .fac-table-controls {
-    display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
-    margin: 14px 0 8px; padding: 10px 12px;
-    background: var(--chart-bg); border: 1px solid var(--border); border-radius: 3px;
-  }
-  .fac-table-controls label { font-size: 12px; color: var(--ink-soft); font-weight: 600; }
-  .fac-table-controls select, .fac-table-controls input {
-    font-family: inherit; font-size: 13px; padding: 4px 8px;
-    border: 1px solid var(--border); background: #fff; border-radius: 3px;
-    color: var(--ink);
-  }
-  .fac-table-controls .count { margin-left: auto; font-size: 12px; color: var(--ink-soft); font-weight: 700; }
-  .fac-table-wrap {
-    max-height: 540px; overflow-y: auto; border: 1px solid var(--border);
-    background: var(--panel-bg);
-  }
-  table.fac-table {
-    width: 100%; border-collapse: collapse; font-size: 13px;
-  }
-  table.fac-table th {
-    text-align: left; padding: 8px 10px; background: var(--chart-bg);
-    border-bottom: 2px solid var(--border); color: var(--navy); font-weight: 700;
-    position: sticky; top: 0; cursor: pointer; user-select: none; white-space: nowrap;
-  }
-  table.fac-table th:hover { background: var(--peach-pale); }
-  table.fac-table th .sort-indicator { font-size: 10px; color: var(--ink-soft); margin-left: 4px; }
-  table.fac-table td { padding: 7px 10px; border-bottom: 1px solid var(--border); }
-  table.fac-table tr:hover td { background: var(--peach-pale); }
-  table.fac-table .num-cell { text-align: right; font-variant-numeric: tabular-nums; }
-  table.fac-table .status-cell .pill {
-    display: inline-block; font-size: 10px; font-weight: 800;
-    text-transform: uppercase; letter-spacing: 0.05em; padding: 2px 6px; border-radius: 2px;
-  }
-  table.fac-table .status-cell.operating .pill { background: rgba(111,143,74,0.18); color: var(--green); }
-  table.fac-table .status-cell.under-construction .pill { background: rgba(247,148,30,0.18); color: var(--mustard); }
-  table.fac-table .status-cell.announced .pill { background: rgba(63,125,82,0.18); color: var(--teal); }
-  table.fac-table .status-cell.deferred  .pill { background: rgba(168,67,47,0.18);  color: var(--coral); }
-  table.fac-table .status-cell.proposed  .pill { background: #fff; color: var(--navy); border: 1px dashed var(--navy); }
-
-  /* County rankings table */
-  .county-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
-  .county-table th, .county-table td { padding: 7px 10px; border-bottom: 1px solid var(--border); text-align: left; }
-  .county-table th { background: var(--chart-bg); color: var(--navy); font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
-  .county-table .num-cell { text-align: right; font-variant-numeric: tabular-nums; }
-  .county-table tbody tr:hover td { background: var(--peach-pale); }
-
-  /* Policy timeline */
-  .timeline { margin-top: 8px; padding-left: 0; list-style: none; }
-  .timeline li {
-    position: relative; padding: 8px 0 8px 22px; border-bottom: 1px dotted var(--border);
-  }
-  .timeline li:last-child { border-bottom: none; }
-  .timeline li::before {
-    content: ''; position: absolute; left: 4px; top: 14px;
-    width: 9px; height: 9px; background: var(--peach-deep); border-radius: 50%;
-  }
-  .timeline .yr {
-    font-family: var(--font-display); font-weight: 800; color: var(--navy);
-    font-size: 15px; margin-right: 10px;
-  }
-  .timeline .lbl { font-weight: 600; color: var(--navy); }
-  .timeline .detail { display: block; margin-top: 2px; font-size: 13px; color: var(--ink-soft); line-height: 1.4; }
-
-  /* Active bills */
-  .bills-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
-  .bills-table th, .bills-table td { padding: 8px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
-  .bills-table th { background: var(--chart-bg); color: var(--navy); font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
-  .bills-table .bill-num {
-    font-family: var(--font-display); font-weight: 800; color: var(--peach-deep);
-    font-size: 14px; white-space: nowrap;
-  }
-  .bills-table .status-tag {
-    font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
-    background: var(--peach-pale); color: var(--peach-deep); padding: 2px 8px; border-radius: 2px;
-    display: inline-block;
-  }
-
-  /* Water section */
-  .water-grid {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 12px;
-  }
-  @media (max-width: 720px) { .water-grid { grid-template-columns: 1fr; gap: 12px; } }
-  .water-stat {
-    background: var(--chart-bg); border-left: 4px solid var(--teal); padding: 14px 16px;
-  }
-  .water-stat .num {
-    font-family: var(--font-display); font-size: 28px; font-weight: 800; color: var(--navy); display: block;
-  }
-  .water-stat .lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-soft); margin-top: 2px; font-weight: 700; }
-  .water-stat .note { font-size: 12px; color: var(--ink-soft); margin-top: 6px; line-height: 1.4; }
-
-  /* DECD pending announcements panel */
-  .pending-panel {
-    background: var(--peach-pale); border-left: 4px solid var(--peach-deep);
-    padding: 12px 16px; margin-top: 14px;
-  }
-  .pending-panel h3 { font-family: var(--font-display); margin: 0 0 6px; color: var(--navy); font-size: 15px; }
-  .pending-panel ul { margin: 6px 0 0; padding-left: 18px; font-size: 13px; }
-  .pending-panel li { margin-bottom: 6px; line-height: 1.45; }
-  .pending-panel a { color: var(--peach-deep); font-weight: 600; }
-
-  .source-note { font-size: 12px; color: var(--ink-soft); margin-top: 8px; font-style: italic; }
-  .caveat-note {
-    font-size: 12px; color: var(--peach-deep); margin-top: 6px;
-    padding: 6px 10px; background: var(--peach-pale); border-left: 3px solid var(--peach-deep);
-  }
-
-  /* Per-section "as of MMM YYYY" badges */
+  /* Data-vintage chip beside a heading: "2025 data". Orange once a newer release is due. */
   .as-of {
-    display: inline-block; margin-left: 8px; padding: 2px 8px;
-    font-size: 11px; font-weight: 600; letter-spacing: 0.04em;
-    text-transform: uppercase; color: var(--ink-soft);
-    background: var(--chart-bg); border: 1px solid var(--border);
-    border-radius: 3px; vertical-align: middle;
+    display: inline-block; margin-left: 8px; padding: 2px 8px; font-size: 11px; font-weight: 600;
+    letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-soft);
+    background: var(--chart-bg); border: 1px solid var(--border); border-radius: 3px; vertical-align: middle;
   }
-  .as-of.stale {
-    background: rgba(196, 107, 58, 0.12);
-    color: var(--peach-deep); border-color: var(--peach-deep);
-  }
+  .as-of.stale { background: rgba(196, 107, 58, 0.12); color: var(--peach-deep); border-color: var(--peach-deep); }
   .stale-banner {
-    margin-bottom: 22px; padding: 12px 16px;
-    background: rgba(247,148,30, 0.10);
-    border-left: 4px solid var(--mustard);
-    font-size: 14px; color: var(--ink);
+    margin-bottom: 22px; padding: 12px 16px; background: rgba(247,148,30, 0.10);
+    border-left: 4px solid var(--mustard); font-size: 14px; color: var(--ink);
   }
-  .stale-banner strong { color: var(--navy); }
+  .method-note {
+    margin-top: 22px; padding: 14px 18px; border: 1px solid var(--border); background: var(--chart-bg);
+    font-size: 13.5px; line-height: 1.55; color: var(--ink-soft);
+  }
+  .method-note strong { color: var(--navy); }
+  .src-list { margin: 10px 0 0; padding: 0; list-style: none; font-size: 12.5px; color: var(--ink-soft);
+              display: flex; flex-wrap: wrap; gap: 4px 16px; }
 </style>
 </head>
 <body>
@@ -364,257 +166,79 @@
   <section class="page-header">
     <!-- GEN:FINDING -->
     <div class="lbl ph-kicker">Georgia data centers</div>
-    <h1 class="ph-finding">Georgia has 1,118 megawatts of data centers running and about as much again on the way.</h1>
-    <p class="ph-lede">62 facilities are operating and 64 are under construction or announced. Another 18 proposals filed for state review ask for 12.2 gigawatts of power.</p>
+    <h1 class="ph-finding">Data center projects filed for state review in Georgia ask for 12.2 gigawatts of power.</h1>
+    <p class="ph-lede">That is the total for the 13 of 19 filings that state a figure. Data processing and hosting employed 24,600 people in Georgia in 2025.</p>
     <!-- /GEN:FINDING -->
-    <div class="subtitle">Atlanta is now a top-five U.S. data center market by operating capacity, behind only Northern Virginia, Dallas, Phoenix, and Chicago. From Microsoft's Lithia Springs campus to Meta's Newton County build, here is what is operating, what is in the pipeline, and what it means for jobs, GDP, the power grid, and the tax base.</div>
-    <div class="latest">Latest data: <strong id="latest-label">—</strong></div>
+    <div class="subtitle">Data-center projects filed for state regional review in Georgia, with jobs and wages in the data-processing and hosting industry from the Bureau of Labor Statistics.</div>
+    <div class="latest">Federal data last retrieved <strong id="latest-label">—</strong></div>
   </section>
-
-  <div class="notice" id="fixture-banner" style="display:none;">
-    <strong>Seed data:</strong> Jobs, GDP, and establishment values are calibrated to public estimates pending the first live data pipeline run.
-  </div>
 
   <div class="stale-banner" id="stale-banner" style="display:none;">
     <strong>Heads-up:</strong> <span id="stale-banner-text"></span>
   </div>
 
-  <!-- Hero -->
   <section class="dc-hero">
-    <h2>Power, land, fiber — Georgia has all three.</h2>
-    <p>We track <strong id="hero-fac-count">—</strong> data-center facilities across Georgia: <strong id="hero-existing-count">—</strong> operating today and <strong id="hero-pipeline-count">—</strong> in active construction or announced pipeline. Combined operating capacity exceeds <strong id="hero-mw-existing">—</strong>, with another <strong id="hero-mw-pipeline">—</strong> committed. Beyond that, <strong id="hero-proposed-count">—</strong> more projects have filed for state regional review, requesting about <strong id="hero-proposed-mw">—</strong> of peak load. Metro Atlanta dominates — but Douglas, Walton, and Bartow counties hold the largest concentration of new build.</p>
+    <h2>Data centers in Georgia</h2>
+    <p>Large developments in Georgia are filed with the Department of Community Affairs for regional review before they are built. Those public filings show where data centers are being proposed and how much power they ask for.</p>
     <div class="stat-strip">
-      <div class="stat"><span class="num" id="hero-stat-mw">—</span><span class="lbl">Operating capacity (utility MW)</span></div>
-      <div class="stat"><span class="num" id="hero-stat-pipe">—</span><span class="lbl">Pipeline capacity (MW)</span></div>
-      <div class="stat"><span class="num" id="hero-stat-jobs">—</span><span class="lbl">NAICS 518210 jobs</span></div>
-      <div class="stat"><span class="num" id="hero-stat-rank">—</span><span class="lbl">U.S. rank, operating MW</span></div>
+      <div class="stat" id="hero-fil-wrap"><span class="num" id="hero-fil">—</span><span class="lbl" id="hero-fil-lbl">Projects filed for state review</span></div>
+      <div class="stat" id="hero-mw-wrap"><span class="num" id="hero-mw">—</span><span class="lbl" id="hero-mw-lbl">Power requested in those filings</span></div>
+      <div class="stat" id="hero-jobs-wrap"><span class="num" id="hero-jobs">—</span><span class="lbl" id="hero-jobs-lbl">Data processing and hosting jobs</span></div>
     </div>
   </section>
 
-  <!-- KPI strip -->
   <div class="kpi-grid">
-    <div class="kpi"><div class="label">Operating capacity</div><div class="value" id="kpi-mw-op">—</div><div class="delta">Utility MW, sum of operating sites</div></div>
-    <div class="kpi"><div class="label">Pipeline capacity</div><div class="value" id="kpi-mw-pipe">—</div><div class="delta">Under construction + announced</div></div>
-    <div class="kpi"><div class="label">NAICS 518210 jobs</div><div class="value" id="kpi-emp">—</div><div class="delta" id="kpi-emp-yoy">—</div></div>
-    <div class="kpi"><div class="label">Avg weekly wage</div><div class="value" id="kpi-wage">—</div><div class="delta" id="kpi-wage-ratio">vs all-private</div></div>
-    <div class="kpi"><div class="label">Information GDP <span id="kpi-gdp-yr"></span></div><div class="value" id="kpi-gdp">—</div><div class="delta" id="kpi-gdp-yoy">—</div></div>
-    <div class="kpi"><div class="label">Establishments <span id="kpi-estab-yr"></span></div><div class="value" id="kpi-estab">—</div><div class="delta">NAICS 518210, GA</div></div>
+    <div class="kpi" id="kpi-fil-wrap"><div class="label">Projects filed for review</div><div class="value" id="kpi-fil">—</div><div class="delta" id="kpi-fil-sub"></div></div>
+    <div class="kpi" id="kpi-mw-wrap"><div class="label">Power requested</div><div class="value" id="kpi-mw">—</div><div class="delta" id="kpi-mw-sub"></div></div>
+    <div class="kpi" id="kpi-emp-wrap"><div class="label">Industry jobs <span id="kpi-emp-yr"></span></div><div class="value" id="kpi-emp">—</div><div class="delta" id="kpi-emp-yoy"></div></div>
+    <div class="kpi" id="kpi-wage-wrap"><div class="label">Average weekly wage <span id="kpi-wage-yr"></span></div><div class="value" id="kpi-wage">—</div><div class="delta" id="kpi-wage-sub"></div></div>
+    <div class="kpi" id="kpi-est-wrap"><div class="label">Establishments <span id="kpi-est-yr"></span></div><div class="value" id="kpi-est">—</div><div class="delta">Data processing and hosting</div></div>
   </div>
 
-  <!-- =========================== SECTION A — ECONOMIC =========================== -->
-  <div class="chart-panel" style="margin-top: 22px;">
-    <h2>NAICS 518210 Employment in Georgia <span class="as-of" id="badge-emp"></span></h2>
-    <p class="sub" id="emp-sub">Annual average jobs in Data Processing, Hosting, and Related Services in Georgia. The series includes pure cloud/SaaS firms as well as physical data centers, so the totals overstate "data-center jobs" in the narrow sense, but the growth trajectory closely tracks the buildout of physical capacity.</p>
-    <div class="chart-canvas-med"><canvas id="emp-chart"></canvas></div>
-    <div class="source-note">Source: BLS Quarterly Census of Employment & Wages (QCEW), annual averages, NAICS 518210, Georgia.</div>
+  <div class="chart-panel" id="panel-map">
+    <h2>Proposed Data Centers Filed for State Review <span class="as-of" id="badge-fil"></span></h2>
+    <p class="sub" id="map-sub">Each pin is a data-center project filed with the Georgia Department of Community Affairs as a Development of Regional Impact. Pin size shows the peak power load the filing requests. A filing is a proposal, not a commitment: projects can change, stall or be withdrawn. Click a pin for the details and a link to the filing.</p>
+    <div class="dc-map-wrap"><div id="dc-map"></div></div>
+    <div class="source-note" id="src-fil"></div>
+    <div class="caveat-note"><strong>Not a complete inventory.</strong> This lists proposals read from the state's public filing list. It does not include data centers already operating in Georgia, and it may not include every filing. Map tiles &copy; Esri, &copy; OpenStreetMap contributors.</div>
+  </div>
+
+  <div class="chart-panel" id="panel-table" style="margin-top: 22px;">
+    <h2>The Filings</h2>
+    <p class="sub">Figures are as stated in each filing. Power is the peak electric load requested, in megawatts; a dash means the filing does not state it.</p>
+    <div class="fil-table-wrap">
+      <table class="fil-table">
+        <thead><tr><th>Project</th><th>County</th><th>Filed</th><th class="num-cell">Power (MW)</th><th class="num-cell">Building sq ft</th><th class="num-cell">Filed value</th><th class="num-cell">Jobs</th><th>Filing</th></tr></thead>
+        <tbody id="fil-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="chart-panel" id="panel-county" style="margin-top: 22px;">
+    <h2>Requested Power by County</h2>
+    <p class="sub">Peak load requested in the filings above, summed by county, in megawatts. Counties whose filings state no power figure are not shown.</p>
+    <div class="chart-canvas-bench"><canvas id="county-chart"></canvas></div>
   </div>
 
   <div class="chart-grid" style="margin-top: 22px;">
-    <div class="chart-panel">
-      <h2>Wages vs All-Private <span class="as-of" id="badge-wage"></span></h2>
-      <p class="sub">Average weekly wage for NAICS 518210 vs all-private Georgia, USD per week. Data-center sector wages run roughly 2× the all-private average, reflecting concentrations of engineers and technicians.</p>
+    <div class="chart-panel" id="panel-emp">
+      <h2>Data Processing and Hosting Jobs <span class="as-of" id="badge-emp"></span></h2>
+      <p class="sub">Annual average employment in Georgia in computing infrastructure, data processing and web hosting (NAICS 518210). This is the closest published industry to data centers, but it also covers cloud and software-hosting firms, so it is broader than data-center staff alone.</p>
+      <div class="chart-canvas-med"><canvas id="emp-chart"></canvas></div>
+      <div class="source-note" id="src-emp"></div>
+    </div>
+
+    <div class="chart-panel" id="panel-wage">
+      <h2>Weekly Wages <span class="as-of" id="badge-wage"></span></h2>
+      <p class="sub">Average weekly wage in the same industry compared with the average for all private employers in Georgia.</p>
       <div class="chart-canvas-med"><canvas id="wage-chart"></canvas></div>
-      <div class="source-note">Source: BLS QCEW avg weekly wage, NAICS 518210 vs NAICS 10 (all-private), Georgia.</div>
-    </div>
-
-    <div class="chart-panel">
-      <h2>Information-Sector GDP <span class="as-of" id="badge-gdp"></span></h2>
-      <p class="sub">Information-sector industry GDP for Georgia, billions of USD per year. Information (NAICS 51) is broader than data centers — it also includes telecom, publishing, and software — so this chart shows the upper bound; the data-center share is a growing portion.</p>
-      <div class="chart-canvas-med"><canvas id="gdp-chart"></canvas></div>
-      <div class="source-note">Source: BEA Regional Economic Accounts, SAGDP2N — Information sector, Georgia.</div>
-      <div class="caveat-note">⚠ NAICS 51 includes telecom, publishing, software — not data centers alone. The directional growth tracks the buildout, but the absolute number overstates the data-center contribution.</div>
+      <div class="source-note" id="src-wage"></div>
     </div>
   </div>
 
-  <div class="chart-panel" style="margin-top: 22px;">
-    <h2>Information-Sector GDP by State <span class="as-of" id="badge-states"></span></h2>
-    <p class="sub" id="bench-sub">Information-sector GDP by state, latest year, billions of USD. California, New York, Washington, and Texas dominate; Georgia ranks in the top dozen — driven in part by Atlanta's data-center cluster.</p>
-    <div class="chart-canvas-bench"><canvas id="benchmark-chart"></canvas></div>
-    <div class="source-note">Source: BEA Regional Economic Accounts, SAGDP2N — Information sector, state-level industry GDP (value-added).</div>
+  <div class="method-note">
+    <strong>What is on this page.</strong> Proposals from the Georgia Department of Community Affairs' public Developments of Regional Impact filings, read by hand and linked one by one, and jobs and wages from the U.S. Bureau of Labor Statistics. Earlier versions of this page showed a statewide facility inventory, capacity totals and a national ranking; those were removed in December 2026 because they could not be traced to a current public source.
   </div>
-
-  <!-- =========================== SECTION B — COUNTY =========================== -->
-  <div class="chart-panel" style="margin-top: 22px;">
-    <h2>Where the Data Centers Are <span class="costar-badge" id="costar-badge-b"></span></h2>
-    <p class="sub">Every tracked facility, mapped. Pin color shows status; pin size scales with power capacity, or floor area where no power figure is available. Hollow dashed pins are <strong>proposed</strong> projects: filed for state regional review (Georgia DCA Developments of Regional Impact) but not yet confirmed as under construction — their size reflects the peak power load the filing requests. Use the toggles to filter by status, or click any pin for facility details. Most sites cluster in Douglas County's Lithia Springs corridor, central Fulton, and the Bartow/Walton/Newton band along the I-20/I-75 exurbs.</p>
-
-    <div class="dc-map-controls">
-      <label><input type="checkbox" id="layer-operating" checked> <span class="swatch" style="background: #6f8f4a;"></span> Operating</label>
-      <label><input type="checkbox" id="layer-under-construction" checked> <span class="swatch" style="background: #f7941e;"></span> Under construction</label>
-      <label><input type="checkbox" id="layer-announced" checked> <span class="swatch" style="background: #3f7d52;"></span> Announced</label>
-      <label><input type="checkbox" id="layer-deferred" checked> <span class="swatch" style="background: #a8432f;"></span> Deferred</label>
-      <label><input type="checkbox" id="layer-proposed" checked> <span class="swatch hollow"></span> Proposed (DRI filing)</label>
-      <span class="count" id="map-count">—</span>
-    </div>
-    <div class="dc-map-wrap"><div id="dc-map"></div></div>
-    <div class="source-note">Facility locations from our internal facility database, plus data-center filings in Georgia DCA's <a href="https://apps.dca.ga.gov/DRI/Submissions.aspx" target="_blank" rel="noopener">Developments of Regional Impact</a> list (reviewed <span id="dri-reviewed">—</span>; pins marked "approximate" are placed at the nearest town or road the filing names). Map tiles &copy; <a href="https://www.esri.com/" target="_blank" rel="noopener">Esri</a>, &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors. Coverage skews toward commercially marketed sites; smaller enterprise rooms are likely undercounted.</div>
-  </div>
-
-  <div class="chart-panel" style="margin-top: 22px;">
-    <h2>Capacity by County <span class="costar-badge" id="costar-badge-bcap"></span></h2>
-    <p class="sub">Operating and pipeline capacity by county, in megawatts. Douglas County carries the largest operating fleet; Bartow and Walton lead the active pipeline.</p>
-    <div class="chart-canvas-counties"><canvas id="counties-chart"></canvas></div>
-    <div class="source-note">Source: Georgia Economics internal facility database, aggregated from the facility list above.</div>
-  </div>
-
-  <div class="chart-panel" style="margin-top: 22px;">
-    <h2>County Rankings <span class="costar-badge" id="costar-badge-rank"></span></h2>
-    <p class="sub">Full county-level breakdown of facility counts, operating capacity, and pipeline capacity. Sort: largest to smallest by total facility count.</p>
-    <div style="overflow-x: auto;">
-      <table class="county-table">
-        <thead>
-          <tr>
-            <th>County</th>
-            <th class="num-cell">Existing</th>
-            <th class="num-cell">UC</th>
-            <th class="num-cell">Announced</th>
-            <th class="num-cell">Total</th>
-            <th class="num-cell">Proposed (DRI)</th>
-            <th class="num-cell">Operating MW</th>
-            <th class="num-cell">Pipeline MW</th>
-            <th class="num-cell">Operating sq ft</th>
-          </tr>
-        </thead>
-        <tbody id="county-tbody"></tbody>
-      </table>
-    </div>
-  </div>
-
-  <!-- =========================== SECTION C — INFRASTRUCTURE =========================== -->
-  <div class="chart-panel" style="margin-top: 22px;">
-    <h2>Georgia Power Load Forecast <span class="as-of" id="badge-load"></span></h2>
-    <p class="sub">Historical Georgia Power total system load (GWh) plus the utility's projected forecast through 2035, drawn from its 2023 Integrated Resource Plan and 2025 IRP update. The post-2025 inflection reflects data-center load growth — Georgia Power's filings explicitly attribute the largest single share of the increase to data centers.</p>
-    <div class="chart-canvas-tall"><canvas id="load-chart"></canvas></div>
-    <p class="sub" style="margin-top: 14px;">The grey bars below show data centers' share of total Georgia Power load — projected to roughly triple from ~7% in 2024 to ~23% by 2035 under the IRP base case.</p>
-    <div class="chart-canvas-med"><canvas id="share-chart"></canvas></div>
-    <div class="source-note">Source: Georgia Power 2023 Integrated Resource Plan and 2025 update (PSC dockets, Georgia Power filings).</div>
-    <div id="psc-headline" style="display:none;" class="caveat-note"></div>
-  </div>
-
-  <div class="chart-panel" style="margin-top: 22px;">
-    <h2>Water Use <span class="as-of" id="badge-water"></span></h2>
-    <p class="sub">Estimated cooling-water consumption across Georgia data centers. Where facilities hold GA EPD water-withdrawal permits, the measured figure is shown directly. For facilities without disclosed permits, a modeled estimate is derived from operating MW at industry-standard cooling efficiency. The total is an estimate, not a measurement.</p>
-    <div class="water-grid">
-      <div class="water-stat">
-        <span class="num" id="water-measured">—</span>
-        <span class="lbl">Measured (MGD)</span>
-        <div class="note">From GA EPD water-withdrawal permits associated with data centers.</div>
-      </div>
-      <div class="water-stat" style="border-left-color: var(--mustard);">
-        <span class="num" id="water-modeled">—</span>
-        <span class="lbl">Modeled (MGD)</span>
-        <div class="note">Operating MW not associated with permits, at 50% utilization × 0.5 gal/kWh.</div>
-      </div>
-      <div class="water-stat" style="border-left-color: var(--coral);">
-        <span class="num" id="water-total">—</span>
-        <span class="lbl">Total estimate (MGD)</span>
-        <div class="note">Million gallons per day. For context, Atlanta uses ~70 MGD of treated water for residential use.</div>
-      </div>
-    </div>
-    <div class="caveat-note" id="water-methodology" style="margin-top: 14px;"></div>
-  </div>
-
-  <!-- =========================== SECTION D — FACILITY SCORECARD =========================== -->
-  <div class="chart-panel" style="margin-top: 22px;">
-    <h2>Facility Spotlight <span class="costar-badge" id="costar-badge-d"></span></h2>
-    <p class="sub">The largest operating and under-construction facilities in Georgia by utility capacity. Status colors: <span style="color:var(--green); font-weight:700;">operating</span>, <span style="color:var(--mustard); font-weight:700;">under construction</span>, <span style="color:var(--teal); font-weight:700;">announced</span>, <span style="color:var(--coral); font-weight:700;">deferred</span>.</p>
-    <div class="facility-grid" id="facility-spotlight"></div>
-    <div class="source-note" id="facility-source-note">Source: Georgia Economics internal facility database.</div>
-
-    <div class="pending-panel" id="pending-panel" style="display:none;">
-      <h3>Recently surfaced announcements (Tavily)</h3>
-      <p style="font-size: 13px; margin: 0 0 6px;">These are recent press signals not yet reconciled with our facility database. Each is advisory — confirm before treating as canonical.</p>
-      <ul id="pending-list"></ul>
-    </div>
-  </div>
-
-  <div class="chart-panel" style="margin-top: 22px;">
-    <h2>Facility List <span class="costar-badge" id="costar-badge-fac"></span></h2>
-    <p class="sub">Tracked facilities, filterable and sortable. Click any column header to sort. Use the filters to narrow by county, status, or facility type. The list is not exhaustive — smaller enterprise rooms (banks, hospitals, universities) are typically not included.</p>
-    <div class="fac-table-controls">
-      <label>County:
-        <select id="filter-county"><option value="">All</option></select>
-      </label>
-      <label>Status:
-        <select id="filter-status">
-          <option value="">All</option>
-          <option value="operating">Operating</option>
-          <option value="under-construction">Under construction</option>
-          <option value="announced">Announced</option>
-          <option value="deferred">Deferred</option>
-          <option value="proposed">Proposed (DRI filing)</option>
-        </select>
-      </label>
-      <label>Type:
-        <select id="filter-type">
-          <option value="">All</option>
-          <option value="hyperscale">Hyperscale</option>
-          <option value="colocation">Colocation</option>
-          <option value="enterprise">Enterprise</option>
-        </select>
-      </label>
-      <label>Search:
-        <input id="filter-text" type="text" placeholder="address, operator…" style="width: 200px;">
-      </label>
-      <span class="count" id="fac-count">—</span>
-    </div>
-    <div class="fac-table-wrap">
-      <table class="fac-table" id="fac-table">
-        <thead>
-          <tr>
-            <th data-sort="address">Address <span class="sort-indicator"></span></th>
-            <th data-sort="operator">Operator <span class="sort-indicator"></span></th>
-            <th data-sort="county">County <span class="sort-indicator"></span></th>
-            <th data-sort="status">Status <span class="sort-indicator"></span></th>
-            <th data-sort="type">Type <span class="sort-indicator"></span></th>
-            <th data-sort="rba_sf" class="num-cell">RBA (sf) <span class="sort-indicator">▼</span></th>
-            <th data-sort="capacity_total_utility_kw" class="num-cell">Utility kW <span class="sort-indicator"></span></th>
-            <th data-sort="year_built" class="num-cell">Built <span class="sort-indicator"></span></th>
-          </tr>
-        </thead>
-        <tbody id="fac-tbody"></tbody>
-      </table>
-    </div>
-  </div>
-
-  <!-- =========================== SECTION E — POLICY =========================== -->
-  <div class="chart-panel" style="margin-top: 22px;">
-    <h2>Tax Exemption & Policy <span class="as-of" id="badge-policy"></span></h2>
-    <p class="sub">Georgia exempts qualifying data center investments from sales tax on equipment and electricity. The program was enacted in 2018 (HB 696) and is authorized through 2028. A 2024 effort to pause the program (HB 1192) was vetoed; legislative debate has continued into the 2025–26 session over how grid buildout costs should be allocated to large-load customers.</p>
-
-    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 8px;">
-      <div>
-        <h3 style="font-family: var(--font-display); color: var(--navy); margin: 0 0 6px;">Policy timeline</h3>
-        <ul class="timeline" id="policy-timeline"></ul>
-      </div>
-      <div>
-        <h3 style="font-family: var(--font-display); color: var(--navy); margin: 0 0 6px;">Estimated forgone state revenue</h3>
-        <div style="background: var(--chart-bg); border-left: 4px solid var(--peach-deep); padding: 16px 18px; margin-top: 4px;">
-          <div style="font-family: var(--font-display); font-size: 30px; font-weight: 800; color: var(--navy);" id="forgone-rev">—</div>
-          <div style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-soft); font-weight: 700; margin-top: 4px;" id="forgone-rev-year">—</div>
-          <div style="font-size: 13px; color: var(--ink-soft); margin-top: 10px; line-height: 1.45;">From the Georgia Department of Revenue's annual tax expenditure report. Reflects the gross value of sales-tax exemptions claimed by qualifying data-center facilities during the fiscal year. Does not net out incremental state revenue from facility operations, jobs, and supplier activity.</div>
-        </div>
-      </div>
-    </div>
-
-    <h3 style="font-family: var(--font-display); color: var(--navy); margin: 24px 0 6px;">Active bills, 2025–26 session</h3>
-    <table class="bills-table">
-      <thead>
-        <tr><th style="width: 100px;">Bill</th><th>Title / summary</th><th style="width: 160px;">Status</th></tr>
-      </thead>
-      <tbody id="bills-tbody"></tbody>
-    </table>
-    <div class="source-note">Sources: GA DOR Tax Expenditure Report; legis.ga.gov; AJC and Georgia Recorder bill tracking (via Tavily).</div>
-  </div>
-
-  <!-- =========================== SECTION F — PEER STATES =========================== -->
-  <div class="chart-panel" style="margin-top: 22px;">
-    <h2>Operating MW — Georgia vs Peer Markets <span class="as-of" id="badge-peer"></span></h2>
-    <p class="sub">Operating data-center capacity (MW) across the leading U.S. markets. Methodology varies across the brokerage sources (CBRE, JLL, Cushman & Wakefield) that produce these figures, so this is directional — but the ranking has been stable for several years.</p>
-    <div class="chart-canvas-bench"><canvas id="peer-chart"></canvas></div>
-    <div class="source-note">Source: Peer-state figures compiled from public CBRE/JLL/Cushman & Wakefield North American Data Center reports; Georgia values are derived from our internal facility database.</div>
-  </div>
-
 </main>
 
 <!-- GEN:FOOTER -->
@@ -655,699 +279,144 @@
 <script>
 document.getElementById('yr').textContent = new Date().getFullYear();
 
-const BRAND_COLORS = {
-  navy: '#231f20', peachDeep: '#c9740f', peach: '#f7b45c', peachPale: '#fde8cc',
-  mustard: '#f7941e', teal: '#3f7d52', coral: '#a8432f', green: '#6f8f4a', grid: '#b8b0a4',
-  silver: '#9c867a',
-};
+function fmtMW(kw) { return kw ? Math.round(kw / 1000).toLocaleString() : '—'; }
+function fmtGW(mw) { return mw >= 1000 ? (mw / 1000).toFixed(1) + ' GW' : Math.round(mw).toLocaleString() + ' MW'; }
 
-function fmtSignedPct(v) { if (v == null) return '—'; return (v >= 0 ? '+' : '') + v.toFixed(1) + '%'; }
-function fmtDollarsB(v, dp = 1) { return v == null ? '—' : '$' + Number(v).toFixed(dp) + 'B'; }
-function fmtInt(v) { return v == null ? '—' : Number(v).toLocaleString(); }
-function fmtMW(v, dp = 0) { return v == null ? '—' : Number(v).toLocaleString(undefined, {maximumFractionDigits: dp}) + ' MW'; }
+GEI.boot(async function () {
+  const d = await GEI.load('data_centers');
+  const C = GEI.COLORS, k = d.kpis || {}, m = d._meta || {}, t = d.trends || {};
+  GEI.text('latest-label', GEI.fmtDate(d.fetched_at) || '—');
+  GEI.staleBanner(m, { filings: 'state filings (due for re-reading)', employment: 'jobs and wages' });
 
-const MONTH_NAMES = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-function fmtAsOf(iso) {
-  if (!iso) return '';
-  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
-  if (!m) return '';
-  return MONTH_NAMES[+m[2] - 1] + ' ' + m[1];
-}
-function monthsAgo(iso) {
-  if (!iso) return Infinity;
-  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
-  if (!m) return Infinity;
-  const now = new Date();
-  return (now.getFullYear() - +m[1]) * 12 + (now.getMonth() + 1 - +m[2]);
-}
-
-const STALE_MONTHS = 6;
-const COSTAR_STALE_MONTHS = 9;
-
-function setBadge(elId, lastUpdated, staleAfter = STALE_MONTHS) {
-  const el = document.getElementById(elId);
-  if (!el) return;
-  const label = fmtAsOf(lastUpdated);
-  if (!label) { el.style.display = 'none'; return; }
-  el.textContent = 'as of ' + label;
-  if (monthsAgo(lastUpdated) > staleAfter) el.classList.add('stale');
-}
-
-function setCostarBadge(elId, exportedAt) {
-  const el = document.getElementById(elId);
-  if (!el) return;
-  const label = fmtAsOf(exportedAt);
-  if (!label) { el.style.display = 'none'; return; }
-  el.textContent = 'as of ' + label;
-  if (monthsAgo(exportedAt) > COSTAR_STALE_MONTHS) el.classList.add('stale');
-}
-
-let DATA = null;
-
-async function init() {
-  const res = await fetch('/data/data_centers.json?v=' + new Date().toISOString().slice(0, 10));
-  const d = await res.json();
-  DATA = d;
-  const meta = d._meta || {};
-  if (d._fixture) document.getElementById('fixture-banner').style.display = '';
-  document.getElementById('latest-label').textContent = d.latest_year || '—';
-
-  // ----- staleness banner -----
-  const stale = Object.entries(meta)
-    .filter(([k, v]) => v && v.last_updated && monthsAgo(v.last_updated) > STALE_MONTHS && k !== 'facilities' && k !== 'counties')
-    .map(([k]) => k.replace(/_/g, ' '));
-  if (stale.length) {
-    document.getElementById('stale-banner').style.display = '';
-    document.getElementById('stale-banner-text').textContent =
-      'The following section' + (stale.length > 1 ? 's are' : ' is') +
-      ' more than 6 months out of date: ' + stale.join(', ') + '. Values shown remain the last successfully fetched figures.';
-  }
-
-  // ----- per-section badges -----
-  setBadge('badge-emp',    meta.employment       && meta.employment.last_updated);
-  setBadge('badge-wage',   meta.wages            && meta.wages.last_updated);
-  setBadge('badge-gdp',    meta.industry_gdp     && meta.industry_gdp.last_updated);
-  setBadge('badge-states', meta.state_comparison && meta.state_comparison.last_updated);
-  setBadge('badge-load',   meta.load_forecast    && meta.load_forecast.last_updated);
-  setBadge('badge-water',  meta.water            && meta.water.last_updated);
-  setBadge('badge-policy', meta.policy           && meta.policy.last_updated);
-  setBadge('badge-peer',   meta.mw_peer_states   && meta.mw_peer_states.last_updated);
-
-  // Costar freshness badges
-  const costarDate = meta.facilities && meta.facilities.exported_at;
-  ['costar-badge-b', 'costar-badge-rank', 'costar-badge-d', 'costar-badge-fac'].forEach(id => setCostarBadge(id, costarDate));
-
-  // ----- hero & KPIs -----
-  const k = d.kpis || {};
-  setText('hero-fac-count', fmtInt(k.n_facilities_total));
-  setText('hero-existing-count', fmtInt(k.n_facilities_existing));
-  setText('hero-pipeline-count', fmtInt(k.n_facilities_pipeline));
-  setText('hero-mw-existing', fmtMW(k.operating_mw));
-  setText('hero-mw-pipeline', fmtMW(k.pipeline_mw));
-  setText('hero-proposed-count', fmtInt(k.n_facilities_proposed));
-  setText('hero-proposed-mw', k.proposed_mw != null ? (k.proposed_mw >= 1000 ? (k.proposed_mw/1000).toFixed(1) + ' GW' : fmtMW(k.proposed_mw)) : '—');
-  setText('dri-reviewed', (meta.facilities && meta.facilities.dri_reviewed_at) || '—');
-  setText('hero-stat-mw', k.operating_mw != null ? Math.round(k.operating_mw).toLocaleString() : '—');
-  setText('hero-stat-pipe', k.pipeline_mw != null ? Math.round(k.pipeline_mw).toLocaleString() : '—');
-  setText('hero-stat-jobs', k.employment_latest_k != null ? Math.round(k.employment_latest_k * 1000).toLocaleString() : '—');
-  setText('hero-stat-rank', k.national_rank_mw != null ? '#' + k.national_rank_mw : '—');
-
-  setText('kpi-mw-op', k.operating_mw != null ? Math.round(k.operating_mw).toLocaleString() + ' MW' : '—');
-  setText('kpi-mw-pipe', k.pipeline_mw != null ? Math.round(k.pipeline_mw).toLocaleString() + ' MW' : '—');
-  setText('kpi-emp', k.employment_latest_k != null ? k.employment_latest_k.toFixed(1) + 'K' : '—');
-  setDelta('kpi-emp-yoy', k.employment_yoy_pct, 'YoY');
-  setText('kpi-wage', k.avg_weekly_wage != null ? '$' + Number(k.avg_weekly_wage).toLocaleString() : '—');
-  setText('kpi-wage-ratio', k.wage_vs_private_ratio != null ? k.wage_vs_private_ratio.toFixed(2) + '× all-private' : 'vs all-private');
-  setText('kpi-gdp', fmtDollarsB(k.industry_gdp_latest_b));
-  setDelta('kpi-gdp-yoy', k.industry_gdp_yoy_pct, 'YoY');
-  const yrLatest = (d.trends && d.trends.years && d.trends.years.length) ? d.trends.years.slice(-1)[0] : null;
-  setText('kpi-gdp-yr', yrLatest ? '(' + yrLatest + ')' : '');
-  setText('kpi-estab', fmtInt(k.establishments_latest));
-  const estabYr = meta.establishments && meta.establishments.year;
-  setText('kpi-estab-yr', estabYr ? '(' + estabYr + ')' : '');
-
-  // ----- charts -----
-  const t = d.trends || {};
-  if (t.employment_k_years && t.employment_k) renderEmpChart(t.employment_k_years, t.employment_k);
-  if (t.years && t.gdp_b) renderGdpChart(t.years, t.gdp_b, d.annotations || []);
-  if (t.employment_k_years && t.wages_weekly) renderWageChart(t.employment_k_years, t.wages_weekly, t.wages_weekly_allprivate || []);
-  if (Array.isArray(d.state_comparison)) renderBenchmarkChart(d.state_comparison, meta.state_comparison);
-  if (Array.isArray(d.counties)) {
-    renderCountiesChart(d.counties.slice(0, 15));
-    renderCountyTable(d.counties);
-  }
-  if (Array.isArray(d.facilities)) renderFacilityMap(d.facilities);
-  // Costar freshness badge added for the new "Capacity by County" subsection too
-  setCostarBadge('costar-badge-bcap', costarDate);
-  if (d.load_forecast) {
-    renderLoadChart(d.load_forecast);
-    renderShareChart(d.load_forecast);
-    if (d.load_forecast.headline && d.load_forecast.headline.text) {
-      const el = document.getElementById('psc-headline');
-      el.style.display = '';
-      el.innerHTML = '<strong>Latest PSC headline:</strong> ' + d.load_forecast.headline.text +
-        (d.load_forecast.headline.source_url ? ' <a href="' + d.load_forecast.headline.source_url + '" target="_blank" rel="noopener">[source]</a>' : '');
+  // ----- State filings (Georgia DCA DRI) -----
+  const filings = Array.isArray(d.filings) ? d.filings : [];
+  if (filings.length) {
+    const fm = m.filings || {}, read = GEI.fmtDate(fm.last_verified);
+    GEI.text('hero-fil', filings.length);
+    GEI.text('kpi-fil', filings.length);
+    if (fm.earliest_filed && fm.latest_filed) {
+      GEI.text('kpi-fil-sub', 'Filed ' + GEI.fmtDate(fm.earliest_filed) + ' to ' + GEI.fmtDate(fm.latest_filed));
     }
+    if (k.requested_mw) {
+      GEI.text('hero-mw', fmtGW(k.requested_mw));
+      GEI.text('hero-mw-lbl', 'Power requested, ' + k.n_filings_with_mw + ' of ' + filings.length + ' filings');
+      GEI.text('kpi-mw', fmtGW(k.requested_mw));
+      GEI.text('kpi-mw-sub', k.n_filings_with_mw + ' of ' + filings.length + ' filings state a figure');
+    } else { GEI.hide('hero-mw-wrap'); GEI.hide('kpi-mw-wrap'); }
+    const badge = GEI.$('badge-fil');
+    if (read) { badge.textContent = 'Filings read ' + read; if (GEI.isStale(fm)) badge.classList.add('stale'); }
+    else badge.style.display = 'none';
+    GEI.source('src-fil', fm);
+    renderMap(filings);
+    renderTable(filings);
+    const counties = (d.filing_counties || []).filter(c => c.requested_mw > 0);
+    if (counties.length) {
+      GEI.ranking('county-chart', counties.map(c => ({ state: c.name, value: c.requested_mw, filings: c.filings, color: C.peachDeep })),
+        v => v.toLocaleString(), (v, r) => Math.round(v).toLocaleString() + ' MW requested · ' + r.filings + (r.filings === 1 ? ' filing' : ' filings'));
+    } else GEI.hide('panel-county');
+  } else {
+    ['panel-map', 'panel-table', 'panel-county', 'hero-fil-wrap', 'hero-mw-wrap', 'kpi-fil-wrap', 'kpi-mw-wrap'].forEach(GEI.hide);
   }
-  renderWater(d.water || {});
-  if (Array.isArray(d.facilities)) {
-    renderFacilitySpotlight(d.facilities);
-    renderFacilityTable(d.facilities);
+
+  // ----- Jobs, wages, establishments (BLS QCEW) -----
+  const ey = t.employment_k_years || [], ev = t.employment_k || [];
+  if (ey.length && ev.length && k.employment_latest_k != null) {
+    const yr = ey[ey.length - 1], jobs = Math.round(k.employment_latest_k * 1000);
+    GEI.text('hero-jobs', jobs.toLocaleString());
+    GEI.text('hero-jobs-lbl', 'Data processing and hosting jobs, ' + yr);
+    GEI.text('kpi-emp', jobs.toLocaleString());
+    GEI.text('kpi-emp-yr', '(' + yr + ')');
+    GEI.yoy('kpi-emp-yoy', k.employment_yoy_pct);
+    if (k.establishments_latest != null) {
+      GEI.text('kpi-est', Number(k.establishments_latest).toLocaleString());
+      GEI.text('kpi-est-yr', '(' + yr + ')');
+    } else GEI.hide('kpi-est-wrap');
+    GEI.badge('badge-emp', m.employment);
+    GEI.source('src-emp', m.employment);
+    GEI.series('emp-chart', 'bar', ey, ev, C.teal, v => v.toFixed(0) + 'K', v => Math.round(v * 1000).toLocaleString() + ' jobs');
+
+    const wd = t.wages_weekly || [], wa = t.wages_weekly_allprivate || [];
+    if (wd.length === ey.length && k.avg_weekly_wage != null) {
+      GEI.text('kpi-wage', '$' + Number(k.avg_weekly_wage).toLocaleString());
+      GEI.text('kpi-wage-yr', '(' + yr + ')');
+      if (k.wage_vs_private_ratio != null) GEI.text('kpi-wage-sub', k.wage_vs_private_ratio.toFixed(1) + '× the all-private average');
+      GEI.badge('badge-wage', m.employment);
+      GEI.source('src-wage', m.employment);
+      const line = (label, data, color) => ({ label, data, borderColor: color, backgroundColor: color, tension: 0.25, pointRadius: 3, borderWidth: 2.5 });
+      new Chart(GEI.$('wage-chart').getContext('2d'), {
+        type: 'line',
+        data: { labels: ey, datasets: [line('Data processing and hosting', wd, C.peachDeep)].concat(
+          wa.some(v => v != null) ? [line('All private employers', wa, C.khaki)] : []) },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          scales: { x: GEI.xaxis(), y: GEI.axis({ beginAtZero: true, ticks: { color: C.navy, font: { size: 11 }, callback: v => '$' + v.toLocaleString() } }) },
+          plugins: { legend: { position: 'bottom', labels: { color: C.navy, boxWidth: 12 } },
+                     tooltip: { callbacks: { label: it => it.dataset.label + ': $' + it.parsed.y.toLocaleString() + ' a week' } } }
+        }
+      });
+    } else { GEI.hide('panel-wage'); GEI.hide('kpi-wage-wrap'); }
+  } else {
+    ['panel-emp', 'panel-wage', 'hero-jobs-wrap', 'kpi-emp-wrap', 'kpi-wage-wrap', 'kpi-est-wrap'].forEach(GEI.hide);
   }
-  renderPending(d.pending_announcements || []);
-  renderPolicy(d.policy || {}, k);
-  if (Array.isArray(d.mw_peer_states)) renderPeerChart(d.mw_peer_states);
+}, 'data centers');
+
+function popup(f) {
+  const e = GEI.esc, stats = [];
+  if (f.capacity_total_utility_kw) stats.push('<div><strong>' + fmtMW(f.capacity_total_utility_kw) + ' MW</strong> requested</div>');
+  if (f.rba_sf) stats.push('<div><strong>' + Number(f.rba_sf).toLocaleString() + '</strong> sq ft</div>');
+  if (f.land_acres) stats.push('<div><strong>' + Number(f.land_acres).toLocaleString() + '</strong> acres</div>');
+  if (f.value_b) stats.push('<div><strong>$' + f.value_b + 'B</strong> filed value</div>');
+  if (f.water_mgd) stats.push('<div><strong>' + f.water_mgd + '</strong> million gal/day water</div>');
+  if (f.completion) stats.push('<div>Completion: <strong>' + e(f.completion) + '</strong></div>');
+  return '<div class="dc-map-popup"><div class="pop-name">' + e(f.property_name) + '</div>' +
+    '<div class="pop-meta">' + e(f.city || '') + (f.city ? ', ' : '') + e(f.county) + ' County' +
+    (f.developer ? '<br>Applicant: ' + e(f.developer) : '') +
+    '<br>Filed ' + e(GEI.fmtDate(f.dri_filed)) + (f.location_approx ? '<br>Pin location is approximate' : '') + '</div>' +
+    (stats.length ? '<div class="pop-stats">' + stats.join('') + '</div>' : '') +
+    '<div class="pop-dri"><a href="' + e(f.dri_url) + '" target="_blank" rel="noopener">DRI filing #' + e(f.dri_id) + ' ↗</a></div></div>';
 }
 
-function setText(id, v) { const el = document.getElementById(id); if (el) el.textContent = v; }
-function setDelta(id, v, suffix) {
-  const el = document.getElementById(id); if (!el) return;
-  if (v == null) { el.textContent = '—'; return; }
-  el.textContent = fmtSignedPct(v) + ' ' + suffix;
-  el.classList.add(v >= 0 ? 'down' : 'up');
-}
-
-// ---------- charts ----------
-
-function renderEmpChart(years, values) {
-  const ctx = document.getElementById('emp-chart').getContext('2d');
-  new Chart(ctx, {
-    type: 'bar',
-    data: { labels: years, datasets: [{ data: values, backgroundColor: BRAND_COLORS.peachDeep, borderWidth: 0 }] },
-    options: {
-      responsive: true, maintainAspectRatio: false,
-      scales: {
-        x: { grid: { display: false }, ticks: { color: BRAND_COLORS.navy, font: { size: 11 } } },
-        y: { beginAtZero: true, grid: { color: BRAND_COLORS.grid, borderDash: [3,4] }, ticks: { color: BRAND_COLORS.navy, font: { size: 11 }, callback: v => v.toFixed(0) + 'K' } },
-      },
-      plugins: {
-        legend: { display: false },
-        tooltip: { callbacks: { label: it => 'Jobs: ' + (it.parsed.y * 1000).toLocaleString(undefined,{maximumFractionDigits:0}) } },
-      },
-    },
-  });
-}
-
-function renderGdpChart(years, gdp, annotations) {
-  const ctx = document.getElementById('gdp-chart').getContext('2d');
-  const annoYears = new Set(annotations.map(a => a.year));
-  const colors = years.map(y => annoYears.has(y) ? BRAND_COLORS.coral : BRAND_COLORS.teal);
-  new Chart(ctx, {
-    type: 'bar',
-    data: { labels: years, datasets: [{ data: gdp, backgroundColor: colors, borderWidth: 0 }] },
-    options: {
-      responsive: true, maintainAspectRatio: false,
-      scales: {
-        x: { grid: { display: false }, ticks: { color: BRAND_COLORS.navy, font: { size: 11 } } },
-        y: { beginAtZero: true, grid: { color: BRAND_COLORS.grid, borderDash: [3,4] }, ticks: { color: BRAND_COLORS.navy, font: { size: 11 }, callback: v => '$' + v.toFixed(0) + 'B' } },
-      },
-      plugins: {
-        legend: { display: false },
-        tooltip: {
-          callbacks: {
-            label: it => {
-              const y = years[it.dataIndex];
-              const anno = annotations.find(a => a.year === y);
-              const lines = ['GDP: $' + it.parsed.y.toFixed(1) + 'B'];
-              if (anno) lines.push('⚑ ' + anno.label);
-              return lines;
-            },
-          },
-        },
-      },
-    },
-  });
-}
-
-function renderWageChart(years, wagesDc, wagesAp) {
-  const ctx = document.getElementById('wage-chart').getContext('2d');
-  new Chart(ctx, {
-    type: 'line',
-    data: {
-      labels: years,
-      datasets: [
-        { label: 'NAICS 518210', data: wagesDc, borderColor: BRAND_COLORS.navy, backgroundColor: 'rgba(60, 42, 16,0.08)', tension: 0.3, borderWidth: 3, pointRadius: 3 },
-        { label: 'All-private GA', data: wagesAp, borderColor: BRAND_COLORS.silver, backgroundColor: 'rgba(155,139,106,0.08)', tension: 0.3, borderWidth: 3, pointRadius: 3, borderDash: [5,5] },
-      ],
-    },
-    options: {
-      responsive: true, maintainAspectRatio: false,
-      scales: {
-        x: { grid: { display: false }, ticks: { color: BRAND_COLORS.navy, font: { size: 11 } } },
-        y: { beginAtZero: false, grid: { color: BRAND_COLORS.grid, borderDash: [3,4] }, ticks: { color: BRAND_COLORS.navy, font: { size: 11 }, callback: v => '$' + (v/1000).toFixed(1) + 'K' } },
-      },
-      plugins: {
-        legend: { position: 'top', align: 'end', labels: { color: BRAND_COLORS.navy, font: { size: 12, weight: 'bold' } } },
-        tooltip: { callbacks: { label: it => it.dataset.label + ': $' + Number(it.parsed.y).toLocaleString() + '/wk' } },
-      },
-    },
-  });
-}
-
-function renderBenchmarkChart(rows, stateMeta) {
-  if (stateMeta && stateMeta.year) {
-    const sub = document.getElementById('bench-sub');
-    if (sub) sub.textContent = 'Information-sector GDP by state, ' + stateMeta.year + ', billions of USD. California, New York, Washington, and Texas dominate; Georgia ranks in the top dozen — driven in part by Atlanta\'s data-center cluster.';
-  }
-  const ctx = document.getElementById('benchmark-chart').getContext('2d');
-  new Chart(ctx, {
-    type: 'bar',
-    data: { labels: rows.map(r => r.state), datasets: [{ data: rows.map(r => r.gdp_b), backgroundColor: rows.map(r => r.color), borderWidth: 0 }] },
-    options: {
-      indexAxis: 'y', responsive: true, maintainAspectRatio: false,
-      scales: {
-        x: { beginAtZero: true, grid: { color: BRAND_COLORS.grid, borderDash: [3,4] }, ticks: { color: BRAND_COLORS.navy, font: { size: 11 }, callback: v => '$' + v.toFixed(0) + 'B' } },
-        y: { grid: { display: false }, ticks: { color: BRAND_COLORS.navy, font: { size: 12, weight: 'bold' } } },
-      },
-      plugins: {
-        legend: { display: false },
-        tooltip: { callbacks: { label: it => '$' + it.parsed.x.toFixed(1) + 'B (#' + rows[it.dataIndex].rank + ')' } },
-      },
-    },
-  });
-}
-
-function renderCountiesChart(counties) {
-  const ctx = document.getElementById('counties-chart').getContext('2d');
-  const labels = counties.map(c => c.name);
-  new Chart(ctx, {
-    type: 'bar',
-    data: {
-      labels,
-      datasets: [
-        { label: 'Operating MW', data: counties.map(c => c.mw_existing || 0), backgroundColor: BRAND_COLORS.green, borderWidth: 0 },
-        { label: 'Pipeline MW',  data: counties.map(c => c.mw_pipeline || 0), backgroundColor: BRAND_COLORS.mustard, borderWidth: 0 },
-      ],
-    },
-    options: {
-      indexAxis: 'y', responsive: true, maintainAspectRatio: false,
-      scales: {
-        x: { stacked: true, beginAtZero: true, grid: { color: BRAND_COLORS.grid, borderDash: [3,4] }, ticks: { color: BRAND_COLORS.navy, font: { size: 11 }, callback: v => v + ' MW' } },
-        y: { stacked: true, grid: { display: false }, ticks: { color: BRAND_COLORS.navy, font: { size: 12, weight: 'bold' } } },
-      },
-      plugins: {
-        legend: { position: 'top', align: 'end', labels: { color: BRAND_COLORS.navy, font: { size: 12, weight: 'bold' } } },
-        tooltip: { callbacks: { label: it => it.dataset.label + ': ' + it.parsed.x.toFixed(0) + ' MW' } },
-      },
-    },
-  });
-}
-
-function renderCountyTable(counties) {
-  const tbody = document.getElementById('county-tbody');
-  tbody.innerHTML = '';
-  counties.forEach(c => {
-    const tr = document.createElement('tr');
-    tr.innerHTML = `
-      <td><strong>${c.name}</strong></td>
-      <td class="num-cell">${fmtInt(c.existing)}</td>
-      <td class="num-cell">${fmtInt(c.under_construction)}</td>
-      <td class="num-cell">${fmtInt(c.announced)}</td>
-      <td class="num-cell"><strong>${fmtInt(c.total)}</strong></td>
-      <td class="num-cell">${c.proposed ? fmtInt(c.proposed) : '—'}</td>
-      <td class="num-cell">${c.mw_existing ? c.mw_existing.toFixed(0) : '—'}</td>
-      <td class="num-cell">${c.mw_pipeline ? c.mw_pipeline.toFixed(0) : '—'}</td>
-      <td class="num-cell">${c.sf_existing ? Number(c.sf_existing).toLocaleString() : '—'}</td>
-    `;
-    tbody.appendChild(tr);
-  });
-}
-
-// ---------- Leaflet facility map ----------
-const STATUS_COLORS = {
-  'operating':          '#6f8f4a',
-  'under-construction': '#f7941e',
-  'announced':          '#3f7d52',
-  'deferred':           '#a8432f',
-  'proposed':           '#231f20',
-};
-const MAP_STATUSES = ['operating', 'under-construction', 'announced', 'deferred', 'proposed'];
-
-// Module-level cache so layer toggles can re-filter without re-creating the map
-let _dcMap = null;
-let _dcMarkerLayer = null;
-let _dcAllFacilities = [];
-
-function renderFacilityMap(facilities) {
-  if (typeof L === 'undefined') {
-    console.warn('Leaflet not loaded; skipping facility map.');
-    return;
-  }
-  _dcAllFacilities = facilities.filter(f => typeof f.lat === 'number' && typeof f.lng === 'number');
-
-  // Map centered on GA — viewport sized to fit the facility bounding box
-  _dcMap = L.map('dc-map', {
-    zoomControl: true,
-    scrollWheelZoom: false,        // require shift+scroll, common UX
-    minZoom: 6, maxZoom: 16,
-  }).setView([33.75, -83.9], 7);
-
-  // Basemap: Esri World Light Gray (base + labels). Keyless. CARTO's
-  // basemaps.cartocdn.com began requiring an API key in Nov 2026 and served
-  // "API KEY REQUIRED" watermark tiles, so we moved off it.
+function renderMap(filings) {
+  if (typeof L === 'undefined') { GEI.hide('panel-map'); return; }
+  const map = L.map('dc-map', { zoomControl: true, scrollWheelZoom: false, minZoom: 6, maxZoom: 16 }).setView([32.7, -83.4], 7);
   const ESRI = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/';
   L.tileLayer(ESRI + 'World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
-    attribution: 'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors',
-    maxZoom: 16,
-  }).addTo(_dcMap);
-  L.tileLayer(ESRI + 'World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {
-    maxZoom: 16,
-  }).addTo(_dcMap);
-
-  _dcMarkerLayer = L.layerGroup().addTo(_dcMap);
-
-  // Initial render — all statuses
-  refreshMapMarkers();
-
-  // Fit bounds to the facility set
-  const lats = _dcAllFacilities.map(f => f.lat);
-  const lngs = _dcAllFacilities.map(f => f.lng);
-  if (lats.length) {
-    _dcMap.fitBounds([
-      [Math.min(...lats) - 0.1, Math.min(...lngs) - 0.1],
-      [Math.max(...lats) + 0.1, Math.max(...lngs) + 0.1],
-    ], { padding: [20, 20] });
-  }
-
-  // Legend
+    attribution: 'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors', maxZoom: 16 }).addTo(map);
+  L.tileLayer(ESRI + 'World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}', { maxZoom: 16 }).addTo(map);
+  const maxKw = Math.max.apply(null, filings.map(f => f.capacity_total_utility_kw || 0)) || 1;
+  // largest first so small pins stay clickable on top
+  filings.slice().sort((a, b) => (b.capacity_total_utility_kw || 0) - (a.capacity_total_utility_kw || 0)).forEach(f => {
+    const kw = f.capacity_total_utility_kw;
+    const marker = kw
+      ? L.circleMarker([f.lat, f.lng], { radius: 7 + 17 * Math.sqrt(kw / maxKw), color: '#fff', weight: 2, fillColor: '#c9740f', fillOpacity: 0.78 })
+      : L.circleMarker([f.lat, f.lng], { radius: 7, color: '#231f20', weight: 2, dashArray: '3,3', fillColor: '#fff', fillOpacity: 0.9 });
+    marker.bindPopup(popup(f), { maxWidth: 300 }).addTo(map);
+  });
+  map.fitBounds(filings.map(f => [f.lat, f.lng]), { padding: [30, 30] });
   const legend = L.control({ position: 'topright' });
-  legend.onAdd = function() {
+  legend.onAdd = function () {
     const div = L.DomUtil.create('div', 'dc-map-legend');
-    div.innerHTML = `
-      <h4>Status</h4>
-      <div class="row"><span class="swatch" style="background:${STATUS_COLORS['operating']}"></span> Operating</div>
-      <div class="row"><span class="swatch" style="background:${STATUS_COLORS['under-construction']}"></span> Under construction</div>
-      <div class="row"><span class="swatch" style="background:${STATUS_COLORS['announced']}"></span> Announced</div>
-      <div class="row"><span class="swatch" style="background:${STATUS_COLORS['deferred']}"></span> Deferred</div>
-      <div class="row"><span class="swatch hollow"></span> Proposed (DRI filing)</div>
-      <div class="size-note">Pin size scales with power capacity (floor area where no power figure is filed).</div>`;
+    div.innerHTML = '<h4>Filed for state review</h4>' +
+      '<div class="row"><span class="swatch"></span> States a power figure</div>' +
+      '<div class="row"><span class="swatch nomw"></span> No power figure in filing</div>' +
+      '<div class="size-note">Pin size scales with requested power.</div>';
     return div;
   };
-  legend.addTo(_dcMap);
-
-  // Layer toggle wiring
-  MAP_STATUSES.forEach(s => {
-    const cb = document.getElementById('layer-' + s);
-    if (cb) cb.addEventListener('change', refreshMapMarkers);
-  });
+  legend.addTo(map);
 }
 
-function refreshMapMarkers() {
-  if (!_dcMarkerLayer) return;
-  _dcMarkerLayer.clearLayers();
-  const enabled = new Set(
-    MAP_STATUSES
-      .filter(s => {
-        const cb = document.getElementById('layer-' + s);
-        return !cb || cb.checked;
-      })
-  );
-  let rendered = 0;
-  _dcAllFacilities.forEach(f => {
-    if (!enabled.has(f.status)) return;
-    rendered++;
-    const color = STATUS_COLORS[f.status] || '#9c867a';
-    // Radius: sqrt(kW/1000) * 2, clamped 4..18 — so a 1 MW site is ~4px and 200 MW is ~18px
-    const kW = f.capacity_total_utility_kw || f.capacity_critical_it_kw || 0;
-    const mw = kW / 1000;
-    // No power figure? Fall back to floor area (~1M sq ft ≈ a 6px pin, 8M ≈ max)
-    // so big campuses filed without a MW number (e.g. Google, Columbia County)
-    // don't render as the smallest dot on the map.
-    const r = kW
-      ? Math.max(4, Math.min(18, Math.sqrt(mw) * 2))
-      : Math.max(4, Math.min(18, Math.sqrt((f.rba_sf || 0) / 100000) * 2));
-    const proposed = f.status === 'proposed';
-    const marker = L.circleMarker([f.lat, f.lng], proposed ? {
-      // hollow + dashed: a filing, not a confirmed project
-      radius: r, fillColor: '#ffffff', fillOpacity: 0.55,
-      color: color, weight: 2, opacity: 0.9, dashArray: '4,3',
-    } : {
-      radius: r,
-      fillColor: color,
-      color: '#fff',
-      weight: 1.5,
-      opacity: 1,
-      fillOpacity: 0.85,
-    });
-    marker.bindPopup(buildFacilityPopup(f), { maxWidth: 320 });
-    marker.addTo(_dcMarkerLayer);
-  });
-  const countEl = document.getElementById('map-count');
-  if (countEl) countEl.textContent = rendered + ' facilities shown';
+function renderTable(filings) {
+  const e = GEI.esc;
+  GEI.$('fil-tbody').innerHTML = filings.map(f =>
+    '<tr><td>' + e(f.property_name) + (f.developer ? '<span class="sub">' + e(f.developer) + '</span>' : '') + '</td>' +
+    '<td>' + e(f.county) + (f.city ? '<span class="sub">' + e(f.city) + '</span>' : '') + '</td>' +
+    '<td style="white-space:nowrap">' + e(GEI.fmtDate(f.dri_filed)) + '</td>' +
+    '<td class="num-cell">' + fmtMW(f.capacity_total_utility_kw) + '</td>' +
+    '<td class="num-cell">' + (f.rba_sf ? Number(f.rba_sf).toLocaleString() : '—') + '</td>' +
+    '<td class="num-cell">' + (f.value_b ? '$' + f.value_b + 'B' : '—') + '</td>' +
+    '<td class="num-cell">' + (f.ftes ? Number(f.ftes).toLocaleString() : '—') + '</td>' +
+    '<td><a href="' + e(f.dri_url) + '" target="_blank" rel="noopener">#' + e(f.dri_id) + ' ↗</a></td></tr>').join('');
 }
-
-function buildFacilityPopup(f) {
-  const name = f.operator || f.property_name || f.address || 'Unnamed facility';
-  const stats = [];
-  const isDri = !!f.dri_id;
-  if (f.capacity_total_utility_kw) stats.push(`<span><strong>${(f.capacity_total_utility_kw/1000).toFixed(f.capacity_total_utility_kw >= 100000 ? 0 : 1)}</strong> ${isDri ? 'MW peak load requested' : 'MW utility'}</span>`);
-  if (f.value_b)                   stats.push(`<span><strong>$${Number(f.value_b) >= 10 ? Number(f.value_b).toFixed(0) : Number(f.value_b).toFixed(1)}B</strong> value at build-out</span>`);
-  if (f.capacity_critical_it_kw)   stats.push(`<span><strong>${(f.capacity_critical_it_kw/1000).toFixed(1)}</strong> MW IT</span>`);
-  if (f.rba_sf)                    stats.push(`<span><strong>${(f.rba_sf/1000).toFixed(0)}K</strong> sq ft</span>`);
-  if (f.year_built)                stats.push(`<span>built <strong>${f.year_built}</strong></span>`);
-  if (f.land_acres && isDri)       stats.push(`<span><strong>${Math.round(f.land_acres).toLocaleString()}</strong> acres</span>`);
-  const typeBits = [];
-  if (f.type) typeBits.push(f.type.charAt(0).toUpperCase() + f.type.slice(1));
-  if (f.tier) typeBits.push('Tier ' + f.tier);
-  return `
-    <div class="dc-map-popup">
-      <div class="pop-name">${escape(isDri && f.operator ? f.operator + ' — ' + (f.property_name || '') : name)}</div>
-      <span class="pop-status ${f.status || ''}">${(f.status || 'unknown').replace(/-/g, ' ')}</span>
-      <div class="pop-meta">
-        ${f.address ? escape(f.address) + '<br>' : ''}
-        ${escape(f.city || '')}, ${escape(f.county || '')} County
-        ${typeBits.length ? ' · ' + escape(typeBits.join(' · ')) : ''}
-      </div>
-      ${stats.length ? `<div class="pop-stats">${stats.join('')}</div>` : ''}
-      ${f.note ? `<div class="pop-meta">${escape(f.note)}</div>` : ''}
-      ${isDri ? `<div class="pop-dri"><a href="${f.dri_url}" target="_blank" rel="noopener">DRI #${f.dri_id}</a> filed ${escape(f.dri_filed || '')}${f.developer ? ' · ' + escape(f.developer) : ''}${f.location_approx ? ' · <em>approximate location</em>' : ''}</div>` : ''}
-    </div>`;
-}
-
-function renderLoadChart(lf) {
-  const ctx = document.getElementById('load-chart').getContext('2d');
-  new Chart(ctx, {
-    type: 'line',
-    data: {
-      labels: lf.years,
-      datasets: [
-        { label: 'Actual', data: lf.actual_gwh, borderColor: BRAND_COLORS.navy, backgroundColor: 'rgba(60, 42, 16,0.10)', tension: 0.3, borderWidth: 3, pointRadius: 3, fill: true },
-        { label: 'Forecast (IRP)', data: lf.forecast_gwh, borderColor: BRAND_COLORS.coral, backgroundColor: 'rgba(168,67,47,0.10)', tension: 0.3, borderWidth: 3, pointRadius: 3, borderDash: [6,5], fill: true },
-      ],
-    },
-    options: {
-      responsive: true, maintainAspectRatio: false,
-      scales: {
-        x: { grid: { display: false }, ticks: { color: BRAND_COLORS.navy, font: { size: 11 } } },
-        y: { beginAtZero: false, grid: { color: BRAND_COLORS.grid, borderDash: [3,4] }, ticks: { color: BRAND_COLORS.navy, font: { size: 11 }, callback: v => (v/1000).toFixed(0) + 'K GWh' } },
-      },
-      plugins: {
-        legend: { position: 'top', align: 'end', labels: { color: BRAND_COLORS.navy, font: { size: 12, weight: 'bold' } } },
-        tooltip: { callbacks: { label: it => it.dataset.label + ': ' + (it.parsed.y/1000).toFixed(1) + 'K GWh' } },
-      },
-    },
-  });
-}
-
-function renderShareChart(lf) {
-  const ctx = document.getElementById('share-chart').getContext('2d');
-  new Chart(ctx, {
-    type: 'bar',
-    data: { labels: lf.years, datasets: [{ data: lf.data_center_share_pct, backgroundColor: BRAND_COLORS.silver, borderWidth: 0 }] },
-    options: {
-      responsive: true, maintainAspectRatio: false,
-      scales: {
-        x: { grid: { display: false }, ticks: { color: BRAND_COLORS.navy, font: { size: 11 } } },
-        y: { beginAtZero: true, grid: { color: BRAND_COLORS.grid, borderDash: [3,4] }, ticks: { color: BRAND_COLORS.navy, font: { size: 11 }, callback: v => v.toFixed(0) + '%' } },
-      },
-      plugins: {
-        legend: { display: false },
-        tooltip: { callbacks: { label: it => 'DC share: ' + it.parsed.y.toFixed(1) + '%' } },
-      },
-    },
-  });
-}
-
-function renderWater(water) {
-  setText('water-measured', water.permitted_mgd != null ? water.permitted_mgd.toFixed(1) : '—');
-  setText('water-modeled',  water.modeled_remainder_mgd != null ? water.modeled_remainder_mgd.toFixed(1) : '—');
-  setText('water-total',    water.total_estimated_mgd != null ? water.total_estimated_mgd.toFixed(1) : '—');
-  setText('water-methodology', water.methodology_note || '');
-}
-
-// ---------- facility spotlight + table ----------
-
-const STATUS_ORDER = { 'operating': 0, 'under-construction': 1, 'announced': 2, 'deferred': 3 };
-
-function renderFacilitySpotlight(facilities) {
-  const grid = document.getElementById('facility-spotlight');
-  grid.innerHTML = '';
-  const spotlight = facilities
-    .filter(f => (f.status === 'operating' || f.status === 'under-construction'))
-    .slice()
-    .sort((a, b) => (b.capacity_total_utility_kw || 0) - (a.capacity_total_utility_kw || 0))
-    .slice(0, 8);
-  spotlight.forEach(f => {
-    const status = f.status || '';
-    const card = document.createElement('div');
-    card.className = 'facility-card status-' + status;
-    const footprint = [];
-    if (f.capacity_total_utility_kw) footprint.push(`<div class="stat"><strong>${(f.capacity_total_utility_kw/1000).toFixed(1)}</strong> MW utility</div>`);
-    if (f.capacity_critical_it_kw) footprint.push(`<div class="stat"><strong>${(f.capacity_critical_it_kw/1000).toFixed(1)}</strong> MW IT</div>`);
-    if (f.rba_sf) footprint.push(`<div class="stat"><strong>${(f.rba_sf/1000).toFixed(0)}K</strong> sq ft</div>`);
-    if (f.year_built) footprint.push(`<div class="stat">built <strong>${f.year_built}</strong></div>`);
-    const operatorOrProperty = f.operator || f.property_name || '';
-    const typeLine = [f.type ? f.type.charAt(0).toUpperCase() + f.type.slice(1) : null, f.tier ? 'Tier ' + f.tier : null].filter(Boolean).join(' · ');
-    card.innerHTML = `
-      <div class="head">
-        <h3 class="name">${operatorOrProperty || f.address || ''}</h3>
-        <span class="status-pill">${(status || '').replace(/-/g,' ')}</span>
-      </div>
-      <div class="city">${f.city || ''}, ${f.county || ''} County</div>
-      <div class="operator">${f.address || ''}</div>
-      ${typeLine ? `<div class="typeline">${typeLine}</div>` : ''}
-      <div class="footprint">${footprint.join('')}</div>
-    `;
-    grid.appendChild(card);
-  });
-}
-
-function renderPending(pending) {
-  if (!pending || !pending.length) return;
-  document.getElementById('pending-panel').style.display = '';
-  const ul = document.getElementById('pending-list');
-  ul.innerHTML = '';
-  pending.forEach(p => {
-    const li = document.createElement('li');
-    const mw = p.mw_hint ? ` — <strong>${p.mw_hint} MW</strong>` : '';
-    const inv = p.investment_m_hint ? ` ($${p.investment_m_hint.toFixed(0)}M)` : '';
-    li.innerHTML = `<a href="${p.url}" target="_blank" rel="noopener">${p.title || p.url}</a> <span style="color: var(--ink-soft);">— ${p.source_domain}${mw}${inv}</span>`;
-    ul.appendChild(li);
-  });
-}
-
-// Sortable / filterable facility table
-let SORT_KEY = 'rba_sf';
-let SORT_DIR = -1;
-
-function renderFacilityTable(facilities) {
-  // populate county filter
-  const sel = document.getElementById('filter-county');
-  const counties = [...new Set(facilities.map(f => f.county).filter(Boolean))].sort();
-  counties.forEach(c => {
-    const opt = document.createElement('option');
-    opt.value = c; opt.textContent = c;
-    sel.appendChild(opt);
-  });
-
-  document.querySelectorAll('table.fac-table th').forEach(th => {
-    th.addEventListener('click', () => {
-      const k = th.getAttribute('data-sort');
-      if (!k) return;
-      if (SORT_KEY === k) SORT_DIR *= -1;
-      else { SORT_KEY = k; SORT_DIR = k === 'address' || k === 'operator' || k === 'county' || k === 'status' || k === 'type' ? 1 : -1; }
-      document.querySelectorAll('table.fac-table th .sort-indicator').forEach(el => el.textContent = '');
-      th.querySelector('.sort-indicator').textContent = SORT_DIR === 1 ? '▲' : '▼';
-      renderFilteredFacilities();
-    });
-  });
-
-  ['filter-county', 'filter-status', 'filter-type', 'filter-text'].forEach(id => {
-    document.getElementById(id).addEventListener('input', renderFilteredFacilities);
-  });
-
-  renderFilteredFacilities();
-}
-
-function renderFilteredFacilities() {
-  const all = (DATA && DATA.facilities) || [];
-  const fc = document.getElementById('filter-county').value;
-  const fs = document.getElementById('filter-status').value;
-  const ft = document.getElementById('filter-type').value;
-  const fx = (document.getElementById('filter-text').value || '').trim().toLowerCase();
-  let rows = all.filter(f => {
-    if (fc && f.county !== fc) return false;
-    if (fs && f.status !== fs) return false;
-    if (ft && f.type !== ft) return false;
-    if (fx) {
-      const blob = (f.address + ' ' + (f.operator || '') + ' ' + (f.property_name || '') + ' ' + (f.city || '')).toLowerCase();
-      if (!blob.includes(fx)) return false;
-    }
-    return true;
-  });
-  rows.sort((a, b) => {
-    const av = a[SORT_KEY], bv = b[SORT_KEY];
-    if (av == null && bv == null) return 0;
-    if (av == null) return 1;
-    if (bv == null) return -1;
-    if (typeof av === 'number' && typeof bv === 'number') return (av - bv) * SORT_DIR;
-    return String(av).localeCompare(String(bv)) * SORT_DIR;
-  });
-  const tbody = document.getElementById('fac-tbody');
-  tbody.innerHTML = '';
-  rows.forEach(f => {
-    const tr = document.createElement('tr');
-    tr.innerHTML = `
-      <td>${f.dri_id ? `<a href="${f.dri_url}" target="_blank" rel="noopener">DRI #${f.dri_id}</a> · ${escape(f.property_name || '')}` : escape(f.address || '')}</td>
-      <td>${escape(f.operator || f.property_name || '—')}</td>
-      <td>${escape(f.county || '—')}</td>
-      <td class="status-cell ${f.status || ''}"><span class="pill">${(f.status || '—').replace(/-/g, ' ')}</span></td>
-      <td>${escape(f.type || '—')}</td>
-      <td class="num-cell">${f.rba_sf ? Number(f.rba_sf).toLocaleString() : '—'}</td>
-      <td class="num-cell">${f.capacity_total_utility_kw ? Number(f.capacity_total_utility_kw).toLocaleString() : '—'}</td>
-      <td class="num-cell">${f.year_built || '—'}</td>
-    `;
-    tbody.appendChild(tr);
-  });
-  document.getElementById('fac-count').textContent = rows.length + ' facilities';
-}
-
-function escape(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
-
-// ---------- policy ----------
-
-function renderPolicy(policy, kpis) {
-  const tl = document.getElementById('policy-timeline');
-  tl.innerHTML = '';
-  (policy.exemption_timeline || []).slice().sort((a, b) => a.year - b.year).forEach(e => {
-    const li = document.createElement('li');
-    li.innerHTML = `<span class="yr">${e.year}</span><span class="lbl">${escape(e.event)}</span>${e.detail ? `<span class="detail">${escape(e.detail)}</span>` : ''}`;
-    tl.appendChild(li);
-  });
-
-  const tb = document.getElementById('bills-tbody');
-  tb.innerHTML = '';
-  (policy.active_bills || []).forEach(b => {
-    const tr = document.createElement('tr');
-    const titleHtml = `<strong>${escape(b.title || '')}</strong>${b.summary ? `<div style="color: var(--ink-soft); margin-top: 4px; font-size: 12px;">${escape(b.summary)}</div>` : ''}${b.url ? ` <a href="${b.url}" target="_blank" rel="noopener" style="font-size: 12px;">[source]</a>` : ''}`;
-    tr.innerHTML = `
-      <td class="bill-num">${escape(b.bill || '')}</td>
-      <td>${titleHtml}</td>
-      <td><span class="status-tag">${escape(b.status || '—')}</span><div style="font-size: 11px; color: var(--ink-soft); margin-top: 4px;">${escape(b.session || '')}</div></td>
-    `;
-    tb.appendChild(tr);
-  });
-
-  if (kpis.exemption_forgone_revenue_m != null) {
-    setText('forgone-rev', '$' + Number(kpis.exemption_forgone_revenue_m).toFixed(0) + 'M');
-  }
-  if (policy.exemption_forgone_revenue_year) {
-    setText('forgone-rev-year', 'FY' + policy.exemption_forgone_revenue_year);
-  }
-}
-
-function renderPeerChart(rows) {
-  const ctx = document.getElementById('peer-chart').getContext('2d');
-  new Chart(ctx, {
-    type: 'bar',
-    data: {
-      labels: rows.map(r => r.state),
-      datasets: [
-        { label: 'Operating MW', data: rows.map(r => r.mw_existing || 0), backgroundColor: rows.map(r => r.color), borderWidth: 0 },
-        { label: 'Pipeline MW',  data: rows.map(r => r.mw_pipeline || 0), backgroundColor: rows.map(r => r.color + '88'), borderWidth: 0 },
-      ],
-    },
-    options: {
-      indexAxis: 'y', responsive: true, maintainAspectRatio: false,
-      scales: {
-        x: { stacked: true, beginAtZero: true, grid: { color: BRAND_COLORS.grid, borderDash: [3,4] }, ticks: { color: BRAND_COLORS.navy, font: { size: 11 }, callback: v => v.toLocaleString() + ' MW' } },
-        y: { stacked: true, grid: { display: false }, ticks: { color: BRAND_COLORS.navy, font: { size: 12, weight: 'bold' } } },
-      },
-      plugins: {
-        legend: { position: 'top', align: 'end', labels: { color: BRAND_COLORS.navy, font: { size: 12, weight: 'bold' } } },
-        tooltip: { callbacks: { label: it => it.dataset.label + ': ' + it.parsed.x.toLocaleString() + ' MW' } },
-      },
-    },
-  });
-}
-
-document.addEventListener('DOMContentLoaded', () => {
-  init().catch(err => {
-    console.error('data centers init failed:', err);
-    document.querySelector('main').insertAdjacentHTML('beforeend',
-      '<div style="padding:20px; color:var(--coral); font-weight:600;">Failed to load data center data. Check console.</div>');
-  });
-});
 </script>
 </body>
 </html>
