@@ -14,6 +14,8 @@ maintains:
                          until scripts/fetch_county_jobs.py has produced it)
   data/county_economy.json  income / gdp_industry / real_gdp layers (BEA personal
                          income + GDP by industry; optional, from fetch_county_income.py)
+  data/county_people.json  acs / commute layers (ACS demographics + LEHD commuting
+                         flows; optional, from fetch_county_people.py)
 
 Values are baked into static HTML at build time (deterministic — unchanged data
 produces no git diff), so the pages need no client-side data fetch; only the
@@ -64,6 +66,12 @@ def load_records() -> tuple[list[dict], dict]:
         eco = json.loads((DATA / "county_economy.json").read_text())
     except Exception:
         eco = {}
+    try:
+        ppl = json.loads((DATA / "county_people.json").read_text())
+    except Exception:
+        ppl = {}
+    pacs_l, com_l = ppl.get("acs") or {}, ppl.get("commute") or {}
+    pacs_c, com_c = pacs_l.get("counties") or {}, com_l.get("counties") or {}
     inc_l, gdpi_l, rgdp_l = eco.get("income") or {}, eco.get("gdp_industry") or {}, eco.get("real_gdp") or {}
     inc_c, gdpi_c, rgdp_c = inc_l.get("counties") or {}, gdpi_l.get("counties") or {}, rgdp_l.get("counties") or {}
 
@@ -137,6 +145,10 @@ def load_records() -> tuple[list[dict], dict]:
             "inc": inc_c.get(f),
             "pcpi": ((inc_c.get(f) or {}).get("pcpi") or [None])[-1],
             "gdpi": gdpi_c.get(f),
+            "ppl": pacs_c.get(f) or {},
+            "bachelors": (pacs_c.get(f) or {}).get("pct_bachelors_plus"),
+            "lfpr": (pacs_c.get(f) or {}).get("lfpr"),
+            "com": com_c.get(f),
             "rgdp": rgdp_c.get(f),
             "jobs_rank": jobs_rank.get(f),
             "wage_rank": wage_rank.get(f),
@@ -147,7 +159,8 @@ def load_records() -> tuple[list[dict], dict]:
         have.sort(key=lambda r: r[key] if low_first else -r[key])
         return {r["fips"]: i + 1 for i, r in enumerate(have)}, len(have)
     rank_specs = [("pop_latest", False), ("growth_pct", False), ("gdp_pc", False), ("income", False),
-                  ("home_value", False), ("poverty", True), ("pcpi", False)]
+                  ("home_value", False), ("poverty", True), ("pcpi", False),
+                  ("bachelors", False), ("lfpr", False)]
     rank_n = {}
     for key, low in rank_specs:
         rk, n = _rk(key, low)
@@ -176,6 +189,10 @@ def load_records() -> tuple[list[dict], dict]:
         "inc_year": inc_l.get("year"),
         "inc_years": inc_l.get("years") or [],
         "emp_year": inc_l.get("emp_year"),
+        "ppl_window": pacs_l.get("vintage_window"),
+        "ppl_ga": (pacs_l.get("benchmarks") or {}).get("georgia") or {},
+        "ppl_us": (pacs_l.get("benchmarks") or {}).get("us") or {},
+        "com_year": com_l.get("year"),
         "inc_bench": inc_l.get("benchmarks") or {},
         "gdpi_year": gdpi_l.get("year"),
         "rgdp_year": rgdp_l.get("year"),
@@ -517,6 +534,11 @@ def render_compare(r: dict, meta: dict) -> str:
     rows.append(("Unemployment rate", _pct(r["ur_latest"]), rk(r.get("ur_rank"), n, "lowest"), (_pct(meta["ur_state_avg"]) + " (county average)") if meta.get("ur_state_avg") is not None else "—"))
     if r.get("pcpi") is not None:
         rows.append(("Per capita personal income", _usd(r["pcpi"]), rk(ranks.get("pcpi"), meta["rank_n"]["pcpi"]), _usd(meta["inc_bench"].get("georgia_pcpi"))))
+    a = r.get("ppl") or {}
+    if a.get("pct_bachelors_plus") is not None:
+        rows.append(("Bachelor&rsquo;s degree or higher", _pct(a["pct_bachelors_plus"]), rk(ranks.get("bachelors"), meta["rank_n"]["bachelors"]), _pct(meta["ppl_ga"].get("pct_bachelors_plus"))))
+    if a.get("lfpr") is not None:
+        rows.append(("Labor force participation", _pct(a["lfpr"]), rk(ranks.get("lfpr"), meta["rank_n"]["lfpr"]), _pct(meta["ppl_ga"].get("lfpr"))))
     rows += [
         ("Median household income", _usd(r["income"]), rk(ranks.get("income"), meta["rank_n"]["income"]), "—"),
         ("Poverty rate", _pct(r["poverty"]), rk(ranks.get("poverty"), meta["rank_n"]["poverty"], "lowest"), _pct(meta.get("ga_poverty"))),
@@ -536,6 +558,119 @@ def render_compare(r: dict, meta: dict) -> str:
         </tbody>
       </table>
     </div>
+  </div>
+"""
+
+
+# ---------- people and commuting sections ----------
+
+def _bench(meta, key, fmt):
+    parts = []
+    if meta["ppl_ga"].get(key) is not None: parts.append(f'Georgia {fmt(meta["ppl_ga"][key])}')
+    if meta["ppl_us"].get(key) is not None: parts.append(f'U.S. {fmt(meta["ppl_us"][key])}')
+    return " &middot; ".join(parts)
+
+
+def _card(label, value, *subs):
+    sub = "".join(f'<div class="stat-sub">{x}</div>' for x in subs if x)
+    return f'<div class="stat-card"><div class="label">{label}</div><div class="value">{value}</div>{sub}</div>'
+
+
+def _cards(cards, indent=6):
+    pad = " " * indent
+    return f'<div class="stat-grid">\n{pad}  ' + f"\n{pad}  ".join(cards) + f"\n{pad}</div>"
+
+
+def render_people(r: dict, meta: dict) -> str:
+    a = r.get("ppl") or {}
+    if not any(a.get(k) is not None for k in ("median_age", "pct_bachelors_plus", "lfpr")):
+        return ""
+    _yrs = lambda v: f"{v:.1f}"
+    cards = []
+    if a.get("median_age") is not None:
+        cards.append(_card("Median age", _yrs(a["median_age"]), "years", _bench(meta, "median_age", _yrs)))
+    if a.get("pct_under_18") is not None:
+        cards.append(_card("Under 18", _pct(a["pct_under_18"]), "of residents", _bench(meta, "pct_under_18", _pct)))
+    if a.get("pct_65_plus") is not None:
+        cards.append(_card("65 and older", _pct(a["pct_65_plus"]), "of residents", _bench(meta, "pct_65_plus", _pct)))
+    if a.get("pct_hs_plus") is not None:
+        cards.append(_card("High school diploma or higher", _pct(a["pct_hs_plus"]), "of adults 25+", _bench(meta, "pct_hs_plus", _pct)))
+    if a.get("pct_bachelors_plus") is not None:
+        cards.append(_card("Bachelor&rsquo;s degree or higher", _pct(a["pct_bachelors_plus"]), "of adults 25+ &middot; " + _rank_txt(r, meta, "bachelors"), _bench(meta, "pct_bachelors_plus", _pct)))
+    if a.get("lfpr") is not None:
+        cards.append(_card("Labor force participation", _pct(a["lfpr"]), "of residents 16+ &middot; " + _rank_txt(r, meta, "lfpr"), _bench(meta, "lfpr", _pct)))
+    return f"""
+  <div class="chart-panel" style="margin-top: 22px;">
+    <h2>People</h2>
+    <p class="sub">Age, education and labor force participation of {r['name']} County residents (Census ACS 5-year, {meta['ppl_window']}).</p>
+    {_cards(cards, 4)}
+  </div>
+"""
+
+
+def render_commute(r: dict, meta: dict) -> str:
+    a = r.get("ppl") or {}
+    c = r.get("com") or {}
+    name = r["name"]
+    acs_cards = []
+    if a.get("mean_commute_min") is not None:
+        _min = lambda v: f"{v:.1f} min"
+        acs_cards.append(_card("Average commute", _min(a["mean_commute_min"]), "one way", _bench(meta, "mean_commute_min", _min)))
+    if a.get("pct_work_in_county") is not None:
+        acs_cards.append(_card("Work in home county", _pct(a["pct_work_in_county"]), "of working residents", _bench(meta, "pct_work_in_county", _pct)))
+    if a.get("pct_drive_alone") is not None:
+        acs_cards.append(_card("Drive alone", _pct(a["pct_drive_alone"]), "of workers", _bench(meta, "pct_drive_alone", _pct)))
+    if a.get("pct_wfh") is not None:
+        acs_cards.append(_card("Work from home", _pct(a["pct_wfh"]), "of workers", _bench(meta, "pct_wfh", _pct)))
+    if not acs_cards and not c.get("jobs"):
+        return ""
+    acs_html = _cards(acs_cards, 4) if acs_cards else ""
+
+    flow_html = ""
+    if c.get("jobs"):
+        jobs, res, both = c["jobs"], c.get("employed_residents") or 0, c.get("live_and_work") or 0
+        inflow, outflow = c.get("inflow") or 0, c.get("outflow") or 0
+        net = inflow - outflow
+        share = lambda n, d: (f"{n / d * 100:.1f}%" if d else "—")
+        cards = [
+            _card("Jobs in the county", _num(jobs), "primary jobs"),
+            _card("Held by residents", _num(both), f"{share(both, jobs)} of jobs"),
+            _card("Held by in-commuters", _num(inflow), f"{share(inflow, jobs)} of jobs"),
+            _card("Residents commuting out", _num(outflow), f"{share(outflow, res)} of working residents"),
+            _card("Net commuter flow", _sg(net), "more workers arrive than leave" if net > 0 else ("more workers leave than arrive" if net < 0 else "balanced")),
+        ]
+
+        def tbl(title, head, items, denom):
+            if not items:
+                return ""
+            rows = "\n            ".join(
+                f'<tr><td class="row-name">{i["name"]}</td><td class="numeric">{_num(i["n"])}</td><td class="numeric">{share(i["n"], denom)}</td></tr>'
+                for i in items)
+            return f"""
+        <div>
+          <h3 class="cj-h">{title}</h3>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead><tr><th>County</th><th class="numeric">Workers</th><th class="numeric">{head}</th></tr></thead>
+              <tbody>
+            {rows}
+              </tbody>
+            </table>
+          </div>
+        </div>"""
+        origins = [{"name": f"{name} (live and work here)", "n": both}] + [dict(i) for i in (c.get("top_origins") or [])]
+        dests = [{"name": f"{name} (live and work here)", "n": both}] + [dict(i) for i in (c.get("top_destinations") or [])]
+        flow_html = f"""
+    <h3 class="cj-h">Worker flows, {meta['com_year']}</h3>
+    {_cards(cards, 4)}
+    <div class="cj-two">{tbl(f"Where people who work in {name} County live", "Share of jobs", origins, jobs)}{tbl(f"Where {name} County residents work", "Share of working residents", dests, res)}
+    </div>"""
+    return f"""
+  <div class="chart-panel" style="margin-top: 22px;">
+    <h2>Commuting</h2>
+    <p class="sub">How {name} County residents get to work, and where the county's workforce comes from.</p>
+    {acs_html}{flow_html}
+    <p class="source-note">Commute time, mode and work-in-county share: Census ACS 5-year ({meta['ppl_window']}), based on where residents say they work. Worker flows: Census LEHD Origin-Destination Employment Statistics ({meta['com_year']}), each worker's primary job, from employer payroll records, so the two sources will not match exactly.</p>
   </div>
 """
 
@@ -592,6 +727,8 @@ def render_page(r: dict, meta: dict) -> str:
     pcpi_series_json = json.dumps(inc_b["series"], separators=(",", ":")) if inc_b["series"] else "null"
     gdp_panel = render_gdp(r, meta)
     compare_panel = render_compare(r, meta)
+    people_panel = render_people(r, meta)
+    commute_panel = render_commute(r, meta)
 
     permits = "—"
     if r["permit_sf"] is not None or r["permit_mf"] is not None:
@@ -616,6 +753,9 @@ def render_page(r: dict, meta: dict) -> str:
 .cj-bar {{ display: inline-block; width: 90px; height: 8px; margin-left: 10px; background: var(--border); border-radius: 4px; overflow: hidden; vertical-align: middle; }}
 .cj-bar span {{ display: block; height: 100%; background: var(--peach-deep); }}
 @media (max-width: 600px) {{ .cj-bar {{ display: none; }} }}
+.cj-two {{ display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; }}
+.cj-two > div {{ min-width: 0; }}
+@media (max-width: 800px) {{ .cj-two {{ grid-template-columns: 1fr; }} }}
 </style>
 </head>
 <body>
@@ -645,13 +785,14 @@ def render_page(r: dict, meta: dict) -> str:
     <div class="chart-canvas-med"><canvas id="ur-trend"></canvas></div>
   </div>
 
-{inc_b["panel"]}{gdp_panel}
+{commute_panel}{inc_b["panel"]}{gdp_panel}
   <div class="chart-panel" style="margin-top: 22px;">
     <h2>Population &amp; migration</h2>
     <p class="sub">Components of change behind {name} County's {_pct(r['growth_pct'])} growth (Census PEP, {meta['pop_year']}).</p>
     {comp_cards or '<p class="source-note">County component-of-change detail not available.</p>'}
   </div>
 
+{people_panel}
   <div class="chart-panel" style="margin-top: 22px;">
     <h2>Housing</h2>
     <p class="sub">Median values from Census ACS ({meta['acs_year']}); permits from the Building Permits Survey ({meta['permit_year']}).</p>

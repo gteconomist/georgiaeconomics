@@ -34,6 +34,9 @@
 .cj-bar { display: inline-block; width: 90px; height: 8px; margin-left: 10px; background: var(--border); border-radius: 4px; overflow: hidden; vertical-align: middle; }
 .cj-bar span { display: block; height: 100%; background: var(--peach-deep); }
 @media (max-width: 600px) { .cj-bar { display: none; } }
+.cj-two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; }
+.cj-two > div { min-width: 0; }
+@media (max-width: 800px) { .cj-two { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -250,6 +253,7 @@
         <div class="stat-card"><div class="label">Net population change</div><div class="value">+2,386</div></div>
       </div>
   </div>
+
 
   <div class="chart-panel" style="margin-top: 22px;">
     <h2>Housing</h2>
