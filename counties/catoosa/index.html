@@ -115,6 +115,7 @@
           <tr><td class="row-name">Jobs</td><td class="numeric">16,706</td><td class="numeric">44th-most of 159</td><td class="numeric">4,911,767</td></tr>
           <tr><td class="row-name">Average weekly wage</td><td class="numeric">$904</td><td class="numeric">110th-highest of 159</td><td class="numeric">$1,404</td></tr>
           <tr><td class="row-name">Unemployment rate</td><td class="numeric">3.3%</td><td class="numeric">31st-lowest of 159</td><td class="numeric">3.8% (county average)</td></tr>
+          <tr><td class="row-name">Per capita personal income</td><td class="numeric">$49,279</td><td class="numeric">88th-highest of 159</td><td class="numeric">$65,111</td></tr>
           <tr><td class="row-name">Median household income</td><td class="numeric">$74,639</td><td class="numeric">36th-highest of 159</td><td class="numeric">—</td></tr>
           <tr><td class="row-name">Poverty rate</td><td class="numeric">9.9%</td><td class="numeric">22nd-lowest of 159</td><td class="numeric">13.4%</td></tr>
           <tr><td class="row-name">GDP per capita</td><td class="numeric">$33,361</td><td class="numeric">120th-highest of 159</td><td class="numeric">$82,819</td></tr>
@@ -178,9 +179,28 @@
     <h2>Income</h2>
     <p class="sub">Personal income of Catoosa County residents from all sources (BEA), with household income and poverty from the Census ACS.</p>
     <div class="stat-grid">
+      <div class="stat-card"><div class="label">Per capita personal income</div><div class="value">$49,279</div><div class="stat-sub">2025 &middot; 88th-highest of 159</div><div class="stat-sub">76% of Georgia &middot; 64% of U.S.</div></div>
+      <div class="stat-card"><div class="label">Total personal income</div><div class="value">$3.43bn</div><div class="stat-sub">2025</div></div>
       <div class="stat-card"><div class="label">Median household income</div><div class="value">$74,639</div><div class="stat-sub">ACS 2024 &middot; 36th-highest of 159</div></div>
       <div class="stat-card"><div class="label">Poverty rate</div><div class="value">9.9%</div><div class="stat-sub">22nd-lowest of 159 &middot; Georgia 13.4%</div></div>
     </div>
+      <h3 class="cj-h">Per capita personal income, 2015&ndash;2025</h3>
+      <div class="chart-canvas-med cj-chart"><canvas id="pcpi-trend"></canvas></div>
+      <h3 class="cj-h">Where personal income comes from, 2025</h3>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Source</th><th class="numeric">Amount</th><th class="numeric">Share of personal income</th></tr></thead>
+          <tbody>
+          <tr><td class="row-name">Net earnings from work</td><td class="numeric">$2.12bn</td><td class="numeric cj-share">61.8%<span class="cj-bar"><span style="width:61.8%"></span></span></td></tr>
+          <tr><td class="row-name">Transfer receipts (Social Security, Medicare, Medicaid, etc.)</td><td class="numeric">$853.2m</td><td class="numeric cj-share">24.9%<span class="cj-bar"><span style="width:24.9%"></span></span></td></tr>
+          <tr><td class="row-name">Dividends, interest &amp; rent</td><td class="numeric">$456.5m</td><td class="numeric cj-share">13.3%<span class="cj-bar"><span style="width:13.3%"></span></span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 class="cj-h">Commuting and self-employment, 2025</h3>
+      <div class="stat-grid">
+        <div class="stat-card"><div class="label">Commuter earnings flow</div><div class="value">+$971.8m</div><div class="stat-sub">net earnings residents bring home from jobs in other counties</div></div>
+      </div>
     <p class="source-note">Personal income, its sources and total employment: BEA regional accounts (CAINC1, CAINC4). Median household income and poverty: Census ACS 5-year. Per capita personal income is total income divided by population, so it runs higher than what a typical household earns.</p>
   </div>
 
@@ -190,7 +210,33 @@
     <div class="stat-grid">
       <div class="stat-card"><div class="label">GDP</div><div class="value">$2.32bn</div><div class="stat-sub">2025, current dollars</div></div>
       <div class="stat-card"><div class="label">GDP per capita</div><div class="value">$33,361</div><div class="stat-sub">120th-highest of 159</div></div>
+      <div class="stat-card"><div class="label">Real GDP growth</div><div class="value">+2.0%</div><div class="stat-sub">2024&ndash;2025</div></div>
+      <div class="stat-card"><div class="label">Real GDP growth, 5 years</div><div class="value">+11.0%</div><div class="stat-sub">2020&ndash;2025</div></div>
     </div>
+      <h3 class="cj-h">GDP by industry, 2025</h3>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Industry</th><th class="numeric">GDP</th><th class="numeric">Share of county GDP</th></tr></thead>
+          <tbody>
+          <tr><td class="row-name">Finance, insurance & real estate</td><td class="numeric">$612.4m</td><td class="numeric cj-share">26.4%<span class="cj-bar"><span style="width:26.4%"></span></span></td></tr>
+          <tr><td class="row-name">Retail trade</td><td class="numeric">$338.4m</td><td class="numeric cj-share">14.6%<span class="cj-bar"><span style="width:14.6%"></span></span></td></tr>
+          <tr><td class="row-name">Government</td><td class="numeric">$244.7m</td><td class="numeric cj-share">10.5%<span class="cj-bar"><span style="width:10.5%"></span></span></td></tr>
+          <tr><td class="row-name">Manufacturing</td><td class="numeric">$213.0m</td><td class="numeric cj-share">9.2%<span class="cj-bar"><span style="width:9.2%"></span></span></td></tr>
+          <tr><td class="row-name">Education & health care</td><td class="numeric">$152.9m</td><td class="numeric cj-share">6.6%<span class="cj-bar"><span style="width:6.6%"></span></span></td></tr>
+          <tr><td class="row-name">Wholesale trade</td><td class="numeric">$128.9m</td><td class="numeric cj-share">5.5%<span class="cj-bar"><span style="width:5.5%"></span></span></td></tr>
+          <tr><td class="row-name">Arts, accommodation & food</td><td class="numeric">$122.6m</td><td class="numeric cj-share">5.3%<span class="cj-bar"><span style="width:5.3%"></span></span></td></tr>
+          <tr><td class="row-name">Other services</td><td class="numeric">$113.0m</td><td class="numeric cj-share">4.9%<span class="cj-bar"><span style="width:4.9%"></span></span></td></tr>
+          <tr><td class="row-name">Professional & business services</td><td class="numeric">$97.0m</td><td class="numeric cj-share">4.2%<span class="cj-bar"><span style="width:4.2%"></span></span></td></tr>
+          <tr><td class="row-name">Utilities</td><td class="numeric">$9.2m</td><td class="numeric cj-share">0.4%<span class="cj-bar"><span style="width:0.4%"></span></span></td></tr>
+          <tr><td class="row-name">Mining & quarrying</td><td class="numeric">$6.9m</td><td class="numeric cj-share">0.3%<span class="cj-bar"><span style="width:0.3%"></span></span></td></tr>
+          <tr><td class="row-name">Agriculture, forestry & fishing</td><td class="numeric">$0.0m</td><td class="numeric cj-share">0.0%<span class="cj-bar"><span style="width:0.0%"></span></span></td></tr>
+          <tr><td class="row-name">Construction</td><td class="numeric">$0.0m</td><td class="numeric cj-share">0.0%<span class="cj-bar"><span style="width:0.0%"></span></span></td></tr>
+          <tr><td class="row-name">Transportation & warehousing</td><td class="numeric">$0.0m</td><td class="numeric cj-share">0.0%<span class="cj-bar"><span style="width:0.0%"></span></span></td></tr>
+          <tr><td class="row-name">Information</td><td class="numeric">$0.0m</td><td class="numeric cj-share">0.0%<span class="cj-bar"><span style="width:0.0%"></span></span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="source-note">BEA county GDP by industry, current dollars.</p>
   </div>
 
   <div class="chart-panel" style="margin-top: 22px;">
@@ -271,7 +317,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
   trend('jobs-trend', {"labels":["2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"values":[15088,14092,14842,15213,15552,15004,15465,16041,16028,16284,16421]}, 'jobs');
-  trend('pcpi-trend', null, '$');
+  trend('pcpi-trend', {"labels":["2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"values":[32224.0,32640.0,33853.0,34897.0,36149.0,39119.0,42211.0,43960.0,45938.0,47543.0,49279.0]}, '$');
 });
 </script>
 </body>
