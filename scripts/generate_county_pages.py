@@ -175,6 +175,7 @@ def load_records() -> tuple[list[dict], dict]:
         "rank_n": rank_n,
         "inc_year": inc_l.get("year"),
         "inc_years": inc_l.get("years") or [],
+        "emp_year": inc_l.get("emp_year"),
         "inc_bench": inc_l.get("benchmarks") or {},
         "gdpi_year": gdpi_l.get("year"),
         "rgdp_year": rgdp_l.get("year"),
@@ -427,16 +428,16 @@ def render_income(r: dict, meta: dict) -> dict:
     if adj is not None:
         what = ("net earnings residents bring home from jobs in other counties" if adj >= 0
                 else "net earnings that leave with workers who live elsewhere")
-        extra.append(f'<div class="stat-card"><div class="label">Commuter earnings flow</div><div class="value">{("+" if adj >= 0 else "") + _money_k(adj)}</div><div class="stat-sub">{what}</div></div>')
+        extra.append(f'<div class="stat-card"><div class="label">Commuter earnings flow</div><div class="value">{("+" if adj >= 0 else "") + _money_k(adj)}</div><div class="stat-sub">{yr} &middot; {what}</div></div>')
     te, pe = inc.get("total_emp"), inc.get("proprietors_emp")
     if te is not None:
-        extra.append(f'<div class="stat-card"><div class="label">Total employment (BEA)</div><div class="value">{_num(te)}</div><div class="stat-sub">full- and part-time jobs, including the self-employed</div></div>')
+        extra.append(f'<div class="stat-card"><div class="label">Total employment (BEA)</div><div class="value">{_num(te)}</div><div class="stat-sub">{meta.get("emp_year") or yr} &middot; full- and part-time jobs, including the self-employed</div></div>')
     if te and pe is not None:
         extra.append(f'<div class="stat-card"><div class="label">Self-employed share</div><div class="value">{_pct(pe / te * 100)}</div><div class="stat-sub">{_num(pe)} proprietors</div></div>')
     extra_html = ""
     if extra:
         extra_html = f"""
-      <h3 class="cj-h">Commuting and self-employment, {yr}</h3>
+      <h3 class="cj-h">Commuting and self-employment</h3>
       <div class="stat-grid">
         {chr(10).join('        ' + x for x in extra).strip()}
       </div>"""

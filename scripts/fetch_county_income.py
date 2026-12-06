@@ -44,8 +44,11 @@ CAINC4_LINES = {
     "dir":             ("46", "dividends, interest, and rent"),
     "transfers":       ("47", "personal current transfer receipts"),
     "residence_adj":   ("42", "adjustment for residence"),
-    "total_emp":       ("7010", "total employment"),
-    "proprietors_emp": ("7040", "proprietors employment"),
+}
+# Employment lives in its own table (CAEMP25N), which can lag income by a year.
+CAEMP_LINES = {
+    "total_emp":       ("10", "total employment"),
+    "proprietors_emp": ("40", "proprietors employment"),
 }
 # (fallback LineCode, BEA industry name, short label shown on the page)
 CAGDP2_INDUSTRIES = [
@@ -67,6 +70,9 @@ CAGDP2_INDUSTRIES = [
 ]
 
 
+NOTE_SEEN = [False]   # did any BEA row carry a NoteRef flag this run?
+
+
 def _norm(s: str) -> str:
     return re.sub(r"[^a-z0-9]+", "", (s or "").lower())
 
@@ -86,7 +92,14 @@ def county_values(table: str, line: str, year: int) -> dict:
     for row in G._rows(res):
         fips = (row.get("GeoFips") or "").strip()
         if len(fips) == 5 and fips.startswith("13") and fips != "13000":
-            out[fips] = G._val(row)     # None for (D)/(NA)
+            v = G._val(row)
+            # BEA reports withheld cells as DataValue "(D)" or as 0 with a NoteRef flag.
+            note = str(row.get("NoteRef") or "")
+            if note:
+                NOTE_SEEN[0] = True
+            if "(D)" in note or "(NA)" in note:
+                v = None
+            out[fips] = v
     return out
 
 
@@ -101,16 +114,14 @@ def latest_year(table: str, line: str):
     return None, {}
 
 
-def resolve_cainc4() -> dict:
-    codes = G._bea_linecodes("CAINC4")
+def resolve_lines(table: str, spec: dict) -> dict:
+    codes = G._bea_linecodes(table)
+    by_code = {str(c.get("Key")): c.get("Desc") for c in codes}
     out = {}
-    for key, (fallback, needle) in CAINC4_LINES.items():
+    for key, (fallback, needle) in spec.items():
         hit = next((c for c in codes if _norm(needle) in _norm(c.get("Desc", ""))), None)
-        # "total employment" must not match "proprietors/wage and salary employment"
-        if key == "total_emp":
-            hit = next((c for c in codes if _norm(_tail(c.get("Desc", ""))).startswith("totalemployment")), hit)
-        out[key] = {"code": str(hit["Key"]) if hit else fallback,
-                    "desc": hit.get("Desc") if hit else f"(fallback) {needle}"}
+        code = str(hit["Key"]) if hit else fallback
+        out[key] = {"code": code, "matched": bool(hit), "desc": by_code.get(code)}
     return out
 
 
@@ -120,8 +131,9 @@ def resolve_cagdp2() -> list:
     out = []
     for fallback, name, label in CAGDP2_INDUSTRIES:
         hit = by_name.get(_norm(name))
-        out.append({"code": str(hit["Key"]) if hit else fallback, "label": label,
-                    "desc": hit.get("Desc") if hit else f"(fallback) {name}"})
+        code = str(hit["Key"]) if hit else fallback
+        out.append({"code": code, "label": label, "matched": bool(hit),
+                    "desc": next((c.get("Desc") for c in codes if str(c.get("Key")) == code), None)})
     return out
 
 
@@ -136,8 +148,15 @@ def build_income():
     pcpi = {year: pcpi_latest}
     for y in years[:-1]:
         pcpi[y] = county_values("CAINC1", "3", y)
-    lines = resolve_cainc4()
+    lines = resolve_lines("CAINC4", CAINC4_LINES)
     comp = {k: county_values("CAINC4", v["code"], year) for k, v in lines.items()}
+    emp_lines = resolve_lines("CAEMP25N", CAEMP_LINES)
+    emp_year, tot_emp = latest_year("CAEMP25N", emp_lines["total_emp"]["code"])
+    if emp_year:
+        comp["total_emp"] = tot_emp
+        comp["proprietors_emp"] = county_values("CAEMP25N", emp_lines["proprietors_emp"]["code"], emp_year)
+        lines.update(emp_lines)
+    print(f"  income: employment year {emp_year}")
     counties = {}
     for fips in pcpi_latest:
         rec = {"pcpi": [pcpi.get(y, {}).get(fips) for y in years]}
@@ -154,8 +173,8 @@ def build_income():
             bench["georgia_pcpi"] = G._val(row)
         elif f == "00000":
             bench["us_pcpi"] = G._val(row)
-    return {"year": year, "years": years, "benchmarks": bench, "counties": counties,
-            "lines": lines,
+    return {"year": year, "years": years, "emp_year": emp_year, "benchmarks": bench,
+            "counties": counties, "lines": lines,
             "source": "BEA CAINC1 / CAINC4 (county personal income), SAINC1 (state, U.S.)"}
 
 
@@ -168,10 +187,17 @@ def build_gdp_industry():
     vals = {i["code"]: county_values("CAGDP2", i["code"], year) for i in inds}
     counties = {}
     for fips, tot in total.items():
-        counties[fips] = {"total_k": tot,
-                          "industries": [{"label": i["label"], "gdp_k": vals[i["code"]].get(fips)} for i in inds]}
-    return {"year": year, "counties": counties,
-            "lines": {i["label"]: {"code": i["code"], "desc": i["desc"]} for i in inds},
+        rows = [{"label": i["label"], "gdp_k": vals[i["code"]].get(fips)} for i in inds]
+        # Fallback when BEA sends withheld cells as bare zeros with no flag: if the
+        # industries don't add up to the county total, the zeros are withheld values.
+        known = sum(r["gdp_k"] or 0 for r in rows)
+        if not NOTE_SEEN[0] and tot and known < 0.995 * tot:
+            for r in rows:
+                if r["gdp_k"] == 0:
+                    r["gdp_k"] = None
+        counties[fips] = {"total_k": tot, "industries": rows}
+    return {"year": year, "counties": counties, "note_flags_seen": NOTE_SEEN[0],
+            "lines": {i["label"]: {"code": i["code"], "matched": i["matched"], "desc": i["desc"]} for i in inds},
             "source": "BEA CAGDP2 (county GDP by industry, current $, thousands)"}
 
 
