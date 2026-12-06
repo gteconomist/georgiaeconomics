@@ -104,6 +104,27 @@
   </div>
 
   <div class="chart-panel" style="margin-top: 22px;">
+    <h2>How McIntosh County compares</h2>
+    <p class="sub">Rank among Georgia's 159 counties, with the statewide figure for reference.</p>
+    <div class="data-table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Measure</th><th class="numeric">McIntosh County</th><th class="numeric">Rank</th><th class="numeric">Georgia</th></tr></thead>
+        <tbody>
+          <tr><td class="row-name">Population</td><td class="numeric">11,989</td><td class="numeric">116th-largest of 159</td><td class="numeric">11,302,748</td></tr>
+          <tr><td class="row-name">Population growth, 5 years</td><td class="numeric">9.2%</td><td class="numeric">32nd-fastest of 159</td><td class="numeric">5.3%</td></tr>
+          <tr><td class="row-name">Jobs</td><td class="numeric">1,785</td><td class="numeric">132nd-most of 159</td><td class="numeric">4,911,767</td></tr>
+          <tr><td class="row-name">Average weekly wage</td><td class="numeric">$826</td><td class="numeric">148th-highest of 159</td><td class="numeric">$1,404</td></tr>
+          <tr><td class="row-name">Unemployment rate</td><td class="numeric">3.7%</td><td class="numeric">76th-lowest of 159</td><td class="numeric">3.8% (county average)</td></tr>
+          <tr><td class="row-name">Median household income</td><td class="numeric">$50,273</td><td class="numeric">126th-highest of 159</td><td class="numeric">—</td></tr>
+          <tr><td class="row-name">Poverty rate</td><td class="numeric">23.0%</td><td class="numeric">130th-lowest of 159</td><td class="numeric">13.4%</td></tr>
+          <tr><td class="row-name">GDP per capita</td><td class="numeric">$27,813</td><td class="numeric">135th-highest of 159</td><td class="numeric">$82,819</td></tr>
+          <tr><td class="row-name">Median home value</td><td class="numeric">$182,700</td><td class="numeric">73rd-highest of 159</td><td class="numeric">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="chart-panel" style="margin-top: 22px;">
     <h2>Jobs &amp; labor market</h2>
     <p class="sub">Jobs located in McIntosh County, wherever the workers live (BLS Quarterly Census of Employment and Wages, through 2026 Q2).</p>
     <div class="stat-grid">
@@ -150,6 +171,26 @@
     <h2>Unemployment — last 12 months</h2>
     <p class="sub">Monthly local-area unemployment rate (BLS LAUS), 2025-11 – 2026-10.</p>
     <div class="chart-canvas-med"><canvas id="ur-trend"></canvas></div>
+  </div>
+
+
+  <div class="chart-panel" style="margin-top: 22px;">
+    <h2>Income</h2>
+    <p class="sub">Personal income of McIntosh County residents from all sources (BEA), with household income and poverty from the Census ACS.</p>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="label">Median household income</div><div class="value">$50,273</div><div class="stat-sub">ACS 2024 &middot; 126th-highest of 159</div></div>
+      <div class="stat-card"><div class="label">Poverty rate</div><div class="value">23.0%</div><div class="stat-sub">130th-lowest of 159 &middot; Georgia 13.4%</div></div>
+    </div>
+    <p class="source-note">Personal income, its sources and total employment: BEA regional accounts (CAINC1, CAINC4). Median household income and poverty: Census ACS 5-year. Per capita personal income is total income divided by population, so it runs higher than what a typical household earns.</p>
+  </div>
+
+  <div class="chart-panel" style="margin-top: 22px;">
+    <h2>Economy (GDP)</h2>
+    <p class="sub">The value of goods and services produced in McIntosh County (BEA).</p>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="label">GDP</div><div class="value">$0.33bn</div><div class="stat-sub">2025, current dollars</div></div>
+      <div class="stat-card"><div class="label">GDP per capita</div><div class="value">$27,813</div><div class="stat-sub">135th-highest of 159</div></div>
+    </div>
   </div>
 
   <div class="chart-panel" style="margin-top: 22px;">
@@ -210,23 +251,27 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 });
 document.addEventListener('DOMContentLoaded', function () {
-  var J = {"labels":["2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"values":[1748,1696,1734,1775,1755,1616,1667,1704,1739,1772,1846]};
-  var el = document.getElementById('jobs-trend');
-  if (!el || !window.Chart || !J) return;
-  var sc = GE.axes({ xTicks: 12 });
-  sc.y.ticks.callback = function (v) { return Number(v).toLocaleString('en-US'); };
-  new Chart(el.getContext('2d'), {
-    type: 'line',
-    data: { labels: J.labels, datasets: [{
-      label: 'Jobs', data: J.values,
-      borderColor: GE.BRAND.navy, backgroundColor: 'rgba(247,148,30,0.14)',
-      borderWidth: 2, fill: true, tension: 0.25, pointRadius: 3,
-    }] },
-    options: { responsive: true, maintainAspectRatio: false,
-      plugins: { legend: { display: false },
-        tooltip: { callbacks: { label: function (c) { return Number(c.parsed.y).toLocaleString('en-US') + ' jobs'; } } } },
-      scales: sc },
-  });
+  function trend(id, S, unit) {
+    var el = document.getElementById(id);
+    if (!el || !window.Chart || !S) return;
+    var f = function (v) { return (unit === '$' ? '$' : '') + Number(v).toLocaleString('en-US'); };
+    var sc = GE.axes({ xTicks: 12 });
+    sc.y.ticks.callback = f;
+    new Chart(el.getContext('2d'), {
+      type: 'line',
+      data: { labels: S.labels, datasets: [{
+        data: S.values,
+        borderColor: GE.BRAND.navy, backgroundColor: 'rgba(247,148,30,0.14)',
+        borderWidth: 2, fill: true, tension: 0.25, pointRadius: 3,
+      }] },
+      options: { responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { display: false },
+          tooltip: { callbacks: { label: function (c) { return f(c.parsed.y) + (unit === '$' ? '' : ' ' + unit); } } } },
+        scales: sc },
+    });
+  }
+  trend('jobs-trend', {"labels":["2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"values":[1748,1696,1734,1775,1755,1616,1667,1704,1739,1772,1846]}, 'jobs');
+  trend('pcpi-trend', null, '$');
 });
 </script>
 </body>

@@ -12,6 +12,8 @@ maintains:
   data/county_jobs.json  counties{fips}  (QCEW jobs/wages/industry mix + LAUS
                          resident labor force; optional — section is omitted
                          until scripts/fetch_county_jobs.py has produced it)
+  data/county_economy.json  income / gdp_industry / real_gdp layers (BEA personal
+                         income + GDP by industry; optional, from fetch_county_income.py)
 
 Values are baked into static HTML at build time (deterministic — unchanged data
 produces no git diff), so the pages need no client-side data fetch; only the
@@ -58,6 +60,12 @@ def load_records() -> tuple[list[dict], dict]:
     except Exception:
         jobs = {}
     jobs_c = jobs.get("counties") or {}
+    try:
+        eco = json.loads((DATA / "county_economy.json").read_text())
+    except Exception:
+        eco = {}
+    inc_l, gdpi_l, rgdp_l = eco.get("income") or {}, eco.get("gdp_industry") or {}, eco.get("real_gdp") or {}
+    inc_c, gdpi_c, rgdp_c = inc_l.get("counties") or {}, gdpi_l.get("counties") or {}, rgdp_l.get("counties") or {}
 
     gdp_c = gdp["county_gdp"]["counties"]
     acs_c = hou["county_acs"]["counties"]
@@ -125,9 +133,30 @@ def load_records() -> tuple[list[dict], dict]:
             "permit_sf": (perm_c.get(f) or {}).get("single_family"),
             "permit_mf": (perm_c.get(f) or {}).get("multi_family"),
             "jobs": jobs_c.get(f),
+            "poverty": (acs_c.get(f) or {}).get("pct_poverty"),
+            "inc": inc_c.get(f),
+            "pcpi": ((inc_c.get(f) or {}).get("pcpi") or [None])[-1],
+            "gdpi": gdpi_c.get(f),
+            "rgdp": rgdp_c.get(f),
             "jobs_rank": jobs_rank.get(f),
             "wage_rank": wage_rank.get(f),
         })
+    # ranks among the 159 counties, per metric (1 = highest unless low_first)
+    def _rk(key, low_first=False):
+        have = [r for r in recs if isinstance(r.get(key), (int, float))]
+        have.sort(key=lambda r: r[key] if low_first else -r[key])
+        return {r["fips"]: i + 1 for i, r in enumerate(have)}, len(have)
+    rank_specs = [("pop_latest", False), ("growth_pct", False), ("gdp_pc", False), ("income", False),
+                  ("home_value", False), ("poverty", True), ("pcpi", False)]
+    rank_n = {}
+    for key, low in rank_specs:
+        rk, n = _rk(key, low)
+        rank_n[key] = n
+        for r in recs:
+            r.setdefault("ranks", {})[key] = rk.get(r["fips"])
+    pov_u = sum((a.get("poverty_universe") or 0) for a in acs_c.values())
+    pov_b = sum((a.get("poverty_below") or 0) for a in acs_c.values() if a.get("poverty_universe"))
+
     meta = {
         "ur_label": cou.get("latest_label"),
         "ur_state_avg": (cou.get("kpis") or {}).get("statewide_avg_unemp"),
@@ -143,6 +172,16 @@ def load_records() -> tuple[list[dict], dict]:
         "jobs_ga": (jobs.get("benchmarks") or {}).get("georgia") or {},
         "n_jobs_ranked": n_jobs_ranked,
         "n_wage_ranked": n_wage_ranked,
+        "rank_n": rank_n,
+        "inc_year": inc_l.get("year"),
+        "inc_years": inc_l.get("years") or [],
+        "inc_bench": inc_l.get("benchmarks") or {},
+        "gdpi_year": gdpi_l.get("year"),
+        "rgdp_year": rgdp_l.get("year"),
+        "ga_pop": (pop.get("kpis") or {}).get("population_latest"),
+        "ga_growth": (pop.get("kpis") or {}).get("growth_pct_5yr"),
+        "ga_gdp_pc": (gdp.get("kpis") or {}).get("ga_gdp_per_capita"),
+        "ga_poverty": (pov_b / pov_u * 100) if pov_u else None,
     }
     return recs, meta
 
@@ -306,6 +345,200 @@ def render_jobs(r: dict, meta: dict) -> dict:
     return {"kpis": kpis, "panel": panel, "series": series}
 
 
+# ---------- income, GDP and comparison sections ----------
+
+def _money_k(v):
+    """Thousands of dollars -> '$1.23bn' / '$456.7m'."""
+    if v is None: return "—"
+    neg = "-" if v < 0 else ""
+    a = abs(v)
+    return f"{neg}${a / 1e6:.2f}bn" if a >= 1e6 else f"{neg}${a / 1e3:,.1f}m"
+
+
+def _rank_txt(r, meta, key, word="highest"):
+    n = (r.get("ranks") or {}).get(key)
+    return f'{_ord(n)}-{word} of {meta["rank_n"].get(key)}' if n else ""
+
+
+def _share_rows(items, total, none_txt="(D)"):
+    """items: [(label, value)] -> table rows with share bars; None values listed last."""
+    shown = sorted([i for i in items if i[1] is not None], key=lambda i: -i[1])
+    rows = []
+    for label, v in shown:
+        share = (v / total * 100) if total else None
+        bar = (f'<span class="cj-bar"><span style="width:{max(min(share, 100), 0):.1f}%"></span></span>' if share is not None else "")
+        rows.append(f'<tr><td class="row-name">{label}</td><td class="numeric">{_money_k(v)}</td>'
+                    f'<td class="numeric cj-share">{_pct(share)}{bar}</td></tr>')
+    for label, v in items:
+        if v is None:
+            rows.append(f'<tr><td class="row-name">{label}</td><td class="numeric">{none_txt}</td><td class="numeric">—</td></tr>')
+    return "\n          ".join(rows)
+
+
+def render_income(r: dict, meta: dict) -> dict:
+    inc = r.get("inc") or {}
+    name = r["name"]
+    pcpi = r.get("pcpi")
+    yr = meta.get("inc_year")
+    b = meta["inc_bench"]
+    cards = []
+    series = None
+    if pcpi is not None:
+        vs = []
+        if b.get("georgia_pcpi"): vs.append(f'{pcpi / b["georgia_pcpi"] * 100:.0f}% of Georgia')
+        if b.get("us_pcpi"): vs.append(f'{pcpi / b["us_pcpi"] * 100:.0f}% of U.S.')
+        cards.append(f'<div class="stat-card"><div class="label">Per capita personal income</div><div class="value">{_usd(pcpi)}</div><div class="stat-sub">{yr} &middot; {_rank_txt(r, meta, "pcpi")}</div><div class="stat-sub">{" &middot; ".join(vs)}</div></div>')
+    if inc.get("personal_income") is not None:
+        cards.append(f'<div class="stat-card"><div class="label">Total personal income</div><div class="value">{_money_k(inc["personal_income"])}</div><div class="stat-sub">{yr}</div></div>')
+    if r.get("income") is not None:
+        cards.append(f'<div class="stat-card"><div class="label">Median household income</div><div class="value">{_usd(r["income"])}</div><div class="stat-sub">ACS {meta["acs_year"]} &middot; {_rank_txt(r, meta, "income")}</div></div>')
+    if r.get("poverty") is not None:
+        ga = f' &middot; Georgia {_pct(meta["ga_poverty"])}' if meta.get("ga_poverty") is not None else ""
+        cards.append(f'<div class="stat-card"><div class="label">Poverty rate</div><div class="value">{_pct(r["poverty"])}</div><div class="stat-sub">{_rank_txt(r, meta, "poverty", "lowest")}{ga}</div></div>')
+    if not cards:
+        return {"panel": "", "series": None}
+
+    trend = ""
+    pairs = [(y, v) for y, v in zip(meta["inc_years"], inc.get("pcpi") or []) if v is not None]
+    if len(pairs) > 1:
+        series = {"labels": [str(y) for y, _ in pairs], "values": [v for _, v in pairs]}
+        trend = f"""
+      <h3 class="cj-h">Per capita personal income, {pairs[0][0]}&ndash;{pairs[-1][0]}</h3>
+      <div class="chart-canvas-med cj-chart"><canvas id="pcpi-trend"></canvas></div>"""
+
+    src = ""
+    parts = [("Net earnings from work", inc.get("net_earnings")),
+             ("Dividends, interest &amp; rent", inc.get("dir")),
+             ("Transfer receipts (Social Security, Medicare, Medicaid, etc.)", inc.get("transfers"))]
+    if inc.get("personal_income") and any(v is not None for _, v in parts):
+        src = f"""
+      <h3 class="cj-h">Where personal income comes from, {yr}</h3>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Source</th><th class="numeric">Amount</th><th class="numeric">Share of personal income</th></tr></thead>
+          <tbody>
+          {_share_rows(parts, inc["personal_income"])}
+          </tbody>
+        </table>
+      </div>"""
+
+    extra = []
+    adj = inc.get("residence_adj")
+    if adj is not None:
+        what = ("net earnings residents bring home from jobs in other counties" if adj >= 0
+                else "net earnings that leave with workers who live elsewhere")
+        extra.append(f'<div class="stat-card"><div class="label">Commuter earnings flow</div><div class="value">{("+" if adj >= 0 else "") + _money_k(adj)}</div><div class="stat-sub">{what}</div></div>')
+    te, pe = inc.get("total_emp"), inc.get("proprietors_emp")
+    if te is not None:
+        extra.append(f'<div class="stat-card"><div class="label">Total employment (BEA)</div><div class="value">{_num(te)}</div><div class="stat-sub">full- and part-time jobs, including the self-employed</div></div>')
+    if te and pe is not None:
+        extra.append(f'<div class="stat-card"><div class="label">Self-employed share</div><div class="value">{_pct(pe / te * 100)}</div><div class="stat-sub">{_num(pe)} proprietors</div></div>')
+    extra_html = ""
+    if extra:
+        extra_html = f"""
+      <h3 class="cj-h">Commuting and self-employment, {yr}</h3>
+      <div class="stat-grid">
+        {chr(10).join('        ' + x for x in extra).strip()}
+      </div>"""
+
+    panel = f"""
+  <div class="chart-panel" style="margin-top: 22px;">
+    <h2>Income</h2>
+    <p class="sub">Personal income of {name} County residents from all sources (BEA), with household income and poverty from the Census ACS.</p>
+    <div class="stat-grid">
+      {chr(10).join('      ' + x for x in cards).strip()}
+    </div>{trend}{src}{extra_html}
+    <p class="source-note">Personal income, its sources and total employment: BEA regional accounts (CAINC1, CAINC4). Median household income and poverty: Census ACS 5-year. Per capita personal income is total income divided by population, so it runs higher than what a typical household earns.</p>
+  </div>
+"""
+    return {"panel": panel, "series": series}
+
+
+def render_gdp(r: dict, meta: dict) -> str:
+    gi = r.get("gdpi") or {}
+    rg = r.get("rgdp") or {}
+    if r.get("gdp_bn") is None and not gi:
+        return ""
+    def _gr(v):
+        return "—" if v is None else f"{v:+.1f}%"
+    cards = [
+        f'<div class="stat-card"><div class="label">GDP</div><div class="value">{_bn(r["gdp_bn"])}</div><div class="stat-sub">{meta["gdp_year"]}, current dollars</div></div>',
+        f'<div class="stat-card"><div class="label">GDP per capita</div><div class="value">{_usd(r["gdp_pc"])}</div><div class="stat-sub">{_rank_txt(r, meta, "gdp_pc")}</div></div>',
+    ]
+    if rg:
+        ry = meta.get("rgdp_year")
+        cards.append(f'<div class="stat-card"><div class="label">Real GDP growth</div><div class="value">{_gr(rg.get("growth_1y"))}</div><div class="stat-sub">{ry - 1}&ndash;{ry}</div></div>')
+        cards.append(f'<div class="stat-card"><div class="label">Real GDP growth, 5 years</div><div class="value">{_gr(rg.get("growth_5y"))}</div><div class="stat-sub">{ry - 5}&ndash;{ry}</div></div>')
+    table = ""
+    inds = gi.get("industries") or []
+    if inds and gi.get("total_k"):
+        hidden = any(i.get("gdp_k") is None for i in inds)
+        note_d = " (D) = withheld by BEA to protect employer confidentiality." if hidden else ""
+        table = f"""
+      <h3 class="cj-h">GDP by industry, {meta['gdpi_year']}</h3>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Industry</th><th class="numeric">GDP</th><th class="numeric">Share of county GDP</th></tr></thead>
+          <tbody>
+          {_share_rows([(i["label"], i.get("gdp_k")) for i in inds], gi["total_k"])}
+          </tbody>
+        </table>
+      </div>
+      <p class="source-note">BEA county GDP by industry, current dollars.{note_d}</p>"""
+    return f"""
+  <div class="chart-panel" style="margin-top: 22px;">
+    <h2>Economy (GDP)</h2>
+    <p class="sub">The value of goods and services produced in {r['name']} County (BEA).</p>
+    <div class="stat-grid">
+      {chr(10).join('      ' + x for x in cards).strip()}
+    </div>{table}
+  </div>
+"""
+
+
+def render_compare(r: dict, meta: dict) -> str:
+    j = r.get("jobs") or {}
+    ga = meta["jobs_ga"]
+    n = meta["n_ranked"]
+    ranks = r.get("ranks") or {}
+    def rk(v, total, word="highest"):
+        return f"{_ord(v)}-{word} of {total}" if v else "—"
+    jobs_now = (j.get("quarter") or {}).get("jobs")
+    wage = (j.get("annual") or {}).get("avg_wkly_wage")
+    rows = [
+        ("Population", _num(r["pop_latest"]), rk(ranks.get("pop_latest"), meta["rank_n"]["pop_latest"], "largest"), _num(meta.get("ga_pop"))),
+        ("Population growth, 5 years", _pct(r["growth_pct"]), rk(ranks.get("growth_pct"), meta["rank_n"]["growth_pct"], "fastest"), _pct(meta.get("ga_growth"))),
+    ]
+    if jobs_now is not None:
+        rows.append(("Jobs", _num(jobs_now), rk(r.get("jobs_rank"), meta["n_jobs_ranked"], "most"), _num((ga.get("quarter") or {}).get("jobs"))))
+    if wage is not None:
+        rows.append(("Average weekly wage", _usd(wage), rk(r.get("wage_rank"), meta["n_wage_ranked"]), _usd((ga.get("annual") or {}).get("avg_wkly_wage"))))
+    rows.append(("Unemployment rate", _pct(r["ur_latest"]), rk(r.get("ur_rank"), n, "lowest"), (_pct(meta["ur_state_avg"]) + " (county average)") if meta.get("ur_state_avg") is not None else "—"))
+    if r.get("pcpi") is not None:
+        rows.append(("Per capita personal income", _usd(r["pcpi"]), rk(ranks.get("pcpi"), meta["rank_n"]["pcpi"]), _usd(meta["inc_bench"].get("georgia_pcpi"))))
+    rows += [
+        ("Median household income", _usd(r["income"]), rk(ranks.get("income"), meta["rank_n"]["income"]), "—"),
+        ("Poverty rate", _pct(r["poverty"]), rk(ranks.get("poverty"), meta["rank_n"]["poverty"], "lowest"), _pct(meta.get("ga_poverty"))),
+        ("GDP per capita", _usd(r["gdp_pc"]), rk(ranks.get("gdp_pc"), meta["rank_n"]["gdp_pc"]), _usd(meta.get("ga_gdp_pc"))),
+        ("Median home value", _usd(r["home_value"]), rk(ranks.get("home_value"), meta["rank_n"]["home_value"]), "—"),
+    ]
+    body = "\n          ".join(f'<tr><td class="row-name">{a}</td><td class="numeric">{b}</td><td class="numeric">{c}</td><td class="numeric">{d}</td></tr>' for a, b, c, d in rows)
+    return f"""
+  <div class="chart-panel" style="margin-top: 22px;">
+    <h2>How {r['name']} County compares</h2>
+    <p class="sub">Rank among Georgia's 159 counties, with the statewide figure for reference.</p>
+    <div class="data-table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Measure</th><th class="numeric">{r['name']} County</th><th class="numeric">Rank</th><th class="numeric">Georgia</th></tr></thead>
+        <tbody>
+          {body}
+        </tbody>
+      </table>
+    </div>
+  </div>
+"""
+
+
 # ---------- page template ----------
 
 def render_page(r: dict, meta: dict) -> str:
@@ -354,6 +587,11 @@ def render_page(r: dict, meta: dict) -> str:
     jobs_kpis = ("\n    " + jb["kpis"]) if jb["kpis"] else ""
     jobs_series_json = json.dumps(jb["series"], separators=(",", ":")) if jb["series"] else "null"
 
+    inc_b = render_income(r, meta)
+    pcpi_series_json = json.dumps(inc_b["series"], separators=(",", ":")) if inc_b["series"] else "null"
+    gdp_panel = render_gdp(r, meta)
+    compare_panel = render_compare(r, meta)
+
     permits = "—"
     if r["permit_sf"] is not None or r["permit_mf"] is not None:
         permits = f"{(r['permit_sf'] or 0) + (r['permit_mf'] or 0):,} ({_num(r['permit_sf'])} SF / {_num(r['permit_mf'])} MF)"
@@ -399,13 +637,14 @@ def render_page(r: dict, meta: dict) -> str:
     <div class="kpi"><div class="label">Median household income</div><div class="value">{_usd(r['income'])}</div><div class="delta">Homeownership {_pct(r['ownership'])}</div></div>
     <div class="kpi"><div class="label">Metro area</div><div class="value" style="font-size:16px; line-height:1.25;">{metro_card}</div><div class="delta">{rank_line}</div></div>{jobs_kpis}
   </div>
-{jb["panel"]}
+{compare_panel}{jb["panel"]}
   <div class="chart-panel" style="margin-top: 22px;">
     <h2>Unemployment — last 12 months</h2>
     <p class="sub">Monthly local-area unemployment rate (BLS LAUS), {labels[0] if labels else ''} – {labels[-1] if labels else ''}.</p>
     <div class="chart-canvas-med"><canvas id="ur-trend"></canvas></div>
   </div>
 
+{inc_b["panel"]}{gdp_panel}
   <div class="chart-panel" style="margin-top: 22px;">
     <h2>Population &amp; migration</h2>
     <p class="sub">Components of change behind {name} County's {_pct(r['growth_pct'])} growth (Census PEP, {meta['pop_year']}).</p>
@@ -451,23 +690,27 @@ document.addEventListener('DOMContentLoaded', function () {{
   }});
 }});
 document.addEventListener('DOMContentLoaded', function () {{
-  var J = {jobs_series_json};
-  var el = document.getElementById('jobs-trend');
-  if (!el || !window.Chart || !J) return;
-  var sc = GE.axes({{ xTicks: 12 }});
-  sc.y.ticks.callback = function (v) {{ return Number(v).toLocaleString('en-US'); }};
-  new Chart(el.getContext('2d'), {{
-    type: 'line',
-    data: {{ labels: J.labels, datasets: [{{
-      label: 'Jobs', data: J.values,
-      borderColor: GE.BRAND.navy, backgroundColor: 'rgba(247,148,30,0.14)',
-      borderWidth: 2, fill: true, tension: 0.25, pointRadius: 3,
-    }}] }},
-    options: {{ responsive: true, maintainAspectRatio: false,
-      plugins: {{ legend: {{ display: false }},
-        tooltip: {{ callbacks: {{ label: function (c) {{ return Number(c.parsed.y).toLocaleString('en-US') + ' jobs'; }} }} }} }},
-      scales: sc }},
-  }});
+  function trend(id, S, unit) {{
+    var el = document.getElementById(id);
+    if (!el || !window.Chart || !S) return;
+    var f = function (v) {{ return (unit === '$' ? '$' : '') + Number(v).toLocaleString('en-US'); }};
+    var sc = GE.axes({{ xTicks: 12 }});
+    sc.y.ticks.callback = f;
+    new Chart(el.getContext('2d'), {{
+      type: 'line',
+      data: {{ labels: S.labels, datasets: [{{
+        data: S.values,
+        borderColor: GE.BRAND.navy, backgroundColor: 'rgba(247,148,30,0.14)',
+        borderWidth: 2, fill: true, tension: 0.25, pointRadius: 3,
+      }}] }},
+      options: {{ responsive: true, maintainAspectRatio: false,
+        plugins: {{ legend: {{ display: false }},
+          tooltip: {{ callbacks: {{ label: function (c) {{ return f(c.parsed.y) + (unit === '$' ? '' : ' ' + unit); }} }} }} }},
+        scales: sc }},
+    }});
+  }}
+  trend('jobs-trend', {jobs_series_json}, 'jobs');
+  trend('pcpi-trend', {pcpi_series_json}, '$');
 }});
 </script>
 </body>
