@@ -200,8 +200,10 @@ def _moved(labor, trade, film, auto):
     if _num(tk.get("atl_cargo_yoy")):
         pool.append((tk["atl_cargo_yoy"], "Air cargo through Atlanta’s airport", "/trade/"))
     fk = film.get("kpis") or {}
+    # NOTE: despite its name, production_spend_latest_b is the film industry's
+    # GDP (BEA, NAICS 512), not the state's production-spend figure.
     if _num(fk.get("production_spend_yoy_pct")) and _num(fk.get("production_spend_latest_b")):
-        pool.append((fk["production_spend_yoy_pct"], f"Film production spending, to ${fk['production_spend_latest_b']:.1f}B", "/industries/film/"))
+        pool.append((fk["production_spend_yoy_pct"], f"Film industry output, to ${fk['production_spend_latest_b']:.1f}B", "/industries/film/"))
     ak = auto.get("kpis") or {}
     if _num(ak.get("employment_yoy_pct")):
         pool.append((ak["employment_yoy_pct"], "Auto manufacturing jobs", "/industries/automotive/"))

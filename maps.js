@@ -102,49 +102,69 @@ function _esc(s) {
 function _finite(values) { return values.filter(v => typeof v === 'number' && isFinite(v)); }
 
 /* ---------- Class breaks ----------
- * Four break points -> five classes, placed at the data's own quintiles and
- * rounded to two significant figures so the legend reads "3.5 to 3.9%", not "3.47 to 3.93%".
- * Georgia's county figures are heavily skewed (a few very large or very rich
- * counties), which is why equal-width classes would paint the state one colour.
+ * Up to four break points -> five classes, on ROUND numbers a reader would
+ * choose by hand: "$50,000 to $60,000", "3.0 to 3.5%", "10,000 to 20,000".
+ *
+ * Start from the data's quintiles, then snap them:
+ *   - evenly spread data  -> multiples of one round step (0.5, 5, 10,000 …)
+ *   - long-tailed data (a few very large counties: population, jobs)
+ *                         -> the 1-2-5 ladder (10k, 20k, 50k, 100k …)
+ * Snapping can merge two quintiles into one break; when that leaves a class
+ * short, a break is added for the top tail so the extremes stay visible.
+ * 'diverging' data always breaks at zero.
  */
-function _nice(v) {
-  // Two significant figures: 31,412 -> 31,000; 3.47 -> 3.5; 0.0123 -> 0.012.
-  return (v === 0 || !isFinite(v)) ? 0 : Number(v.toPrecision(2));
-}
 function _quantile(sorted, p) {
   return sorted[Math.min(sorted.length - 1, Math.max(0, Math.round(p * (sorted.length - 1))))];
 }
+function _roundStep(raw) {
+  // Nearest of 1, 2, 5 x 10^k (compared on a log scale).
+  if (!(raw > 0)) return 1;
+  const k = Math.floor(Math.log10(raw));
+  let best = null;
+  [1, 2, 5, 10].forEach(m => {
+    const c = m * Math.pow(10, k);
+    if (best === null || Math.abs(Math.log(c / raw)) < Math.abs(Math.log(best / raw))) best = c;
+  });
+  return best;
+}
+function _fix(x) { return Number(x.toPrecision(10)); }
 function _breaks(values, diverging, fmt) {
   const v = _finite(values).sort((a, b) => a - b);
   if (v.length < 5) return [];
-  const span = v[v.length - 1] - v[0];
-  if (!(span > 0)) return [];
-  let raw;
+  const lo = v[0], hi = v[v.length - 1];
+  if (!(hi > lo)) return [];
   const neg = v.filter(x => x < 0), pos = v.filter(x => x >= 0);
-  if (diverging && neg.length >= 2 && pos.length >= 3) {
-    raw = [_quantile(neg, 0.5), 0, _quantile(pos, 1 / 3), _quantile(pos, 2 / 3)];
+  const split = diverging && neg.length >= 2 && pos.length >= 3;
+  const q = split ? [_quantile(neg, 0.5), 0, _quantile(pos, 1 / 3), _quantile(pos, 2 / 3)]
+                  : [0.2, 0.4, 0.6, 0.8].map(p => _quantile(v, p));
+  const tail = _quantile(v, 0.95);
+  const longTail = !split && q[0] > 0 && q[3] / q[0] > 4;
+  let snap;
+  if (longTail) {
+    snap = x => (x > 0 ? _roundStep(x) : 0);
   } else {
-    raw = [0.2, 0.4, 0.6, 0.8].map(p => _quantile(v, p));
+    const spread = split ? (q[3] - 0) / 2 : (q[3] - q[0]) / 3;
+    const step = _roundStep(spread > 0 ? spread : (hi - lo) / 5);
+    snap = x => _fix(Math.round(x / step) * step);
   }
-  const tidy = list => {
-    const out = [];
-    list.forEach(b => {
-      const n = b === 0 ? 0 : _nice(b);
-      // Skip a break that would print the same as the one before it.
-      const dup = out.length && fmt && fmt(n) === fmt(out[out.length - 1]);
-      if (n > v[0] && n <= v[v.length - 1] && (!out.length || n > out[out.length - 1]) && !dup) out.push(n);
-    });
-    return out;
+  const out = [];
+  const add = x => {
+    const b = x === 0 ? 0 : snap(x);
+    const dup = out.some(o => o === b || (fmt && fmt(o) === fmt(b)));
+    if (b > lo && b <= hi && !dup) out.push(b);
   };
-  let out = tidy(raw);
-  if (out.length < 3) {
+  q.forEach(add);
+  if (out.length < 4) add(tail);
+  out.sort((a, b) => a - b);
+  if (out.length < 2) {
     // Lopsided data — most counties share the lowest value (e.g. a crop grown in
     // a handful of counties). Give that floor its own class and split the rest.
-    const rest = v.filter(x => x > v[0]);
+    const rest = v.filter(x => x > lo);
     if (rest.length >= 4) {
-      const upper = tidy([_quantile(rest, 0.4), _quantile(rest, 0.7), _quantile(rest, 0.9)]).filter(b => b > rest[0]);
-      out = [rest[0]].concat(upper);
-      out.floor = v[0];
+      const r = [rest[0]];
+      [0.4, 0.7, 0.9].forEach(p => { const b = _roundStep(_quantile(rest, p)); if (b > r[r.length - 1] && b <= hi) r.push(b); });
+      r.floor = lo;
+      return r;
     }
   }
   return out;

@@ -46,7 +46,7 @@ script stamps the result between the `<!-- HOME:LEAD -->` markers in
   `!important`, because inner pages carry about 300 inline radius declarations.
   Exempt: `.swatch` legend dots and anything inside `.leaflet-container`. A new
   element that must be round needs its own `!important`.
-- **Header breakpoint is 1180px**, set in `assets/eig.css`. It overrides the
+- **Header breakpoint is 1240px**, set in `assets/eig.css`. It overrides the
   1024px rules in `assets/app.css`, which were sized for the old grouped menu.
 - **Page-specific tags still go outside the GEN markers** in `index.html`.
 - `assets/eig-home.css` is gone; `assets/home.css` replaces it.
@@ -98,3 +98,17 @@ generated page.
 - **Not done:** chart colours inside the topic pages are still set page by page
   in their inline scripts, and the home page map (`assets/home.js`) is a
   separate, earlier copy of the map code with hand-picked classes.
+
+## After stage 3
+
+- **Findings on topic pages.** `scripts/build_findings.py` gives the 14 topic,
+  industry and metro-index pages a generated headline and sentence, stamped
+  between `<!-- GEN:FINDING -->` markers; the old title stays as a small label.
+  One template function per page. A page with missing data keeps its plain
+  title. Runs after `build_home.py` in `update-msa-reports.yml` and
+  `update-labor.yml`.
+- **Round map breaks.** `maps.js` snaps class breaks to round numbers (one step
+  for evenly spread data, the 1-2-5 ladder for long-tailed data).
+- **About** is back in the top menu.
+- `film.json`'s `production_spend_latest_b` is industry GDP, not production
+  spend, despite its name. The home page and film finding label it as output.

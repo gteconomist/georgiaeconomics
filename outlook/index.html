@@ -8,23 +8,23 @@
 <!-- GEN:HEAD -->
 <!-- ?v= is a cache-buster: bump it whenever these shared files change, so a
      returning visitor never gets new pages with an old cached stylesheet. -->
-<link rel="stylesheet" href="/styles.css?v=20261206c">
-<link rel="stylesheet" href="/assets/app.css?v=20261206c">
+<link rel="stylesheet" href="/styles.css?v=20261206d">
+<link rel="stylesheet" href="/assets/app.css?v=20261206d">
 <!-- Brand layer — site-wide chrome (charcoal + amber). Must load AFTER
      styles.css/app.css so its chrome rules win. -->
-<link rel="stylesheet" href="/assets/eig.css?v=20261206c">
+<link rel="stylesheet" href="/assets/eig.css?v=20261206d">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <!-- app.js is intentionally NOT deferred: it defines window.GE (palette + fmt
      helpers) with no dependencies, so it must be available to each page's
      end-of-body inline script, which runs during parse before deferred scripts. -->
-<script src="/assets/app.js?v=20261206c"></script>
+<script src="/assets/app.js?v=20261206d"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/gh/gteconomist/economicsguru@main/assets/charts.js"></script>
 <!-- GA-only: disable the shared charts.js "creamBg" plugin (Modern Editorial =
      charts on white). Must load AFTER charts.js. -->
-<script defer src="/assets/ge-chart-overrides.js?v=20261206c"></script>
+<script defer src="/assets/ge-chart-overrides.js?v=20261206d"></script>
 <!-- /GEN:HEAD -->
 
 <style>
@@ -115,7 +115,8 @@
           <a href="/industries/agriculture/">Agriculture</a>
         </div>
       </div>
-      <a class="nav-top nav-link nav-link--quiet" href="/directory/">All data</a>
+      <a class="nav-top nav-link" href="/directory/">All data</a>
+      <a class="nav-top nav-link" href="/about/">About</a>
     </nav>
     <div class="nav-search" role="search">
       <svg class="nav-search__icon" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg>
@@ -129,7 +130,11 @@
 
 <main>
   <section class="page-header">
-    <h1>Georgia economic outlook</h1>
+    <!-- GEN:FINDING -->
+    <div class="lbl ph-kicker">Georgia economic outlook</div>
+    <h1 class="ph-finding">Georgia’s economy is holding steady at its cycle high.</h1>
+    <p class="ph-lede">The statewide business-cycle index, built from payroll jobs and unemployment, reads 111.5, where January 2019 is 100.</p>
+    <!-- /GEN:FINDING -->
     <div class="subtitle">A coincident business-cycle index &mdash; where Georgia's economy is right now &mdash; and a 5-year model forecast of the headline indicators, statewide and by metro. Built from BLS, BEA, Census, and FHFA actuals.</div>
     <div class="latest">Cycle index through: <strong id="latest-label">&mdash;</strong></div>
   </section>

@@ -8,23 +8,23 @@
 <!-- GEN:HEAD -->
 <!-- ?v= is a cache-buster: bump it whenever these shared files change, so a
      returning visitor never gets new pages with an old cached stylesheet. -->
-<link rel="stylesheet" href="/styles.css?v=20261206c">
-<link rel="stylesheet" href="/assets/app.css?v=20261206c">
+<link rel="stylesheet" href="/styles.css?v=20261206d">
+<link rel="stylesheet" href="/assets/app.css?v=20261206d">
 <!-- Brand layer — site-wide chrome (charcoal + amber). Must load AFTER
      styles.css/app.css so its chrome rules win. -->
-<link rel="stylesheet" href="/assets/eig.css?v=20261206c">
+<link rel="stylesheet" href="/assets/eig.css?v=20261206d">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <!-- app.js is intentionally NOT deferred: it defines window.GE (palette + fmt
      helpers) with no dependencies, so it must be available to each page's
      end-of-body inline script, which runs during parse before deferred scripts. -->
-<script src="/assets/app.js?v=20261206c"></script>
+<script src="/assets/app.js?v=20261206d"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/gh/gteconomist/economicsguru@main/assets/charts.js"></script>
 <!-- GA-only: disable the shared charts.js "creamBg" plugin (Modern Editorial =
      charts on white). Must load AFTER charts.js. -->
-<script defer src="/assets/ge-chart-overrides.js?v=20261206c"></script>
+<script defer src="/assets/ge-chart-overrides.js?v=20261206d"></script>
 <!-- /GEN:HEAD -->
 <!-- Home-page-only layout and behaviour. Loaded OUTSIDE the GEN:HEAD markers so
      scripts/build_site.py won't strip them; every rule in home.css is scoped to
@@ -73,7 +73,8 @@
           <a href="/industries/agriculture/">Agriculture</a>
         </div>
       </div>
-      <a class="nav-top nav-link nav-link--quiet" href="/directory/">All data</a>
+      <a class="nav-top nav-link" href="/directory/">All data</a>
+      <a class="nav-top nav-link" href="/about/">About</a>
     </nav>
     <div class="nav-search" role="search">
       <svg class="nav-search__icon" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg>
@@ -105,7 +106,7 @@
         <a class="hm-moved__row" href="/labor/"><span class="num up">+5.0%</span><span>Information jobs, the fastest-growing sector</span></a>
         <a class="hm-moved__row" href="/trade/"><span class="num up">+25%</span><span>Port of Savannah containers, 565K TEU in October</span></a>
         <a class="hm-moved__row" href="/labor/"><span class="num dn">−2.7%</span><span>Construction jobs, the weakest sector</span></a>
-        <a class="hm-moved__row" href="/industries/film/"><span class="num dn">−21%</span><span>Film production spending, to $3.6B</span></a>
+        <a class="hm-moved__row" href="/industries/film/"><span class="num dn">−21%</span><span>Film industry output, to $3.6B</span></a>
       </div>
       <!-- /HOME:LEAD -->
       <form class="hm-find" id="hm-find" role="search" action="/directory/">
@@ -202,7 +203,7 @@
           <a class="hm-idx__row" href="/trade/"><span><b>Trade &amp; logistics</b><small>Port of Savannah containers, latest month</small></span><span class="num" data-read="/trade/"></span><span aria-hidden="true">&rarr;</span></a>
           <a class="hm-idx__row" href="/industries/data-centers/"><span><b>Data centers</b><small>Operating capacity statewide</small></span><span class="num" data-read="/industries/data-centers/"></span><span aria-hidden="true">&rarr;</span></a>
           <a class="hm-idx__row" href="/industries/automotive/"><span><b>Automotive &amp; EV</b><small>Announced EV investment</small></span><span class="num" data-read="/industries/automotive/"></span><span aria-hidden="true">&rarr;</span></a>
-          <a class="hm-idx__row" href="/industries/film/"><span><b>Film</b><small>Production spending, latest year</small></span><span class="num" data-read="/industries/film/"></span><span aria-hidden="true">&rarr;</span></a>
+          <a class="hm-idx__row" href="/industries/film/"><span><b>Film</b><small>Industry output (GDP), latest year</small></span><span class="num" data-read="/industries/film/"></span><span aria-hidden="true">&rarr;</span></a>
           <a class="hm-idx__row" href="/industries/agriculture/"><span><b>Agriculture</b><small>Total farm cash receipts</small></span><span class="num" data-read="/industries/agriculture/"></span><span aria-hidden="true">&rarr;</span></a>
           <div class="lbl hm-idx__h hm-idx__h--gap">Places</div>
           <a class="hm-idx__row" href="/counties/"><span><b>County profiles</b><small>Jobs, income, GDP, housing and population for each</small></span><span class="num">159</span><span aria-hidden="true">&rarr;</span></a>
