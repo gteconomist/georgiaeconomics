@@ -3,9 +3,10 @@ name: Update GA agriculture data (USDA NASS)
 on:
   workflow_dispatch:
   schedule:
-    # NASS production data is mostly annual, released gradually through the year.
-    # Run quarterly (1st of Feb, May, Aug, Nov) at 17:00 UTC to catch new releases.
-    - cron: '0 17 1 2,5,8,11 *'
+    # NASS final annual estimates publish in January (crops) and April (poultry),
+    # with revisions through the year. Run on the 1st of every month at 17:00 UTC
+    # so a new release shows up within a few weeks instead of up to a quarter.
+    - cron: '0 17 1 * *'
   push:
     branches: [main]
     paths:

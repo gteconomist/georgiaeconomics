@@ -1,0 +1,12 @@
+{
+  "_source": "Georgia Film Office (Georgia Department of Economic Development) annual direct-spend announcements",
+  "_verified_at": "2026-12-06",
+  "_note": "Direct spending by film and television productions in Georgia, by state fiscal year (July 1 - June 30). Each figure is taken from the state announcement linked in source_url. Hand-maintained: add the new fiscal year when the Film Office publishes it (usually July-September). scripts/fetch_film.py copies this file into data/film.json and never alters the figures.",
+  "series": [
+    {"fy": 2022, "spend_b": 4.4, "productions": 412, "source_url": "https://gov.georgia.gov/press-releases/2022-08-01/gov-kemp-georgia-made-film-tv-productions-generate-44b-state-yet-another"},
+    {"fy": 2023, "spend_b": 4.1, "productions": 390, "source_url": "https://georgia.org/press-release/celebrating-50-years-georgia-film-office-film-tv-productions-spend-41b-state-fy23"},
+    {"fy": 2024, "spend_b": 2.6, "productions": 273, "source_url": "https://georgia.org/blogs/georgia-looking-ahead-future-film"},
+    {"fy": 2025, "spend_b": 2.3, "productions": null, "source_url": "https://georgia.org/blogs/georgia-proves-staying-power-episodic-productions-keep-georgia-cameras-rolling"},
+    {"fy": 2026, "spend_b": 2.0, "productions": 280, "source_url": "https://georgia.org/blogs/georgia-productions-remain-steady-competition-heats"}
+  ]
+}

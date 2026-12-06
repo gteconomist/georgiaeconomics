@@ -1,29 +1,20 @@
 {
-  "_fixture": false,
-  "_note": "FIXTURE seed data calibrated to Georgia's documented auto-manufacturing trajectory through 2024-2025 \u2014 Kia Georgia (West Point) opening 2009, SK On batteries (Commerce) 2022-2023, HMGMA (Bryan County) Oct 2024, HL-GA Battery (Cartersville) 2025, Rivian (Stanton Springs) paused 2024. Replaced by scripts/fetch_automotive.py once the BLS QCEW + BEA + Census + Tavily pipeline runs.",
-  "source": "FIXTURE (target: BLS QCEW NAICS 3361/3362/3363 + BEA SAGDP2N motor vehicle GDP + Census CBP + Tavily plant milestones)",
-  "latest_year": 2025,
+  "fetched_at": "2026-11-20",
   "kpis": {
     "industry_gdp_latest_b": 5.04,
     "industry_gdp_yoy_pct": -0.7,
     "employment_latest_k": 32.57,
     "employment_yoy_pct": 2.4,
-    "national_rank": 10,
-    "ev_investment_total_b": 26.9,
-    "establishments_latest": 225,
-    "establishments_breakdown": {
-      "3361": 10,
-      "3362": 84,
-      "3363": 131
-    },
     "employment_breakdown": {
       "3361": 4397,
       "3362": 7736,
       "3363": 20440
     },
-    "n_plants_total": 9,
-    "n_plants_operating": 6,
-    "n_plants_announced": 3
+    "national_rank": 10,
+    "n_plants_total": 6,
+    "n_plants_operating": 4,
+    "announced_investment_b": 24.2,
+    "announced_investment_n": 5
   },
   "trends": {
     "years": [
@@ -83,28 +74,6 @@
       32.57
     ]
   },
-  "annotations": [
-    {
-      "year": 2020,
-      "label": "COVID-19 plant shutdowns"
-    },
-    {
-      "year": 2022,
-      "label": "Hyundai Metaplant + Rivian announced"
-    },
-    {
-      "year": 2024,
-      "label": "HMGMA begins production; Rivian paused"
-    },
-    {
-      "year": 2025,
-      "label": "HL-GA Battery (Cartersville) operational"
-    },
-    {
-      "year": 2026,
-      "label": "Audi announces Peach County plant"
-    }
-  ],
   "state_comparison": [
     {
       "state": "Michigan",
@@ -179,244 +148,177 @@
   ],
   "plants": [
     {
-      "name": "Hyundai Motor Group Metaplant America (HMGMA)",
-      "city": "Ellabell (Bryan County)",
-      "company": "Hyundai Motor Group",
+      "name": "Hyundai Motor Group Metaplant America",
+      "company": "Hyundai Motor Group (battery-cell plant on site with LG Energy Solution)",
+      "city": "Ellabell",
+      "county": "Bryan",
+      "type": "Vehicle assembly and battery cells",
       "status": "operating",
-      "year_status": 2024,
-      "investment_b": 7.6,
-      "jobs": 8500,
-      "product": "IONIQ 5 EVs (and IONIQ 9 ramping); battery pack assembly",
-      "capacity_units_k": 300,
-      "note": "Began production October 2024. Anchor of Georgia's EV corridor; 2,900-acre megasite."
+      "status_detail": "Vehicle production began in October 2024; grand opening March 26, 2025. The HL-GA battery-cell plant on the campus was still under construction as of mid-2026.",
+      "investment_b": 7.59,
+      "jobs_announced": 8500,
+      "jobs_note": "by 2031",
+      "capacity": "500,000 vehicles a year at full production",
+      "note": "The state's $7.59 billion and 8,500-job figures cover the whole campus, including the $4.3 billion HL-GA battery joint venture. Hyundai said in September 2025 it plans a further $2.7 billion expansion and 3,000 more jobs by 2028.",
+      "source_name": "Georgia Department of Economic Development",
+      "source_url": "https://georgia.org/hyundaimotorgroup",
+      "also": [
+        {
+          "name": "Atlanta Journal-Constitution, Sept. 18, 2025 (expansion plan)",
+          "url": "https://www.ajc.com/business/2025/09/10-hybrid-and-ev-models-3k-jobs-part-of-hyundais-next-phase-in-georgia/"
+        },
+        {
+          "name": "electrive, July 15, 2026 (battery plant status)",
+          "url": "https://www.electrive.com/2026/07/15/sk-on-and-hyundai-start-battery-cell-production-in-georgia/"
+        }
+      ]
     },
     {
-      "name": "Kia Georgia (KGA)",
-      "city": "West Point (Troup County)",
+      "name": "Kia Georgia",
       "company": "Kia Corp.",
+      "city": "West Point",
+      "county": "Troup",
+      "type": "Vehicle assembly",
       "status": "operating",
-      "year_status": 2009,
-      "investment_b": 1.3,
-      "jobs": 3000,
-      "product": "Telluride, Sorento, K5 (ICE + hybrid)",
-      "capacity_units_k": 340,
-      "note": "Georgia's first major auto assembly plant. Production began Nov 2009.",
-      "_hint": {
-        "status_hint": "operating",
-        "jobs_hint": null,
-        "source_url": "https://www.kiageorgia.com/kia-georgia-celebrates-trio-of-major-milestones-including-start-of-production-for-2027-kia-telluride",
-        "snippet": "Kia Georgia's West Point plant started production of the 2027 Telluride in 2026 and reached its 5 millionth vehicle milestone. Production te"
-      }
+      "status_detail": "Production began in November 2009. Began building the all-electric EV9 in 2024 and the 2027 Telluride in February 2026.",
+      "investment_b": null,
+      "jobs_announced": null,
+      "jobs_note": null,
+      "capacity": "340,000 vehicles a year",
+      "note": "No single cumulative investment figure is published; the most recent state-announced expansion was $200 million and nearly 200 jobs for the EV9 (July 2023).",
+      "source_name": "Office of the Governor",
+      "source_url": "https://gov.georgia.gov/press-releases/2023-07-12/gov-kemp-kia-invest-over-200-million-ev9-production-expansion",
+      "also": [
+        {
+          "name": "Kia Georgia release, Feb. 24, 2026",
+          "url": "https://www.theautochannel.com/news/2026/02/24/1637201-kia-georgia-usa-celebrates-5-millionth-american-car-built.html"
+        },
+        {
+          "name": "just-auto (capacity)",
+          "url": "https://www.just-auto.com/news/kia-launches-bev-production-in-us/"
+        }
+      ]
     },
     {
-      "name": "HL-GA Battery Company",
-      "city": "Cartersville (Bartow County)",
-      "company": "Hyundai Motor Group + LG Energy Solution JV",
+      "name": "Hyundai-SK Battery Manufacturing America",
+      "company": "Hyundai Motor Group and SK On (50/50 joint venture)",
+      "city": "Cartersville area",
+      "county": "Bartow",
+      "type": "Battery cells",
       "status": "operating",
-      "year_status": 2025,
-      "investment_b": 4.3,
-      "jobs": 3500,
-      "product": "EV battery cells (NCM) for IONIQ + Kia EV models",
-      "capacity_gwh": 30,
-      "note": "Production began 2025. 30 GWh annual capacity \u2014 enough for ~300K EVs.",
-      "_hint": {
-        "status_hint": "under-construction",
-        "jobs_hint": 1000,
-        "source_url": "https://www.wtoc.com/2025/11/14/construction-resumes-hl-ga-battery-company-two-months-after-ice-raid",
-        "snippet": "HL-GA Battery Company in Georgia resumed construction in 2025 and aims to start production in the first half of 2026. Hyundai's Georgia plan"
-      }
-    },
-    {
-      "name": "SK On Commerce",
-      "city": "Commerce (Jackson County)",
-      "company": "SK On",
-      "status": "operating",
-      "year_status": 2022,
-      "investment_b": 2.6,
-      "jobs": 2600,
-      "product": "EV battery cells for Ford, Volkswagen",
-      "capacity_gwh": 21.5,
-      "note": "Plant 1 online 2022; Plant 2 online 2023. Combined 21.5 GWh capacity."
-    },
-    {
-      "name": "Hyundai Mobis (HMGMA campus)",
-      "city": "Ellabell (Bryan County)",
-      "company": "Hyundai Mobis",
-      "status": "operating",
-      "year_status": 2024,
-      "investment_b": 0.93,
-      "jobs": 1500,
-      "product": "EV battery system modules (PE Modules) for HMGMA",
-      "note": "Co-located with HMGMA; supplies battery packs directly to assembly line.",
-      "_hint": {
-        "status_hint": "operating",
-        "jobs_hint": 2600,
-        "source_url": "https://www.autoweek.com/news/a71122214/hyundai-billion-dollar-georgia-metaplant",
-        "snippet": "Hyundai Mobis' Ellabell, Georgia plant began full production in 2024 and plans to expand output to 500,000 vehicles by 2026. The plant produ"
-      }
-    },
-    {
-      "name": "Aspen Aerogels Plant 2",
-      "city": "Statesboro (Bulloch County)",
-      "company": "Aspen Aerogels",
-      "status": "operating",
-      "year_status": 2025,
-      "investment_b": 0.33,
-      "jobs": 250,
-      "product": "PyroThin\u00ae thermal barriers (EV battery fire protection)",
-      "note": "Announced 2022; opened 2025. Sole-source supplier to GM \u2014 also serves Toyota and Stellantis.",
-      "_hint": {
-        "status_hint": "paused",
-        "jobs_hint": null,
-        "source_url": "https://pbn.com/aspen-aerogels-lists-georgia-site-for-sale",
-        "snippet": "Aspen Aerogels abandoned plans for Plant 2 in Statesboro, Georgia, and listed the site for sale in 2025. Production remains halted. The comp"
-      }
-    },
-    {
-      "name": "Rivian \u2014 Stanton Springs",
-      "city": "Social Circle (Morgan/Walton County)",
-      "company": "Rivian Automotive",
-      "status": "under-construction",
-      "year_status": 2026,
+      "status_detail": "Initial production began in June 2026; output is being scaled up.",
       "investment_b": 5.0,
-      "jobs": 7500,
-      "product": "R2 / R3 EVs (announced)",
-      "capacity_units_k": 400,
-      "note": "Announced Dec 2021 at $5B / 7,500 jobs. Paused March 2024; ceremonial groundbreaking Sept 16, 2025; construction under way in 2026, with vehicle production targeted for 2028 (R2 / R3). Up to 400K units/yr after phase two."
+      "jobs_announced": 3500,
+      "jobs_note": null,
+      "capacity": "35 GWh of battery cells a year",
+      "note": "Announced in December 2022 at $4-5 billion and more than 3,500 jobs; the partners put the investment at about $5 billion.",
+      "source_name": "Office of the Governor",
+      "source_url": "https://gov.georgia.gov/press-releases/2022-12-08/gov-kemp-hyundai-motor-group-and-sk-build-ev-battery-facility-bartow",
+      "also": [
+        {
+          "name": "Atlanta Journal-Constitution, July 14, 2026 (production start)",
+          "url": "https://www.ajc.com/business/2026/07/sk-and-hyundai-open-new-5b-ev-battery-plant-northwest-of-atlanta/"
+        }
+      ]
     },
     {
-      "name": "Anovion Technologies",
-      "city": "Bainbridge (Decatur County)",
-      "company": "Anovion Technologies",
-      "status": "announced",
-      "year_status": 2023,
-      "investment_b": 0.8,
-      "jobs": 400,
-      "product": "Synthetic graphite anode material for EV batteries",
-      "note": "$117M DOE grant in 2022. Phase 1 construction underway; commercial production targeted late 2026.",
-      "_hint": {
-        "status_hint": "under-construction",
-        "jobs_hint": null,
-        "source_url": "https://thepostsearchlight.com/2025/07/16/anovion-still-aiming-for-2026-construction",
-        "snippet": "Anovion Technologies' auto plant in Bainbridge, Georgia, is still in fundraising mode for construction, with no confirmed start date. Full p"
-      }
+      "name": "SK Battery America",
+      "company": "SK On",
+      "city": "Commerce",
+      "county": "Jackson",
+      "type": "Battery cells",
+      "status": "operating",
+      "status_detail": "Mass production began in early 2022. The company laid off 958 workers, more than a third of the plant's workforce, in March 2026.",
+      "investment_b": 2.6,
+      "jobs_announced": 2600,
+      "jobs_note": "hiring goal, met in 2023",
+      "capacity": "Two plants",
+      "note": "The 2,600 figure is the original hiring commitment, which the state said the company had exceeded in 2023; it does not reflect the 2026 layoffs.",
+      "source_name": "Office of the Governor",
+      "source_url": "https://gov.georgia.gov/press-releases/2023-01-26/gov-kemp-sk-battery-america-open-us-it-center-create-200-high-tech-jobs",
+      "also": [
+        {
+          "name": "Atlanta Journal-Constitution, March 6, 2026 (layoffs)",
+          "url": "https://www.ajc.com/business/2026/03/sk-battery-lays-off-nearly-1000-employees-at-north-georgia-plant/"
+        }
+      ]
     },
     {
-      "name": "Audi \u2014 Middle Georgia Megasite",
-      "city": "Peach County (GA-96 near I-75)",
-      "company": "Audi AG (Volkswagen Group)",
+      "name": "Rivian Stanton Springs North",
+      "company": "Rivian",
+      "city": "Social Circle",
+      "county": "Walton and Morgan",
+      "type": "Vehicle assembly",
+      "status": "under-construction",
+      "status_detail": "Announced December 2021, paused March 2024, groundbreaking September 16, 2025. Rivian said in April 2026 that vertical construction would begin in 2026, with vehicle production targeted for late 2028.",
+      "investment_b": 5.0,
+      "jobs_announced": 7500,
+      "jobs_note": "by 2030",
+      "capacity": "300,000 vehicles a year in phase one",
+      "note": "Rivian raised planned phase-one capacity by 50%, to 300,000 vehicles a year, in April 2026.",
+      "source_name": "Rivian",
+      "source_url": "https://www.businesswire.com/news/home/20260430750054/en/Rivian-Announces-Optimized-Capacity-Plan-for-Georgia-Plant",
+      "also": [
+        {
+          "name": "Georgia Department of Economic Development",
+          "url": "https://georgia.org/rivian"
+        }
+      ]
+    },
+    {
+      "name": "Audi Middle Georgia Megasite plant",
+      "company": "Audi AG",
+      "city": "Middle Georgia Megasite",
+      "county": "Peach",
+      "type": "Vehicle assembly",
       "status": "announced",
-      "year_status": 2026,
+      "status_detail": "Announced October 24, 2026. Site grading is expected in 2027, construction in 2028 and full production in 2031.",
       "investment_b": 4.0,
-      "jobs": 4500,
-      "product": "Premium SUVs for North America (models not yet confirmed)",
-      "capacity_units_k": 200,
-      "note": "Announced Oct 24, 2026 \u2014 Audi's first U.S. plant, on the 1,474-acre Middle Georgia Megasite (GA-96 near I-75). Grading 2027, construction 2028, full production 2031. Recruited through the Mid-Georgia Gateway JDA (Peach, Houston, Macon-Bibb)."
-    }
-  ],
-  "milestones": [
-    {
-      "year": 2006,
-      "label": "Kia announces West Point plant",
-      "detail": "Kia commits $1.1B for Georgia's first auto assembly plant \u2014 in part lured by a $410M state incentive package."
-    },
-    {
-      "year": 2009,
-      "label": "Kia Georgia begins production",
-      "detail": "Production starts Nov 2009. Sorento is the first vehicle off the line; Telluride added in 2018 becomes Kia's best-selling SUV in the U.S."
-    },
-    {
-      "year": 2019,
-      "label": "SK Innovation announces Commerce battery plant",
-      "detail": "$2.6B investment in two adjacent EV battery cell plants, anchored by Ford and Volkswagen supply contracts."
-    },
-    {
-      "year": 2022,
-      "label": "Hyundai Metaplant announced",
-      "detail": "May 2022: Hyundai Motor Group commits $5.5B to a 2,900-acre EV plant in Bryan County. Investment later grows to $7.6B."
-    },
-    {
-      "year": 2022,
-      "label": "Rivian announces Stanton Springs",
-      "detail": "Dec 2021/2022: Rivian commits $5B for a 7,500-job EV plant in Morgan/Walton County to build the R2."
-    },
-    {
-      "year": 2023,
-      "label": "SK On Plant 2 online",
-      "detail": "Second SK On battery plant in Commerce begins commercial production, bringing combined capacity to ~21.5 GWh."
-    },
-    {
-      "year": 2024,
-      "label": "HMGMA starts production",
-      "detail": "October 2024: first IONIQ 5 rolls off the HMGMA line, less than 30 months after groundbreaking \u2014 one of the fastest auto plant builds in U.S. history."
-    },
-    {
-      "year": 2024,
-      "label": "Rivian pauses Georgia plant",
-      "detail": "March 2024: Rivian indefinitely pauses Stanton Springs construction to redirect R2 launch to its existing Illinois plant. Georgia incentive clawback provisions are triggered."
-    },
-    {
-      "year": 2025,
-      "label": "HL-GA Battery operational",
-      "detail": "Hyundai/LG joint-venture battery plant in Cartersville reaches commercial production \u2014 30 GWh annual capacity supplies HMGMA and Kia."
-    },
-    {
-      "year": 2025,
-      "label": "Rivian restarts Georgia plant",
-      "detail": "September 2025: Rivian holds a groundbreaking at Stanton Springs North and resets the $5B, 7,500-job plant on a 2026 construction start and 2028 production."
-    },
-    {
-      "year": 2026,
-      "label": "Audi picks Peach County",
-      "detail": "October 2026: Audi AG announces a ~$4B, 4,500-job SUV assembly plant at the Middle Georgia Megasite \u2014 its first U.S. factory. Full production targeted for 2031."
+      "jobs_announced": 4500,
+      "jobs_note": null,
+      "capacity": "200,000 vehicles a year",
+      "note": "Audi's first U.S. manufacturing plant.",
+      "source_name": "Georgia Department of Economic Development",
+      "source_url": "https://georgia.org/press-releases/audi-ag-selects-georgia-invest-4-billion-first-us-manufacturing-facility",
+      "also": []
     }
   ],
   "_meta": {
     "employment": {
       "last_updated": "2026-11-20",
-      "source": "BLS QCEW annual averages, NAICS 3361+3362+3363 (motor vehicle mfg + bodies/trailers + parts), GA (area 13000)",
-      "coverage_years": [
-        2014,
-        2025
-      ]
-    },
-    "industry_gdp": {
-      "last_updated": "2026-11-20",
-      "source": "BEA Regional SAGDP2 \u2014 motor vehicles, bodies and trailers, and parts manufacturing, GA",
-      "metric_note": "Industry value-added (GDP). NAICS 3361 + 3362 + 3363 rolled up.",
+      "source": "BLS QCEW annual averages, NAICS 3361 + 3362 + 3363 (motor vehicles, bodies and trailers, and parts manufacturing), Georgia",
       "coverage_years": [
         2014,
         2025
       ],
-      "line_code": "21"
+      "source_url": "https://www.bls.gov/cew/",
+      "data_year": 2025,
+      "stale_after": "2027-09-01"
+    },
+    "industry_gdp": {
+      "last_updated": "2026-11-20",
+      "source": "BEA Regional Economic Accounts, SAGDP2 — motor vehicles, bodies and trailers, and parts manufacturing, Georgia",
+      "coverage_years": [
+        2014,
+        2025
+      ],
+      "source_url": "https://apps.bea.gov/itable/?ReqID=70&step=1",
+      "data_year": 2025,
+      "stale_after": "2027-12-01"
     },
     "state_comparison": {
       "last_updated": "2026-11-20",
-      "source": "BEA Regional SAGDP2 \u2014 motor-vehicle manufacturing GDP by state",
-      "metric_label": "Industry GDP (value-added, $B)",
-      "year": 2025
-    },
-    "establishments": {
-      "last_updated": "2026-11-20",
-      "source": "Census CBP 2023 \u2014 NAICS 3361/3362/3363, GA",
-      "year": 2023
-    },
-    "ev_investment": {
-      "last_updated": "2026-11-20",
-      "source": "Sum of announced investment across the plant scorecard below (excludes paused or cancelled projects)",
-      "value_b": 26.9,
-      "n_plants": 9
+      "source": "BEA Regional Economic Accounts, SAGDP2 — motor-vehicle manufacturing GDP by state",
+      "year": 2025,
+      "source_url": "https://apps.bea.gov/itable/?ReqID=70&step=1",
+      "data_year": 2025,
+      "stale_after": "2027-12-01"
     },
     "plants": {
-      "last_updated": "2026-06-02",
-      "source": "Tavily \u2192 AJC / Reuters / state press; hints only, not status overwrites",
-      "hint_count": 6
-    },
-    "milestones": {
-      "last_updated": null,
-      "source": null
+      "last_verified": "2026-12-06",
+      "source": "Georgia Department of Economic Development and Governor's Office announcements, company releases, and Atlanta Journal-Constitution reporting",
+      "scope": "Vehicle assembly plants and battery-cell plants in Georgia that are operating, under construction, or publicly announced. Suppliers are not listed.",
+      "stale_after": "2027-06-06"
     }
-  },
-  "fetched_at": "2026-11-20",
-  "source_summary": "Live sources updated 2026-11-20: employment, industry_gdp, state_comparison, establishments, ev_investment. Stale or static: plants, milestones."
+  }
 }

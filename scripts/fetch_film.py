@@ -1,27 +1,25 @@
-"""Pull GA film industry data from BLS QCEW, BEA Regional, and Tavily.
+"""Pull GA film industry data from BLS QCEW and BEA Regional.
 
-Output: data/film.json (replaces fixture).
+Output: data/film.json
 
-Data sources by section:
-  • employment trend (12 yrs)        — BLS QCEW annual CSV slices, NAICS 5121, GA (FIPS 13000)
-  • state comparison (latest year)   — BEA Regional SAGDP2, NAICS 512 (Motion picture & sound recording), all states
-  • production spend trend           — BEA Regional SAGDP2, NAICS 512, GA only, 12-yr timeseries
-                                       (industry GDP — comparable, not the DECD "production spend" $5.5B figure)
-  • production spend HEADLINE only   — Tavily search → DECD annual press release (latest year)
-  • tax credits issued (latest year) — Tavily search → GA Department of Audits & Accounts report
-  • notable productions              — Tavily search → GA Film Office announcements
-  • major studios                    — STATIC (rarely changes); preserved from existing JSON
+Every figure on the film page comes from one of three checkable sources:
+  • employment trend (12 yrs)      — BLS QCEW annual CSV slices, NAICS 5121, GA (area 13000)
+  • industry GDP trend (12 yrs)    — BEA Regional SAGDP2, NAICS 512 (Motion picture & sound
+                                     recording), GA. This is value-added, NOT production spend.
+  • state comparison (latest year) — BEA Regional SAGDP2, NAICS 512, all states
+  • direct production spend        — data/seeds/film_direct_spend.json: the Georgia Film Office's
+                                     own fiscal-year announcements, hand-entered with a source
+                                     link per year. Copied through unchanged.
 
-Graceful degradation:
-  Each section fetcher returns (value, ok). If ok=False, we preserve the
-  prior value from the existing JSON and DO NOT bump that section's
-  _meta.last_updated. The page renders a "stale" badge when a section is
-  > 6 months out of date.
+Rules (Dec 2026 cleanup):
+  - No web scraping. Nothing parsed out of search results is ever written to the page data.
+  - No placeholders. A section with no sourced data is simply absent and the page hides it.
+  - Output is rebuilt from a whitelist each run, so retired keys cannot linger in the JSON.
+  - If a source is unreachable, the last successfully fetched values for that section are
+    kept, and its _meta.data_year still tells the page which year it is showing.
 
 Environment:
-  BLS_API_KEY   — not needed for QCEW CSV slices (public), but kept for symmetry
   BEA_API_KEY   — required for BEA Regional API (free; apps.bea.gov/API/signup)
-  TAVILY_API_KEY — required for DECD / DOAA / Film Office scraping (tavily.com)
 """
 
 import csv
@@ -41,7 +39,6 @@ from datetime import date
 # Env
 # ---------------------------------------------------------------------------
 BEA_API_KEY    = os.environ.get("BEA_API_KEY",    "").strip()
-TAVILY_API_KEY = os.environ.get("TAVILY_API_KEY", "").strip()
 
 TODAY = date.today()
 TODAY_ISO = TODAY.isoformat()
@@ -51,6 +48,7 @@ END_YEAR   = TODAY.year - 1  # Most recent complete calendar year (QCEW annuals 
 START_YEAR = END_YEAR - 11
 
 OUT_PATH = Path(__file__).parent.parent / "data" / "film.json"
+SPEND_SEED = Path(__file__).parent.parent / "data" / "seeds" / "film_direct_spend.json"
 
 
 # ---------------------------------------------------------------------------
@@ -73,23 +71,6 @@ def http_get(url, timeout=30, retries=3, headers=None):
             last_err = e
             time.sleep(1 + attempt)
     raise RuntimeError(f"GET {url} failed after {retries} retries: {last_err}")
-
-
-def http_post_json(url, payload, headers=None, timeout=30, retries=3):
-    body = json.dumps(payload).encode("utf-8")
-    hdrs = {"Content-Type": "application/json"}
-    if headers:
-        hdrs.update(headers)
-    last_err = None
-    for attempt in range(retries):
-        try:
-            req = urllib.request.Request(url, data=body, headers=hdrs)
-            with urllib.request.urlopen(req, timeout=timeout) as resp:
-                return json.loads(resp.read().decode("utf-8"))
-        except (urllib.error.URLError, urllib.error.HTTPError) as e:
-            last_err = e
-            time.sleep(1 + attempt)
-    raise RuntimeError(f"POST {url} failed after {retries} retries: {last_err}")
 
 
 # ---------------------------------------------------------------------------
@@ -299,204 +280,43 @@ def bea_fetch_state_comparison(line_code, year):
 
 
 # ---------------------------------------------------------------------------
-# Tavily search — best-effort scraping of DECD, DOAA, GA Film Office
+# Main — rebuild from a whitelist; keep last good values when a source is down
 # ---------------------------------------------------------------------------
-TAVILY_SEARCH_URL = "https://api.tavily.com/search"
+TREND_KEYS = ("years", "gdp_b", "employment_k_years", "employment_k")
+KPI_KEYS = ("industry_gdp_latest_b", "industry_gdp_yoy_pct", "employment_latest_k",
+            "employment_yoy_pct", "national_rank")
+META_KEYS = ("employment", "industry_gdp", "state_comparison")
 
 
-def tavily_search(query, *, max_results=5, search_depth="advanced",
-                  include_answer="advanced", include_raw_content=False,
-                  include_domains=None, time_range=None):
-    """Wrapper for Tavily Search API. Returns the parsed JSON response, or {} on error."""
-    if not TAVILY_API_KEY:
-        return {}
-    payload = {
-        "query": query,
-        "search_depth": search_depth,
-        "max_results": max_results,
-        "include_answer": include_answer,
-        "include_raw_content": include_raw_content,
-    }
-    if include_domains:
-        payload["include_domains"] = include_domains
-    if time_range:
-        payload["time_range"] = time_range
-    try:
-        return http_post_json(
-            TAVILY_SEARCH_URL, payload,
-            headers={"Authorization": f"Bearer {TAVILY_API_KEY}"},
-            timeout=45, retries=2,
-        )
-    except RuntimeError as e:
-        print(f"      [Tavily] search failed: {e}", file=sys.stderr)
-        return {}
+def load_direct_spend():
+    """Georgia Film Office fiscal-year direct spend, from the hand-verified seed."""
+    with open(SPEND_SEED) as f:
+        seed = json.load(f)
+    rows = sorted((r for r in seed.get("series", []) if r.get("spend_b") is not None and r.get("source_url")),
+                  key=lambda r: r["fy"])
+    return rows, seed
 
 
-# Patterns used to harvest $-billion / $-million numbers from Tavily's NLP "answer" text.
-RE_DOLLARS_B = re.compile(r"\$\s?([0-9]+(?:\.[0-9]+)?)\s*billion", re.IGNORECASE)
-RE_DOLLARS_M = re.compile(r"\$\s?([0-9]+(?:\.[0-9]+)?)\s*million", re.IGNORECASE)
-
-
-def _harvest_billions(text):
-    if not text:
-        return None
-    m = RE_DOLLARS_B.search(text)
-    if m:
-        try:
-            return float(m.group(1))
-        except ValueError:
-            return None
-    m = RE_DOLLARS_M.search(text)
-    if m:
-        try:
-            return round(float(m.group(1)) / 1000, 3)
-        except ValueError:
-            return None
-    return None
-
-
-def fetch_decd_production_spend_latest():
-    """Tavily → DECD annual film industry press release for the most recent
-    fiscal year's total Georgia production spend. Returns (year, spend_b) or None.
-
-    DECD typically publishes "Georgia film and TV industry generated $X.X billion
-    in [FY YYYY]" as a press release on georgia.org each summer.
-    """
-    queries = [
-        f"Georgia Department of Economic Development film industry production spend FY{END_YEAR + 1} billion press release",
-        f"Georgia film industry total spend FY{END_YEAR + 1} DECD",
-        "Georgia film industry billion fiscal year DECD direct spend annual",
-    ]
-    for q in queries:
-        resp = tavily_search(
-            q,
-            include_domains=["georgia.org", "gadecd.org"],
-            include_answer="advanced",
-            max_results=5,
-            time_range="year",
-        )
-        answer = resp.get("answer", "")
-        spend_b = _harvest_billions(answer)
-        if spend_b:
-            # Determine the fiscal year from the answer text if possible
-            year_match = re.search(r"FY\s?(20\d{2})", answer)
-            yr = int(year_match.group(1)) if year_match else END_YEAR + 1
-            print(f"      [DECD] FY{yr} production spend = ${spend_b}B  (from: \"{answer[:100]}…\")")
-            return (yr, spend_b)
-    print(f"      [DECD] no extractable spend figure from Tavily.", file=sys.stderr)
-    return None
-
-
-def fetch_doaa_tax_credits_latest():
-    """Tavily → GA Department of Audits & Accounts for the most recent year's
-    film tax credits issued. Returns (year, credits_b) or None.
-    """
-    queries = [
-        f"Georgia film tax credit issued {END_YEAR + 1} Department of Audits Accounts billion",
-        f"Georgia film tax credit annual report {END_YEAR + 1} DOAA",
-        "Georgia film tax credit total issued billion annual report",
-    ]
-    for q in queries:
-        resp = tavily_search(
-            q,
-            include_domains=["audits.ga.gov", "georgia.org"],
-            include_answer="advanced",
-            max_results=5,
-            time_range="year",
-        )
-        answer = resp.get("answer", "")
-        credits_b = _harvest_billions(answer)
-        if credits_b and credits_b < 3.0:  # sanity check — total credits are in the $1-2B range
-            year_match = re.search(r"(?:FY|fiscal year|in)\s?(20\d{2})", answer)
-            yr = int(year_match.group(1)) if year_match else END_YEAR + 1
-            print(f"      [DOAA] FY{yr} tax credits = ${credits_b}B  (from: \"{answer[:100]}…\")")
-            return (yr, credits_b)
-    print(f"      [DOAA] no extractable credits figure from Tavily.", file=sys.stderr)
-    return None
-
-
-def fetch_film_office_productions():
-    """Tavily → GA Film Office recent production announcements. Returns a list of
-    dicts {title, year, studio, type, spend_m, location}. Best-effort; may return
-    empty list if Tavily doesn't yield structured info.
-
-    Conservative: we only return entries we can confidently extract.
-    """
-    queries = [
-        f"\"filmed in Georgia\" major productions {END_YEAR + 1} Marvel Netflix",
-        f"Georgia Film Office production announcements {END_YEAR} {END_YEAR + 1}",
-    ]
-    found = []
-    seen_titles = set()
-    for q in queries:
-        resp = tavily_search(
-            q,
-            include_domains=["georgia.org", "variety.com", "deadline.com", "hollywoodreporter.com"],
-            include_answer="basic",
-            max_results=10,
-            time_range="year",
-        )
-        for result in resp.get("results", []):
-            title_raw = result.get("title", "")
-            content   = result.get("content", "")
-            # Extract " 'Movie Title' " from the source title
-            m = re.search(r"['\"“]([A-Z][A-Za-z0-9 :,\-!?']+)['\"”]", title_raw)
-            if not m:
-                continue
-            movie_title = m.group(1).strip()
-            if len(movie_title) < 3 or movie_title.lower() in seen_titles:
-                continue
-            seen_titles.add(movie_title.lower())
-            # Look for spend in the content
-            spend_match = RE_DOLLARS_M.search(content)
-            spend_m = round(float(spend_match.group(1))) if spend_match else None
-            found.append({
-                "title": movie_title,
-                "year": END_YEAR + 1,
-                "studio": "—",
-                "type": "Film" if "film" in content.lower() else "TV Series",
-                "spend_m": spend_m if spend_m else 0,
-                "location": "Georgia",
-                "_source_url": result.get("url"),
-            })
-            if len(found) >= 6:
-                break
-        if len(found) >= 6:
-            break
-    if found:
-        print(f"      [Film Office] Tavily yielded {len(found)} new production candidates.")
-    else:
-        print(f"      [Film Office] Tavily yielded no clean production candidates — preserving existing list.", file=sys.stderr)
-    return found
-
-
-# ---------------------------------------------------------------------------
-# Merge logic — preserve existing values for any failed section
-# ---------------------------------------------------------------------------
 def main():
-    # Load existing JSON; we mutate it section-by-section.
+    existing = {}
     if OUT_PATH.exists():
         with open(OUT_PATH) as f:
             existing = json.load(f)
-    else:
-        existing = {}
+    prev_tr, prev_k, prev_meta = (existing.get(k) or {} for k in ("trends", "kpis", "_meta"))
 
-    # Initialize _meta if missing — track per-section last_updated
-    meta = dict(existing.get("_meta", {}))
-    for section in ("production_spend", "tax_credits", "employment",
-                    "state_comparison", "notable_productions", "major_studios"):
-        meta.setdefault(section, {"last_updated": None, "source": None})
-
-    out = dict(existing)
-    out["fetched_at"] = TODAY_ISO
-    # _fixture is only cleared if at least one live section landed this run
-    # (set after all fetches complete, below).
-
-    out.setdefault("trends", {})
-    out.setdefault("kpis", {})
+    out = {
+        # the date federal data was last actually retrieved (set below if anything came back live)
+        "fetched_at": existing.get("fetched_at") or TODAY_ISO,
+        "kpis":   {k: prev_k[k] for k in KPI_KEYS if k in prev_k},
+        "trends": {k: prev_tr[k] for k in TREND_KEYS if k in prev_tr},
+    }
+    if existing.get("state_comparison"):
+        out["state_comparison"] = existing["state_comparison"]
+    meta = {k: prev_meta[k] for k in META_KEYS if k in prev_meta}
+    live = []
 
     # ----- 1) BLS QCEW employment (NAICS 5121 GA) -----
-    print(f"\n[1/5] BLS QCEW NAICS 5121 employment — GA, {START_YEAR}-{END_YEAR}:")
+    print(f"\n[1/4] BLS QCEW NAICS 5121 employment — GA, {START_YEAR}-{END_YEAR}:")
     try:
         emp_series = fetch_qcew_employment_naics5121(START_YEAR, END_YEAR)
         if emp_series:
@@ -504,27 +324,27 @@ def main():
             emp_values = [v for _, v in emp_series]
             out["trends"]["employment_k_years"] = years
             out["trends"]["employment_k"]       = emp_values
-            latest_emp = emp_series[-1][1]
-            prior_emp  = emp_series[-2][1] if len(emp_series) >= 2 else None
+            latest_emp = emp_values[-1]
+            prior_emp  = emp_values[-2] if len(emp_values) >= 2 else None
             out["kpis"]["employment_latest_k"] = latest_emp
-            out["kpis"]["employment_yoy_pct"]  = round(
-                (latest_emp - prior_emp) / prior_emp * 100, 1
-            ) if prior_emp else None
+            out["kpis"]["employment_yoy_pct"]  = round((latest_emp - prior_emp) / prior_emp * 100, 1) if prior_emp else None
             meta["employment"] = {
                 "last_updated": TODAY_ISO,
-                "source": "BLS QCEW annual averages, NAICS 5121, GA (area_fips 13000)",
+                "source": "BLS QCEW annual averages, NAICS 5121 (motion picture and video industries), Georgia",
+                "source_url": "https://www.bls.gov/cew/",
                 "coverage_years": [years[0], years[-1]],
+                "data_year": years[-1],
             }
-            print(f"      OK: {len(years)} years; latest {years[-1]} = {latest_emp}K "
-                  f"({out['kpis']['employment_yoy_pct']:+.1f}% YoY)")
+            live.append("employment")
+            print(f"      OK: {len(years)} years; latest {years[-1]} = {latest_emp}K")
         else:
-            print("      WARN: BLS QCEW returned no data — preserving existing employment values.", file=sys.stderr)
+            print("      WARN: BLS QCEW returned no data — keeping last fetched values.", file=sys.stderr)
     except Exception as e:
-        print(f"      ERROR: BLS QCEW fetch failed ({e}) — preserving existing employment values.", file=sys.stderr)
+        print(f"      ERROR: BLS QCEW fetch failed ({e}) — keeping last fetched values.", file=sys.stderr)
 
-    # ----- 2 & 3) BEA SAGDP2: GA timeseries + state comparison -----
+    # ----- 2 & 3) BEA SAGDP2: GA industry GDP + state comparison -----
     if not BEA_API_KEY:
-        print(f"\n[2-3/5] BEA Regional — SKIPPED (no BEA_API_KEY)", file=sys.stderr)
+        print("\n[2-3/4] BEA Regional — SKIPPED (no BEA_API_KEY)", file=sys.stderr)
     else:
         try:
             line_code = bea_find_motion_picture_linecode()
@@ -533,196 +353,113 @@ def main():
             line_code = None
 
         if line_code:
-            # ----- 2) GA timeseries: industry GDP (proxy for "production spend") -----
-            print(f"\n[2/5] BEA SAGDP2 NAICS 512 GDP — GA, {START_YEAR}-{END_YEAR}:")
+            print(f"\n[2/4] BEA SAGDP2 NAICS 512 GDP — GA, {START_YEAR}-{END_YEAR}:")
             try:
-                ga_years = list(range(START_YEAR, END_YEAR + 1))
-                ga_series = bea_fetch_sagdp2n_series(line_code, GA_AREA_FIPS, ga_years)
+                ga_series = bea_fetch_sagdp2n_series(line_code, GA_AREA_FIPS, list(range(START_YEAR, END_YEAR + 1)))
                 if ga_series:
-                    years      = [y for y, _ in ga_series]
-                    # BEA SAGDP2 is in millions; convert to billions for the chart
-                    spend_b    = [round(v / 1000.0, 3) for _, v in ga_series]
-                    out["trends"]["years"]              = years
-                    out["trends"]["production_spend_b"] = spend_b
-                    out["trends"]["tax_credits_b"]      = (
-                        out["trends"].get("tax_credits_b") or [None] * len(years)
-                    )[-len(years):]
-                    # Pad/truncate to match years
-                    if len(out["trends"]["tax_credits_b"]) < len(years):
-                        out["trends"]["tax_credits_b"] = (
-                            [None] * (len(years) - len(out["trends"]["tax_credits_b"]))
-                            + out["trends"]["tax_credits_b"]
-                        )
-                    latest_b = spend_b[-1]
-                    prior_b  = spend_b[-2] if len(spend_b) >= 2 else None
-                    out["kpis"]["production_spend_latest_b"] = latest_b
-                    out["kpis"]["production_spend_yoy_pct"]  = round(
-                        (latest_b - prior_b) / prior_b * 100, 1
-                    ) if prior_b else None
-                    meta["production_spend"] = {
+                    years = [y for y, _ in ga_series]
+                    gdp_b = [round(v / 1000.0, 3) for _, v in ga_series]
+                    out["trends"]["years"] = years
+                    out["trends"]["gdp_b"] = gdp_b
+                    prior_b = gdp_b[-2] if len(gdp_b) >= 2 else None
+                    out["kpis"]["industry_gdp_latest_b"] = gdp_b[-1]
+                    out["kpis"]["industry_gdp_yoy_pct"]  = round((gdp_b[-1] - prior_b) / prior_b * 100, 1) if prior_b else None
+                    meta["industry_gdp"] = {
                         "last_updated": TODAY_ISO,
-                        "source": "BEA Regional SAGDP2 — NAICS 512 (Motion picture and sound recording industries), GA",
-                        "metric_note": "Industry GDP (value-added). Distinct from DECD's gross production spend figure.",
+                        "source": "BEA Regional Economic Accounts, SAGDP2 — motion picture and sound recording industries (NAICS 512), Georgia",
+                        "source_url": "https://apps.bea.gov/itable/?ReqID=70&step=1",
                         "coverage_years": [years[0], years[-1]],
+                        "data_year": years[-1],
                     }
-                    print(f"      OK: {len(years)} years; latest {years[-1]} = ${latest_b}B GDP")
+                    live.append("industry_gdp")
+                    print(f"      OK: {len(years)} years; latest {years[-1]} = ${gdp_b[-1]}B")
             except Exception as e:
-                print(f"      ERROR: BEA GA timeseries fetch failed ({e}) — preserving existing trend.", file=sys.stderr)
+                print(f"      ERROR: BEA GA timeseries fetch failed ({e}) — keeping last fetched values.", file=sys.stderr)
 
-            # ----- 3) State comparison: all 50 states for the latest available year -----
-            print(f"\n[3/5] BEA SAGDP2 NAICS 512 GDP — all states, latest year:")
+            print("\n[3/4] BEA SAGDP2 NAICS 512 GDP — all states, latest year:")
             try:
-                state_rows = bea_fetch_state_comparison(line_code, END_YEAR)
-                if not state_rows and END_YEAR > 2000:
-                    # Fall back one year if BEA hasn't published END_YEAR yet
-                    print(f"      no data for {END_YEAR}; falling back to {END_YEAR - 1}", file=sys.stderr)
-                    state_rows = bea_fetch_state_comparison(line_code, END_YEAR - 1)
+                cmp_year = END_YEAR
+                state_rows = bea_fetch_state_comparison(line_code, cmp_year)
+                if not state_rows:
+                    cmp_year = END_YEAR - 1
+                    print(f"      no data for {END_YEAR}; falling back to {cmp_year}", file=sys.stderr)
+                    state_rows = bea_fetch_state_comparison(line_code, cmp_year)
                 if state_rows:
-                    # Convert to billions, take top 8, color GA in peach-deep
                     top = state_rows[:8]
-                    has_ga = any(r["abbr"] == "GA" for r in top)
-                    if not has_ga:
+                    if not any(r["abbr"] == "GA" for r in top):
                         ga_row = next((r for r in state_rows if r["abbr"] == "GA"), None)
                         if ga_row:
                             top = top[:7] + [ga_row]
-                    state_comparison = []
+                    cmp_rows = []
                     for i, r in enumerate(state_rows):
                         if r not in top:
                             continue
-                        spend_b = round(r["value_m_usd"] / 1000.0, 2)
-                        color = ("#c9740f" if r["abbr"] == "GA"
-                                 else "#231f20" if i == 0
-                                 else "#3f7d52" if i == 1
-                                 else "#9c867a")
-                        state_comparison.append({
+                        cmp_rows.append({
                             "state": r["state"], "abbr": r["abbr"],
-                            "spend_b": spend_b, "rank": i + 1, "color": color,
+                            "gdp_b": round(r["value_m_usd"] / 1000.0, 2), "rank": i + 1,
+                            "color": ("#c9740f" if r["abbr"] == "GA" else "#231f20" if i == 0
+                                      else "#3f7d52" if i == 1 else "#9c867a"),
                         })
-                    # Sort the output list by spend desc
-                    state_comparison.sort(key=lambda r: -r["spend_b"])
-                    out["state_comparison"] = state_comparison
-                    # National rank for GA
-                    ga_rank = next((r["rank"] for r in [
-                        {"abbr": x["abbr"], "rank": i + 1} for i, x in enumerate(state_rows)
-                    ] if r["abbr"] == "GA"), None)
+                    cmp_rows.sort(key=lambda r: -r["gdp_b"])
+                    out["state_comparison"] = cmp_rows
+                    ga_rank = next((i + 1 for i, x in enumerate(state_rows) if x["abbr"] == "GA"), None)
                     if ga_rank:
                         out["kpis"]["national_rank"] = ga_rank
                     meta["state_comparison"] = {
                         "last_updated": TODAY_ISO,
-                        "source": "BEA Regional SAGDP2 — NAICS 512 (Motion picture & sound recording industries) GDP by state",
-                        "metric_label": "Industry GDP (value-added, $B)",
-                        "year": END_YEAR if state_rows else END_YEAR - 1,
+                        "source": "BEA Regional Economic Accounts, SAGDP2 — NAICS 512 GDP by state",
+                        "source_url": "https://apps.bea.gov/itable/?ReqID=70&step=1",
+                        "year": cmp_year,
+                        "data_year": cmp_year,
                     }
-                    print(f"      OK: {len(state_comparison)} states in comparison; "
-                          f"GA = #{out['kpis'].get('national_rank', '?')}")
+                    live.append("state_comparison")
+                    print(f"      OK: {len(cmp_rows)} states; GA = #{out['kpis'].get('national_rank', '?')}")
             except Exception as e:
-                print(f"      ERROR: BEA state comparison failed ({e}) — preserving existing.", file=sys.stderr)
+                print(f"      ERROR: BEA state comparison failed ({e}) — keeping last fetched values.", file=sys.stderr)
 
-    # ----- 4) Tavily: DECD production spend + DOAA tax credits (current-year point) -----
-    if not TAVILY_API_KEY:
-        print(f"\n[4/5] Tavily — SKIPPED (no TAVILY_API_KEY)", file=sys.stderr)
-    else:
-        print(f"\n[4/5] Tavily — DECD production spend + DOAA tax credits + Film Office productions:")
+    # ----- 4) Georgia Film Office direct spend (hand-verified seed, copied through) -----
+    print("\n[4/4] Georgia Film Office direct spend — verified seed:")
+    try:
+        rows, seed = load_direct_spend()
+        if rows:
+            out["direct_spend"] = rows
+            last = rows[-1]
+            prior = rows[-2] if len(rows) >= 2 and rows[-2]["fy"] == last["fy"] - 1 else None
+            out["kpis"]["direct_spend_latest_b"] = last["spend_b"]
+            out["kpis"]["direct_spend_fy"] = last["fy"]
+            out["kpis"]["direct_spend_productions"] = last.get("productions")
+            out["kpis"]["direct_spend_yoy_pct"] = (
+                round((last["spend_b"] - prior["spend_b"]) / prior["spend_b"] * 100, 1) if prior else None)
+            meta["direct_spend"] = {
+                "last_verified": seed.get("_verified_at"),
+                "source": seed.get("_source"),
+                "source_url": last["source_url"],
+                "data_year": last["fy"],
+            }
+            print(f"      OK: FY{rows[0]['fy']}-FY{last['fy']}; latest ${last['spend_b']}B")
+    except Exception as e:
+        print(f"      ERROR: direct-spend seed unreadable ({e}) — section omitted.", file=sys.stderr)
 
-        # DECD's "production spend" headline figure is a separate metric from
-        # BEA's NAICS 512 industry GDP. Store it under its own keys so the page
-        # can show it alongside (not instead of) the BEA timeseries.
-        try:
-            decd = fetch_decd_production_spend_latest()
-            if decd:
-                yr, spend_b = decd
-                out["kpis"]["decd_production_spend_b"]   = spend_b
-                out["kpis"]["decd_production_spend_fy"]  = yr
-                meta["decd_headline"] = {
-                    "last_updated": TODAY_ISO,
-                    "source": f"Tavily → DECD FY{yr} press release",
-                    "value_b": spend_b,
-                    "year": yr,
-                }
-        except Exception as e:
-            print(f"      DECD scrape error: {e}", file=sys.stderr)
+    # When should a newer release be out? The page flags a section once this passes.
+    #   QCEW annual averages for year Y+1 publish ~June of Y+2
+    #   BEA state GDP by industry for year Y+1 publishes ~late September of Y+2
+    #   The Film Office announces fiscal year FY+1 in the summer after it ends
+    for key, m in meta.items():
+        y = m.get("data_year")
+        if not y:
+            continue
+        m["stale_after"] = (f"{y + 2}-09-01" if key == "employment"
+                            else f"{y + 1}-11-01" if key == "direct_spend"
+                            else f"{y + 2}-12-01")
 
-        # DOAA tax credits
-        try:
-            doaa = fetch_doaa_tax_credits_latest()
-            if doaa:
-                yr, credits_b = doaa
-                out["kpis"]["tax_credits_latest_b"] = credits_b
-                # Append to trends.tax_credits_b at the matching year
-                if "years" in out["trends"] and yr in out["trends"]["years"]:
-                    idx = out["trends"]["years"].index(yr)
-                    tc = list(out["trends"].get("tax_credits_b") or [None] * len(out["trends"]["years"]))
-                    if len(tc) < len(out["trends"]["years"]):
-                        tc = [None] * (len(out["trends"]["years"]) - len(tc)) + tc
-                    tc[idx] = credits_b
-                    out["trends"]["tax_credits_b"] = tc
-                meta["tax_credits"] = {
-                    "last_updated": TODAY_ISO,
-                    "source": f"Tavily → GA DOAA FY{yr} report",
-                    "latest_year": yr,
-                    "latest_value_b": credits_b,
-                }
-        except Exception as e:
-            print(f"      DOAA scrape error: {e}", file=sys.stderr)
-
-        # Film Office productions
-        try:
-            new_productions = fetch_film_office_productions()
-            if new_productions:
-                # Merge with existing — dedupe on title, prefer new entries
-                existing_prods = existing.get("notable_productions", [])
-                titles_seen = {p["title"].lower() for p in new_productions}
-                merged = list(new_productions) + [
-                    p for p in existing_prods
-                    if p.get("title", "").lower() not in titles_seen
-                ]
-                # Cap at 12 to keep the grid tidy
-                out["notable_productions"] = merged[:12]
-                out["kpis"]["n_major_productions"] = len(out["notable_productions"])
-                meta["notable_productions"] = {
-                    "last_updated": TODAY_ISO,
-                    "source": "Tavily → GA Film Office + trade press announcements",
-                    "new_this_run": len(new_productions),
-                }
-        except Exception as e:
-            print(f"      Film Office scrape error: {e}", file=sys.stderr)
-
-    # ----- 5) Static: major studios (preserve), annotations (preserve) -----
-    print(f"\n[5/5] Static sections (preserved from existing JSON):")
-    out["major_studios"] = existing.get("major_studios", [])
-    out["annotations"]   = existing.get("annotations", [])
-    out["kpis"]["n_major_studios"] = len(out["major_studios"])
-    if "tax_credit_pct" not in out["kpis"]:
-        out["kpis"]["tax_credit_pct"] = 30
-    print(f"      Studios: {len(out['major_studios'])}  Annotations: {len(out['annotations'])}")
-
-    # ----- Finalize -----
-    out["_meta"]       = meta
-    out["latest_year"] = (
-        out["kpis"].get("decd_production_spend_fy")
-        or (out["trends"].get("years", [None])[-1])
-        or END_YEAR
-    )
-    # source_summary describes what's currently live vs stale
-    live_sections = [k for k, v in meta.items() if v.get("last_updated") == TODAY_ISO]
-    out["source_summary"] = (
-        f"Live sources updated {TODAY_ISO}: {', '.join(live_sections)}. "
-        f"Stale or static: {', '.join(k for k in meta if k not in live_sections)}."
-    )
-    # Clear the seed-data banner only when at least one live section landed.
-    # The banner reflects "are we relying on fixtures?" — if even one section
-    # is real-sourced, the page is no longer pure fixture.
-    if live_sections:
-        out["_fixture"] = False
-    else:
-        out.setdefault("_fixture", existing.get("_fixture", True))
-
+    if live:
+        out["fetched_at"] = TODAY_ISO
+    out["_meta"] = meta
     with open(OUT_PATH, "w") as f:
         json.dump(out, f, indent=2)
     print(f"\nWrote {OUT_PATH}")
-    print(f"  Live sections this run: {live_sections}")
-    print(f"  Latest year: {out['latest_year']}")
-    print(f"  KPIs: {json.dumps({k: v for k, v in out['kpis'].items() if v is not None}, indent=2)}")
+    print(f"  Fetched live this run: {live or '(none — last good values kept)'}")
+    print(f"  KPIs: {json.dumps(out['kpis'], indent=2)}")
 
 
 if __name__ == "__main__":
