@@ -3,7 +3,7 @@
   "short_name": "Gainesville",
   "full_name": "Gainesville, GA",
   "population": 211000,
-  "as_of": "2026-12-05",
+  "as_of": "2026-12-06",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13235800000000001",
@@ -5723,7 +5723,7 @@
       "source": "Census Business Dynamics Statistics (establishment entry rate, 2022); metro rate indexed to US=100"
     },
     "major_employers": {
-      "as_of": "2026-12-05",
+      "as_of": "2026-12-06",
       "employers": [
         {
           "name": "University of Florida",
@@ -5738,14 +5738,6 @@
           "source_url": "https://en.wikipedia.org/wiki/Gainesville,_Georgia"
         },
         {
-          "name": "The Longstreet Clinic",
-          "source_url": "https://en.wikipedia.org/wiki/Gainesville,_Georgia"
-        },
-        {
-          "name": "Koch Foods",
-          "source_url": "https://en.wikipedia.org/wiki/Gainesville,_Georgia"
-        },
-        {
           "name": "Alachua County School Board",
           "source_url": "https://en.wikipedia.org/wiki/North_Central_Florida"
         },
@@ -5754,16 +5746,24 @@
           "source_url": "https://en.wikipedia.org/wiki/North_Central_Florida"
         },
         {
+          "name": "Koch Foods",
+          "source_url": "https://en.wikipedia.org/wiki/Gainesville,_Georgia"
+        },
+        {
+          "name": "The Longstreet Clinic",
+          "source_url": "https://en.wikipedia.org/wiki/Gainesville,_Georgia"
+        },
+        {
           "name": "Healthcare",
           "source_url": "https://en.wikipedia.org/wiki/North_Central_Florida"
         },
         {
-          "name": "Santa Fe College",
-          "source_url": "https://en.wikipedia.org/wiki/Gainesville,_Florida"
+          "name": "Kubota Manufacturing of America",
+          "source_url": "https://www.gainesvilletimes.com/news/business-archived/chamber-honors-3-companies-as-the-years-best-in-hall"
         },
         {
-          "name": "The Jaeger Co",
-          "source_url": "https://www.gainesvilletimes.com/news/simpson-jaeger-companies-win-hall-chambers-top-awards"
+          "name": "Santa Fe College",
+          "source_url": "https://en.wikipedia.org/wiki/Gainesville,_Florida"
         },
         {
           "name": "UF Health Shands System",
@@ -5774,23 +5774,23 @@
           "source_url": "https://en.wikipedia.org/wiki/North_Central_Florida"
         },
         {
-          "name": "AdEdge Water Technologies of Buford",
-          "source_url": "https://www.gainesvilletimes.com/news/chamber-lauds-companies-as-tops-in-area"
+          "name": "Alachua County Public Schools",
+          "source_url": "https://en.wikipedia.org/wiki/Gainesville,_Florida"
         },
         {
-          "name": "Alachua County Public Schools",
+          "name": "Annual Comprehensive Financial Report",
           "source_url": "https://en.wikipedia.org/wiki/Gainesville,_Florida"
         }
       ],
       "sources": [
         "https://en.wikipedia.org/wiki/Gainesville,_GA",
         "https://en.wikipedia.org/wiki/Gainesville,_Georgia",
-        "https://www.gainesvilletimes.com/news/health-care/nghs-named-top-employer-georgia-forbes-magazine",
+        "https://www.ajc.com/pulse/6-health-care-systems-among-forbes-best-employers-in-georgia/ZHJC3IV7UBFOHH423Y4NIDQDPI",
         "https://www.ajc.com/top-workplaces/2025/08/15-newcomers-join-ranks-of-atlantas-top-large-workplaces",
-        "https://www.gainesvilletimes.com/news/almost-400-jobs-available-between-wal-mart-lanier-islands-hiring",
-        "https://www.gainesvilletimes.com/news/chamber-lauds-companies-as-tops-in-area",
         "https://www.gainesvilletimes.com/news/business-archived/chamber-honors-3-companies-as-the-years-best-in-hall",
-        "https://www.gainesvilletimes.com/news/business-archived/gainesville-approves-5m-bond-for-ims-gear-georgia"
+        "https://www.gainesvilletimes.com/news/business-archived/gainesville-approves-5m-bond-for-ims-gear-georgia",
+        "https://www.gainesvilletimes.com/news/business-archived/hall-chamber-of-commerce-honors-2-local-businesses",
+        "https://en.wikipedia.org/wiki/Gainesville,_Florida"
       ],
       "method": "Representative list auto-discovered via Tavily web search across chamber-of-commerce, development-authority and local-news sources. Not exhaustive; ordering approximates source frequency, not headcount."
     },
@@ -6345,7 +6345,7 @@
     "census_bps_permits": "live",
     "ita_msa_exports": "live",
     "irs_soi_migration": "stale",
-    "epa_air_quality": "stale",
+    "epa_air_quality": "live",
     "school_finance": "failed",
     "acs_age_structure": "live",
     "acs_affordability": "live",

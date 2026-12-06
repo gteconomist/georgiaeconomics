@@ -3,7 +3,7 @@
   "short_name": "Columbus",
   "full_name": "Columbus, GA-AL",
   "population": 329000,
-  "as_of": "2026-12-05",
+  "as_of": "2026-12-06",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13179800000000001",
@@ -5649,7 +5649,7 @@
       "source": "Census Business Dynamics Statistics (establishment entry rate, 2022); metro rate indexed to US=100"
     },
     "major_employers": {
-      "as_of": "2026-12-05",
+      "as_of": "2026-12-06",
       "employers": [
         {
           "name": "Muscogee County School District",
@@ -5664,19 +5664,23 @@
           "source_url": "https://en.wikipedia.org/wiki/Columbus,%20Georgia"
         },
         {
-          "name": "Bradley Co",
+          "name": "Comprehensive Annual Financial Report",
           "source_url": "https://en.wikipedia.org/wiki/Columbus,_Georgia"
         },
         {
-          "name": "Comprehensive Annual Financial Report",
-          "source_url": "https://en.wikipedia.org/wiki/Columbus,_Georgia"
+          "name": "Ohio State University",
+          "source_url": "https://en.wikipedia.org/wiki/Columbus_metropolitan_area,_Ohio"
         },
         {
           "name": "Columbus State University",
           "source_url": "https://en.wikipedia.org/wiki/Columbus,%20Georgia"
         },
         {
-          "name": "Ohio State University",
+          "name": "Bradley Co",
+          "source_url": "https://en.wikipedia.org/wiki/Columbus,_Georgia"
+        },
+        {
+          "name": "Columbus City Schools",
           "source_url": "https://en.wikipedia.org/wiki/Columbus_metropolitan_area,_Ohio"
         },
         {
@@ -5684,16 +5688,16 @@
           "source_url": "https://georgia.org"
         },
         {
-          "name": "Columbus City Schools",
-          "source_url": "https://en.wikipedia.org/wiki/Columbus_metropolitan_area,_Ohio"
+          "name": "AFLAC Inc",
+          "source_url": "https://www.selectgeorgia.com/blog/columbus-georgia-a-home-for-headquarters"
         },
         {
           "name": "Aerospace",
           "source_url": "https://georgia.org"
         },
         {
-          "name": "Worthington Industries",
-          "source_url": "https://en.wikipedia.org/wiki/Economy_of_Columbus,_Ohio"
+          "name": "Georgia Power Economic Development",
+          "source_url": "https://www.selectgeorgia.com/blog/columbus-georgia-a-home-for-headquarters"
         },
         {
           "name": "American Electric Power",
@@ -5702,21 +5706,17 @@
         {
           "name": "Bread Financial",
           "source_url": "https://en.wikipedia.org/wiki/Economy_of_Columbus,_Ohio"
-        },
-        {
-          "name": "Cardinal Health",
-          "source_url": "https://en.wikipedia.org/wiki/Economy_of_Columbus,_Ohio"
         }
       ],
       "sources": [
         "https://en.wikipedia.org/wiki/Columbus,_Georgia",
         "https://en.wikipedia.org/wiki/Columbus,%20Georgia",
         "http://en.wikipedia.org/wiki/Columbus,_Georgia",
-        "https://en.wikipedia.org/wiki/History_of_Columbus,_Georgia",
-        "https://en.wikipedia.org/wiki/Englewood_(Columbus,_Georgia)",
-        "https://en.wikipedia.org/wiki/Carter_Acres_(Columbus,_Georgia)",
+        "https://en.wikipedia.org/wiki/Columbus,_Georgia?printable=yes",
         "https://www.selectgeorgia.com/blog/columbus-georgia-a-home-for-headquarters",
-        "https://georgia.org"
+        "https://www.selectgeorgia.com/about-us/our-team/regional-development/andrew-camp-west",
+        "https://georgia.org",
+        "https://en.wikipedia.org/wiki/Economy_of_Columbus,_Ohio"
       ],
       "method": "Representative list auto-discovered via Tavily web search across chamber-of-commerce, development-authority and local-news sources. Not exhaustive; ordering approximates source frequency, not headcount."
     },
@@ -6271,7 +6271,7 @@
     "census_bps_permits": "live",
     "ita_msa_exports": "live",
     "irs_soi_migration": "stale",
-    "epa_air_quality": "stale",
+    "epa_air_quality": "live",
     "school_finance": "failed",
     "acs_age_structure": "live",
     "acs_affordability": "live",

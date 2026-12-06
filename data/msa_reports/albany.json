@@ -3,7 +3,7 @@
   "short_name": "Albany",
   "full_name": "Albany, GA",
   "population": 146000,
-  "as_of": "2026-12-05",
+  "as_of": "2026-12-06",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13105000000000001",
@@ -4621,7 +4621,7 @@
       "source": "Census Business Dynamics Statistics (establishment entry rate, 2022); metro rate indexed to US=100"
     },
     "major_employers": {
-      "as_of": "2026-12-05",
+      "as_of": "2026-12-06",
       "employers": [
         {
           "name": "Marine Corps Logistics Base Albany",
@@ -4632,8 +4632,20 @@
           "source_url": "https://en.wikipedia.org/wiki/Albany,_Georgia"
         },
         {
+          "name": "Albany State University",
+          "source_url": "https://albanyherald.com/news/local/business-leaders-get-economic-updates-at-uga-summit"
+        },
+        {
           "name": "Manufacturing",
           "source_url": "https://en.wikipedia.org/wiki/Albany,_Georgia"
+        },
+        {
+          "name": "MillerCoors Brewing Company",
+          "source_url": "https://albanyherald.com/news/local/business-leaders-get-economic-updates-at-uga-summit"
+        },
+        {
+          "name": "Heritage Financial",
+          "source_url": "https://albanyherald.com/news/heritage-financial-makes-georgia-trends-top-100-list"
         },
         {
           "name": "AFLAC Inc",
@@ -4644,51 +4656,39 @@
           "source_url": "https://albanyherald.com/news/new-growth-for-albany"
         },
         {
-          "name": "Coca-Cola Co",
-          "source_url": "https://albanyherald.com/news/new-growth-for-albany"
+          "name": "Academy",
+          "source_url": "https://albanyherald.com/news/local/education/albany-area-chamber-of-commerce-meeting-focuses-on-workforce-development"
         },
         {
-          "name": "Coca-Cola Enterprises Inc",
-          "source_url": "https://albanyherald.com/news/new-growth-for-albany"
-        },
-        {
-          "name": "Fitzgerald-based Colony Bankcorp Inc",
-          "source_url": "https://albanyherald.com/news/new-growth-for-albany"
-        },
-        {
-          "name": "Flowers Foods Inc",
-          "source_url": "https://albanyherald.com/news/new-growth-for-albany"
-        },
-        {
-          "name": "Genuine Parts Co",
-          "source_url": "https://albanyherald.com/news/new-growth-for-albany"
-        },
-        {
-          "name": "Southern Co",
-          "source_url": "https://albanyherald.com/news/new-growth-for-albany"
+          "name": "Albany Technical College President Anthony Parker",
+          "source_url": "https://albanyherald.com/news/local/education/albany-area-chamber-of-commerce-meeting-focuses-on-workforce-development"
         },
         {
           "name": "Albany's Marine Corps Logistics Base",
           "source_url": "https://www.onlineathens.com/story/news/state/2013/07/12/local-businesses-help-furloughed-base-employees/15564683007"
         },
         {
-          "name": "CEO of ComNet Technical Solutions",
-          "source_url": "https://albanyherald.com/news/local/albany-area-chamber-of-commerce-awarded-four-star-accreditation-by-u-s-chamber"
+          "name": "Artesian Contracting Company Inc",
+          "source_url": "https://albanyherald.com/news/local/military-honored-at-annual-albany-area-chamber-of-commerce-breakfast"
         },
         {
-          "name": "College Notes",
-          "source_url": "https://albanyherald.com/news/business-news-2/georgia-pacifics-albany-plant-produces-its-one-billionth-piece-of-lumber"
+          "name": "Coca-Cola Co",
+          "source_url": "https://albanyherald.com/news/new-growth-for-albany"
+        },
+        {
+          "name": "Coca-Cola Enterprises Inc",
+          "source_url": "https://albanyherald.com/news/new-growth-for-albany"
         }
       ],
       "sources": [
         "https://en.wikipedia.org/wiki/Albany,_Georgia",
-        "https://albanyherald.com/news/new-growth-for-albany",
+        "https://albanyherald.com/news/local/business-leaders-get-economic-updates-at-uga-summit",
+        "https://albanyherald.com/news/dougherty-county-profile",
+        "https://albanyherald.com/news/heritage-financial-makes-georgia-trends-top-100-list",
         "https://www.onlineathens.com/story/news/state/2013/07/12/local-businesses-help-furloughed-base-employees/15564683007",
-        "https://albanyherald.com/news/business-news-2/georgia-pacifics-albany-plant-produces-its-one-billionth-piece-of-lumber",
-        "https://albanyherald.com/news/local/albany-area-chamber-of-commerce-awarded-four-star-accreditation-by-u-s-chamber",
-        "https://en.wikipedia.org/wiki/Albany,_New_York",
-        "https://albanyherald.com/news/metro-albany-jobless-rate-hits-10-3-in-september",
-        "https://en.wikipedia.org/wiki/North_Albany,_Albany,_New_York"
+        "https://albanyherald.com/news/new-growth-for-albany",
+        "https://albanyherald.com/news/local/military-honored-at-annual-albany-area-chamber-of-commerce-breakfast",
+        "https://en.wikipedia.org/wiki/Albany,_New_York"
       ],
       "method": "Representative list auto-discovered via Tavily web search across chamber-of-commerce, development-authority and local-news sources. Not exhaustive; ordering approximates source frequency, not headcount."
     },

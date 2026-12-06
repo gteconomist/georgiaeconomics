@@ -3,7 +3,7 @@
   "short_name": "Athens",
   "full_name": "Athens-Clarke County, GA",
   "population": 217000,
-  "as_of": "2026-12-05",
+  "as_of": "2026-12-06",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13120200000000001",
@@ -5660,16 +5660,8 @@
       "source": "Census Business Dynamics Statistics (establishment entry rate, 2022); metro rate indexed to US=100"
     },
     "major_employers": {
-      "as_of": "2026-12-05",
+      "as_of": "2026-12-06",
       "employers": [
-        {
-          "name": "University of Georgia",
-          "source_url": "https://www.onlineathens.com/story/business/2013/01/05/brodrick-remarkable-year-athens/15586276007"
-        },
-        {
-          "name": "Georgia Power",
-          "source_url": "https://www.onlineathens.com/story/business/2014/07/26/terrell-athens-chamber-focusing-members-and-partnerships-2014/15524196007"
-        },
         {
           "name": "Janssen Pharmaceuticals",
           "source_url": "https://en.wikipedia.org/wiki/Athens,_Georgia"
@@ -5683,20 +5675,28 @@
           "source_url": "https://en.wikipedia.org/wiki/Athens,_Georgia"
         },
         {
+          "name": "Synovus Bank",
+          "source_url": "https://www.onlineathens.com/picture-gallery/lifestyle/celebrations/anniversary/2019/02/20/photos-athens-area-chamber-of/66903614007"
+        },
+        {
           "name": "Alpha Bank",
           "source_url": "https://en.wikipedia.org/wiki/Athens"
+        },
+        {
+          "name": "Athens First Bank",
+          "source_url": "https://www.onlineathens.com/story/news/state/2017/02/11/athens-area-chamber-commerce-chairman-s-message-fostering-spirit-service/15436553007"
         },
         {
           "name": "Bank of Greece",
           "source_url": "https://en.wikipedia.org/wiki/Athens"
         },
         {
-          "name": "Hellenic Aerospace Industry",
-          "source_url": "https://en.wikipedia.org/wiki/Athens"
+          "name": "Georgia Power",
+          "source_url": "https://www.onlineathens.com/story/business/2014/07/26/terrell-athens-chamber-focusing-members-and-partnerships-2014/15524196007"
         },
         {
-          "name": "Meissner Corporation",
-          "source_url": "https://georgia.org/press-releases/2023/life-sciences-manufacturer-meissner-create-1700-jobs-athens-clarke-county"
+          "name": "Hellenic Aerospace Industry",
+          "source_url": "https://en.wikipedia.org/wiki/Athens"
         },
         {
           "name": "Mytilineos Holdings",
@@ -5707,8 +5707,8 @@
           "source_url": "https://en.wikipedia.org/wiki/Athens"
         },
         {
-          "name": "Athens Technical College",
-          "source_url": "https://www.onlineathens.com/story/news/local/2015/02/17/teachers-learn-about-jobs-athens-tech-event/15503069007"
+          "name": "University of Georgia",
+          "source_url": "https://www.onlineathens.com/story/business/2013/01/05/brodrick-remarkable-year-athens/15586276007"
         },
         {
           "name": "Homegoods Distribution Center",
@@ -5720,14 +5720,14 @@
         }
       ],
       "sources": [
+        "https://www.onlineathens.com/story/news/local/2012/08/27/athens-ranks-list-top-college-towns/15599511007",
         "https://www.onlineathens.com/story/business/2013/01/05/brodrick-remarkable-year-athens/15586276007",
-        "https://www.onlineathens.com/story/news/state/2014/08/27/forecast-athens-area-jobs-grow-12-percent/15520915007",
         "https://en.wikipedia.org/wiki/Athens,_Georgia",
+        "https://www.onlineathens.com/story/news/state/2015/08/28/forecast-stock-market-roller-coaster-wont-dampen-athens-economy/15484730007",
         "https://www.onlineathens.com/story/business/2015/11/14/gdol-host-seasonal-recruitment-athens-area-employers/15471064007",
-        "https://georgia.org/press-releases/2023/life-sciences-manufacturer-meissner-create-1700-jobs-athens-clarke-county",
-        "https://www.onlineathens.com/picture-gallery/entertainment/events/2020/02/04/photos-the-athens-chamber-of/68646805007",
-        "https://www.onlineathens.com/story/business/2014/07/26/terrell-athens-chamber-focusing-members-and-partnerships-2014/15524196007",
-        "https://www.onlineathens.com/story/business/2014/12/27/terrell-athens-chamber-delivers-value-members-during-2014/15508637007"
+        "https://www.onlineathens.com/story/news/state/2017/02/11/athens-area-chamber-commerce-chairman-s-message-fostering-spirit-service/15436553007",
+        "https://www.onlineathens.com/picture-gallery/lifestyle/celebrations/anniversary/2019/02/20/photos-athens-area-chamber-of/66903614007",
+        "https://www.onlineathens.com/picture-gallery/entertainment/events/2020/02/04/photos-the-athens-chamber-of/68646805007"
       ],
       "method": "Representative list auto-discovered via Tavily web search across chamber-of-commerce, development-authority and local-news sources. Not exhaustive; ordering approximates source frequency, not headcount."
     },

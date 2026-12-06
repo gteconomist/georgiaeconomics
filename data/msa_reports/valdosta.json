@@ -3,7 +3,7 @@
   "short_name": "Valdosta",
   "full_name": "Valdosta, GA",
   "population": 148000,
-  "as_of": "2026-12-05",
+  "as_of": "2026-12-06",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13466600000000001",
@@ -4624,7 +4624,7 @@
       "source": "Census Business Dynamics Statistics (establishment entry rate, 2022); metro rate indexed to US=100"
     },
     "major_employers": {
-      "as_of": "2026-12-05",
+      "as_of": "2026-12-06",
       "employers": [
         {
           "name": "Valdosta State University",
@@ -4643,6 +4643,10 @@
           "source_url": "https://valdostadailytimes.com/2014/05/07/chamber-names-world-class-employees-2"
         },
         {
+          "name": "Ace Electric",
+          "source_url": "https://valdostadailytimes.com/2026/09/17/existing-industry-growth-brings-26-2-million-investment-77-new-jobs"
+        },
+        {
           "name": "CBJ Industries",
           "source_url": "https://valdostadailytimes.com/2014/05/07/chamber-names-world-class-employees-2"
         },
@@ -4659,16 +4663,12 @@
           "source_url": "https://valdostadailytimes.com/2021/03/05/chamber-presents-annual-awards"
         },
         {
-          "name": "Lowndes County Schools",
-          "source_url": "https://valdostadailytimes.com/2018/05/24/summit-seeks-matching-jobs-with-workers"
-        },
-        {
           "name": "Sunset Farm Foods",
           "source_url": "https://valdostadailytimes.com/2021/03/05/chamber-presents-annual-awards"
         },
         {
-          "name": "Colquitt County High School",
-          "source_url": "https://valdostadailytimes.com/2018/06/10/public-employers"
+          "name": "Ace University",
+          "source_url": "https://valdostadailytimes.com/2026/09/17/existing-industry-growth-brings-26-2-million-investment-77-new-jobs"
         },
         {
           "name": "Community Bank of Georgia",
@@ -4679,8 +4679,8 @@
           "source_url": "https://valdostadailytimes.com/2014/05/07/chamber-names-world-class-employees-2"
         },
         {
-          "name": "Marcotek Digital Office Solutions",
-          "source_url": "https://valdostadailytimes.com/2019/09/29/business-briefs-155"
+          "name": "Lowndes Co",
+          "source_url": "https://georgia.org/press-releases/2026/red-cats-blue-ops-inc-bring-hundreds-new-jobs-lowndes-county-manufacturing-facility"
         }
       ],
       "sources": [
@@ -4688,10 +4688,10 @@
         "https://en.wikipedia.org/wiki/Valdosta_State_University",
         "https://valdostadailytimes.com/2007/03/18/valdosta-ranked-as-a-leading-metro-area-for-expansion-recruiting",
         "https://valdostadailytimes.com/2015/09/13/finding-the-competitive-edge",
-        "https://valdostadailytimes.com/2018/05/24/summit-seeks-matching-jobs-with-workers",
         "https://valdostadailytimes.com/2014/05/07/chamber-names-world-class-employees-2",
         "https://valdostadailytimes.com/2021/03/05/chamber-presents-annual-awards",
-        "https://valdostadailytimes.com/2019/09/29/business-briefs-155"
+        "https://valdostadailytimes.com/2019/09/29/business-briefs-155",
+        "https://valdostadailytimes.com/2026/09/04/valdosta-lowndes-chamber-of-commerce-celebrates-record-breaking-2026-business-expo"
       ],
       "method": "Representative list auto-discovered via Tavily web search across chamber-of-commerce, development-authority and local-news sources. Not exhaustive; ordering approximates source frequency, not headcount."
     },

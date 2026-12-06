@@ -3,7 +3,7 @@
   "short_name": "Macon",
   "full_name": "Macon-Bibb County, GA",
   "population": 232000,
-  "as_of": "2026-12-05",
+  "as_of": "2026-12-06",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13314200000000001",
@@ -5651,15 +5651,19 @@
       "source": "Census Business Dynamics Statistics (establishment entry rate, 2022); metro rate indexed to US=100"
     },
     "major_employers": {
-      "as_of": "2026-12-05",
+      "as_of": "2026-12-06",
       "employers": [
+        {
+          "name": "Mercer University",
+          "source_url": "https://en.wikipedia.org/wiki/Macon,_Georgia"
+        },
         {
           "name": "Atrium Health Navicent",
           "source_url": "https://en.wikipedia.org/wiki/Macon,_Georgia"
         },
         {
-          "name": "Mercer University",
-          "source_url": "https://en.wikipedia.org/wiki/Macon,_Georgia"
+          "name": "Norfolk Southern Railway",
+          "source_url": null
         },
         {
           "name": "Piedmont Healthcare Macon",
@@ -5670,19 +5674,19 @@
           "source_url": "https://en.wikipedia.org/wiki/Central_Georgia"
         },
         {
-          "name": "Norfolk Southern Railway",
-          "source_url": null
+          "name": "Defense Systems",
+          "source_url": "https://www.selectgeorgia.com/about-us/our-team/regional-development/ryan-waldrep-central"
         },
         {
           "name": "Navicent Health Medical Center",
           "source_url": "https://www.selectgeorgia.com/about-us/our-team/regional-development/ryan-waldrep-central"
         },
         {
-          "name": "Aerospace",
+          "name": "Stevens Aerospace",
           "source_url": "https://www.selectgeorgia.com/about-us/our-team/regional-development/ryan-waldrep-central"
         },
         {
-          "name": "ArcelorMittal Building Solutions Brings North American",
+          "name": "ArcelorMittal Building Solutions",
           "source_url": "https://georgia.org/press-releases/2026/arcelormittal-building-solutions-brings-north-american-hq-macon-bibb"
         },
         {
@@ -5704,17 +5708,14 @@
         {
           "name": "Georgia College",
           "source_url": "https://en.wikipedia.org/wiki/Central_Georgia"
-        },
-        {
-          "name": "Georgia Military College",
-          "source_url": "https://en.wikipedia.org/wiki/Central_Georgia"
         }
       ],
       "sources": [
         "https://en.wikipedia.org/wiki/Macon,_Georgia",
         "https://en.wikipedia.org/wiki/Central_Georgia",
         "https://georgia.org/press-releases/2026/arcelormittal-building-solutions-brings-north-american-hq-macon-bibb",
-        "https://www.selectgeorgia.com/about-us/our-team/regional-development/ryan-waldrep-central"
+        "https://www.selectgeorgia.com/about-us/our-team/regional-development/ryan-waldrep-central",
+        "https://www.selectgeorgia.com/blog/rural-transformation/create-program-2023-macon"
       ],
       "method": "Representative list auto-discovered via Tavily web search across chamber-of-commerce, development-authority and local-news sources. Not exhaustive; ordering approximates source frequency, not headcount."
     },

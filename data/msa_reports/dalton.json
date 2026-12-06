@@ -3,7 +3,7 @@
   "short_name": "Dalton",
   "full_name": "Dalton, GA",
   "population": 143000,
-  "as_of": "2026-12-05",
+  "as_of": "2026-12-06",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13191400000000001",
@@ -5013,54 +5013,50 @@
       "source": "Census Business Dynamics Statistics (establishment entry rate, 2022); metro rate indexed to US=100"
     },
     "major_employers": {
-      "as_of": "2026-12-05",
+      "as_of": "2026-12-06",
       "employers": [
+        {
+          "name": "Kobayashi Healthcare",
+          "source_url": "https://valdostadailytimes.com/2018/06/14/japanese-consul-says-dalton-is-welcoming-to-businesses-2"
+        },
         {
           "name": "Shaw Industries",
           "source_url": "https://www.selectgeorgia.com/about-us/our-team/regional-development/tamara-brock-nw"
         },
         {
-          "name": "Dalton Public Schools",
-          "source_url": "https://valdostadailytimes.com/2018/06/10/public-employers"
-        },
-        {
-          "name": "Kobayashi Healthcare",
-          "source_url": "https://valdostadailytimes.com/2018/06/14/japanese-consul-says-dalton-is-welcoming-to-businesses"
+          "name": "Carpet",
+          "source_url": null
         },
         {
           "name": "Appalachian Regional Port",
-          "source_url": "https://valdostadailytimes.com/2018/06/14/japanese-consul-says-dalton-is-welcoming-to-businesses"
-        },
-        {
-          "name": "Dalton-Whitfield Joint Development Authority",
-          "source_url": "https://valdostadailytimes.com/2018/06/10/public-employers"
+          "source_url": "https://valdostadailytimes.com/2019/08/05/hanwha-plant-up-to-more-than-750-employees-2"
         },
         {
           "name": "Archbold Medical Center",
           "source_url": "https://valdostadailytimes.com/2018/06/10/public-employers"
         },
         {
-          "name": "Berry College",
-          "source_url": "https://www.selectgeorgia.com/about-us/our-team/regional-development/tamara-brock-nw"
+          "name": "Dalton-Whitfield Joint Development Authority",
+          "source_url": "https://valdostadailytimes.com/2019/08/05/hanwha-plant-up-to-more-than-750-employees-2"
         },
         {
           "name": "Georgia Academy",
           "source_url": "https://www.selectgeorgia.com/about-us/our-team/regional-development/tamara-brock-nw"
         },
         {
-          "name": "University of Georgia",
-          "source_url": "https://www.selectgeorgia.com/about-us/our-team/regional-development/tamara-brock-nw"
+          "name": "Rosedale Transport Inc",
+          "source_url": "https://www.augustachronicle.com/story/business/2012/09/02/amid-record-job-losses-and-blows-industry-nations-carpet-capital-struggles/14484706007"
         },
         {
-          "name": "World's Carpet Made",
+          "name": "University of Georgia",
           "source_url": "https://www.selectgeorgia.com/about-us/our-team/regional-development/tamara-brock-nw"
         }
       ],
       "sources": [
-        "https://valdostadailytimes.com/2018/06/10/public-employers",
         "https://www.selectgeorgia.com/about-us/our-team/regional-development/tamara-brock-nw",
-        "https://valdostadailytimes.com/2018/06/14/japanese-consul-says-dalton-is-welcoming-to-businesses",
-        "https://valdostadailytimes.com/2017/09/11/questions-and-answers-with-shaw-industries-ceo-vance-bell",
+        "https://valdostadailytimes.com/2018/06/10/public-employers",
+        "https://valdostadailytimes.com/2018/06/14/japanese-consul-says-dalton-is-welcoming-to-businesses-2",
+        "https://www.augustachronicle.com/story/business/2012/09/02/amid-record-job-losses-and-blows-industry-nations-carpet-capital-struggles/14484706007",
         "https://valdostadailytimes.com/2019/08/05/hanwha-plant-up-to-more-than-750-employees-2"
       ],
       "method": "Representative list auto-discovered via Tavily web search across chamber-of-commerce, development-authority and local-news sources. Not exhaustive; ordering approximates source frequency, not headcount."

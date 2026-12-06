@@ -3,7 +3,7 @@
   "short_name": "Warner Robins",
   "full_name": "Warner Robins, GA",
   "population": 199000,
-  "as_of": "2026-12-05",
+  "as_of": "2026-12-06",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13475800000000001",
@@ -4645,7 +4645,7 @@
       "source": "Census Business Dynamics Statistics (establishment entry rate, 2022); metro rate indexed to US=100"
     },
     "major_employers": {
-      "as_of": "2026-12-05",
+      "as_of": "2026-12-06",
       "employers": [
         {
           "name": "Houston Medical Center",
@@ -4656,24 +4656,24 @@
           "source_url": "https://en.wikipedia.org/wiki/Central_Georgia"
         },
         {
-          "name": "Anchor Glass Container Corporation",
-          "source_url": "https://www.savannahnow.com/story/business/2026/08/20/anchor-glass-warner-robins-ga-closing-fall-2026-heres-what-we-know/91372348007?gnt-cfr=1&gca-cat=p&gca-uir=false&gca-epti=z111502p001050c001050e006900v111502&gca-ft=48&gca-ds=sophi&gnt-djm=1"
+          "name": "Warner Robins Air Logistics Complex",
+          "source_url": "https://en.wikipedia.org/wiki/Warner_Robins_Air_Material_Area"
         },
         {
           "name": "New Manufacturing",
           "source_url": "https://www.selectgeorgia.com/georgiagrowth"
         },
         {
-          "name": "Southern Company",
-          "source_url": "https://en.wikipedia.org/wiki/Central_Georgia"
+          "name": "Air Logistics Center",
+          "source_url": "https://en.wikipedia.org/wiki/Warner_Robins_Air_Material_Area"
         },
         {
-          "name": "Aerospace",
-          "source_url": "https://www.selectgeorgia.com/discover-georgia/industries/fortune-500-list"
+          "name": "Commodities Maintenance Group",
+          "source_url": "https://en.wikipedia.org/wiki/Warner_Robins_Air_Material_Area"
         },
         {
-          "name": "Mohawk Industries",
-          "source_url": "https://www.savannahnow.com/story/business/2026/08/24/best-place-to-work-forbes-names-top-10-employers-in-georgia/91439995007"
+          "name": "Anchor Glass Container Corporation",
+          "source_url": "https://www.savannahnow.com/story/business/2026/08/20/anchor-glass-warner-robins-ga-closing-fall-2026-heres-what-we-know/91372348007"
         },
         {
           "name": "Blue Bird Corporation",
@@ -4688,10 +4688,6 @@
           "source_url": "https://en.wikipedia.org/wiki/Central_Georgia"
         },
         {
-          "name": "Children's Healthcare of Atlanta",
-          "source_url": "https://www.savannahnow.com/story/business/2026/08/24/best-place-to-work-forbes-names-top-10-employers-in-georgia/91439995007"
-        },
-        {
           "name": "Coliseum Health System",
           "source_url": "https://en.wikipedia.org/wiki/Central_Georgia"
         },
@@ -4702,17 +4698,21 @@
         {
           "name": "Fort Valley State University",
           "source_url": "https://en.wikipedia.org/wiki/Central_Georgia"
+        },
+        {
+          "name": "Georgia College",
+          "source_url": "https://en.wikipedia.org/wiki/Central_Georgia"
         }
       ],
       "sources": [
         "https://en.wikipedia.org/wiki/Central_Georgia",
         "https://en.wikipedia.org/wiki/Warner_Robins,_Georgia",
-        "https://www.savannahnow.com/story/business/2026/08/24/best-place-to-work-forbes-names-top-10-employers-in-georgia/91439995007",
-        "https://www.savannahnow.com/story/business/2026/08/20/anchor-glass-warner-robins-ga-closing-fall-2026-heres-what-we-know/91372348007?gnt-cfr=1&gca-cat=p&gca-uir=false&gca-epti=z111502p001050c001050e006900v111502&gca-ft=48&gca-ds=sophi&gnt-djm=1",
         "https://www.savannahnow.com/story/business/2026/08/20/anchor-glass-warner-robins-ga-closing-fall-2026-heres-what-we-know/91372348007",
-        "https://www.selectgeorgia.com/discover-georgia/industries/fortune-500-list",
-        "https://en.wikipedia.org/wiki/Warner_Robins",
-        "http://en.wikipedia.org/wiki/Warner_Robins,_Georgia"
+        "https://www.savannahnow.com/story/business/2026/08/20/anchor-glass-warner-robins-ga-closing-fall-2026-heres-what-we-know/91372348007?gnt-cfr=1&gca-cat=p&gca-uir=false&gca-epti=z111502p001050c001050e006900v111502&gca-ft=48&gca-ds=sophi&gnt-djm=1",
+        "https://en.wikipedia.org/wiki/Warner_Robins_Air_Material_Area",
+        "https://en.wikipedia.org/wiki/Warner_Robins_Air_Materiel_Area",
+        "https://en.wikipedia.org/wiki/Warner_Robins_Air_Logistics_Center",
+        "https://en.wikipedia.org/wiki/Warner_Robins"
       ],
       "method": "Representative list auto-discovered via Tavily web search across chamber-of-commerce, development-authority and local-news sources. Not exhaustive; ordering approximates source frequency, not headcount."
     },

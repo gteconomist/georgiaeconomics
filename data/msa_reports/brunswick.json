@@ -3,7 +3,7 @@
   "short_name": "Brunswick",
   "full_name": "Brunswick, GA",
   "population": 120000,
-  "as_of": "2026-12-05",
+  "as_of": "2026-12-06",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13152600000000001",
@@ -4575,7 +4575,7 @@
       "source": "Census Business Dynamics Statistics (establishment entry rate, 2022); metro rate indexed to US=100"
     },
     "major_employers": {
-      "as_of": "2026-12-05",
+      "as_of": "2026-12-06",
       "employers": [
         {
           "name": "Southeast Georgia Health System",
@@ -4586,20 +4586,20 @@
           "source_url": "https://en.wikipedia.org/wiki/Brunswick,_Georgia"
         },
         {
-          "name": "General Motors",
+          "name": "The Port of Brunswick",
           "source_url": "https://en.wikipedia.org/wiki/Brunswick,_Georgia"
         },
         {
-          "name": "Georgia Ports Authority",
-          "source_url": "https://www.selectgeorgia.com/blog/wtc-sav-prosperity"
-        },
-        {
-          "name": "The Port of Brunswick",
+          "name": "General Motors",
           "source_url": "https://en.wikipedia.org/wiki/Brunswick,_Georgia"
         },
         {
           "name": "Blue Bird Corporation",
           "source_url": "https://click-em.ajc.com/s/c/WV_BrlKOec8xMgOOT97NIUHGL5sC2p60aH9cOFLVusmu263aam6aIdhXKw3GQ-e8vWS2KWeMmyLSiJatbTbRAXJdDZh71TjeZnUKtHcEDzLmqo0sZB-JymZtGQfe1EiDvzt8RT3q53JTrAqPVcT1BoVaF7KigGu6yT1QWBgwjUwtpmWuqeub9r9nFGrr22dHjOO7KxQFJqMu_uVuMgrGiV3LnIUOskq4Rmucnahirl-pgOhXHb5_kdDwyOjhND9ZB7du10I4eaJuzEifuAwWXiTwgHnqfcbYo9fKcXyYBBfWmxCYGddVZ6FjdVELF9NbHQ2hHG2MgQEd6WWcdrPHmmkyWwIe-HtlueAkHPuhZTbm37mzetoDCUpnHalurOEZLGQ8Vn9MBclsf3z7T53fegrSrl-_v6yrkmD0O0I5Ub81kIWFua2FjYLeEKAl_8-9H_pDfLAgMg7OIe4Q4MaqaSsKm-prVML5TLgnifUWSGFVRjiI/2Gubxikvcrl5BdD_8C19l-JHUh6ULksK/23"
+        },
+        {
+          "name": "Georgia Ports Authority",
+          "source_url": "https://www.selectgeorgia.com/blog/wtc-sav-prosperity"
         },
         {
           "name": "Golden Isles Development Authority",
@@ -4610,8 +4610,8 @@
           "source_url": "https://click-em.ajc.com/s/c/WV_BrlKOec8xMgOOT97NIUHGL5sC2p60aH9cOFLVusmu263aam6aIdhXKw3GQ-e8vWS2KWeMmyLSiJatbTbRAXJdDZh71TjeZnUKtHcEDzLmqo0sZB-JymZtGQfe1EiDvzt8RT3q53JTrAqPVcT1BoVaF7KigGu6yT1QWBgwjUwtpmWuqeub9r9nFGrr22dHjOO7KxQFJqMu_uVuMgrGiV3LnIUOskq4Rmucnahirl-pgOhXHb5_kdDwyOjhND9ZB7du10I4eaJuzEifuAwWXiTwgHnqfcbYo9fKcXyYBBfWmxCYGddVZ6FjdVELF9NbHQ2hHG2MgQEd6WWcdrPHmmkyWwIe-HtlueAkHPuhZTbm37mzetoDCUpnHalurOEZLGQ8Vn9MBclsf3z7T53fegrSrl-_v6yrkmD0O0I5Ub81kIWFua2FjYLeEKAl_8-9H_pDfLAgMg7OIe4Q4MaqaSsKm-prVML5TLgnifUWSGFVRjiI/2Gubxikvcrl5BdD_8C19l-JHUh6ULksK/23"
         },
         {
-          "name": "Asbury Automotive Group",
-          "source_url": "https://www.savannahnow.com/story/news/2025/12/11/forbes-reveals-georgias-top-25-employers-from-chick-fil-a-to-delta-primerica/87700060007"
+          "name": "An Atlantic Southeast Airlines Embraer EMB",
+          "source_url": "https://en.wikipedia.org/wiki/History_of_Brunswick,_Georgia"
         },
         {
           "name": "Blue Bird Electric Bus",
@@ -4626,23 +4626,22 @@
           "source_url": "https://en.wikipedia.org/wiki/Brunswick,_Maine"
         },
         {
-          "name": "Carpet",
-          "source_url": "https://www.savannahnow.com/story/news/2025/12/11/forbes-reveals-georgias-top-25-employers-from-chick-fil-a-to-delta-primerica/87700060007"
+          "name": "Career Academy",
+          "source_url": "https://georgia.org/press-releases/2024/innovation-isles-aerospace-park-certified-ready-accelerated-development"
         },
         {
-          "name": "Chart Industries",
-          "source_url": "https://www.savannahnow.com/story/news/2025/12/11/forbes-reveals-georgias-top-25-employers-from-chick-fil-a-to-delta-primerica/87700060007"
+          "name": "Golden Isles College",
+          "source_url": "https://georgia.org/press-releases/2024/innovation-isles-aerospace-park-certified-ready-accelerated-development"
         }
       ],
       "sources": [
         "https://en.wikipedia.org/wiki/Brunswick,_Georgia",
-        "http://en.wikipedia.org/wiki/Brunswick,_Georgia",
         "https://www.selectgeorgia.com/blog/wtc-sav-prosperity",
+        "https://en.wikipedia.org/wiki/History_of_Brunswick,_Georgia",
+        "https://en.wikipedia.org/wiki/Golden_Isles_of_Georgia",
         "https://click-em.ajc.com/s/c/WV_BrlKOec8xMgOOT97NIUHGL5sC2p60aH9cOFLVusmu263aam6aIdhXKw3GQ-e8vWS2KWeMmyLSiJatbTbRAXJdDZh71TjeZnUKtHcEDzLmqo0sZB-JymZtGQfe1EiDvzt8RT3q53JTrAqPVcT1BoVaF7KigGu6yT1QWBgwjUwtpmWuqeub9r9nFGrr22dHjOO7KxQFJqMu_uVuMgrGiV3LnIUOskq4Rmucnahirl-pgOhXHb5_kdDwyOjhND9ZB7du10I4eaJuzEifuAwWXiTwgHnqfcbYo9fKcXyYBBfWmxCYGddVZ6FjdVELF9NbHQ2hHG2MgQEd6WWcdrPHmmkyWwIe-HtlueAkHPuhZTbm37mzetoDCUpnHalurOEZLGQ8Vn9MBclsf3z7T53fegrSrl-_v6yrkmD0O0I5Ub81kIWFua2FjYLeEKAl_8-9H_pDfLAgMg7OIe4Q4MaqaSsKm-prVML5TLgnifUWSGFVRjiI/2Gubxikvcrl5BdD_8C19l-JHUh6ULksK/23",
-        "https://www.savannahnow.com/story/news/2025/12/11/forbes-reveals-georgias-top-25-employers-from-chick-fil-a-to-delta-primerica/87700060007",
         "https://georgia.org/press-releases/2024/innovation-isles-aerospace-park-certified-ready-accelerated-development",
-        "https://en.wikipedia.org/wiki/Brunswick,_Maine",
-        "https://www.savannahnow.com/story/business/2015/07/11/gulfstream-expands-brunswick-operations/13958807007"
+        "https://en.wikipedia.org/wiki/Brunswick,_Maine"
       ],
       "method": "Representative list auto-discovered via Tavily web search across chamber-of-commerce, development-authority and local-news sources. Not exhaustive; ordering approximates source frequency, not headcount."
     },
