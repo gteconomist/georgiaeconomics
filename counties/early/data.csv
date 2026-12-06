@@ -1,0 +1,161 @@
+section,measure,period,value,unit,source
+Population,Population,2025,10455,people,Census PEP
+Population,Population change since 2020,2025,-3.13,percent,Census PEP
+Population,Net population change since 2020,2025,-338,people,Census PEP
+Population,Domestic migration since 2020,2025,-78,people,Census PEP
+Population,International migration since 2020,2025,-1,people,Census PEP
+Population,Natural change since 2020,2025,-242,people,Census PEP
+Population,"Population, annual",2000,12303.0,people,Census / BEA
+Population,"Population, annual",2001,12207.0,people,Census / BEA
+Population,"Population, annual",2002,12047.0,people,Census / BEA
+Population,"Population, annual",2003,11978.0,people,Census / BEA
+Population,"Population, annual",2004,11800.0,people,Census / BEA
+Population,"Population, annual",2005,11749.0,people,Census / BEA
+Population,"Population, annual",2006,11648.0,people,Census / BEA
+Population,"Population, annual",2007,11429.0,people,Census / BEA
+Population,"Population, annual",2008,11262.0,people,Census / BEA
+Population,"Population, annual",2009,11101.0,people,Census / BEA
+Population,"Population, annual",2010,11002.0,people,Census / BEA
+Population,"Population, annual",2011,10888.0,people,Census / BEA
+Population,"Population, annual",2012,10814.0,people,Census / BEA
+Population,"Population, annual",2013,10794.0,people,Census / BEA
+Population,"Population, annual",2014,10778.0,people,Census / BEA
+Population,"Population, annual",2015,10864.0,people,Census / BEA
+Population,"Population, annual",2016,10792.0,people,Census / BEA
+Population,"Population, annual",2017,10872.0,people,Census / BEA
+Population,"Population, annual",2018,10891.0,people,Census / BEA
+Population,"Population, annual",2019,10889.0,people,Census / BEA
+Population,"Population, annual",2020,10793.0,people,Census / BEA
+Population,"Population, annual",2021,10634.0,people,Census / BEA
+Population,"Population, annual",2022,10556.0,people,Census / BEA
+Population,"Population, annual",2023,10583.0,people,Census / BEA
+Population,"Population, annual",2024,10466.0,people,Census / BEA
+Population,"Population, annual",2025,10455.0,people,Census / BEA
+Jobs,Jobs (place of work),2026 Q2,3110,jobs,BLS QCEW
+Jobs,"Jobs, change from a year ago",2026 Q2,-656,jobs,BLS QCEW
+Jobs,"Jobs, change from a year ago",2026 Q2,-17.4,percent,BLS QCEW
+Jobs,Average weekly wage,2026 Q2,1013,dollars,BLS QCEW
+Jobs,Establishments,2026 Q2,267,establishments,BLS QCEW
+Jobs,Average annual pay,2025,57653,dollars,BLS QCEW
+Jobs,"Jobs, annual average",2015,4336,jobs,BLS QCEW
+Jobs,"Jobs, annual average",2016,4285,jobs,BLS QCEW
+Jobs,"Jobs, annual average",2017,4421,jobs,BLS QCEW
+Jobs,"Jobs, annual average",2018,4408,jobs,BLS QCEW
+Jobs,"Jobs, annual average",2019,4203,jobs,BLS QCEW
+Jobs,"Jobs, annual average",2020,4111,jobs,BLS QCEW
+Jobs,"Jobs, annual average",2021,3991,jobs,BLS QCEW
+Jobs,"Jobs, annual average",2022,4053,jobs,BLS QCEW
+Jobs,"Jobs, annual average",2023,3752,jobs,BLS QCEW
+Jobs,"Jobs, annual average",2024,3658,jobs,BLS QCEW
+Jobs,"Jobs, annual average",2025,3540,jobs,BLS QCEW
+Jobs by industry,"Trade, transportation & utilities",2025,672,jobs,BLS QCEW
+Jobs by industry,"Trade, transportation & utilities, location quotient",2025,1.03,ratio to U.S.,BLS QCEW
+Jobs by industry,"Trade, transportation & utilities, average weekly wage",2025,974,dollars,BLS QCEW
+Jobs by industry,Financial activities,2025,78,jobs,BLS QCEW
+Jobs by industry,"Financial activities, location quotient",2025,0.39,ratio to U.S.,BLS QCEW
+Jobs by industry,"Financial activities, average weekly wage",2025,1315,dollars,BLS QCEW
+Jobs by industry,Professional & business services,2025,212,jobs,BLS QCEW
+Jobs by industry,"Professional & business services, location quotient",2025,0.42,ratio to U.S.,BLS QCEW
+Jobs by industry,"Professional & business services, average weekly wage",2025,996,dollars,BLS QCEW
+Jobs by industry,Education & health services,2025,369,jobs,BLS QCEW
+Jobs by industry,"Education & health services, location quotient",2025,0.62,ratio to U.S.,BLS QCEW
+Jobs by industry,"Education & health services, average weekly wage",2025,968,dollars,BLS QCEW
+Jobs by industry,Leisure & hospitality,2025,152,jobs,BLS QCEW
+Jobs by industry,"Leisure & hospitality, location quotient",2025,0.4,ratio to U.S.,BLS QCEW
+Jobs by industry,"Leisure & hospitality, average weekly wage",2025,303,dollars,BLS QCEW
+Jobs by industry,Other services,2025,35,jobs,BLS QCEW
+Jobs by industry,"Other services, location quotient",2025,0.33,ratio to U.S.,BLS QCEW
+Jobs by industry,"Other services, average weekly wage",2025,718,dollars,BLS QCEW
+Jobs by industry,Government,2025,1237,jobs,BLS QCEW
+Labor force,Labor force (residents),2026-10,3539,people,BLS LAUS
+Labor force,Employed residents,2026-10,3360,people,BLS LAUS
+Labor force,Unemployed residents,2026-10,179,people,BLS LAUS
+Labor force,Jobs per employed resident,2026-10,0.97,ratio,BLS QCEW / LAUS
+Labor force,Unemployment rate,2025-11,4.7,percent,BLS LAUS
+Labor force,Unemployment rate,2025-12,4.3,percent,BLS LAUS
+Labor force,Unemployment rate,2026-01,5.0,percent,BLS LAUS
+Labor force,Unemployment rate,2026-02,4.9,percent,BLS LAUS
+Labor force,Unemployment rate,2026-03,4.6,percent,BLS LAUS
+Labor force,Unemployment rate,2026-04,3.8,percent,BLS LAUS
+Labor force,Unemployment rate,2026-05,4.5,percent,BLS LAUS
+Labor force,Unemployment rate,2026-06,5.3,percent,BLS LAUS
+Labor force,Unemployment rate,2026-07,4.7,percent,BLS LAUS
+Labor force,Unemployment rate,2026-08,4.9,percent,BLS LAUS
+Labor force,Unemployment rate,2026-09,4.9,percent,BLS LAUS
+Labor force,Unemployment rate,2026-10,5.1,percent,BLS LAUS
+Income,Per capita personal income,2015,32622.0,dollars,BEA
+Income,Per capita personal income,2016,33282.0,dollars,BEA
+Income,Per capita personal income,2017,33398.0,dollars,BEA
+Income,Per capita personal income,2018,34076.0,dollars,BEA
+Income,Per capita personal income,2019,37424.0,dollars,BEA
+Income,Per capita personal income,2020,40652.0,dollars,BEA
+Income,Per capita personal income,2021,44729.0,dollars,BEA
+Income,Per capita personal income,2022,44066.0,dollars,BEA
+Income,Per capita personal income,2023,46666.0,dollars,BEA
+Income,Per capita personal income,2024,47320.0,dollars,BEA
+Income,Per capita personal income,2025,49804.0,dollars,BEA
+Income,Total personal income,2025,520701.0,thousands of dollars,BEA
+Income,Net earnings from work,2025,242459.0,thousands of dollars,BEA
+Income,"Dividends, interest and rent",2025,91223.0,thousands of dollars,BEA
+Income,Transfer receipts,2025,187019.0,thousands of dollars,BEA
+Income,Residence adjustment (commuter earnings flow),2025,-42022.0,thousands of dollars,BEA
+Income,Median household income,2024 (5-year),54083.0,dollars,Census ACS
+Income,Poverty rate,2024 (5-year),23.6,percent,Census ACS
+Economy,GDP,2025,0.64,billions of dollars,BEA
+Economy,GDP per capita,2025,61187,dollars,BEA
+Economy,"Real GDP growth, 1 year",2025,-3.2,percent,BEA
+Economy,"Real GDP growth, 5 years",2025,-7.7,percent,BEA
+GDP by industry,"Agriculture, forestry & fishing",2025,28179.0,thousands of dollars,BEA
+GDP by industry,Mining & quarrying,2025,0.0,thousands of dollars,BEA
+GDP by industry,Utilities,2025,59754.0,thousands of dollars,BEA
+GDP by industry,Wholesale trade,2025,89790.0,thousands of dollars,BEA
+GDP by industry,Retail trade,2025,22421.0,thousands of dollars,BEA
+GDP by industry,"Finance, insurance & real estate",2025,76786.0,thousands of dollars,BEA
+GDP by industry,Professional & business services,2025,18804.0,thousands of dollars,BEA
+GDP by industry,Education & health care,2025,31271.0,thousands of dollars,BEA
+GDP by industry,Other services,2025,7309.0,thousands of dollars,BEA
+GDP by industry,Government,2025,104194.0,thousands of dollars,BEA
+Business,Business establishments,2023,197,establishments,Census CBP
+Business,"Establishments, fewer than 10 employees",2023,157,establishments,Census CBP
+Business,"Establishments, 10 to 49",2023,29,establishments,Census CBP
+Business,"Establishments, 50 to 249",2023,10,establishments,Census CBP
+Business,New business applications,2005,65,applications,Census BFS
+Business,New business applications,2006,76,applications,Census BFS
+Business,New business applications,2007,72,applications,Census BFS
+Business,New business applications,2008,59,applications,Census BFS
+Business,New business applications,2009,57,applications,Census BFS
+Business,New business applications,2010,41,applications,Census BFS
+Business,New business applications,2011,58,applications,Census BFS
+Business,New business applications,2012,79,applications,Census BFS
+Business,New business applications,2013,68,applications,Census BFS
+Business,New business applications,2014,71,applications,Census BFS
+Business,New business applications,2015,78,applications,Census BFS
+Business,New business applications,2016,79,applications,Census BFS
+Business,New business applications,2017,77,applications,Census BFS
+Business,New business applications,2018,76,applications,Census BFS
+Business,New business applications,2019,84,applications,Census BFS
+Business,New business applications,2020,117,applications,Census BFS
+Business,New business applications,2021,200,applications,Census BFS
+Business,New business applications,2022,201,applications,Census BFS
+Business,New business applications,2023,243,applications,Census BFS
+Business,New business applications,2024,226,applications,Census BFS
+Business,New business applications,2025,183,applications,Census BFS
+People and commuting,Median age,2020-2024,41.1,years,Census ACS
+People and commuting,Under 18,2020-2024,24.4,percent,Census ACS
+People and commuting,65 and older,2020-2024,19.9,percent,Census ACS
+People and commuting,High school diploma or higher,2020-2024,83.2,percent,Census ACS
+People and commuting,Bachelor's degree or higher,2020-2024,14.7,percent,Census ACS
+People and commuting,Labor force participation,2020-2024,53.7,percent,Census ACS
+People and commuting,"Average commute, one way",2020-2024,21.0,minutes,Census ACS
+People and commuting,Work in home county,2020-2024,60.8,percent,Census ACS
+People and commuting,Drive alone to work,2020-2024,84.3,percent,Census ACS
+People and commuting,Work from home,2020-2024,3.0,percent,Census ACS
+People and commuting,Primary jobs in the county,2024,2753,workers,Census LEHD
+People and commuting,Jobs held by residents,2024,1107,workers,Census LEHD
+People and commuting,Jobs held by in-commuters,2024,1646,workers,Census LEHD
+People and commuting,Residents commuting out,2024,2941,workers,Census LEHD
+Housing,Median home value,2024 (5-year),131300.0,dollars,Census ACS
+Housing,Median gross rent,2024 (5-year),791.0,dollars per month,Census ACS
+Housing,Homeownership rate,2024 (5-year),66.6,percent,Census ACS
+Housing,Single-family permits,2025,12,units,Census BPS
+Housing,Multi-family permits,2025,0,units,Census BPS

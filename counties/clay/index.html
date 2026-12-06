@@ -8,40 +8,30 @@
 <!-- GEN:HEAD -->
 <!-- ?v= is a cache-buster: bump it whenever these shared files change, so a
      returning visitor never gets new pages with an old cached stylesheet. -->
-<link rel="stylesheet" href="/styles.css?v=20261205b">
-<link rel="stylesheet" href="/assets/app.css?v=20261205b">
+<link rel="stylesheet" href="/styles.css?v=20261206">
+<link rel="stylesheet" href="/assets/app.css?v=20261206">
 <!-- Brand layer — site-wide chrome (charcoal + amber). Must load AFTER
      styles.css/app.css so its chrome rules win. -->
-<link rel="stylesheet" href="/assets/eig.css?v=20261205b">
+<link rel="stylesheet" href="/assets/eig.css?v=20261206">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <!-- app.js is intentionally NOT deferred: it defines window.GE (palette + fmt
      helpers) with no dependencies, so it must be available to each page's
      end-of-body inline script, which runs during parse before deferred scripts. -->
-<script src="/assets/app.js?v=20261205b"></script>
+<script src="/assets/app.js?v=20261206"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/gh/gteconomist/economicsguru@main/assets/charts.js"></script>
 <!-- GA-only: disable the shared charts.js "creamBg" plugin (Modern Editorial =
      charts on white). Must load AFTER charts.js. -->
-<script defer src="/assets/ge-chart-overrides.js?v=20261205b"></script>
+<script defer src="/assets/ge-chart-overrides.js?v=20261206"></script>
 <!-- /GEN:HEAD -->
-<style>
-.kpi-grid.kpi-grid-8 { grid-template-columns: repeat(4, 1fr); }
-@media (max-width: 600px) { .kpi-grid.kpi-grid-8 { grid-template-columns: repeat(2, 1fr); } }
-.stat-sub { font-size: 12px; color: var(--ink-soft); margin-top: 2px; min-height: 1em; }
-.cj-h { font-size: 15px; font-weight: 700; color: var(--ink); margin: 24px 0 8px; }
-.cj-chart { height: 280px; }
-.cj-share { white-space: nowrap; }
-.cj-bar { display: inline-block; width: 90px; height: 8px; margin-left: 10px; background: var(--border); border-radius: 4px; overflow: hidden; vertical-align: middle; }
-.cj-bar span { display: block; height: 100%; background: var(--peach-deep); }
-@media (max-width: 600px) { .cj-bar { display: none; } }
-.cj-two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; }
-.cj-two > div { min-width: 0; }
-@media (max-width: 800px) { .cj-two { grid-template-columns: 1fr; } }
-</style>
+<!-- County-profile layout and behaviour. Outside the GEN:HEAD markers so
+     scripts/build_site.py keeps them; rules are scoped to body.county. -->
+<link rel="stylesheet" href="/assets/county.css?v=20261206">
+<script defer src="/assets/county.js?v=20261206"></script>
 </head>
-<body>
+<body class="county" data-fips="13061">
 
 <!-- GEN:HEADER -->
 <div class="ge-util">
@@ -93,51 +83,50 @@
 <!-- /GEN:HEADER -->
 
 <main>
-  <section class="page-header">
-    <h1>Clay County</h1>
-    <p class="subtitle">Non-metro Georgia</p>
-    <div class="latest">Unemployment as of <strong>2026-10</strong> &middot; population vintage <strong>2025</strong> &middot; GDP <strong>2025</strong> &middot; ACS <strong>2024</strong></div>
+  <section class="cp-title">
+    <div class="cp-title__text">
+      <h1>Clay County</h1>
+      <p class="cp-summary">2,815 residents and 579 jobs, at wages 47% below the state average.</p>
+      <div class="cp-actions">
+        <span class="cp-btn cp-btn--static">Non-metro Georgia</span>
+        <a class="cp-btn" href="/counties/compare/?a=clay">Compare with another county</a>
+        <a class="cp-btn cp-btn--solid" href="/counties/clay/data.csv" download="clay-county-georgia.csv">Download the data (CSV)</a>
+      </div>
+    </div>
+    <div class="cp-title__map">
+      <div class="cp-locator" id="cp-locator" aria-hidden="true"></div>
+      <div class="cp-pager"><a href="/counties/clarke/" rel="prev">&larr; Clarke</a><a href="/counties/clayton/" rel="next">Clayton &rarr;</a></div>
+    </div>
   </section>
 
-  <div class="kpi-grid kpi-grid-8">
-    <div class="kpi"><div class="label">Population</div><div class="value">2,815</div><div class="delta up">-0.5% since 2020 (-15)</div></div>
-    <div class="kpi"><div class="label">Unemployment</div><div class="value">5.5%</div><div class="delta up">+1.7 pp vs state (3.8%)</div></div>
-    <div class="kpi"><div class="label">GDP / capita</div><div class="value">$35,926</div><div class="delta">Total $0.10bn</div></div>
-    <div class="kpi"><div class="label">Median home value</div><div class="value">$94,400</div><div class="delta">Rent $536/mo</div></div>
-    <div class="kpi"><div class="label">Median household income</div><div class="value">$49,147</div><div class="delta">Homeownership 78.3%</div></div>
-    <div class="kpi"><div class="label">Metro area</div><div class="value" style="font-size:16px; line-height:1.25;">Non-metro Georgia</div><div class="delta">157th-lowest of 159 counties</div></div>
-    <div class="kpi"><div class="label">Jobs</div><div class="value">579</div><div class="delta up">-16 (-2.7%) vs year ago</div></div>
-    <div class="kpi"><div class="label">Avg weekly wage</div><div class="value">$742</div><div class="delta">53% of Georgia average ($1,404)</div></div>
-  </div>
+  <section class="cp-kpis" aria-label="Clay County at a glance">
+    <div class="cp-kpi"><span class="lbl">Population</span><span class="cp-kpi__v">2,815</span><span class="cp-kpi__d"><span class="cp-rank">#155 of 159</span><span class="num dn">−0.5% since 2020</span></span></div>
+    <div class="cp-kpi"><span class="lbl">Jobs</span><span class="cp-kpi__v">579</span><span class="cp-kpi__d"><span class="cp-rank">#153 of 159</span><span class="num dn">−2.7% YoY</span></span></div>
+    <div class="cp-kpi"><span class="lbl">Unemployment</span><span class="cp-kpi__v">5.5%</span><span class="cp-kpi__d"><span class="cp-rank">#157 lowest</span><span class="num ">Georgia 3.3%</span></span></div>
+    <div class="cp-kpi"><span class="lbl">Avg. weekly wage</span><span class="cp-kpi__v">$745</span><span class="cp-kpi__d"><span class="cp-rank">#157 of 159</span><span class="num ">Georgia $1,394</span></span></div>
+    <div class="cp-kpi"><span class="lbl">Household income</span><span class="cp-kpi__v">$49,147</span><span class="cp-kpi__d"><span class="cp-rank">#130 of 159</span><span class="num ">median</span></span></div>
+    <div class="cp-kpi"><span class="lbl">GDP per capita</span><span class="cp-kpi__v">$35,926</span><span class="cp-kpi__d"><span class="cp-rank">#108 of 159</span><span class="num ">Georgia $82,819</span></span></div>
+  </section>
 
-  <div class="chart-panel" style="margin-top: 22px;">
-    <h2>How Clay County compares</h2>
-    <p class="sub">Rank among Georgia's 159 counties, with the statewide figure for reference.</p>
-    <div class="data-table-wrap">
-      <table class="data-table">
-        <thead><tr><th>Measure</th><th class="numeric">Clay County</th><th class="numeric">Rank</th><th class="numeric">Georgia</th></tr></thead>
-        <tbody>
-          <tr><td class="row-name">Population</td><td class="numeric">2,815</td><td class="numeric">155th-largest of 159</td><td class="numeric">11,302,748</td></tr>
-          <tr><td class="row-name">Population growth, 5 years</td><td class="numeric">-0.5%</td><td class="numeric">133rd-fastest of 159</td><td class="numeric">5.3%</td></tr>
-          <tr><td class="row-name">Jobs</td><td class="numeric">579</td><td class="numeric">153rd-most of 159</td><td class="numeric">4,911,767</td></tr>
-          <tr><td class="row-name">Average weekly wage</td><td class="numeric">$742</td><td class="numeric">157th-highest of 159</td><td class="numeric">$1,404</td></tr>
-          <tr><td class="row-name">Unemployment rate</td><td class="numeric">5.5%</td><td class="numeric">157th-lowest of 159</td><td class="numeric">3.8% (county average)</td></tr>
-          <tr><td class="row-name">Per capita personal income</td><td class="numeric">$44,666</td><td class="numeric">131st-highest of 159</td><td class="numeric">$65,111</td></tr>
-          <tr><td class="row-name">Bachelor&rsquo;s degree or higher</td><td class="numeric">23.4%</td><td class="numeric">55th-highest of 159</td><td class="numeric">34.9%</td></tr>
-          <tr><td class="row-name">Labor force participation</td><td class="numeric">49.7%</td><td class="numeric">133rd-highest of 159</td><td class="numeric">63.8%</td></tr>
-          <tr><td class="row-name">Median household income</td><td class="numeric">$49,147</td><td class="numeric">130th-highest of 159</td><td class="numeric">—</td></tr>
-          <tr><td class="row-name">Poverty rate</td><td class="numeric">21.0%</td><td class="numeric">110th-lowest of 159</td><td class="numeric">13.4%</td></tr>
-          <tr><td class="row-name">GDP per capita</td><td class="numeric">$35,926</td><td class="numeric">108th-highest of 159</td><td class="numeric">$82,819</td></tr>
-          <tr><td class="row-name">Median home value</td><td class="numeric">$94,400</td><td class="numeric">144th-highest of 159</td><td class="numeric">—</td></tr>
-        </tbody>
-      </table>
+  <nav class="cp-nav" aria-label="On this page">
+    <a href="#jobs">Jobs</a>
+    <a href="#compare">Clay vs. Georgia</a>
+    <a href="#income">Income</a>
+    <a href="#economy">Economy</a>
+    <a href="#business">Business</a>
+    <a href="#commuting">Commuting</a>
+    <a href="#population">Population</a>
+    <a href="#housing">Housing</a>
+  </nav>
+
+  <section class="cp-sec" id="jobs">
+    <div class="cp-side">
+      <div class="lbl">Jobs &middot; BLS QCEW &middot; 2026 Q2</div>
+      <h2>579 jobs, down 2.7% in a year</h2>
+      <p>Clay lost 16 jobs while Georgia as a whole added 20,691. The 2025 average was 16% below 2019.</p>
     </div>
-  </div>
-
-  <div class="chart-panel" style="margin-top: 22px;">
-    <h2>Jobs &amp; labor market</h2>
-    <p class="sub">Jobs located in Clay County, wherever the workers live (BLS Quarterly Census of Employment and Wages, through 2026 Q2).</p>
-    <div class="stat-grid">
+    <div class="cp-main">
+        <div class="stat-grid">
         <div class="stat-card"><div class="label">Total jobs</div><div class="value">579</div><div class="stat-sub">June 2026</div></div>
         <div class="stat-card"><div class="label">Change vs year ago</div><div class="value">-16</div><div class="stat-sub">-2.7%</div></div>
         <div class="stat-card"><div class="label">Change 2015&ndash;2025</div><div class="value">+64</div><div class="stat-sub">+12.4%</div></div>
@@ -175,19 +164,161 @@
         <div class="stat-card"><div class="label">Jobs per employed resident</div><div class="value">0.75</div><div class="stat-sub">fewer jobs than working residents</div></div>
       </div>
     <p class="source-note">Jobs, establishments and wages: BLS QCEW, covered employment by place of work (excludes the self-employed). Labor force and employed residents: BLS LAUS, by place of residence, not seasonally adjusted. The two differ because people commute across county lines.</p>
-  </div>
+  
+      <h3 class="cj-h">Unemployment rate, last 12 months</h3>
+      <div class="chart-canvas-med cj-chart"><canvas id="ur-trend"></canvas></div>
+      <p class="source-note">Monthly local-area unemployment rate (BLS LAUS), Nov 2025 to Oct 2026. Not seasonally adjusted.</p>
+    </div>
+  </section>
 
-  <div class="chart-panel" style="margin-top: 22px;">
-    <h2>Unemployment — last 12 months</h2>
-    <p class="sub">Monthly local-area unemployment rate (BLS LAUS), 2025-11 – 2026-10.</p>
-    <div class="chart-canvas-med"><canvas id="ur-trend"></canvas></div>
-  </div>
+  <section class="cp-sec" id="compare">
+    <div class="cp-side">
+      <div class="lbl">Benchmarks</div>
+      <h2>Clay vs. Georgia and the U.S.</h2>
+      <p>Clay County is ahead of the state on 0 of the 10 measures that can be compared directly.</p>
+    </div>
+    <div class="cp-main">
+    <div class="data-table-wrap">
+      <table class="data-table cp-bench">
+        <thead><tr><th>Measure</th><th class="numeric">Clay</th><th class="numeric">Rank of 159</th><th class="numeric">Georgia</th><th class="numeric">U.S.</th><th class="numeric">vs. Georgia</th></tr></thead>
+        <tbody>
+          <tr><td class="row-name">Average weekly wage<small>2026 Q2</small></td><td class="numeric cp-own">$745</td><td class="numeric">#157</td><td class="numeric">$1,394</td><td class="numeric">$1,500</td><td class="numeric dn">−47%</td></tr>
+          <tr><td class="row-name">Jobs, change from a year ago<small>2026 Q2</small></td><td class="numeric cp-own">−2.7%</td><td class="numeric">—</td><td class="numeric">+0.4%</td><td class="numeric">+0.5%</td><td class="numeric dn">−3.1 pp</td></tr>
+          <tr><td class="row-name">Average annual pay<small>2025</small></td><td class="numeric cp-own">$38,590</td><td class="numeric">—</td><td class="numeric">$73,032</td><td class="numeric">$78,720</td><td class="numeric dn">−47%</td></tr>
+          <tr><td class="row-name">Unemployment rate<small>Oct 2026</small></td><td class="numeric cp-own">5.5%</td><td class="numeric">#157 lowest</td><td class="numeric">3.3%</td><td class="numeric">—</td><td class="numeric dn">+2.2 pp</td></tr>
+          <tr><td class="row-name">Per capita personal income<small>2025</small></td><td class="numeric cp-own">$44,666</td><td class="numeric">#131</td><td class="numeric">$65,111</td><td class="numeric">$77,028</td><td class="numeric dn">−31%</td></tr>
+          <tr><td class="row-name">Median household income<small>ACS 2024</small></td><td class="numeric cp-own">$49,147</td><td class="numeric">#130</td><td class="numeric">—</td><td class="numeric">—</td><td class="numeric">—</td></tr>
+          <tr><td class="row-name">Poverty rate<small>ACS 2024</small></td><td class="numeric cp-own">21.0%</td><td class="numeric">#110 lowest</td><td class="numeric">13.4%</td><td class="numeric">—</td><td class="numeric dn">+7.6 pp</td></tr>
+          <tr><td class="row-name">GDP per capita<small>2025</small></td><td class="numeric cp-own">$35,926</td><td class="numeric">#108</td><td class="numeric">$82,819</td><td class="numeric">—</td><td class="numeric dn">−57%</td></tr>
+          <tr><td class="row-name">Population growth, 5 years<small>2025</small></td><td class="numeric cp-own">−0.5%</td><td class="numeric">#133 fastest</td><td class="numeric">+5.3%</td><td class="numeric">—</td><td class="numeric dn">−5.8 pp</td></tr>
+          <tr><td class="row-name">Bachelor’s degree or higher<small>ACS 2020-2024</small></td><td class="numeric cp-own">23.4%</td><td class="numeric">#55</td><td class="numeric">34.9%</td><td class="numeric">35.7%</td><td class="numeric dn">−11.5 pp</td></tr>
+          <tr><td class="row-name">Labor force participation<small>ACS 2020-2024</small></td><td class="numeric cp-own">49.7%</td><td class="numeric">#133</td><td class="numeric">63.8%</td><td class="numeric">63.5%</td><td class="numeric dn">−14.1 pp</td></tr>
+          <tr><td class="row-name">Median home value<small>ACS 2024</small></td><td class="numeric cp-own">$94,400</td><td class="numeric">#144</td><td class="numeric">—</td><td class="numeric">—</td><td class="numeric">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="source-note">Green marks a figure better than the Georgia benchmark, red one that is worse. Rank counts all 159 counties. A dash means the benchmark is not published on the same basis.</p>
+    </div>
+  </section>
 
+  <section class="cp-sec" id="income">
+    <div class="cp-side">
+      <div class="lbl">Income &middot; BEA &middot; 2025</div>
+      <h2>$44,666 per person, 29th-lowest of 159</h2>
+      <p>Commuters matter here: residents bring home $16 million from jobs in other counties.</p>
+    </div>
+    <div class="cp-main">
+        <div class="stat-grid">
+      <div class="stat-card"><div class="label">Per capita personal income</div><div class="value">$44,666</div><div class="stat-sub">2025 &middot; 131st-highest of 159</div><div class="stat-sub">69% of Georgia &middot; 58% of U.S.</div></div>
+      <div class="stat-card"><div class="label">Total personal income</div><div class="value">$125.7m</div><div class="stat-sub">2025</div></div>
+      <div class="stat-card"><div class="label">Median household income</div><div class="value">$49,147</div><div class="stat-sub">ACS 2024 &middot; 130th-highest of 159</div></div>
+      <div class="stat-card"><div class="label">Poverty rate</div><div class="value">21.0%</div><div class="stat-sub">110th-lowest of 159 &middot; Georgia 13.4%</div></div>
+    </div>
+      <h3 class="cj-h">Per capita personal income, 2015&ndash;2025</h3>
+      <div class="chart-canvas-med cj-chart"><canvas id="pcpi-trend"></canvas></div>
+      <h3 class="cj-h">Where personal income comes from, 2025</h3>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Source</th><th class="numeric">Amount</th><th class="numeric">Share of personal income</th></tr></thead>
+          <tbody>
+          <tr><td class="row-name">Transfer receipts (Social Security, Medicare, Medicaid, etc.)</td><td class="numeric">$59.5m</td><td class="numeric cj-share">47.4%<span class="cj-bar"><span style="width:47.4%"></span></span></td></tr>
+          <tr><td class="row-name">Net earnings from work</td><td class="numeric">$39.7m</td><td class="numeric cj-share">31.6%<span class="cj-bar"><span style="width:31.6%"></span></span></td></tr>
+          <tr><td class="row-name">Dividends, interest &amp; rent</td><td class="numeric">$26.5m</td><td class="numeric cj-share">21.0%<span class="cj-bar"><span style="width:21.0%"></span></span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 class="cj-h">Commuting</h3>
+      <div class="stat-grid">
+        <div class="stat-card"><div class="label">Commuter earnings flow</div><div class="value">+$16.5m</div><div class="stat-sub">2025 &middot; net earnings residents bring home from jobs in other counties</div></div>
+      </div>
+    <p class="source-note">Personal income and its sources: BEA regional accounts (CAINC1, CAINC4). Median household income and poverty: Census ACS 5-year. Per capita personal income is total income divided by population, so it runs higher than what a typical household earns.</p>
+  
+    </div>
+  </section>
 
-  <div class="chart-panel" style="margin-top: 22px;">
-    <h2>Commuting</h2>
-    <p class="sub">How Clay County residents get to work, and where the county's workforce comes from.</p>
-    <div class="stat-grid">
+  <section class="cp-sec" id="economy">
+    <div class="cp-side">
+      <div class="lbl">Economy &middot; BEA county GDP &middot; 2025</div>
+      <h2>A $101 million economy led by utilities</h2>
+      <p>The three largest sectors produce 64% of output. Real GDP shrank 10.9% last year and 12.5% over five.</p>
+    </div>
+    <div class="cp-main">
+        <div class="stat-grid">
+      <div class="stat-card"><div class="label">GDP</div><div class="value">$0.10bn</div><div class="stat-sub">2025, current dollars</div></div>
+      <div class="stat-card"><div class="label">GDP per capita</div><div class="value">$35,926</div><div class="stat-sub">108th-highest of 159</div></div>
+      <div class="stat-card"><div class="label">Real GDP growth</div><div class="value">-10.9%</div><div class="stat-sub">2024&ndash;2025</div></div>
+      <div class="stat-card"><div class="label">Real GDP growth, 5 years</div><div class="value">-12.5%</div><div class="stat-sub">2020&ndash;2025</div></div>
+    </div>
+      <h3 class="cj-h">GDP by industry, 2025</h3>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Industry</th><th class="numeric">GDP</th><th class="numeric">Share of county GDP</th></tr></thead>
+          <tbody>
+          <tr><td class="row-name">Utilities</td><td class="numeric">$45.2m</td><td class="numeric cj-share">44.7%<span class="cj-bar"><span style="width:44.7%"></span></span></td></tr>
+          <tr><td class="row-name">Government</td><td class="numeric">$14.9m</td><td class="numeric cj-share">14.7%<span class="cj-bar"><span style="width:14.7%"></span></span></td></tr>
+          <tr><td class="row-name">Education & health care</td><td class="numeric">$5.0m</td><td class="numeric cj-share">4.9%<span class="cj-bar"><span style="width:4.9%"></span></span></td></tr>
+          <tr><td class="row-name">Retail trade</td><td class="numeric">$3.0m</td><td class="numeric cj-share">2.9%<span class="cj-bar"><span style="width:2.9%"></span></span></td></tr>
+          <tr><td class="row-name">Other services</td><td class="numeric">$2.1m</td><td class="numeric cj-share">2.0%<span class="cj-bar"><span style="width:2.0%"></span></span></td></tr>
+          <tr><td class="row-name">Agriculture, forestry & fishing</td><td class="numeric">$0.9m</td><td class="numeric cj-share">0.9%<span class="cj-bar"><span style="width:0.9%"></span></span></td></tr>
+          <tr><td class="row-name">Professional & business services</td><td class="numeric">$0.3m</td><td class="numeric cj-share">0.3%<span class="cj-bar"><span style="width:0.3%"></span></span></td></tr>
+          <tr><td class="row-name">Mining & quarrying</td><td class="numeric">$0.0m</td><td class="numeric cj-share">0.0%<span class="cj-bar"><span style="width:0.0%"></span></span></td></tr>
+          <tr><td class="row-name">Construction</td><td class="numeric">(D)</td><td class="numeric">—</td></tr>
+          <tr><td class="row-name">Manufacturing</td><td class="numeric">(D)</td><td class="numeric">—</td></tr>
+          <tr><td class="row-name">Wholesale trade</td><td class="numeric">(D)</td><td class="numeric">—</td></tr>
+          <tr><td class="row-name">Transportation & warehousing</td><td class="numeric">(D)</td><td class="numeric">—</td></tr>
+          <tr><td class="row-name">Information</td><td class="numeric">(D)</td><td class="numeric">—</td></tr>
+          <tr><td class="row-name">Finance, insurance & real estate</td><td class="numeric">(D)</td><td class="numeric">—</td></tr>
+          <tr><td class="row-name">Arts, accommodation & food</td><td class="numeric">(D)</td><td class="numeric">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="source-note">BEA county GDP by industry, current dollars. (D) = withheld by BEA to protect employer confidentiality.</p>
+  
+    </div>
+  </section>
+
+  <section class="cp-sec" id="business">
+    <div class="cp-side">
+      <div class="lbl">Business &middot; Census</div>
+      <h2>50 employers, 90% with fewer than ten workers</h2>
+      <p>34 new business applications were filed in 2025, 42% more than in 2019.</p>
+    </div>
+    <div class="cp-main">
+        <div class="stat-grid">
+      <div class="stat-card"><div class="label">Business establishments</div><div class="value">50</div><div class="stat-sub">with employees, 2023</div></div>
+      <div class="stat-card"><div class="label">Average size</div><div class="value">6.1</div><div class="stat-sub">employees per establishment</div></div>
+      <div class="stat-card"><div class="label">Small establishments</div><div class="value">90.0%</div><div class="stat-sub">have fewer than 10 employees</div></div>
+      <div class="stat-card"><div class="label">New business applications</div><div class="value">34</div><div class="stat-sub">2025</div></div>
+      <div class="stat-card"><div class="label">Applications per 1,000 residents</div><div class="value">12.1</div><div class="stat-sub">128th-highest of 159</div></div>
+      <div class="stat-card"><div class="label">Applications vs 2019</div><div class="value">+41.7%</div><div class="stat-sub">24 in 2019</div></div>
+    </div>
+    <h3 class="cj-h">Establishments by size, 2023</h3>
+    <div class="data-table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Employees</th><th class="numeric">Establishments</th><th class="numeric">Share</th></tr></thead>
+        <tbody>
+          <tr><td class="row-name">Fewer than 10 employees</td><td class="numeric">45</td><td class="numeric cj-share">90.0%<span class="cj-bar"><span style="width:90.0%"></span></span></td></tr>
+          <tr><td class="row-name">10 to 49</td><td class="numeric">3</td><td class="numeric cj-share">6.0%<span class="cj-bar"><span style="width:6.0%"></span></span></td></tr>
+          <tr><td class="row-name">50 to 249</td><td class="numeric">(D)</td><td class="numeric">—</td></tr>
+          <tr><td class="row-name">250 or more</td><td class="numeric">(D)</td><td class="numeric">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 class="cj-h">New business applications, 2005&ndash;2025</h3>
+    <div class="chart-canvas-med cj-chart"><canvas id="apps-trend"></canvas></div>
+    <p class="source-note">Establishments: Census County Business Patterns (private employers; size classes with very few establishments are not published, so shares may not sum to 100%). Applications: Census Business Formation Statistics, applications for a federal employer ID number, a leading indicator of new business starts.</p>
+  
+    </div>
+  </section>
+
+  <section class="cp-sec" id="commuting">
+    <div class="cp-side">
+      <div class="lbl">Commuting &middot; Census ACS and LEHD</div>
+      <h2>84% of working residents leave the county for work</h2>
+      <p>The average commute is 23 minutes one way, 5 shorter than the Georgia average.</p>
+    </div>
+    <div class="cp-main">
+        <div class="stat-grid">
       <div class="stat-card"><div class="label">Average commute</div><div class="value">23.2 min</div><div class="stat-sub">one way</div><div class="stat-sub">Georgia 28.3 min &middot; U.S. 26.4 min</div></div>
       <div class="stat-card"><div class="label">Work in home county</div><div class="value">32.0%</div><div class="stat-sub">of working residents</div><div class="stat-sub">Georgia 62.8% &middot; U.S. 75.3%</div></div>
       <div class="stat-card"><div class="label">Drive alone</div><div class="value">82.8%</div><div class="stat-sub">of workers</div><div class="stat-sub">Georgia 70.9% &middot; U.S. 68.8%</div></div>
@@ -236,109 +367,23 @@
         </div>
     </div>
     <p class="source-note">Commute time, mode and work-in-county share: Census ACS 5-year (2020-2024), based on where residents say they work. Worker flows: Census LEHD Origin-Destination Employment Statistics (2024), each worker's primary job, from employer payroll records, so the two sources will not match exactly.</p>
-  </div>
-
-  <div class="chart-panel" style="margin-top: 22px;">
-    <h2>Income</h2>
-    <p class="sub">Personal income of Clay County residents from all sources (BEA), with household income and poverty from the Census ACS.</p>
-    <div class="stat-grid">
-      <div class="stat-card"><div class="label">Per capita personal income</div><div class="value">$44,666</div><div class="stat-sub">2025 &middot; 131st-highest of 159</div><div class="stat-sub">69% of Georgia &middot; 58% of U.S.</div></div>
-      <div class="stat-card"><div class="label">Total personal income</div><div class="value">$125.7m</div><div class="stat-sub">2025</div></div>
-      <div class="stat-card"><div class="label">Median household income</div><div class="value">$49,147</div><div class="stat-sub">ACS 2024 &middot; 130th-highest of 159</div></div>
-      <div class="stat-card"><div class="label">Poverty rate</div><div class="value">21.0%</div><div class="stat-sub">110th-lowest of 159 &middot; Georgia 13.4%</div></div>
+  
     </div>
-      <h3 class="cj-h">Per capita personal income, 2015&ndash;2025</h3>
-      <div class="chart-canvas-med cj-chart"><canvas id="pcpi-trend"></canvas></div>
-      <h3 class="cj-h">Where personal income comes from, 2025</h3>
-      <div class="data-table-wrap">
-        <table class="data-table">
-          <thead><tr><th>Source</th><th class="numeric">Amount</th><th class="numeric">Share of personal income</th></tr></thead>
-          <tbody>
-          <tr><td class="row-name">Transfer receipts (Social Security, Medicare, Medicaid, etc.)</td><td class="numeric">$59.5m</td><td class="numeric cj-share">47.4%<span class="cj-bar"><span style="width:47.4%"></span></span></td></tr>
-          <tr><td class="row-name">Net earnings from work</td><td class="numeric">$39.7m</td><td class="numeric cj-share">31.6%<span class="cj-bar"><span style="width:31.6%"></span></span></td></tr>
-          <tr><td class="row-name">Dividends, interest &amp; rent</td><td class="numeric">$26.5m</td><td class="numeric cj-share">21.0%<span class="cj-bar"><span style="width:21.0%"></span></span></td></tr>
-          </tbody>
-        </table>
-      </div>
-      <h3 class="cj-h">Commuting</h3>
+  </section>
+
+  <section class="cp-sec" id="population">
+    <div class="cp-side">
+      <div class="lbl">Population &middot; Census</div>
+      <h2>Down 0.5% since 2020 as deaths outnumber births</h2>
+      <p>Clay lost 15 residents since 2020 even though 74 more people moved in from other U.S. counties than left. The median resident is 45, older than Georgia’s 38.</p>
+    </div>
+    <div class="cp-main">
+    <h3 class="cj-h" style="margin-top:0">Population change, 2020&ndash;2025</h3>
       <div class="stat-grid">
-        <div class="stat-card"><div class="label">Commuter earnings flow</div><div class="value">+$16.5m</div><div class="stat-sub">2025 &middot; net earnings residents bring home from jobs in other counties</div></div>
-      </div>
-    <p class="source-note">Personal income and its sources: BEA regional accounts (CAINC1, CAINC4). Median household income and poverty: Census ACS 5-year. Per capita personal income is total income divided by population, so it runs higher than what a typical household earns.</p>
-  </div>
-
-  <div class="chart-panel" style="margin-top: 22px;">
-    <h2>Economy (GDP)</h2>
-    <p class="sub">The value of goods and services produced in Clay County (BEA).</p>
-    <div class="stat-grid">
-      <div class="stat-card"><div class="label">GDP</div><div class="value">$0.10bn</div><div class="stat-sub">2025, current dollars</div></div>
-      <div class="stat-card"><div class="label">GDP per capita</div><div class="value">$35,926</div><div class="stat-sub">108th-highest of 159</div></div>
-      <div class="stat-card"><div class="label">Real GDP growth</div><div class="value">-10.9%</div><div class="stat-sub">2024&ndash;2025</div></div>
-      <div class="stat-card"><div class="label">Real GDP growth, 5 years</div><div class="value">-12.5%</div><div class="stat-sub">2020&ndash;2025</div></div>
-    </div>
-      <h3 class="cj-h">GDP by industry, 2025</h3>
-      <div class="data-table-wrap">
-        <table class="data-table">
-          <thead><tr><th>Industry</th><th class="numeric">GDP</th><th class="numeric">Share of county GDP</th></tr></thead>
-          <tbody>
-          <tr><td class="row-name">Utilities</td><td class="numeric">$45.2m</td><td class="numeric cj-share">44.7%<span class="cj-bar"><span style="width:44.7%"></span></span></td></tr>
-          <tr><td class="row-name">Government</td><td class="numeric">$14.9m</td><td class="numeric cj-share">14.7%<span class="cj-bar"><span style="width:14.7%"></span></span></td></tr>
-          <tr><td class="row-name">Education & health care</td><td class="numeric">$5.0m</td><td class="numeric cj-share">4.9%<span class="cj-bar"><span style="width:4.9%"></span></span></td></tr>
-          <tr><td class="row-name">Retail trade</td><td class="numeric">$3.0m</td><td class="numeric cj-share">2.9%<span class="cj-bar"><span style="width:2.9%"></span></span></td></tr>
-          <tr><td class="row-name">Other services</td><td class="numeric">$2.1m</td><td class="numeric cj-share">2.0%<span class="cj-bar"><span style="width:2.0%"></span></span></td></tr>
-          <tr><td class="row-name">Agriculture, forestry & fishing</td><td class="numeric">$0.9m</td><td class="numeric cj-share">0.9%<span class="cj-bar"><span style="width:0.9%"></span></span></td></tr>
-          <tr><td class="row-name">Professional & business services</td><td class="numeric">$0.3m</td><td class="numeric cj-share">0.3%<span class="cj-bar"><span style="width:0.3%"></span></span></td></tr>
-          <tr><td class="row-name">Mining & quarrying</td><td class="numeric">$0.0m</td><td class="numeric cj-share">0.0%<span class="cj-bar"><span style="width:0.0%"></span></span></td></tr>
-          <tr><td class="row-name">Construction</td><td class="numeric">(D)</td><td class="numeric">—</td></tr>
-          <tr><td class="row-name">Manufacturing</td><td class="numeric">(D)</td><td class="numeric">—</td></tr>
-          <tr><td class="row-name">Wholesale trade</td><td class="numeric">(D)</td><td class="numeric">—</td></tr>
-          <tr><td class="row-name">Transportation & warehousing</td><td class="numeric">(D)</td><td class="numeric">—</td></tr>
-          <tr><td class="row-name">Information</td><td class="numeric">(D)</td><td class="numeric">—</td></tr>
-          <tr><td class="row-name">Finance, insurance & real estate</td><td class="numeric">(D)</td><td class="numeric">—</td></tr>
-          <tr><td class="row-name">Arts, accommodation & food</td><td class="numeric">(D)</td><td class="numeric">—</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="source-note">BEA county GDP by industry, current dollars. (D) = withheld by BEA to protect employer confidentiality.</p>
-  </div>
-
-  <div class="chart-panel" style="margin-top: 22px;">
-    <h2>Business</h2>
-    <p class="sub">The employer base in Clay County and how many new businesses are being started.</p>
-    <div class="stat-grid">
-      <div class="stat-card"><div class="label">Business establishments</div><div class="value">50</div><div class="stat-sub">with employees, 2023</div></div>
-      <div class="stat-card"><div class="label">Average size</div><div class="value">6.1</div><div class="stat-sub">employees per establishment</div></div>
-      <div class="stat-card"><div class="label">Small establishments</div><div class="value">90.0%</div><div class="stat-sub">have fewer than 10 employees</div></div>
-      <div class="stat-card"><div class="label">New business applications</div><div class="value">34</div><div class="stat-sub">2025</div></div>
-      <div class="stat-card"><div class="label">Applications per 1,000 residents</div><div class="value">12.1</div><div class="stat-sub">128th-highest of 159</div></div>
-      <div class="stat-card"><div class="label">Applications vs 2019</div><div class="value">+41.7%</div><div class="stat-sub">24 in 2019</div></div>
-    </div>
-    <h3 class="cj-h">Establishments by size, 2023</h3>
-    <div class="data-table-wrap">
-      <table class="data-table">
-        <thead><tr><th>Employees</th><th class="numeric">Establishments</th><th class="numeric">Share</th></tr></thead>
-        <tbody>
-          <tr><td class="row-name">Fewer than 10 employees</td><td class="numeric">45</td><td class="numeric cj-share">90.0%<span class="cj-bar"><span style="width:90.0%"></span></span></td></tr>
-          <tr><td class="row-name">10 to 49</td><td class="numeric">3</td><td class="numeric cj-share">6.0%<span class="cj-bar"><span style="width:6.0%"></span></span></td></tr>
-          <tr><td class="row-name">50 to 249</td><td class="numeric">(D)</td><td class="numeric">—</td></tr>
-          <tr><td class="row-name">250 or more</td><td class="numeric">(D)</td><td class="numeric">—</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <h3 class="cj-h">New business applications, 2005&ndash;2025</h3>
-    <div class="chart-canvas-med cj-chart"><canvas id="apps-trend"></canvas></div>
-    <p class="source-note">Establishments: Census County Business Patterns (private employers; size classes with very few establishments are not published, so shares may not sum to 100%). Applications: Census Business Formation Statistics, applications for a federal employer ID number, a leading indicator of new business starts.</p>
-  </div>
-
-  <div class="chart-panel" style="margin-top: 22px;">
-    <h2>Population &amp; migration</h2>
-    <p class="sub">Components of change behind Clay County's -0.5% growth (Census PEP, 2025).</p>
-    
-      <div class="stat-grid">
-        <div class="stat-card"><div class="label">Domestic migration</div><div class="value">+74</div></div>
         <div class="stat-card"><div class="label">International migration</div><div class="value">+9</div></div>
-        <div class="stat-card"><div class="label">Natural change</div><div class="value">-92</div></div>
-        <div class="stat-card"><div class="label">Net population change</div><div class="value">-15</div></div>
+        <div class="stat-card"><div class="label">Births minus deaths</div><div class="value">−92</div></div>
+        <div class="stat-card"><div class="label">Domestic migration</div><div class="value">+74</div></div>
+        <div class="stat-card"><div class="label">Net population change</div><div class="value">−15</div></div>
       </div>
     <h3 class="cj-h">Population, 2000&ndash;2025</h3>
     <div class="stat-grid">
@@ -348,13 +393,8 @@
     </div>
     <div class="chart-canvas-med cj-chart" style="margin-top:12px;"><canvas id="pop-trend"></canvas></div>
     <p class="source-note">Census Bureau midyear population estimates, as published by BEA.</p>
-  </div>
-
-
-  <div class="chart-panel" style="margin-top: 22px;">
-    <h2>People</h2>
-    <p class="sub">Age, education and labor force participation of Clay County residents (Census ACS 5-year, 2020-2024).</p>
-    <div class="stat-grid">
+      <h3 class="cj-h">Who lives here</h3>
+        <div class="stat-grid">
       <div class="stat-card"><div class="label">Median age</div><div class="value">45.3</div><div class="stat-sub">years</div><div class="stat-sub">Georgia 37.6 &middot; U.S. 38.9</div></div>
       <div class="stat-card"><div class="label">Under 18</div><div class="value">19.7%</div><div class="stat-sub">of residents</div><div class="stat-sub">Georgia 23.2% &middot; U.S. 22.0%</div></div>
       <div class="stat-card"><div class="label">65 and older</div><div class="value">29.2%</div><div class="stat-sub">of residents</div><div class="stat-sub">Georgia 15.0% &middot; U.S. 17.2%</div></div>
@@ -362,28 +402,38 @@
       <div class="stat-card"><div class="label">Bachelor&rsquo;s degree or higher</div><div class="value">23.4%</div><div class="stat-sub">of adults 25+ &middot; 55th-highest of 159</div><div class="stat-sub">Georgia 34.9% &middot; U.S. 35.7%</div></div>
       <div class="stat-card"><div class="label">Labor force participation</div><div class="value">49.7%</div><div class="stat-sub">of residents 16+ &middot; 133rd-highest of 159</div><div class="stat-sub">Georgia 63.8% &middot; U.S. 63.5%</div></div>
     </div>
-  </div>
+  
+      <p class="source-note">Age, education and labor force participation: Census ACS 5-year (2020-2024).</p>
+    </div>
+  </section>
 
-  <div class="chart-panel" style="margin-top: 22px;">
-    <h2>Housing</h2>
-    <p class="sub">Median values from Census ACS (2024); permits from the Building Permits Survey (2025).</p>
+  <section class="cp-sec" id="housing">
+    <div class="cp-side">
+      <div class="lbl">Housing &middot; Census ACS and FHFA</div>
+      <h2>The median home is worth $94,400, 16th-lowest of 159</h2>
+      <p>78% of households own their home.</p>
+    </div>
+    <div class="cp-main">
+    <h3 class="cj-h" style="margin-top:0">Housing snapshot</h3>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <tbody>
+            <tr><td class="row-name">Median home value</td><td class="numeric">$94,400</td></tr>
+            <tr><td class="row-name">Median gross rent</td><td class="numeric">$536/mo</td></tr>
+            <tr><td class="row-name">Homeownership rate</td><td class="numeric">78.3%</td></tr>
+            <tr><td class="row-name">Poverty rate</td><td class="numeric">21.0%</td></tr>
+            <tr><td class="row-name">Building permits, 2025</td><td class="numeric">5 (5 single-family, 0 multi-family)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="source-note">Median values: Census ACS 5-year (2024). Permits: Census Building Permits Survey.</p>
     <h3 class="cj-h">Housing units permitted, 2016&ndash;2025</h3>
     <div class="chart-canvas-med cj-chart"><canvas id="permit-trend"></canvas></div>
     <p class="source-note">43 units permitted over 10 years (43 single-family, 0 multi-family). Census Building Permits Survey.</p>
-    <h3 class="cj-h">Housing snapshot</h3>
-    <div class="data-table-wrap">
-      <table class="data-table">
-        <tbody>
-          <tr><td class="row-name">Median home value</td><td class="numeric">$94,400</td></tr>
-          <tr><td class="row-name">Median gross rent</td><td class="numeric">$536/mo</td></tr>
-          <tr><td class="row-name">Median household income</td><td class="numeric">$49,147</td></tr>
-          <tr><td class="row-name">Homeownership rate</td><td class="numeric">78.3%</td></tr>
-          <tr><td class="row-name">Building permits (2025)</td><td class="numeric">5 (5 SF / 0 MF)</td></tr>
-        </tbody>
-      </table>
     </div>
-    <p class="source-note">A county-level overview. For deep metro analysis, see the Clay County metro report linked above. Statewide context: <a href="/population/">Population</a> &middot; <a href="/labor/">Labor</a> &middot; <a href="/gdp/">GDP</a> &middot; <a href="/housing/">Housing</a>.</p>
-  </div>
+  </section>
+
+  <p class="source-note cp-foot">Data as of: unemployment Oct 2026; population 2025; GDP 2025; Census ACS 2024. Statewide context: <a href="/population/">Population</a> &middot; <a href="/labor/">Labor</a> &middot; <a href="/gdp/">GDP</a> &middot; <a href="/housing/">Housing</a>.</p>
 </main>
 
 <!-- GEN:FOOTER -->
@@ -430,7 +480,7 @@ document.addEventListener('DOMContentLoaded', function () {
     type: 'line',
     data: { labels: S.labels, datasets: [{
       label: 'Unemployment %', data: S.values,
-      borderColor: GE.BRAND.coral, backgroundColor: 'rgba(168,67,47,0.10)',
+      borderColor: GE.BRAND.navy, backgroundColor: 'rgba(247,148,30,0.14)',
       borderWidth: 2, fill: true, tension: 0.3, pointRadius: 2,
     }] },
     options: { responsive: true, maintainAspectRatio: false,

@@ -100,7 +100,7 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/counties.json data/labor.json data/county_index.json counties/ data/scorecard.json data/home.json data/site.json index.html
+          git add data/counties.json data/labor.json data/county_index.json data/county_compare.json counties/ data/scorecard.json data/home.json data/site.json index.html
           for f in data/county_jobs.json data/county_economy.json data/county_people.json data/county_trends.json; do [ -f "$f" ] && git add "$f"; done
           if ! git diff --cached --quiet; then
             git commit -m "data: refresh GA labor (BLS LAUS counties + state, CES sectors, QCEW county jobs) [skip ci]"

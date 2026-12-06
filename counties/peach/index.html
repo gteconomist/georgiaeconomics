@@ -8,40 +8,30 @@
 <!-- GEN:HEAD -->
 <!-- ?v= is a cache-buster: bump it whenever these shared files change, so a
      returning visitor never gets new pages with an old cached stylesheet. -->
-<link rel="stylesheet" href="/styles.css?v=20261205b">
-<link rel="stylesheet" href="/assets/app.css?v=20261205b">
+<link rel="stylesheet" href="/styles.css?v=20261206">
+<link rel="stylesheet" href="/assets/app.css?v=20261206">
 <!-- Brand layer — site-wide chrome (charcoal + amber). Must load AFTER
      styles.css/app.css so its chrome rules win. -->
-<link rel="stylesheet" href="/assets/eig.css?v=20261205b">
+<link rel="stylesheet" href="/assets/eig.css?v=20261206">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <!-- app.js is intentionally NOT deferred: it defines window.GE (palette + fmt
      helpers) with no dependencies, so it must be available to each page's
      end-of-body inline script, which runs during parse before deferred scripts. -->
-<script src="/assets/app.js?v=20261205b"></script>
+<script src="/assets/app.js?v=20261206"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/gh/gteconomist/economicsguru@main/assets/charts.js"></script>
 <!-- GA-only: disable the shared charts.js "creamBg" plugin (Modern Editorial =
      charts on white). Must load AFTER charts.js. -->
-<script defer src="/assets/ge-chart-overrides.js?v=20261205b"></script>
+<script defer src="/assets/ge-chart-overrides.js?v=20261206"></script>
 <!-- /GEN:HEAD -->
-<style>
-.kpi-grid.kpi-grid-8 { grid-template-columns: repeat(4, 1fr); }
-@media (max-width: 600px) { .kpi-grid.kpi-grid-8 { grid-template-columns: repeat(2, 1fr); } }
-.stat-sub { font-size: 12px; color: var(--ink-soft); margin-top: 2px; min-height: 1em; }
-.cj-h { font-size: 15px; font-weight: 700; color: var(--ink); margin: 24px 0 8px; }
-.cj-chart { height: 280px; }
-.cj-share { white-space: nowrap; }
-.cj-bar { display: inline-block; width: 90px; height: 8px; margin-left: 10px; background: var(--border); border-radius: 4px; overflow: hidden; vertical-align: middle; }
-.cj-bar span { display: block; height: 100%; background: var(--peach-deep); }
-@media (max-width: 600px) { .cj-bar { display: none; } }
-.cj-two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; }
-.cj-two > div { min-width: 0; }
-@media (max-width: 800px) { .cj-two { grid-template-columns: 1fr; } }
-</style>
+<!-- County-profile layout and behaviour. Outside the GEN:HEAD markers so
+     scripts/build_site.py keeps them; rules are scoped to body.county. -->
+<link rel="stylesheet" href="/assets/county.css?v=20261206">
+<script defer src="/assets/county.js?v=20261206"></script>
 </head>
-<body>
+<body class="county" data-fips="13225">
 
 <!-- GEN:HEADER -->
 <div class="ge-util">
@@ -93,51 +83,50 @@
 <!-- /GEN:HEADER -->
 
 <main>
-  <section class="page-header">
-    <h1>Peach County</h1>
-    <p class="subtitle">In the <a href="/msa/warner-robins/">Warner Robins metro</a> &middot; Georgia</p>
-    <div class="latest">Unemployment as of <strong>2026-10</strong> &middot; population vintage <strong>2025</strong> &middot; GDP <strong>2025</strong> &middot; ACS <strong>2024</strong></div>
+  <section class="cp-title">
+    <div class="cp-title__text">
+      <h1>Peach County</h1>
+      <p class="cp-summary">29,877 residents and 11,000 jobs, at wages 26% below the state average.</p>
+      <div class="cp-actions">
+        <a class="cp-btn" href="/msa/warner-robins/">Part of the Warner Robins metro &rarr;</a>
+        <a class="cp-btn" href="/counties/compare/?a=peach">Compare with another county</a>
+        <a class="cp-btn cp-btn--solid" href="/counties/peach/data.csv" download="peach-county-georgia.csv">Download the data (CSV)</a>
+      </div>
+    </div>
+    <div class="cp-title__map">
+      <div class="cp-locator" id="cp-locator" aria-hidden="true"></div>
+      <div class="cp-pager"><a href="/counties/paulding/" rel="prev">&larr; Paulding</a><a href="/counties/pickens/" rel="next">Pickens &rarr;</a></div>
+    </div>
   </section>
 
-  <div class="kpi-grid kpi-grid-8">
-    <div class="kpi"><div class="label">Population</div><div class="value">29,877</div><div class="delta down">6.5% since 2020 (+1,818)</div></div>
-    <div class="kpi"><div class="label">Unemployment</div><div class="value">4.4%</div><div class="delta up">+0.6 pp vs state (3.8%)</div></div>
-    <div class="kpi"><div class="label">GDP / capita</div><div class="value">$46,784</div><div class="delta">Total $1.40bn</div></div>
-    <div class="kpi"><div class="label">Median home value</div><div class="value">$207,800</div><div class="delta">Rent $940/mo</div></div>
-    <div class="kpi"><div class="label">Median household income</div><div class="value">$71,293</div><div class="delta">Homeownership 69.6%</div></div>
-    <div class="kpi"><div class="label">Metro area</div><div class="value" style="font-size:16px; line-height:1.25;"><a href="/msa/warner-robins/">Warner Robins metro &rarr;</a></div><div class="delta">137th-lowest of 159 counties</div></div>
-    <div class="kpi"><div class="label">Jobs</div><div class="value">11,001</div><div class="delta down">+121 (+1.1%) vs year ago</div></div>
-    <div class="kpi"><div class="label">Avg weekly wage</div><div class="value">$1,103</div><div class="delta">79% of Georgia average ($1,404)</div></div>
-  </div>
+  <section class="cp-kpis" aria-label="Peach County at a glance">
+    <div class="cp-kpi"><span class="lbl">Population</span><span class="cp-kpi__v">29,877</span><span class="cp-kpi__d"><span class="cp-rank">#64 of 159</span><span class="num up">+6.5% since 2020</span></span></div>
+    <div class="cp-kpi"><span class="lbl">Jobs</span><span class="cp-kpi__v">11,001</span><span class="cp-kpi__d"><span class="cp-rank">#55 of 159</span><span class="num up">+1.1% YoY</span></span></div>
+    <div class="cp-kpi"><span class="lbl">Unemployment</span><span class="cp-kpi__v">4.4%</span><span class="cp-kpi__d"><span class="cp-rank">#137 lowest</span><span class="num ">Georgia 3.3%</span></span></div>
+    <div class="cp-kpi"><span class="lbl">Avg. weekly wage</span><span class="cp-kpi__v">$1,030</span><span class="cp-kpi__d"><span class="cp-rank">#28 of 159</span><span class="num ">Georgia $1,394</span></span></div>
+    <div class="cp-kpi"><span class="lbl">Household income</span><span class="cp-kpi__v">$71,293</span><span class="cp-kpi__d"><span class="cp-rank">#42 of 159</span><span class="num ">median</span></span></div>
+    <div class="cp-kpi"><span class="lbl">GDP per capita</span><span class="cp-kpi__v">$46,784</span><span class="cp-kpi__d"><span class="cp-rank">#67 of 159</span><span class="num ">Georgia $82,819</span></span></div>
+  </section>
 
-  <div class="chart-panel" style="margin-top: 22px;">
-    <h2>How Peach County compares</h2>
-    <p class="sub">Rank among Georgia's 159 counties, with the statewide figure for reference.</p>
-    <div class="data-table-wrap">
-      <table class="data-table">
-        <thead><tr><th>Measure</th><th class="numeric">Peach County</th><th class="numeric">Rank</th><th class="numeric">Georgia</th></tr></thead>
-        <tbody>
-          <tr><td class="row-name">Population</td><td class="numeric">29,877</td><td class="numeric">64th-largest of 159</td><td class="numeric">11,302,748</td></tr>
-          <tr><td class="row-name">Population growth, 5 years</td><td class="numeric">6.5%</td><td class="numeric">50th-fastest of 159</td><td class="numeric">5.3%</td></tr>
-          <tr><td class="row-name">Jobs</td><td class="numeric">11,001</td><td class="numeric">55th-most of 159</td><td class="numeric">4,911,767</td></tr>
-          <tr><td class="row-name">Average weekly wage</td><td class="numeric">$1,103</td><td class="numeric">28th-highest of 159</td><td class="numeric">$1,404</td></tr>
-          <tr><td class="row-name">Unemployment rate</td><td class="numeric">4.4%</td><td class="numeric">137th-lowest of 159</td><td class="numeric">3.8% (county average)</td></tr>
-          <tr><td class="row-name">Per capita personal income</td><td class="numeric">$51,162</td><td class="numeric">66th-highest of 159</td><td class="numeric">$65,111</td></tr>
-          <tr><td class="row-name">Bachelor&rsquo;s degree or higher</td><td class="numeric">22.8%</td><td class="numeric">57th-highest of 159</td><td class="numeric">34.9%</td></tr>
-          <tr><td class="row-name">Labor force participation</td><td class="numeric">61.2%</td><td class="numeric">39th-highest of 159</td><td class="numeric">63.8%</td></tr>
-          <tr><td class="row-name">Median household income</td><td class="numeric">$71,293</td><td class="numeric">42nd-highest of 159</td><td class="numeric">—</td></tr>
-          <tr><td class="row-name">Poverty rate</td><td class="numeric">17.3%</td><td class="numeric">81st-lowest of 159</td><td class="numeric">13.4%</td></tr>
-          <tr><td class="row-name">GDP per capita</td><td class="numeric">$46,784</td><td class="numeric">67th-highest of 159</td><td class="numeric">$82,819</td></tr>
-          <tr><td class="row-name">Median home value</td><td class="numeric">$207,800</td><td class="numeric">64th-highest of 159</td><td class="numeric">—</td></tr>
-        </tbody>
-      </table>
+  <nav class="cp-nav" aria-label="On this page">
+    <a href="#jobs">Jobs</a>
+    <a href="#compare">Peach vs. Georgia</a>
+    <a href="#income">Income</a>
+    <a href="#economy">Economy</a>
+    <a href="#business">Business</a>
+    <a href="#commuting">Commuting</a>
+    <a href="#population">Population</a>
+    <a href="#housing">Housing</a>
+  </nav>
+
+  <section class="cp-sec" id="jobs">
+    <div class="cp-side">
+      <div class="lbl">Jobs &middot; BLS QCEW &middot; 2026 Q2</div>
+      <h2>11,000 jobs, up 1.1% in a year</h2>
+      <p>Peach added 121 jobs as Georgia as a whole added 20,691. The 2025 average was 6% above 2019.</p>
     </div>
-  </div>
-
-  <div class="chart-panel" style="margin-top: 22px;">
-    <h2>Jobs &amp; labor market</h2>
-    <p class="sub">Jobs located in Peach County, wherever the workers live (BLS Quarterly Census of Employment and Wages, through 2026 Q2).</p>
-    <div class="stat-grid">
+    <div class="cp-main">
+        <div class="stat-grid">
         <div class="stat-card"><div class="label">Total jobs</div><div class="value">11,001</div><div class="stat-sub">June 2026</div></div>
         <div class="stat-card"><div class="label">Change vs year ago</div><div class="value">+121</div><div class="stat-sub">+1.1%</div></div>
         <div class="stat-card"><div class="label">Change 2015&ndash;2025</div><div class="value">+1,896</div><div class="stat-sub">+21.3%</div></div>
@@ -175,19 +164,161 @@
         <div class="stat-card"><div class="label">Jobs per employed resident</div><div class="value">0.90</div><div class="stat-sub">fewer jobs than working residents</div></div>
       </div>
     <p class="source-note">Jobs, establishments and wages: BLS QCEW, covered employment by place of work (excludes the self-employed). Labor force and employed residents: BLS LAUS, by place of residence, not seasonally adjusted. The two differ because people commute across county lines.</p>
-  </div>
+  
+      <h3 class="cj-h">Unemployment rate, last 12 months</h3>
+      <div class="chart-canvas-med cj-chart"><canvas id="ur-trend"></canvas></div>
+      <p class="source-note">Monthly local-area unemployment rate (BLS LAUS), Nov 2025 to Oct 2026. Not seasonally adjusted.</p>
+    </div>
+  </section>
 
-  <div class="chart-panel" style="margin-top: 22px;">
-    <h2>Unemployment — last 12 months</h2>
-    <p class="sub">Monthly local-area unemployment rate (BLS LAUS), 2025-11 – 2026-10.</p>
-    <div class="chart-canvas-med"><canvas id="ur-trend"></canvas></div>
-  </div>
+  <section class="cp-sec" id="compare">
+    <div class="cp-side">
+      <div class="lbl">Benchmarks</div>
+      <h2>Peach vs. Georgia and the U.S.</h2>
+      <p>Peach County is ahead of the state on 2 of the 10 measures that can be compared directly.</p>
+    </div>
+    <div class="cp-main">
+    <div class="data-table-wrap">
+      <table class="data-table cp-bench">
+        <thead><tr><th>Measure</th><th class="numeric">Peach</th><th class="numeric">Rank of 159</th><th class="numeric">Georgia</th><th class="numeric">U.S.</th><th class="numeric">vs. Georgia</th></tr></thead>
+        <tbody>
+          <tr><td class="row-name">Average weekly wage<small>2026 Q2</small></td><td class="numeric cp-own">$1,030</td><td class="numeric">#28</td><td class="numeric">$1,394</td><td class="numeric">$1,500</td><td class="numeric dn">−26%</td></tr>
+          <tr><td class="row-name">Jobs, change from a year ago<small>2026 Q2</small></td><td class="numeric cp-own">+1.1%</td><td class="numeric">—</td><td class="numeric">+0.4%</td><td class="numeric">+0.5%</td><td class="numeric up">+0.7 pp</td></tr>
+          <tr><td class="row-name">Average annual pay<small>2025</small></td><td class="numeric cp-own">$57,333</td><td class="numeric">—</td><td class="numeric">$73,032</td><td class="numeric">$78,720</td><td class="numeric dn">−21%</td></tr>
+          <tr><td class="row-name">Unemployment rate<small>Oct 2026</small></td><td class="numeric cp-own">4.4%</td><td class="numeric">#137 lowest</td><td class="numeric">3.3%</td><td class="numeric">—</td><td class="numeric dn">+1.1 pp</td></tr>
+          <tr><td class="row-name">Per capita personal income<small>2025</small></td><td class="numeric cp-own">$51,162</td><td class="numeric">#66</td><td class="numeric">$65,111</td><td class="numeric">$77,028</td><td class="numeric dn">−21%</td></tr>
+          <tr><td class="row-name">Median household income<small>ACS 2024</small></td><td class="numeric cp-own">$71,293</td><td class="numeric">#42</td><td class="numeric">—</td><td class="numeric">—</td><td class="numeric">—</td></tr>
+          <tr><td class="row-name">Poverty rate<small>ACS 2024</small></td><td class="numeric cp-own">17.3%</td><td class="numeric">#81 lowest</td><td class="numeric">13.4%</td><td class="numeric">—</td><td class="numeric dn">+3.9 pp</td></tr>
+          <tr><td class="row-name">GDP per capita<small>2025</small></td><td class="numeric cp-own">$46,784</td><td class="numeric">#67</td><td class="numeric">$82,819</td><td class="numeric">—</td><td class="numeric dn">−44%</td></tr>
+          <tr><td class="row-name">Population growth, 5 years<small>2025</small></td><td class="numeric cp-own">+6.5%</td><td class="numeric">#50 fastest</td><td class="numeric">+5.3%</td><td class="numeric">—</td><td class="numeric up">+1.2 pp</td></tr>
+          <tr><td class="row-name">Bachelor’s degree or higher<small>ACS 2020-2024</small></td><td class="numeric cp-own">22.8%</td><td class="numeric">#57</td><td class="numeric">34.9%</td><td class="numeric">35.7%</td><td class="numeric dn">−12.1 pp</td></tr>
+          <tr><td class="row-name">Labor force participation<small>ACS 2020-2024</small></td><td class="numeric cp-own">61.2%</td><td class="numeric">#39</td><td class="numeric">63.8%</td><td class="numeric">63.5%</td><td class="numeric dn">−2.6 pp</td></tr>
+          <tr><td class="row-name">Median home value<small>ACS 2024</small></td><td class="numeric cp-own">$207,800</td><td class="numeric">#64</td><td class="numeric">—</td><td class="numeric">—</td><td class="numeric">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="source-note">Green marks a figure better than the Georgia benchmark, red one that is worse. Rank counts all 159 counties. A dash means the benchmark is not published on the same basis.</p>
+    </div>
+  </section>
 
+  <section class="cp-sec" id="income">
+    <div class="cp-side">
+      <div class="lbl">Income &middot; BEA &middot; 2025</div>
+      <h2>$51,162 per person, 66th-highest of 159</h2>
+      <p>Transfer payments such as Social Security and Medicare make up 33% of personal income.</p>
+    </div>
+    <div class="cp-main">
+        <div class="stat-grid">
+      <div class="stat-card"><div class="label">Per capita personal income</div><div class="value">$51,162</div><div class="stat-sub">2025 &middot; 66th-highest of 159</div><div class="stat-sub">79% of Georgia &middot; 66% of U.S.</div></div>
+      <div class="stat-card"><div class="label">Total personal income</div><div class="value">$1.53bn</div><div class="stat-sub">2025</div></div>
+      <div class="stat-card"><div class="label">Median household income</div><div class="value">$71,293</div><div class="stat-sub">ACS 2024 &middot; 42nd-highest of 159</div></div>
+      <div class="stat-card"><div class="label">Poverty rate</div><div class="value">17.3%</div><div class="stat-sub">81st-lowest of 159 &middot; Georgia 13.4%</div></div>
+    </div>
+      <h3 class="cj-h">Per capita personal income, 2015&ndash;2025</h3>
+      <div class="chart-canvas-med cj-chart"><canvas id="pcpi-trend"></canvas></div>
+      <h3 class="cj-h">Where personal income comes from, 2025</h3>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Source</th><th class="numeric">Amount</th><th class="numeric">Share of personal income</th></tr></thead>
+          <tbody>
+          <tr><td class="row-name">Net earnings from work</td><td class="numeric">$712.3m</td><td class="numeric cj-share">46.6%<span class="cj-bar"><span style="width:46.6%"></span></span></td></tr>
+          <tr><td class="row-name">Transfer receipts (Social Security, Medicare, Medicaid, etc.)</td><td class="numeric">$508.6m</td><td class="numeric cj-share">33.3%<span class="cj-bar"><span style="width:33.3%"></span></span></td></tr>
+          <tr><td class="row-name">Dividends, interest &amp; rent</td><td class="numeric">$307.7m</td><td class="numeric cj-share">20.1%<span class="cj-bar"><span style="width:20.1%"></span></span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 class="cj-h">Commuting</h3>
+      <div class="stat-grid">
+        <div class="stat-card"><div class="label">Commuter earnings flow</div><div class="value">-$48.2m</div><div class="stat-sub">2025 &middot; net earnings that leave with workers who live elsewhere</div></div>
+      </div>
+    <p class="source-note">Personal income and its sources: BEA regional accounts (CAINC1, CAINC4). Median household income and poverty: Census ACS 5-year. Per capita personal income is total income divided by population, so it runs higher than what a typical household earns.</p>
+  
+    </div>
+  </section>
 
-  <div class="chart-panel" style="margin-top: 22px;">
-    <h2>Commuting</h2>
-    <p class="sub">How Peach County residents get to work, and where the county's workforce comes from.</p>
-    <div class="stat-grid">
+  <section class="cp-sec" id="economy">
+    <div class="cp-side">
+      <div class="lbl">Economy &middot; BEA county GDP &middot; 2025</div>
+      <h2>A $1.4 billion economy led by manufacturing</h2>
+      <p>The three largest sectors produce 52% of output. Real GDP grew 9.0% last year and 31.8% over five.</p>
+    </div>
+    <div class="cp-main">
+        <div class="stat-grid">
+      <div class="stat-card"><div class="label">GDP</div><div class="value">$1.40bn</div><div class="stat-sub">2025, current dollars</div></div>
+      <div class="stat-card"><div class="label">GDP per capita</div><div class="value">$46,784</div><div class="stat-sub">67th-highest of 159</div></div>
+      <div class="stat-card"><div class="label">Real GDP growth</div><div class="value">+9.0%</div><div class="stat-sub">2024&ndash;2025</div></div>
+      <div class="stat-card"><div class="label">Real GDP growth, 5 years</div><div class="value">+31.8%</div><div class="stat-sub">2020&ndash;2025</div></div>
+    </div>
+      <h3 class="cj-h">GDP by industry, 2025</h3>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Industry</th><th class="numeric">GDP</th><th class="numeric">Share of county GDP</th></tr></thead>
+          <tbody>
+          <tr><td class="row-name">Manufacturing</td><td class="numeric">$357.4m</td><td class="numeric cj-share">25.6%<span class="cj-bar"><span style="width:25.6%"></span></span></td></tr>
+          <tr><td class="row-name">Government</td><td class="numeric">$202.4m</td><td class="numeric cj-share">14.5%<span class="cj-bar"><span style="width:14.5%"></span></span></td></tr>
+          <tr><td class="row-name">Retail trade</td><td class="numeric">$166.7m</td><td class="numeric cj-share">11.9%<span class="cj-bar"><span style="width:11.9%"></span></span></td></tr>
+          <tr><td class="row-name">Construction</td><td class="numeric">$122.9m</td><td class="numeric cj-share">8.8%<span class="cj-bar"><span style="width:8.8%"></span></span></td></tr>
+          <tr><td class="row-name">Wholesale trade</td><td class="numeric">$60.5m</td><td class="numeric cj-share">4.3%<span class="cj-bar"><span style="width:4.3%"></span></span></td></tr>
+          <tr><td class="row-name">Professional & business services</td><td class="numeric">$52.0m</td><td class="numeric cj-share">3.7%<span class="cj-bar"><span style="width:3.7%"></span></span></td></tr>
+          <tr><td class="row-name">Education & health care</td><td class="numeric">$45.1m</td><td class="numeric cj-share">3.2%<span class="cj-bar"><span style="width:3.2%"></span></span></td></tr>
+          <tr><td class="row-name">Arts, accommodation & food</td><td class="numeric">$42.6m</td><td class="numeric cj-share">3.0%<span class="cj-bar"><span style="width:3.0%"></span></span></td></tr>
+          <tr><td class="row-name">Other services</td><td class="numeric">$38.4m</td><td class="numeric cj-share">2.7%<span class="cj-bar"><span style="width:2.7%"></span></span></td></tr>
+          <tr><td class="row-name">Information</td><td class="numeric">$5.8m</td><td class="numeric cj-share">0.4%<span class="cj-bar"><span style="width:0.4%"></span></span></td></tr>
+          <tr><td class="row-name">Utilities</td><td class="numeric">$3.2m</td><td class="numeric cj-share">0.2%<span class="cj-bar"><span style="width:0.2%"></span></span></td></tr>
+          <tr><td class="row-name">Mining & quarrying</td><td class="numeric">$1.3m</td><td class="numeric cj-share">0.1%<span class="cj-bar"><span style="width:0.1%"></span></span></td></tr>
+          <tr><td class="row-name">Agriculture, forestry & fishing</td><td class="numeric">(D)</td><td class="numeric">—</td></tr>
+          <tr><td class="row-name">Transportation & warehousing</td><td class="numeric">(D)</td><td class="numeric">—</td></tr>
+          <tr><td class="row-name">Finance, insurance & real estate</td><td class="numeric">(D)</td><td class="numeric">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="source-note">BEA county GDP by industry, current dollars. (D) = withheld by BEA to protect employer confidentiality.</p>
+  
+    </div>
+  </section>
+
+  <section class="cp-sec" id="business">
+    <div class="cp-side">
+      <div class="lbl">Business &middot; Census</div>
+      <h2>504 employers, 69% with fewer than ten workers</h2>
+      <p>483 new business applications were filed in 2025, 58% more than in 2019.</p>
+    </div>
+    <div class="cp-main">
+        <div class="stat-grid">
+      <div class="stat-card"><div class="label">Business establishments</div><div class="value">504</div><div class="stat-sub">with employees, 2023</div></div>
+      <div class="stat-card"><div class="label">Average size</div><div class="value">15.0</div><div class="stat-sub">employees per establishment</div></div>
+      <div class="stat-card"><div class="label">Small establishments</div><div class="value">68.8%</div><div class="stat-sub">have fewer than 10 employees</div></div>
+      <div class="stat-card"><div class="label">New business applications</div><div class="value">483</div><div class="stat-sub">2025</div></div>
+      <div class="stat-card"><div class="label">Applications per 1,000 residents</div><div class="value">16.2</div><div class="stat-sub">46th-highest of 159</div></div>
+      <div class="stat-card"><div class="label">Applications vs 2019</div><div class="value">+57.8%</div><div class="stat-sub">306 in 2019</div></div>
+    </div>
+    <h3 class="cj-h">Establishments by size, 2023</h3>
+    <div class="data-table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Employees</th><th class="numeric">Establishments</th><th class="numeric">Share</th></tr></thead>
+        <tbody>
+          <tr><td class="row-name">Fewer than 10 employees</td><td class="numeric">347</td><td class="numeric cj-share">68.8%<span class="cj-bar"><span style="width:68.8%"></span></span></td></tr>
+          <tr><td class="row-name">10 to 49</td><td class="numeric">130</td><td class="numeric cj-share">25.8%<span class="cj-bar"><span style="width:25.8%"></span></span></td></tr>
+          <tr><td class="row-name">50 to 249</td><td class="numeric">24</td><td class="numeric cj-share">4.8%<span class="cj-bar"><span style="width:4.8%"></span></span></td></tr>
+          <tr><td class="row-name">250 or more</td><td class="numeric">(D)</td><td class="numeric">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 class="cj-h">New business applications, 2005&ndash;2025</h3>
+    <div class="chart-canvas-med cj-chart"><canvas id="apps-trend"></canvas></div>
+    <p class="source-note">Establishments: Census County Business Patterns (private employers; size classes with very few establishments are not published, so shares may not sum to 100%). Applications: Census Business Formation Statistics, applications for a federal employer ID number, a leading indicator of new business starts.</p>
+  
+    </div>
+  </section>
+
+  <section class="cp-sec" id="commuting">
+    <div class="cp-side">
+      <div class="lbl">Commuting &middot; Census ACS and LEHD</div>
+      <h2>81% of jobs are filled by workers from other counties</h2>
+      <p>The average commute is 24 minutes one way, 4 shorter than the Georgia average.</p>
+    </div>
+    <div class="cp-main">
+        <div class="stat-grid">
       <div class="stat-card"><div class="label">Average commute</div><div class="value">24.5 min</div><div class="stat-sub">one way</div><div class="stat-sub">Georgia 28.3 min &middot; U.S. 26.4 min</div></div>
       <div class="stat-card"><div class="label">Work in home county</div><div class="value">41.0%</div><div class="stat-sub">of working residents</div><div class="stat-sub">Georgia 62.8% &middot; U.S. 75.3%</div></div>
       <div class="stat-card"><div class="label">Drive alone</div><div class="value">75.4%</div><div class="stat-sub">of workers</div><div class="stat-sub">Georgia 70.9% &middot; U.S. 68.8%</div></div>
@@ -236,108 +367,22 @@
         </div>
     </div>
     <p class="source-note">Commute time, mode and work-in-county share: Census ACS 5-year (2020-2024), based on where residents say they work. Worker flows: Census LEHD Origin-Destination Employment Statistics (2024), each worker's primary job, from employer payroll records, so the two sources will not match exactly.</p>
-  </div>
-
-  <div class="chart-panel" style="margin-top: 22px;">
-    <h2>Income</h2>
-    <p class="sub">Personal income of Peach County residents from all sources (BEA), with household income and poverty from the Census ACS.</p>
-    <div class="stat-grid">
-      <div class="stat-card"><div class="label">Per capita personal income</div><div class="value">$51,162</div><div class="stat-sub">2025 &middot; 66th-highest of 159</div><div class="stat-sub">79% of Georgia &middot; 66% of U.S.</div></div>
-      <div class="stat-card"><div class="label">Total personal income</div><div class="value">$1.53bn</div><div class="stat-sub">2025</div></div>
-      <div class="stat-card"><div class="label">Median household income</div><div class="value">$71,293</div><div class="stat-sub">ACS 2024 &middot; 42nd-highest of 159</div></div>
-      <div class="stat-card"><div class="label">Poverty rate</div><div class="value">17.3%</div><div class="stat-sub">81st-lowest of 159 &middot; Georgia 13.4%</div></div>
+  
     </div>
-      <h3 class="cj-h">Per capita personal income, 2015&ndash;2025</h3>
-      <div class="chart-canvas-med cj-chart"><canvas id="pcpi-trend"></canvas></div>
-      <h3 class="cj-h">Where personal income comes from, 2025</h3>
-      <div class="data-table-wrap">
-        <table class="data-table">
-          <thead><tr><th>Source</th><th class="numeric">Amount</th><th class="numeric">Share of personal income</th></tr></thead>
-          <tbody>
-          <tr><td class="row-name">Net earnings from work</td><td class="numeric">$712.3m</td><td class="numeric cj-share">46.6%<span class="cj-bar"><span style="width:46.6%"></span></span></td></tr>
-          <tr><td class="row-name">Transfer receipts (Social Security, Medicare, Medicaid, etc.)</td><td class="numeric">$508.6m</td><td class="numeric cj-share">33.3%<span class="cj-bar"><span style="width:33.3%"></span></span></td></tr>
-          <tr><td class="row-name">Dividends, interest &amp; rent</td><td class="numeric">$307.7m</td><td class="numeric cj-share">20.1%<span class="cj-bar"><span style="width:20.1%"></span></span></td></tr>
-          </tbody>
-        </table>
-      </div>
-      <h3 class="cj-h">Commuting</h3>
+  </section>
+
+  <section class="cp-sec" id="population">
+    <div class="cp-side">
+      <div class="lbl">Population &middot; Census</div>
+      <h2>Up 6.5% since 2020 as people move in from elsewhere in the U.S.</h2>
+      <p>Peach added 1,818 residents since 2020.</p>
+    </div>
+    <div class="cp-main">
+    <h3 class="cj-h" style="margin-top:0">Population change, 2020&ndash;2025</h3>
       <div class="stat-grid">
-        <div class="stat-card"><div class="label">Commuter earnings flow</div><div class="value">-$48.2m</div><div class="stat-sub">2025 &middot; net earnings that leave with workers who live elsewhere</div></div>
-      </div>
-    <p class="source-note">Personal income and its sources: BEA regional accounts (CAINC1, CAINC4). Median household income and poverty: Census ACS 5-year. Per capita personal income is total income divided by population, so it runs higher than what a typical household earns.</p>
-  </div>
-
-  <div class="chart-panel" style="margin-top: 22px;">
-    <h2>Economy (GDP)</h2>
-    <p class="sub">The value of goods and services produced in Peach County (BEA).</p>
-    <div class="stat-grid">
-      <div class="stat-card"><div class="label">GDP</div><div class="value">$1.40bn</div><div class="stat-sub">2025, current dollars</div></div>
-      <div class="stat-card"><div class="label">GDP per capita</div><div class="value">$46,784</div><div class="stat-sub">67th-highest of 159</div></div>
-      <div class="stat-card"><div class="label">Real GDP growth</div><div class="value">+9.0%</div><div class="stat-sub">2024&ndash;2025</div></div>
-      <div class="stat-card"><div class="label">Real GDP growth, 5 years</div><div class="value">+31.8%</div><div class="stat-sub">2020&ndash;2025</div></div>
-    </div>
-      <h3 class="cj-h">GDP by industry, 2025</h3>
-      <div class="data-table-wrap">
-        <table class="data-table">
-          <thead><tr><th>Industry</th><th class="numeric">GDP</th><th class="numeric">Share of county GDP</th></tr></thead>
-          <tbody>
-          <tr><td class="row-name">Manufacturing</td><td class="numeric">$357.4m</td><td class="numeric cj-share">25.6%<span class="cj-bar"><span style="width:25.6%"></span></span></td></tr>
-          <tr><td class="row-name">Government</td><td class="numeric">$202.4m</td><td class="numeric cj-share">14.5%<span class="cj-bar"><span style="width:14.5%"></span></span></td></tr>
-          <tr><td class="row-name">Retail trade</td><td class="numeric">$166.7m</td><td class="numeric cj-share">11.9%<span class="cj-bar"><span style="width:11.9%"></span></span></td></tr>
-          <tr><td class="row-name">Construction</td><td class="numeric">$122.9m</td><td class="numeric cj-share">8.8%<span class="cj-bar"><span style="width:8.8%"></span></span></td></tr>
-          <tr><td class="row-name">Wholesale trade</td><td class="numeric">$60.5m</td><td class="numeric cj-share">4.3%<span class="cj-bar"><span style="width:4.3%"></span></span></td></tr>
-          <tr><td class="row-name">Professional & business services</td><td class="numeric">$52.0m</td><td class="numeric cj-share">3.7%<span class="cj-bar"><span style="width:3.7%"></span></span></td></tr>
-          <tr><td class="row-name">Education & health care</td><td class="numeric">$45.1m</td><td class="numeric cj-share">3.2%<span class="cj-bar"><span style="width:3.2%"></span></span></td></tr>
-          <tr><td class="row-name">Arts, accommodation & food</td><td class="numeric">$42.6m</td><td class="numeric cj-share">3.0%<span class="cj-bar"><span style="width:3.0%"></span></span></td></tr>
-          <tr><td class="row-name">Other services</td><td class="numeric">$38.4m</td><td class="numeric cj-share">2.7%<span class="cj-bar"><span style="width:2.7%"></span></span></td></tr>
-          <tr><td class="row-name">Information</td><td class="numeric">$5.8m</td><td class="numeric cj-share">0.4%<span class="cj-bar"><span style="width:0.4%"></span></span></td></tr>
-          <tr><td class="row-name">Utilities</td><td class="numeric">$3.2m</td><td class="numeric cj-share">0.2%<span class="cj-bar"><span style="width:0.2%"></span></span></td></tr>
-          <tr><td class="row-name">Mining & quarrying</td><td class="numeric">$1.3m</td><td class="numeric cj-share">0.1%<span class="cj-bar"><span style="width:0.1%"></span></span></td></tr>
-          <tr><td class="row-name">Agriculture, forestry & fishing</td><td class="numeric">(D)</td><td class="numeric">—</td></tr>
-          <tr><td class="row-name">Transportation & warehousing</td><td class="numeric">(D)</td><td class="numeric">—</td></tr>
-          <tr><td class="row-name">Finance, insurance & real estate</td><td class="numeric">(D)</td><td class="numeric">—</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="source-note">BEA county GDP by industry, current dollars. (D) = withheld by BEA to protect employer confidentiality.</p>
-  </div>
-
-  <div class="chart-panel" style="margin-top: 22px;">
-    <h2>Business</h2>
-    <p class="sub">The employer base in Peach County and how many new businesses are being started.</p>
-    <div class="stat-grid">
-      <div class="stat-card"><div class="label">Business establishments</div><div class="value">504</div><div class="stat-sub">with employees, 2023</div></div>
-      <div class="stat-card"><div class="label">Average size</div><div class="value">15.0</div><div class="stat-sub">employees per establishment</div></div>
-      <div class="stat-card"><div class="label">Small establishments</div><div class="value">68.8%</div><div class="stat-sub">have fewer than 10 employees</div></div>
-      <div class="stat-card"><div class="label">New business applications</div><div class="value">483</div><div class="stat-sub">2025</div></div>
-      <div class="stat-card"><div class="label">Applications per 1,000 residents</div><div class="value">16.2</div><div class="stat-sub">46th-highest of 159</div></div>
-      <div class="stat-card"><div class="label">Applications vs 2019</div><div class="value">+57.8%</div><div class="stat-sub">306 in 2019</div></div>
-    </div>
-    <h3 class="cj-h">Establishments by size, 2023</h3>
-    <div class="data-table-wrap">
-      <table class="data-table">
-        <thead><tr><th>Employees</th><th class="numeric">Establishments</th><th class="numeric">Share</th></tr></thead>
-        <tbody>
-          <tr><td class="row-name">Fewer than 10 employees</td><td class="numeric">347</td><td class="numeric cj-share">68.8%<span class="cj-bar"><span style="width:68.8%"></span></span></td></tr>
-          <tr><td class="row-name">10 to 49</td><td class="numeric">130</td><td class="numeric cj-share">25.8%<span class="cj-bar"><span style="width:25.8%"></span></span></td></tr>
-          <tr><td class="row-name">50 to 249</td><td class="numeric">24</td><td class="numeric cj-share">4.8%<span class="cj-bar"><span style="width:4.8%"></span></span></td></tr>
-          <tr><td class="row-name">250 or more</td><td class="numeric">(D)</td><td class="numeric">—</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <h3 class="cj-h">New business applications, 2005&ndash;2025</h3>
-    <div class="chart-canvas-med cj-chart"><canvas id="apps-trend"></canvas></div>
-    <p class="source-note">Establishments: Census County Business Patterns (private employers; size classes with very few establishments are not published, so shares may not sum to 100%). Applications: Census Business Formation Statistics, applications for a federal employer ID number, a leading indicator of new business starts.</p>
-  </div>
-
-  <div class="chart-panel" style="margin-top: 22px;">
-    <h2>Population &amp; migration</h2>
-    <p class="sub">Components of change behind Peach County's 6.5% growth (Census PEP, 2025).</p>
-    
-      <div class="stat-grid">
-        <div class="stat-card"><div class="label">Domestic migration</div><div class="value">+1,679</div></div>
         <div class="stat-card"><div class="label">International migration</div><div class="value">+188</div></div>
-        <div class="stat-card"><div class="label">Natural change</div><div class="value">-76</div></div>
+        <div class="stat-card"><div class="label">Births minus deaths</div><div class="value">−76</div></div>
+        <div class="stat-card"><div class="label">Domestic migration</div><div class="value">+1,679</div></div>
         <div class="stat-card"><div class="label">Net population change</div><div class="value">+1,818</div></div>
       </div>
     <h3 class="cj-h">Population, 2000&ndash;2025</h3>
@@ -348,13 +393,8 @@
     </div>
     <div class="chart-canvas-med cj-chart" style="margin-top:12px;"><canvas id="pop-trend"></canvas></div>
     <p class="source-note">Census Bureau midyear population estimates, as published by BEA.</p>
-  </div>
-
-
-  <div class="chart-panel" style="margin-top: 22px;">
-    <h2>People</h2>
-    <p class="sub">Age, education and labor force participation of Peach County residents (Census ACS 5-year, 2020-2024).</p>
-    <div class="stat-grid">
+      <h3 class="cj-h">Who lives here</h3>
+        <div class="stat-grid">
       <div class="stat-card"><div class="label">Median age</div><div class="value">38.5</div><div class="stat-sub">years</div><div class="stat-sub">Georgia 37.6 &middot; U.S. 38.9</div></div>
       <div class="stat-card"><div class="label">Under 18</div><div class="value">21.3%</div><div class="stat-sub">of residents</div><div class="stat-sub">Georgia 23.2% &middot; U.S. 22.0%</div></div>
       <div class="stat-card"><div class="label">65 and older</div><div class="value">16.7%</div><div class="stat-sub">of residents</div><div class="stat-sub">Georgia 15.0% &middot; U.S. 17.2%</div></div>
@@ -362,11 +402,31 @@
       <div class="stat-card"><div class="label">Bachelor&rsquo;s degree or higher</div><div class="value">22.8%</div><div class="stat-sub">of adults 25+ &middot; 57th-highest of 159</div><div class="stat-sub">Georgia 34.9% &middot; U.S. 35.7%</div></div>
       <div class="stat-card"><div class="label">Labor force participation</div><div class="value">61.2%</div><div class="stat-sub">of residents 16+ &middot; 39th-highest of 159</div><div class="stat-sub">Georgia 63.8% &middot; U.S. 63.5%</div></div>
     </div>
-  </div>
+  
+      <p class="source-note">Age, education and labor force participation: Census ACS 5-year (2020-2024).</p>
+    </div>
+  </section>
 
-  <div class="chart-panel" style="margin-top: 22px;">
-    <h2>Housing</h2>
-    <p class="sub">Median values from Census ACS (2024); permits from the Building Permits Survey (2025).</p>
+  <section class="cp-sec" id="housing">
+    <div class="cp-side">
+      <div class="lbl">Housing &middot; Census ACS and FHFA</div>
+      <h2>The median home is worth $207,800, 64th-highest of 159</h2>
+      <p>Home prices rose 55% in the five years to 2025. 70% of households own their home.</p>
+    </div>
+    <div class="cp-main">
+    <h3 class="cj-h" style="margin-top:0">Housing snapshot</h3>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <tbody>
+            <tr><td class="row-name">Median home value</td><td class="numeric">$207,800</td></tr>
+            <tr><td class="row-name">Median gross rent</td><td class="numeric">$940/mo</td></tr>
+            <tr><td class="row-name">Homeownership rate</td><td class="numeric">69.6%</td></tr>
+            <tr><td class="row-name">Poverty rate</td><td class="numeric">17.3%</td></tr>
+            <tr><td class="row-name">Building permits, 2025</td><td class="numeric">139 (139 single-family, 0 multi-family)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="source-note">Median values: Census ACS 5-year (2024). Permits: Census Building Permits Survey.</p>
     <h3 class="cj-h">Home price index, 2000&ndash;2025</h3>
     <div class="stat-grid">
       <div class="stat-card"><div class="label">Home prices, 1 year</div><div class="value">-1.1%</div><div class="stat-sub">2024&ndash;2025</div></div>
@@ -378,20 +438,10 @@
     <h3 class="cj-h">Housing units permitted, 2016&ndash;2025</h3>
     <div class="chart-canvas-med cj-chart"><canvas id="permit-trend"></canvas></div>
     <p class="source-note">1,054 units permitted over 10 years (1,051 single-family, 3 multi-family). Census Building Permits Survey.</p>
-    <h3 class="cj-h">Housing snapshot</h3>
-    <div class="data-table-wrap">
-      <table class="data-table">
-        <tbody>
-          <tr><td class="row-name">Median home value</td><td class="numeric">$207,800</td></tr>
-          <tr><td class="row-name">Median gross rent</td><td class="numeric">$940/mo</td></tr>
-          <tr><td class="row-name">Median household income</td><td class="numeric">$71,293</td></tr>
-          <tr><td class="row-name">Homeownership rate</td><td class="numeric">69.6%</td></tr>
-          <tr><td class="row-name">Building permits (2025)</td><td class="numeric">139 (139 SF / 0 MF)</td></tr>
-        </tbody>
-      </table>
     </div>
-    <p class="source-note">A county-level overview. For deep metro analysis, see the Peach County metro report linked above. Statewide context: <a href="/population/">Population</a> &middot; <a href="/labor/">Labor</a> &middot; <a href="/gdp/">GDP</a> &middot; <a href="/housing/">Housing</a>.</p>
-  </div>
+  </section>
+
+  <p class="source-note cp-foot">Data as of: unemployment Oct 2026; population 2025; GDP 2025; Census ACS 2024. Statewide context: <a href="/population/">Population</a> &middot; <a href="/labor/">Labor</a> &middot; <a href="/gdp/">GDP</a> &middot; <a href="/housing/">Housing</a>.</p>
 </main>
 
 <!-- GEN:FOOTER -->
@@ -438,7 +488,7 @@ document.addEventListener('DOMContentLoaded', function () {
     type: 'line',
     data: { labels: S.labels, datasets: [{
       label: 'Unemployment %', data: S.values,
-      borderColor: GE.BRAND.coral, backgroundColor: 'rgba(168,67,47,0.10)',
+      borderColor: GE.BRAND.navy, backgroundColor: 'rgba(247,148,30,0.14)',
       borderWidth: 2, fill: true, tension: 0.3, pointRadius: 2,
     }] },
     options: { responsive: true, maintainAspectRatio: false,

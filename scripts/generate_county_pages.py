@@ -37,6 +37,8 @@ Usage:
 """
 from __future__ import annotations
 
+import csv
+import io
 import json
 import re
 import sys
@@ -45,6 +47,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 COUNTIES_DIR = ROOT / "counties"
+
+# Cache-buster for the county-only CSS/JS. Bump when assets/county.css or
+# assets/county.js changes (the shared files are versioned in partials/head.html).
+ASSET_V = "20261206"
 
 
 def slugify(name: str) -> str:
@@ -184,6 +190,16 @@ def load_records() -> tuple[list[dict], dict]:
         rank_n[key] = n
         for r in recs:
             r.setdefault("ranks", {})[key] = rk.get(r["fips"])
+    # previous / next county, alphabetical, wrapping at the ends
+    order = sorted(recs, key=lambda x: x["name"])
+    for i, r in enumerate(order):
+        p, n = order[i - 1], order[(i + 1) % len(order)]
+        r["prev"] = {"slug": p["slug"], "name": p["name"]}
+        r["next"] = {"slug": n["slug"], "name": n["name"]}
+    try:
+        ga_ur = (json.loads((DATA / "labor.json").read_text()).get("kpis") or {}).get("unemployment_rate_latest")
+    except Exception:
+        ga_ur = None
     pov_u = sum((a.get("poverty_universe") or 0) for a in acs_c.values())
     pov_b = sum((a.get("poverty_below") or 0) for a in acs_c.values() if a.get("poverty_universe"))
 
@@ -200,6 +216,8 @@ def load_records() -> tuple[list[dict], dict]:
         "jobs_industry_year": jobs.get("industry_year"),
         "jobs_laus_label": jobs.get("laus_label"),
         "jobs_ga": (jobs.get("benchmarks") or {}).get("georgia") or {},
+        "jobs_us": (jobs.get("benchmarks") or {}).get("us") or {},
+        "ga_ur": ga_ur,
         "n_jobs_ranked": n_jobs_ranked,
         "n_wage_ranked": n_wage_ranked,
         "rank_n": rank_n,
@@ -823,68 +841,528 @@ def render_business(r: dict, meta: dict) -> dict:
     return {"panel": panel, "series": series}
 
 
-# ---------- page template ----------
+# ---------- page template (December 2026 redesign) ----------
+#
+# Each profile is: title block (name, a one-sentence read on the county, action
+# buttons, locator map, previous/next) -> KPI row with statewide ranks ->
+# section nav -> sections. Every section has a narrow left column (label, a
+# generated takeaway headline, a sentence) and the detail on the right.
+#
+# The takeaways are TEMPLATES filled from the numbers (_summary and the _take_*
+# functions below). Change the wording there; nothing is written by hand, and
+# every one falls back to plain wording when its data is missing.
+
+_MINUS = "−"
+
+
+def _unwrap(panel: str) -> str:
+    """The section renderers above return a legacy '.chart-panel' block
+    (wrapper div + <h2> + <p class="sub">). The redesigned page supplies its own
+    heading, so keep only what follows the sub line."""
+    if not panel:
+        return ""
+    m = re.match(r'\s*<div class="chart-panel"[^>]*>\s*<h2>.*?</h2>\s*<p class="sub">.*?</p>(.*)</div>\s*$', panel, re.S)
+    if not m:
+        raise ValueError("county section markup changed; update _unwrap()")
+    return m.group(1).strip("\n")
+
+
+def _approx(n):
+    """946,985 -> '947,000'; 24,308 -> '24,300'; 740 -> '740' (for headlines)."""
+    if n is None: return "—"
+    if abs(n) >= 100000: return f"{round(n, -3):,}"
+    if abs(n) >= 10000: return f"{round(n, -2):,}"
+    return f"{round(n):,}"
+
+
+def _big_usd(v_k):
+    """Thousands of dollars -> '$267 billion' / '$1.4 billion' / '$412 million'."""
+    if v_k is None: return "—"
+    a = abs(v_k)
+    if a >= 1e7: return f"${a / 1e6:,.0f} billion"
+    if a >= 1e6: return f"${a / 1e6:.1f} billion"
+    return f"${a / 1e3:,.0f} million"
+
+
+def _spct(v, digits=1):
+    return "—" if v is None else ("+" if v >= 0 else _MINUS) + f"{abs(v):.{digits}f}%"
+
+
+def _sint(v):
+    return "—" if v is None else ("+" if v >= 0 else _MINUS) + f"{abs(round(v)):,}"
+
+
+def _rank_phrase(n, total, word="highest"):
+    """1 -> 'the highest in Georgia'; 11 -> '11th-highest of 159'."""
+    if not n: return ""
+    # Count from the nearer end: 157th-highest of 159 reads better as 3rd-lowest.
+    if word == "highest" and total and n > total / 2:
+        n, word = total - n + 1, "lowest"
+    return f"the {word} in Georgia" if n == 1 else f"{_ord(n)}-{word} of {total}"
+
+
+def _jobs_now(r):
+    j = r.get("jobs") or {}
+    q = (j.get("quarter") or {})
+    return q.get("jobs"), q.get("yoy_abs"), q.get("yoy_pct")
+
+
+def _summary(r, meta):
+    """One sentence under the county name."""
+    name = r["name"]
+    j = r.get("jobs") or {}
+    jobs, _, _ = _jobs_now(r)
+    ratio = j.get("jobs_per_employed_resident")
+    wage = (j.get("quarter") or {}).get("wage")
+    ga_wage = ((meta["jobs_ga"].get("quarter") or {}).get("wage"))
+    wage_txt = ""
+    if wage and ga_wage:
+        d = (wage / ga_wage - 1) * 100
+        wage_txt = (f"at wages {abs(d):.0f}% {'above' if d > 0 else 'below'} the state average" if abs(d) >= 1
+                    else "at wages in line with the state average")
+    if jobs is not None and ratio is not None:
+        c = r.get("com") or {}
+        mostly_out = (c.get("outflow") or 0) > 0.5 * (c.get("employed_residents") or 0) if c.get("employed_residents") else True
+        if ratio >= 1.15 and (r.get("jobs_rank") or 999) <= 40:
+            lead = "Georgia’s largest job center" if r.get("jobs_rank") == 1 else "A job center"
+            return f"{lead}: {_approx(jobs)} jobs, or {ratio:.2f} for every working resident" + (f", {wage_txt}." if wage_txt else ".")
+        if ratio <= 0.7 and mostly_out:
+            return (f"A commuter county: {_approx(jobs)} jobs, or {ratio:.2f} for every working resident, "
+                    "so most workers earn their paychecks somewhere else.")
+        return f"{_num(r['pop_latest'])} residents and {_approx(jobs)} jobs" + (f", {wage_txt}." if wage_txt else ".")
+    if r.get("ur_latest") is not None:
+        return f"{_num(r['pop_latest'])} residents, with unemployment at {_pct(r['ur_latest'])}."
+    return f"{_num(r['pop_latest'])} residents."
+
+
+def _take_jobs(r, meta):
+    name = r["name"]
+    jobs, yoy_abs, yoy_pct = _jobs_now(r)
+    q = meta["jobs_quarter"]
+    kicker = "Jobs &middot; BLS QCEW" + (f" &middot; {q['label']}" if q.get("label") else "")
+    if jobs is None:
+        return kicker, f"Jobs in {name} County", "Jobs located in the county, wherever the workers live."
+    if yoy_pct is None or abs(yoy_pct) < 0.05:
+        title = f"{_approx(jobs)} jobs, flat over the year"
+    else:
+        title = f"{_approx(jobs)} jobs, {'up' if yoy_pct > 0 else 'down'} {abs(yoy_pct):.1f}% in a year"
+    parts = []
+    ga = (meta["jobs_ga"].get("quarter") or {})
+    if yoy_abs is not None and ga.get("yoy_abs") is not None:
+        verb = lambda v: "added" if v >= 0 else "lost"
+        link = "while" if (yoy_abs >= 0) != (ga["yoy_abs"] >= 0) else "as"
+        parts.append(f"{name} {verb(yoy_abs)} {abs(round(yoy_abs)):,} jobs {link} Georgia as a whole {verb(ga['yoy_abs'])} {abs(round(ga['yoy_abs'])):,}.")
+    ann = dict((y, v) for y, v in zip(meta["jobs_years"], ((r.get("jobs") or {}).get("annual") or {}).get("jobs") or []) if v is not None)
+    if ann and 2019 in ann and ann[2019] and max(ann) > 2019:
+        ly = max(ann)
+        d = (ann[ly] / ann[2019] - 1) * 100
+        parts.append(f"The {ly} average was {abs(d):.0f}% {'above' if d >= 0 else 'below'} 2019." if abs(d) >= 0.5
+                     else f"The {ly} average was level with 2019.")
+    return kicker, title, " ".join(parts) or "Jobs located in the county, wherever the workers live."
+
+
+def _take_income(r, meta):
+    name, inc = r["name"], (r.get("inc") or {})
+    kicker = "Income &middot; BEA" + (f" &middot; {meta['inc_year']}" if meta.get("inc_year") else "")
+    pcpi = r.get("pcpi")
+    if pcpi is None:
+        return kicker, f"Income in {name} County", "Personal income of residents from all sources."
+    rk = _rank_phrase((r.get("ranks") or {}).get("pcpi"), meta["rank_n"].get("pcpi"))
+    title = f"{_usd(pcpi)} per person" + (f", {rk}" if rk else "")
+    adj, pi, tr = inc.get("residence_adj"), inc.get("personal_income"), inc.get("transfers")
+    if adj is not None and pi and abs(adj) / pi >= 0.08:
+        blurb = (f"Commuters matter here: residents bring home {_big_usd(adj)} from jobs in other counties." if adj > 0 else
+                 f"Commuters matter here: workers who live elsewhere take {_big_usd(adj)} in earnings home to other counties.")
+    elif tr is not None and pi:
+        blurb = f"Transfer payments such as Social Security and Medicare make up {tr / pi * 100:.0f}% of personal income."
+    else:
+        blurb = "Personal income of residents from all sources."
+    return kicker, title, blurb
+
+
+def _take_gdp(r, meta):
+    name, gi, rg = r["name"], (r.get("gdpi") or {}), (r.get("rgdp") or {})
+    kicker = "Economy &middot; BEA county GDP" + (f" &middot; {meta['gdp_year']}" if meta.get("gdp_year") else "")
+    inds = sorted([i for i in (gi.get("industries") or []) if i.get("gdp_k") is not None], key=lambda i: -i["gdp_k"])
+    total = gi.get("total_k") or ((r["gdp_bn"] * 1e6) if r.get("gdp_bn") else None)
+    if total is None:
+        return kicker, f"The {name} County economy", "The value of goods and services produced in the county."
+    article = "An" if _big_usd(total)[1] == "8" or _big_usd(total).startswith("$11 ") or _big_usd(total).startswith("$18 ") else "A"
+    title = f"{article} {_big_usd(total)} economy"
+    if inds:
+        title += f" led by {inds[0]['label'].replace('&', 'and').lower()}"
+    parts = []
+    if len(inds) >= 3 and gi.get("total_k"):
+        parts.append(f"The three largest sectors produce {sum(i['gdp_k'] for i in inds[:3]) / gi['total_k'] * 100:.0f}% of output.")
+    g1, g5 = rg.get("growth_1y"), rg.get("growth_5y")
+    if g1 is not None and g5 is not None:
+        v = lambda g: f"{'grew' if g >= 0 else 'shrank'} {abs(g):.1f}%"
+        parts.append(f"Real GDP {v(g1)} last year and {abs(g5):.1f}% over five." if (g1 >= 0) == (g5 >= 0)
+                     else f"Real GDP {v(g1)} last year but {v(g5)} over five.")
+    return kicker, title, " ".join(parts) or "The value of goods and services produced in the county."
+
+
+def _take_business(r, meta):
+    name, b = r["name"], (r.get("t_biz") or {})
+    kicker = "Business &middot; Census"
+    a_pairs = [(y, v) for y, v in zip(meta["t_apps_years"], r.get("t_apps") or []) if v is not None]
+    title = f"Business in {name} County"
+    if b.get("estab"):
+        small = next((x["n"] for x in b.get("buckets") or [] if x["label"].startswith("Fewer")), None)
+        title = f"{_num(b['estab'])} employers" + (f", {small / b['estab'] * 100:.0f}% with fewer than ten workers" if small is not None else "")
+    blurb = "The employer base and how many new businesses are being started."
+    if a_pairs:
+        ly, lv = a_pairs[-1]
+        by = dict(a_pairs)
+        blurb = f"{_num(lv)} new business applications were filed in {ly}"
+        if by.get(2019) and ly > 2019:
+            d = (lv / by[2019] - 1) * 100
+            blurb += f", {abs(d):.0f}% {'more' if d >= 0 else 'fewer'} than in 2019"
+        blurb += "."
+    return kicker, title, blurb
+
+
+def _take_commute(r, meta):
+    name, a, c = r["name"], (r.get("ppl") or {}), (r.get("com") or {})
+    kicker = "Commuting &middot; Census ACS and LEHD"
+    title = f"How {name} County gets to work"
+    if c.get("jobs"):
+        inflow, outflow, res = c.get("inflow") or 0, c.get("outflow") or 0, c.get("employed_residents") or 0
+        if inflow >= outflow:
+            title = f"{inflow / c['jobs'] * 100:.0f}% of jobs are filled by workers from other counties"
+        elif res:
+            title = f"{outflow / res * 100:.0f}% of working residents leave the county for work"
+    blurb = "How residents get to work, and where the county’s workforce comes from."
+    m, ga = a.get("mean_commute_min"), meta["ppl_ga"].get("mean_commute_min")
+    if m is not None and ga is not None:
+        d = m - ga
+        blurb = (f"The average commute is {m:.0f} minutes one way, {abs(d):.0f} {'longer' if d > 0 else 'shorter'} than the Georgia average."
+                 if abs(d) >= 1 else f"The average commute is {m:.0f} minutes one way, in line with the Georgia average.")
+    return kicker, title, blurb
+
+
+def _take_people(r, meta):
+    name = r["name"]
+    kicker = "Population &middot; Census"
+    g, base = r.get("growth_pct"), ((meta["pop_year"] - 5) if meta.get("pop_year") else None)
+    comps = {"dom": r.get("dom_mig"), "intl": r.get("intl_mig"), "nat": r.get("natural")}
+    title = f"Population of {name} County"
+    if g is not None and base:
+        have = {k: v for k, v in comps.items() if v is not None}
+        if g >= 0:
+            drv = max(have, key=lambda k: have[k]) if have else None
+            why = {"dom": "as people move in from elsewhere in the U.S.", "intl": "on international migration",
+                   "nat": "as births outnumber deaths"}.get(drv, "") if (drv and have[drv] > 0) else ""
+            title = (f"Up {g:.1f}% since {base} {why}".strip() if g >= 0.05 else f"Population flat since {base}")
+        else:
+            drv = min(have, key=lambda k: have[k]) if have else None
+            why = {"dom": "as residents move away", "intl": "on international out-migration",
+                   "nat": "as deaths outnumber births"}.get(drv, "") if (drv and have[drv] < 0) else ""
+            title = f"Down {abs(g):.1f}% since {base} {why}".strip()
+    parts = []
+    if r.get("growth_abs") is not None and base:
+        ga_ = r["growth_abs"]
+        s = f"{name} {'added' if ga_ >= 0 else 'lost'} {abs(ga_):,} residents since {base}"
+        dm = comps["dom"]
+        if dm is not None and ga_ > 0 and dm < 0:
+            s += f" even as {abs(dm):,} more people left for other U.S. counties than arrived"
+        elif dm is not None and ga_ < 0 and dm > 0:
+            s += f" even though {abs(dm):,} more people moved in from other U.S. counties than left"
+        parts.append(s + ".")
+    age, ga_age = (r.get("ppl") or {}).get("median_age"), meta["ppl_ga"].get("median_age")
+    if age is not None and ga_age is not None and abs(age - ga_age) >= 2:
+        parts.append(f"The median resident is {age:.0f}, {'older' if age > ga_age else 'younger'} than Georgia’s {ga_age:.0f}.")
+    return kicker, title, " ".join(parts) or "How the population is changing, and who lives here."
+
+
+def _take_housing(r, meta):
+    name = r["name"]
+    kicker = "Housing &middot; Census ACS and FHFA"
+    hv = r.get("home_value")
+    if hv is None:
+        return kicker, f"Housing in {name} County", "Home values, rents and building permits."
+    rk = _rank_phrase((r.get("ranks") or {}).get("home_value"), meta["rank_n"].get("home_value"))
+    title = f"The median home is worth {_usd(hv)}" + (f", {rk}" if rk else "")
+    parts = []
+    h = r.get("t_hpi") or {}
+    if len(h.get("values") or []) >= 2:
+        by = dict(zip(h["years"], h["values"]))
+        ly = h["years"][-1]
+        if by.get(ly - 5):
+            d = (by[ly] / by[ly - 5] - 1) * 100
+            parts.append(f"Home prices {'rose' if d >= 0 else 'fell'} {abs(d):.0f}% in the five years to {ly}.")
+    if r.get("ownership") is not None:
+        parts.append(f"{r['ownership']:.0f}% of households own their home.")
+    return kicker, title, " ".join(parts) or "Home values, rents and building permits."
+
+
+def render_benchmarks(r: dict, meta: dict):
+    """County vs Georgia vs U.S. table. Returns (html, n_above, n_compared)."""
+    j = r.get("jobs") or {}
+    q, ann = (j.get("quarter") or {}), (j.get("annual") or {})
+    ga_q, us_q = (meta["jobs_ga"].get("quarter") or {}), (meta["jobs_us"].get("quarter") or {})
+    ga_a, us_a = (meta["jobs_ga"].get("annual") or {}), (meta["jobs_us"].get("annual") or {})
+    a, pg, pu = (r.get("ppl") or {}), meta["ppl_ga"], meta["ppl_us"]
+    ranks, rn = (r.get("ranks") or {}), meta["rank_n"]
+    ql = meta["jobs_quarter"].get("label") or ""
+    yr = meta["jobs_years"][-1] if meta["jobs_years"] else ""
+    one = lambda v: "—" if v is None else f"{v:.1f}"
+    # (measure, period, county, georgia, us, formatter, kind, rank text, higher_is_better)
+    rows = [
+        ("Average weekly wage", ql, q.get("wage"), ga_q.get("wage"), us_q.get("wage"), _usd, "ratio", (r.get("wage_rank"), meta["n_wage_ranked"], "highest"), True),
+        ("Jobs, change from a year ago", ql, q.get("yoy_pct"), ga_q.get("yoy_pct"), us_q.get("yoy_pct"), _spct, "pp", None, True),
+        ("Average annual pay", yr, ann.get("avg_annual_pay"), ga_a.get("avg_annual_pay"), us_a.get("avg_annual_pay"), _usd, "ratio", None, True),
+        ("Unemployment rate", _ym(meta["ur_label"]), r.get("ur_latest"), meta.get("ga_ur"), None, _pct, "pp", (r.get("ur_rank"), meta["n_ranked"], "lowest"), False),
+        ("Per capita personal income", meta.get("inc_year") or "", r.get("pcpi"), meta["inc_bench"].get("georgia_pcpi"), meta["inc_bench"].get("us_pcpi"), _usd, "ratio", (ranks.get("pcpi"), rn.get("pcpi"), "highest"), True),
+        ("Median household income", f"ACS {meta['acs_year']}", r.get("income"), None, None, _usd, "ratio", (ranks.get("income"), rn.get("income"), "highest"), True),
+        ("Poverty rate", f"ACS {meta['acs_year']}", r.get("poverty"), meta.get("ga_poverty"), None, _pct, "pp", (ranks.get("poverty"), rn.get("poverty"), "lowest"), False),
+        ("GDP per capita", meta.get("gdp_year") or "", r.get("gdp_pc"), meta.get("ga_gdp_pc"), None, _usd, "ratio", (ranks.get("gdp_pc"), rn.get("gdp_pc"), "highest"), True),
+        ("Population growth, 5 years", meta.get("pop_year") or "", r.get("growth_pct"), meta.get("ga_growth"), None, _spct, "pp", (ranks.get("growth_pct"), rn.get("growth_pct"), "fastest"), True),
+        ("Bachelor’s degree or higher", f"ACS {meta.get('ppl_window') or ''}".strip(), a.get("pct_bachelors_plus"), pg.get("pct_bachelors_plus"), pu.get("pct_bachelors_plus"), _pct, "pp", (ranks.get("bachelors"), rn.get("bachelors"), "highest"), True),
+        ("Labor force participation", f"ACS {meta.get('ppl_window') or ''}".strip(), a.get("lfpr"), pg.get("lfpr"), pu.get("lfpr"), _pct, "pp", (ranks.get("lfpr"), rn.get("lfpr"), "highest"), True),
+        ("Median home value", f"ACS {meta['acs_year']}", r.get("home_value"), None, None, _usd, "ratio", (ranks.get("home_value"), rn.get("home_value"), "highest"), None),
+    ]
+    out, above, compared = [], 0, 0
+    for label, when, c, g, u, fmt, kind, rank, better_high in rows:
+        if c is None:
+            continue
+        diff, cls = "—", ""
+        if g is not None and g != 0:
+            if kind == "ratio":
+                d = (c / g - 1) * 100
+                diff = _spct(d, 0) if abs(d) >= 0.5 else "level"
+            else:
+                d = c - g
+                diff = (("+" if d >= 0 else _MINUS) + f"{abs(d):.1f} pp") if abs(d) >= 0.05 else "level"
+            if better_high is not None and diff != "level":
+                good = (d > 0) == better_high
+                cls = " up" if good else " dn"
+                compared += 1
+                above += 1 if good else 0
+            elif better_high is not None:
+                compared += 1
+        rk = "—"
+        if rank and rank[0]:
+            rk = f"#{rank[0]} {rank[2]}" if rank[2] != "highest" else f"#{rank[0]}"
+        out.append(
+            f'<tr><td class="row-name">{label}<small>{when}</small></td><td class="numeric cp-own">{fmt(c)}</td>'
+            f'<td class="numeric">{rk}</td><td class="numeric">{fmt(g) if g is not None else "—"}</td>'
+            f'<td class="numeric">{fmt(u) if u is not None else "—"}</td><td class="numeric{cls}">{diff}</td></tr>')
+    html = f"""<div class="data-table-wrap">
+      <table class="data-table cp-bench">
+        <thead><tr><th>Measure</th><th class="numeric">{r['name']}</th><th class="numeric">Rank of 159</th><th class="numeric">Georgia</th><th class="numeric">U.S.</th><th class="numeric">vs. Georgia</th></tr></thead>
+        <tbody>
+          {chr(10).join('          ' + x for x in out).strip()}
+        </tbody>
+      </table>
+    </div>
+    <p class="source-note">Green marks a figure better than the Georgia benchmark, red one that is worse. Rank counts all 159 counties. A dash means the benchmark is not published on the same basis.</p>"""
+    return html, above, compared
+
+
+def _section(sid, take, body):
+    if not body:
+        return ""
+    kicker, title, blurb = take
+    return f"""
+  <section class="cp-sec" id="{sid}">
+    <div class="cp-side">
+      <div class="lbl">{kicker}</div>
+      <h2>{title}</h2>
+      <p>{blurb}</p>
+    </div>
+    <div class="cp-main">
+    {body}
+    </div>
+  </section>
+"""
+
+
+def csv_rows(r: dict, meta: dict) -> list[list]:
+    """Every figure on the profile as tidy rows for the downloadable CSV."""
+    rows = [["section", "measure", "period", "value", "unit", "source"]]
+    def add(sec, measure, period, value, unit, source):
+        if value is not None:
+            rows.append([sec, measure, period, value, unit, source])
+    j = r.get("jobs") or {}
+    q, ann, res = (j.get("quarter") or {}), (j.get("annual") or {}), (j.get("residents") or {})
+    ql = meta["jobs_quarter"].get("label") or ""
+    yrs = meta["jobs_years"]
+    ay = yrs[-1] if yrs else ""
+    add("Population", "Population", meta.get("pop_year"), r.get("pop_latest"), "people", "Census PEP")
+    base = (meta["pop_year"] - 5) if meta.get("pop_year") else ""
+    add("Population", f"Population change since {base}", meta.get("pop_year"), r.get("growth_pct"), "percent", "Census PEP")
+    add("Population", f"Net population change since {base}", meta.get("pop_year"), r.get("growth_abs"), "people", "Census PEP")
+    add("Population", f"Domestic migration since {base}", meta.get("pop_year"), r.get("dom_mig"), "people", "Census PEP")
+    add("Population", f"International migration since {base}", meta.get("pop_year"), r.get("intl_mig"), "people", "Census PEP")
+    add("Population", f"Natural change since {base}", meta.get("pop_year"), r.get("natural"), "people", "Census PEP")
+    for y, v in zip(meta["t_pop_years"], r.get("t_pop") or []):
+        add("Population", "Population, annual", y, v, "people", "Census / BEA")
+    add("Jobs", "Jobs (place of work)", ql, q.get("jobs"), "jobs", "BLS QCEW")
+    add("Jobs", "Jobs, change from a year ago", ql, q.get("yoy_abs"), "jobs", "BLS QCEW")
+    add("Jobs", "Jobs, change from a year ago", ql, q.get("yoy_pct"), "percent", "BLS QCEW")
+    add("Jobs", "Average weekly wage", ql, q.get("wage"), "dollars", "BLS QCEW")
+    add("Jobs", "Establishments", ql, q.get("estabs"), "establishments", "BLS QCEW")
+    add("Jobs", "Average annual pay", ay, ann.get("avg_annual_pay"), "dollars", "BLS QCEW")
+    for y, v in zip(yrs, ann.get("jobs") or []):
+        add("Jobs", "Jobs, annual average", y, v, "jobs", "BLS QCEW")
+    for i in j.get("industries") or []:
+        add("Jobs by industry", i["label"], meta.get("jobs_industry_year"), i.get("jobs"), "jobs", "BLS QCEW")
+        add("Jobs by industry", i["label"] + ", location quotient", meta.get("jobs_industry_year"), i.get("lq"), "ratio to U.S.", "BLS QCEW")
+        add("Jobs by industry", i["label"] + ", average weekly wage", meta.get("jobs_industry_year"), i.get("wage"), "dollars", "BLS QCEW")
+    ll = meta.get("jobs_laus_label") or ""
+    add("Labor force", "Labor force (residents)", ll, res.get("labor_force"), "people", "BLS LAUS")
+    add("Labor force", "Employed residents", ll, res.get("employed"), "people", "BLS LAUS")
+    add("Labor force", "Unemployed residents", ll, res.get("unemployed"), "people", "BLS LAUS")
+    add("Labor force", "Jobs per employed resident", ll, j.get("jobs_per_employed_resident"), "ratio", "BLS QCEW / LAUS")
+    for p in r.get("ur_series") or []:
+        add("Labor force", "Unemployment rate", p["date"], p["value"], "percent", "BLS LAUS")
+    inc = r.get("inc") or {}
+    iy = meta.get("inc_year")
+    for y, v in zip(meta["inc_years"], inc.get("pcpi") or []):
+        add("Income", "Per capita personal income", y, v, "dollars", "BEA")
+    for k, lab in (("personal_income", "Total personal income"), ("net_earnings", "Net earnings from work"),
+                   ("dir", "Dividends, interest and rent"), ("transfers", "Transfer receipts"),
+                   ("residence_adj", "Residence adjustment (commuter earnings flow)")):
+        add("Income", lab, iy, inc.get(k), "thousands of dollars", "BEA")
+    ac = f"{meta['acs_year']} (5-year)"
+    add("Income", "Median household income", ac, r.get("income"), "dollars", "Census ACS")
+    add("Income", "Poverty rate", ac, r.get("poverty"), "percent", "Census ACS")
+    add("Economy", "GDP", meta.get("gdp_year"), r.get("gdp_bn"), "billions of dollars", "BEA")
+    add("Economy", "GDP per capita", meta.get("gdp_year"), r.get("gdp_pc"), "dollars", "BEA")
+    rg = r.get("rgdp") or {}
+    add("Economy", "Real GDP growth, 1 year", meta.get("rgdp_year"), rg.get("growth_1y"), "percent", "BEA")
+    add("Economy", "Real GDP growth, 5 years", meta.get("rgdp_year"), rg.get("growth_5y"), "percent", "BEA")
+    for i in (r.get("gdpi") or {}).get("industries") or []:
+        add("GDP by industry", i["label"], meta.get("gdpi_year"), i.get("gdp_k"), "thousands of dollars", "BEA")
+    b = r.get("t_biz") or {}
+    add("Business", "Business establishments", meta.get("t_biz_year"), b.get("estab"), "establishments", "Census CBP")
+    for x in b.get("buckets") or []:
+        add("Business", f"Establishments, {x['label'].lower()}", meta.get("t_biz_year"), x.get("n"), "establishments", "Census CBP")
+    for y, v in zip(meta["t_apps_years"], r.get("t_apps") or []):
+        add("Business", "New business applications", y, v, "applications", "Census BFS")
+    a = r.get("ppl") or {}
+    pw = meta.get("ppl_window") or ""
+    for k, lab, unit in (("median_age", "Median age", "years"), ("pct_under_18", "Under 18", "percent"),
+                         ("pct_65_plus", "65 and older", "percent"), ("pct_hs_plus", "High school diploma or higher", "percent"),
+                         ("pct_bachelors_plus", "Bachelor's degree or higher", "percent"), ("lfpr", "Labor force participation", "percent"),
+                         ("mean_commute_min", "Average commute, one way", "minutes"), ("pct_work_in_county", "Work in home county", "percent"),
+                         ("pct_drive_alone", "Drive alone to work", "percent"), ("pct_wfh", "Work from home", "percent")):
+        add("People and commuting", lab, pw, a.get(k), unit, "Census ACS")
+    c = r.get("com") or {}
+    for k, lab in (("jobs", "Primary jobs in the county"), ("live_and_work", "Jobs held by residents"),
+                   ("inflow", "Jobs held by in-commuters"), ("outflow", "Residents commuting out")):
+        add("People and commuting", lab, meta.get("com_year"), c.get(k), "workers", "Census LEHD")
+    add("Housing", "Median home value", ac, r.get("home_value"), "dollars", "Census ACS")
+    add("Housing", "Median gross rent", ac, r.get("rent"), "dollars per month", "Census ACS")
+    add("Housing", "Homeownership rate", ac, r.get("ownership"), "percent", "Census ACS")
+    add("Housing", "Single-family permits", meta.get("permit_year"), r.get("permit_sf"), "units", "Census BPS")
+    add("Housing", "Multi-family permits", meta.get("permit_year"), r.get("permit_mf"), "units", "Census BPS")
+    h = r.get("t_hpi") or {}
+    for y, v in zip(h.get("years") or [], h.get("values") or []):
+        add("Housing", "Home price index", y, v, "index", "FHFA")
+    return rows
+
 
 def render_page(r: dict, meta: dict) -> str:
-    name = r["name"]
+    name, slug = r["name"], r["slug"]
     metro = r["metro"]
-    if metro:
-        place_line = f'In the <a href="/msa/{metro["slug"]}/">{metro["name"]} metro</a> &middot; Georgia'
-        metro_card = f'<a href="/msa/{metro["slug"]}/">{metro["name"]} metro &rarr;</a>'
-    else:
-        place_line = "Non-metro Georgia"
-        metro_card = "Non-metro Georgia"
-
-    # unemployment vs state average
-    ur, avg = r["ur_latest"], meta["ur_state_avg"]
-    if ur is not None and avg is not None:
-        d = ur - avg
-        cls = "up" if d > 0.05 else ("down" if d < -0.05 else "flat")
-        ur_delta = f'<div class="delta {cls}">{d:+.1f} pp vs state ({_pct(avg)})</div>'
-    else:
-        ur_delta = '<div class="delta">vs state avg</div>'
-    rank_line = (f'{_ord(r["ur_rank"])}-lowest of {meta["n_ranked"]} counties'
-                 if r["ur_rank"] else "")
-
-    # .delta.down is teal (good), .delta.up is coral — population growth is "good",
-    # so positive growth uses the "down" (teal) class.
-    growth_cls = "down" if (r["growth_pct"] or 0) >= 0 else "up"
-    base_year = (meta["pop_year"] - 5) if meta.get("pop_year") else ""  # PEP 2020 base → latest
+    ranks, rn = (r.get("ranks") or {}), meta["rank_n"]
+    base_year = (meta["pop_year"] - 5) if meta.get("pop_year") else ""
 
     labels = [p["date"] for p in r["ur_series"]]
     values = [p["value"] for p in r["ur_series"]]
     series_json = json.dumps({"labels": labels, "values": values}, separators=(",", ":"))
-
-    # population components (only render the row if we have any)
-    comp_cards = ""
-    if any(r[k] is not None for k in ("dom_mig", "intl_mig", "natural")):
-        comp_cards = f"""
-      <div class="stat-grid">
-        <div class="stat-card"><div class="label">Domestic migration</div><div class="value">{_sg(r['dom_mig'])}</div></div>
-        <div class="stat-card"><div class="label">International migration</div><div class="value">{_sg(r['intl_mig'])}</div></div>
-        <div class="stat-card"><div class="label">Natural change</div><div class="value">{_sg(r['natural'])}</div></div>
-        <div class="stat-card"><div class="label">Net population change</div><div class="value">{_sg(r['growth_abs'])}</div></div>
-      </div>"""
+    _js = lambda v: json.dumps(v, separators=(",", ":")) if v else "null"
 
     jb = render_jobs(r, meta)
-    kpi_cls = "kpi-grid kpi-grid-8" if jb["kpis"] else "kpi-grid"
-    jobs_kpis = ("\n    " + jb["kpis"]) if jb["kpis"] else ""
-    jobs_series_json = json.dumps(jb["series"], separators=(",", ":")) if jb["series"] else "null"
-
     inc_b = render_income(r, meta)
-    pcpi_series_json = json.dumps(inc_b["series"], separators=(",", ":")) if inc_b["series"] else "null"
-    gdp_panel = render_gdp(r, meta)
-    compare_panel = render_compare(r, meta)
-    people_panel = render_people(r, meta)
-    commute_panel = render_commute(r, meta)
     pop_t = render_pop_trend(r, meta)
     hou_t = render_housing_trend(r, meta)
     biz = render_business(r, meta)
-    _js = lambda v: json.dumps(v, separators=(",", ":")) if v else "null"
+    bench_html, above, compared = render_benchmarks(r, meta)
+
+    # ---- KPI row: value, statewide rank chip, one comparison ----
+    jobs, yoy_abs, yoy_pct = _jobs_now(r)
+    q = (r.get("jobs") or {}).get("quarter") or {}
+    ga_q = meta["jobs_ga"].get("quarter") or {}
+    def chip(n, total, word=None):
+        if not n: return ""
+        return f'<span class="cp-rank">#{n} {word}</span>' if word else f'<span class="cp-rank">#{n} of {total}</span>'
+    def kpi(label, value, rank, note, cls=""):
+        return (f'<div class="cp-kpi"><span class="lbl">{label}</span><span class="cp-kpi__v">{value}</span>'
+                f'<span class="cp-kpi__d">{rank}<span class="num {cls}">{note}</span></span></div>')
+    g = r.get("growth_pct")
+    kpis = [kpi("Population", _num(r["pop_latest"]), chip(ranks.get("pop_latest"), rn.get("pop_latest")),
+                f"{_spct(g)} since {base_year}" if g is not None else "", "up" if (g or 0) > 0 else ("dn" if (g or 0) < 0 else ""))]
+    if jobs is not None:
+        kpis.append(kpi("Jobs", _num(jobs), chip(r.get("jobs_rank"), meta["n_jobs_ranked"]),
+                        f"{_spct(yoy_pct)} YoY" if yoy_pct is not None else "", "up" if (yoy_pct or 0) > 0 else ("dn" if (yoy_pct or 0) < 0 else "")))
+    kpis.append(kpi("Unemployment", _pct(r["ur_latest"]), chip(r.get("ur_rank"), meta["n_ranked"], "lowest"),
+                    f"Georgia {_pct(meta['ga_ur'])}" if meta.get("ga_ur") is not None else ""))
+    if q.get("wage") is not None:
+        kpis.append(kpi("Avg. weekly wage", _usd(q["wage"]), chip(r.get("wage_rank"), meta["n_wage_ranked"]),
+                        f"Georgia {_usd(ga_q.get('wage'))}" if ga_q.get("wage") else ""))
+    kpis.append(kpi("Household income", _usd(r["income"]), chip(ranks.get("income"), rn.get("income")), "median"))
+    kpis.append(kpi("GDP per capita", _usd(r["gdp_pc"]), chip(ranks.get("gdp_pc"), rn.get("gdp_pc")),
+                    f"Georgia {_usd(meta['ga_gdp_pc'])}" if meta.get("ga_gdp_pc") else ""))
+
+    # ---- sections ----
+    ur_chart = f"""
+      <h3 class="cj-h">Unemployment rate, last 12 months</h3>
+      <div class="chart-canvas-med cj-chart"><canvas id="ur-trend"></canvas></div>
+      <p class="source-note">Monthly local-area unemployment rate (BLS LAUS), {_ym(labels[0]) if labels else ''} to {_ym(labels[-1]) if labels else ''}. Not seasonally adjusted.</p>""" if labels else ""
+    jobs_body = (_unwrap(jb["panel"]) + ur_chart) if jb["panel"] else ur_chart.strip("\n")
+
+    comp_cards = ""
+    if any(r[k] is not None for k in ("dom_mig", "intl_mig", "natural")):
+        comp_cards = f"""<h3 class="cj-h" style="margin-top:0">Population change, {base_year}&ndash;{meta['pop_year']}</h3>
+      <div class="stat-grid">
+        <div class="stat-card"><div class="label">International migration</div><div class="value">{_sint(r['intl_mig'])}</div></div>
+        <div class="stat-card"><div class="label">Births minus deaths</div><div class="value">{_sint(r['natural'])}</div></div>
+        <div class="stat-card"><div class="label">Domestic migration</div><div class="value">{_sint(r['dom_mig'])}</div></div>
+        <div class="stat-card"><div class="label">Net population change</div><div class="value">{_sint(r['growth_abs'])}</div></div>
+      </div>"""
+    people_inner = _unwrap(render_people(r, meta))
+    people_body = (comp_cards + pop_t["html"] + (f'\n      <h3 class="cj-h">Who lives here</h3>\n    {people_inner}'
+                                                  f'\n      <p class="source-note">Age, education and labor force participation: Census ACS 5-year ({meta["ppl_window"]}).</p>' if people_inner else "")).strip("\n")
 
     permits = "—"
     if r["permit_sf"] is not None or r["permit_mf"] is not None:
-        permits = f"{(r['permit_sf'] or 0) + (r['permit_mf'] or 0):,} ({_num(r['permit_sf'])} SF / {_num(r['permit_mf'])} MF)"
+        permits = f"{(r['permit_sf'] or 0) + (r['permit_mf'] or 0):,} ({_num(r['permit_sf'])} single-family, {_num(r['permit_mf'])} multi-family)"
+    housing_body = f"""<h3 class="cj-h" style="margin-top:0">Housing snapshot</h3>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <tbody>
+            <tr><td class="row-name">Median home value</td><td class="numeric">{_usd(r['home_value'])}</td></tr>
+            <tr><td class="row-name">Median gross rent</td><td class="numeric">{_usd(r['rent'])}/mo</td></tr>
+            <tr><td class="row-name">Homeownership rate</td><td class="numeric">{_pct(r['ownership'])}</td></tr>
+            <tr><td class="row-name">Poverty rate</td><td class="numeric">{_pct(r['poverty'])}</td></tr>
+            <tr><td class="row-name">Building permits, {meta['permit_year']}</td><td class="numeric">{permits}</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="source-note">Median values: Census ACS 5-year ({meta['acs_year']}). Permits: Census Building Permits Survey.</p>{hou_t["html"]}"""
+
+    bench_take = ("Benchmarks", f"{name} vs. Georgia and the U.S.",
+                  (f"{name} County is ahead of the state on {above} of the {compared} measures that can be compared directly."
+                   if compared else "How the county stacks up against the state and the nation."))
+    sections = [
+        ("jobs", "Jobs", _section("jobs", _take_jobs(r, meta), jobs_body)),
+        ("compare", f"{name} vs. Georgia", _section("compare", bench_take, bench_html)),
+        ("income", "Income", _section("income", _take_income(r, meta), _unwrap(inc_b["panel"]))),
+        ("economy", "Economy", _section("economy", _take_gdp(r, meta), _unwrap(render_gdp(r, meta)))),
+        ("business", "Business", _section("business", _take_business(r, meta), _unwrap(biz["panel"]))),
+        ("commuting", "Commuting", _section("commuting", _take_commute(r, meta), _unwrap(render_commute(r, meta)))),
+        ("population", "Population", _section("population", _take_people(r, meta), people_body)),
+        ("housing", "Housing", _section("housing", _take_housing(r, meta), housing_body)),
+    ]
+    nav = "\n    ".join(f'<a href="#{sid}">{label}</a>' for sid, label, html_ in sections if html_)
+    body = "".join(html_ for _, _, html_ in sections)
+
+    metro_btn = (f'<a class="cp-btn" href="/msa/{metro["slug"]}/">Part of the {metro["name"]} metro &rarr;</a>' if metro
+                 else '<span class="cp-btn cp-btn--static">Non-metro Georgia</span>')
+    prev_, next_ = r["prev"], r["next"]
 
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -895,73 +1373,42 @@ def render_page(r: dict, meta: dict) -> str:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- GEN:HEAD -->
 <!-- /GEN:HEAD -->
-<style>
-.kpi-grid.kpi-grid-8 {{ grid-template-columns: repeat(4, 1fr); }}
-@media (max-width: 600px) {{ .kpi-grid.kpi-grid-8 {{ grid-template-columns: repeat(2, 1fr); }} }}
-.stat-sub {{ font-size: 12px; color: var(--ink-soft); margin-top: 2px; min-height: 1em; }}
-.cj-h {{ font-size: 15px; font-weight: 700; color: var(--ink); margin: 24px 0 8px; }}
-.cj-chart {{ height: 280px; }}
-.cj-share {{ white-space: nowrap; }}
-.cj-bar {{ display: inline-block; width: 90px; height: 8px; margin-left: 10px; background: var(--border); border-radius: 4px; overflow: hidden; vertical-align: middle; }}
-.cj-bar span {{ display: block; height: 100%; background: var(--peach-deep); }}
-@media (max-width: 600px) {{ .cj-bar {{ display: none; }} }}
-.cj-two {{ display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; }}
-.cj-two > div {{ min-width: 0; }}
-@media (max-width: 800px) {{ .cj-two {{ grid-template-columns: 1fr; }} }}
-</style>
+<!-- County-profile layout and behaviour. Outside the GEN:HEAD markers so
+     scripts/build_site.py keeps them; rules are scoped to body.county. -->
+<link rel="stylesheet" href="/assets/county.css?v={ASSET_V}">
+<script defer src="/assets/county.js?v={ASSET_V}"></script>
 </head>
-<body>
+<body class="county" data-fips="{r['fips']}">
 
 <!-- GEN:HEADER -->
 <!-- /GEN:HEADER -->
 
 <main>
-  <section class="page-header">
-    <h1>{name} County</h1>
-    <p class="subtitle">{place_line}</p>
-    <div class="latest">Unemployment as of <strong>{meta['ur_label']}</strong> &middot; population vintage <strong>{meta['pop_year']}</strong> &middot; GDP <strong>{meta['gdp_year']}</strong> &middot; ACS <strong>{meta['acs_year']}</strong></div>
+  <section class="cp-title">
+    <div class="cp-title__text">
+      <h1>{name} County</h1>
+      <p class="cp-summary">{_summary(r, meta)}</p>
+      <div class="cp-actions">
+        {metro_btn}
+        <a class="cp-btn" href="/counties/compare/?a={slug}">Compare with another county</a>
+        <a class="cp-btn cp-btn--solid" href="/counties/{slug}/data.csv" download="{slug}-county-georgia.csv">Download the data (CSV)</a>
+      </div>
+    </div>
+    <div class="cp-title__map">
+      <div class="cp-locator" id="cp-locator" aria-hidden="true"></div>
+      <div class="cp-pager"><a href="/counties/{prev_['slug']}/" rel="prev">&larr; {prev_['name']}</a><a href="/counties/{next_['slug']}/" rel="next">{next_['name']} &rarr;</a></div>
+    </div>
   </section>
 
-  <div class="{kpi_cls}">
-    <div class="kpi"><div class="label">Population</div><div class="value">{_num(r['pop_latest'])}</div><div class="delta {growth_cls}">{_pct(r['growth_pct'])} since {base_year} ({_sg(r['growth_abs'])})</div></div>
-    <div class="kpi"><div class="label">Unemployment</div><div class="value">{_pct(r['ur_latest'])}</div>{ur_delta}</div>
-    <div class="kpi"><div class="label">GDP / capita</div><div class="value">{_usd(r['gdp_pc'])}</div><div class="delta">Total {_bn(r['gdp_bn'])}</div></div>
-    <div class="kpi"><div class="label">Median home value</div><div class="value">{_usd(r['home_value'])}</div><div class="delta">Rent {_usd(r['rent'])}/mo</div></div>
-    <div class="kpi"><div class="label">Median household income</div><div class="value">{_usd(r['income'])}</div><div class="delta">Homeownership {_pct(r['ownership'])}</div></div>
-    <div class="kpi"><div class="label">Metro area</div><div class="value" style="font-size:16px; line-height:1.25;">{metro_card}</div><div class="delta">{rank_line}</div></div>{jobs_kpis}
-  </div>
-{compare_panel}{jb["panel"]}
-  <div class="chart-panel" style="margin-top: 22px;">
-    <h2>Unemployment — last 12 months</h2>
-    <p class="sub">Monthly local-area unemployment rate (BLS LAUS), {labels[0] if labels else ''} – {labels[-1] if labels else ''}.</p>
-    <div class="chart-canvas-med"><canvas id="ur-trend"></canvas></div>
-  </div>
+  <section class="cp-kpis" aria-label="{name} County at a glance">
+    {chr(10).join('    ' + k for k in kpis).strip()}
+  </section>
 
-{commute_panel}{inc_b["panel"]}{gdp_panel}{biz["panel"]}
-  <div class="chart-panel" style="margin-top: 22px;">
-    <h2>Population &amp; migration</h2>
-    <p class="sub">Components of change behind {name} County's {_pct(r['growth_pct'])} growth (Census PEP, {meta['pop_year']}).</p>
-    {comp_cards or '<p class="source-note">County component-of-change detail not available.</p>'}{pop_t["html"]}
-  </div>
-
-{people_panel}
-  <div class="chart-panel" style="margin-top: 22px;">
-    <h2>Housing</h2>
-    <p class="sub">Median values from Census ACS ({meta['acs_year']}); permits from the Building Permits Survey ({meta['permit_year']}).</p>{hou_t["html"]}
-    <h3 class="cj-h">Housing snapshot</h3>
-    <div class="data-table-wrap">
-      <table class="data-table">
-        <tbody>
-          <tr><td class="row-name">Median home value</td><td class="numeric">{_usd(r['home_value'])}</td></tr>
-          <tr><td class="row-name">Median gross rent</td><td class="numeric">{_usd(r['rent'])}/mo</td></tr>
-          <tr><td class="row-name">Median household income</td><td class="numeric">{_usd(r['income'])}</td></tr>
-          <tr><td class="row-name">Homeownership rate</td><td class="numeric">{_pct(r['ownership'])}</td></tr>
-          <tr><td class="row-name">Building permits ({meta['permit_year']})</td><td class="numeric">{permits}</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="source-note">A county-level overview. For deep metro analysis, see the {name} County metro report linked above. Statewide context: <a href="/population/">Population</a> &middot; <a href="/labor/">Labor</a> &middot; <a href="/gdp/">GDP</a> &middot; <a href="/housing/">Housing</a>.</p>
-  </div>
+  <nav class="cp-nav" aria-label="On this page">
+    {nav}
+  </nav>
+{body}
+  <p class="source-note cp-foot">Data as of: unemployment {_ym(meta['ur_label'])}; population {meta['pop_year']}; GDP {meta['gdp_year']}; Census ACS {meta['acs_year']}. Statewide context: <a href="/population/">Population</a> &middot; <a href="/labor/">Labor</a> &middot; <a href="/gdp/">GDP</a> &middot; <a href="/housing/">Housing</a>.</p>
 </main>
 
 <!-- GEN:FOOTER -->
@@ -976,7 +1423,7 @@ document.addEventListener('DOMContentLoaded', function () {{
     type: 'line',
     data: {{ labels: S.labels, datasets: [{{
       label: 'Unemployment %', data: S.values,
-      borderColor: GE.BRAND.coral, backgroundColor: 'rgba(168,67,47,0.10)',
+      borderColor: GE.BRAND.navy, backgroundColor: 'rgba(247,148,30,0.14)',
       borderWidth: 2, fill: true, tension: 0.3, pointRadius: 2,
     }}] }},
     options: {{ responsive: true, maintainAspectRatio: false,
@@ -1004,8 +1451,8 @@ document.addEventListener('DOMContentLoaded', function () {{
         scales: sc }},
     }});
   }}
-  trend('jobs-trend', {jobs_series_json}, 'jobs');
-  trend('pcpi-trend', {pcpi_series_json}, '$');
+  trend('jobs-trend', {json.dumps(jb["series"], separators=(",", ":")) if jb["series"] else "null"}, 'jobs');
+  trend('pcpi-trend', {json.dumps(inc_b["series"], separators=(",", ":")) if inc_b["series"] else "null"}, '$');
   trend('pop-trend', {_js(pop_t["series"])}, 'residents');
   trend('hpi-trend', {_js(hou_t["hpi"])}, '');
   trend('apps-trend', {_js(biz["series"])}, 'applications');
@@ -1030,6 +1477,50 @@ document.addEventListener('DOMContentLoaded', function () {{
 </body>
 </html>
 """
+
+
+# ---------- data behind /counties/compare/ ----------
+
+# (key, label, format, higher_is_better) — format is read by assets/compare.js.
+COMPARE_METRICS = [
+    ("pop", "Population", "int", None), ("growth", "Population growth, 5 years", "spct", True),
+    ("jobs", "Jobs", "int", None), ("jobs_yoy", "Jobs, change from a year ago", "spct", True),
+    ("wage", "Average weekly wage", "usd", True), ("ur", "Unemployment rate", "pct", False),
+    ("pcpi", "Per capita personal income", "usd", True), ("income", "Median household income", "usd", True),
+    ("poverty", "Poverty rate", "pct", False), ("gdp_pc", "GDP per capita", "usd", True),
+    ("gdp_bn", "GDP ($ billions)", "num2", None), ("home_value", "Median home value", "usd", None),
+    ("rent", "Median gross rent", "usd", None), ("ownership", "Homeownership rate", "pct", None),
+    ("bachelors", "Bachelor’s degree or higher", "pct", True), ("lfpr", "Labor force participation", "pct", True),
+    ("median_age", "Median age", "num1", None), ("commute", "Average commute (minutes)", "num1", False),
+    ("jobs_ratio", "Jobs per employed resident", "num2", None),
+]
+
+
+def compare_payload(recs: list[dict], meta: dict) -> dict:
+    def vals(r):
+        j = r.get("jobs") or {}
+        q, a = (j.get("quarter") or {}), (r.get("ppl") or {})
+        return {"pop": r.get("pop_latest"), "growth": r.get("growth_pct"), "jobs": q.get("jobs"), "jobs_yoy": q.get("yoy_pct"),
+                "wage": q.get("wage"), "ur": r.get("ur_latest"), "pcpi": r.get("pcpi"), "income": r.get("income"),
+                "poverty": r.get("poverty"), "gdp_pc": r.get("gdp_pc"), "gdp_bn": r.get("gdp_bn"),
+                "home_value": r.get("home_value"), "rent": r.get("rent"), "ownership": r.get("ownership"),
+                "bachelors": a.get("pct_bachelors_plus"), "lfpr": a.get("lfpr"), "median_age": a.get("median_age"),
+                "commute": a.get("mean_commute_min"), "jobs_ratio": j.get("jobs_per_employed_resident")}
+    ga_q = meta["jobs_ga"].get("quarter") or {}
+    georgia = {"pop": meta.get("ga_pop"), "growth": meta.get("ga_growth"), "jobs": ga_q.get("jobs"), "jobs_yoy": ga_q.get("yoy_pct"),
+               "wage": ga_q.get("wage"), "ur": meta.get("ga_ur"), "pcpi": meta["inc_bench"].get("georgia_pcpi"),
+               "poverty": (round(meta["ga_poverty"], 1) if meta.get("ga_poverty") is not None else None),
+               "gdp_pc": meta.get("ga_gdp_pc"), "bachelors": meta["ppl_ga"].get("pct_bachelors_plus"),
+               "lfpr": meta["ppl_ga"].get("lfpr"), "median_age": meta["ppl_ga"].get("median_age"),
+               "commute": meta["ppl_ga"].get("mean_commute_min")}
+    keys = [m[0] for m in COMPARE_METRICS]
+    return {
+        "_note": "Per-county figures for /counties/compare/; generated by generate_county_pages.py. Each county's values follow the order of `metrics`.",
+        "metrics": [{"key": k, "label": lab, "fmt": f, "better": b} for k, lab, f, b in COMPARE_METRICS],
+        "georgia": [georgia.get(k) for k in keys],
+        "counties": {r["slug"]: {"name": r["name"], "v": [vals(r).get(k) for k in keys]}
+                     for r in sorted(recs, key=lambda x: x["slug"])},
+    }
 
 
 # ---------- county A–Z index (filled into /counties/) ----------
@@ -1065,6 +1556,9 @@ def main(argv: list[str]) -> int:
         out = COUNTIES_DIR / r["slug"] / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(render_page(r, meta))
+        buf = io.StringIO()
+        csv.writer(buf, lineterminator="\n").writerows(csv_rows(r, meta))
+        (out.parent / "data.csv").write_text(buf.getvalue())
     print(f"generate_county_pages: wrote {len(targets)} county page(s).")
 
     # Only refresh the index + lookup when generating the full set.
@@ -1074,6 +1568,8 @@ def main(argv: list[str]) -> int:
         (DATA / "county_index.json").write_text(
             json.dumps({"_note": "fips -> county profile slug/name/metro; generated by generate_county_pages.py",
                         "counties": idx}, ensure_ascii=False, indent=1) + "\n")
+        (DATA / "county_compare.json").write_text(
+            json.dumps(compare_payload(recs, meta), ensure_ascii=False, separators=(",", ":")) + "\n")
         if fill_region(COUNTIES_DIR / "index.html", "COUNTY_INDEX", render_county_index(recs)):
             print("  filled GEN:COUNTY_INDEX on /counties/")
         else:

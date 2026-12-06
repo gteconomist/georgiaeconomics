@@ -31,6 +31,7 @@ STATIC = [
     ("Georgia Economics — home", "/", "Page", "georgia state economy overview dashboard"),
     ("Counties", "/counties/", "Place", "county heat map unemployment 159 laus"),
     ("Metros", "/msa/", "Place", "metro msa metropolitan compare dashboard"),
+    ("Compare two counties", "/counties/compare/", "Place", "compare counties side by side versus county comparison"),
     ("Population & Growth", "/population/", "Topic", "population growth migration census pep age race peers"),
     ("Labor Market", "/labor/", "Topic", "labor jobs employment unemployment payrolls nonfarm bls"),
     ("Housing", "/housing/", "Topic", "housing home prices fhfa affordability permits rent ownership"),

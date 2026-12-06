@@ -5,7 +5,7 @@ A new look and a new home page, rolled out in three stages.
 | Stage | Scope | Status |
 |---|---|---|
 | 1 | Shared look on every page; new home page with a generated headline | done |
-| 2 | County profiles: new layout, ranks, takeaways, CSV download, compare, previous/next | planned |
+| 2 | County profiles: new layout, ranks, takeaways, CSV download, compare, previous/next | done |
 | 3 | Metro reports, topic pages and industry pages | planned |
 
 ## The look
@@ -51,3 +51,25 @@ script stamps the result between the `<!-- HOME:LEAD -->` markers in
 - **Page-specific tags still go outside the GEN markers** in `index.html`.
 - `assets/eig-home.css` is gone; `assets/home.css` replaces it.
 - **Cache-buster.** The shared CSS and JS links in `partials/head.html` (and the two home files in `index.html`) carry `?v=...`. Bump it whenever those files change, then run `scripts/build_site.py`.
+
+## Stage 2: county profiles
+
+All 159 profiles come from `scripts/generate_county_pages.py`. Never edit a
+generated page.
+
+- **Layout.** Title block (name, one-sentence read, buttons, locator map,
+  previous/next) -> KPI row with statewide rank chips -> section links -> eight
+  sections, each with a takeaway on the left and the detail on the right.
+- **Generated sentences.** `_summary()` and the `_take_*()` functions. Each
+  falls back to plain wording when its data is missing.
+- **Benchmarks table.** `render_benchmarks()`: county, rank, Georgia, U.S.,
+  and the gap to Georgia.
+- **CSV.** Each profile gets `counties/<slug>/data.csv` (`csv_rows()`), one
+  tidy row per figure: section, measure, period, value, unit, source.
+- **Compare.** `/counties/compare/?a=<slug>&b=<slug>` reads
+  `data/county_compare.json` (`compare_payload()`); logic in `assets/compare.js`.
+- **Files.** `assets/county.css`, `assets/county.js` (locator map),
+  `assets/compare.js`. County assets carry their own cache-buster, `ASSET_V` in
+  the generator (and the two links in `counties/compare/index.html`).
+- The section renderers still return the old `.chart-panel` wrapper; `_unwrap()`
+  strips it. If a renderer's opening markup changes, `_unwrap()` raises.

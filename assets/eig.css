@@ -276,8 +276,10 @@ table.data-table .row-name, table.data-table .metro-name { font-weight: 500; col
 .leaderboard td:last-child { font-family: var(--ge-mono); font-weight: 400; color: var(--ge-ink); }
 
 /* Small stat grids — one bordered block, cells split by hairlines. */
-.stat-grid, .nonmetro-grid { gap: 1px; background: var(--ge-hair-2); border-top: 1px solid var(--ge-ink); border-bottom: 1px solid var(--ge-hair-2); }
-.stat-card, .nonmetro-stat { background: var(--ge-band); border: 0; padding: 14px 16px; }
+/* Each cell draws its own right and bottom hairline (not a tinted gap), so an
+   unfilled last row stays white instead of showing a grey block. */
+.stat-grid, .nonmetro-grid { gap: 0; background: none; border-top: 1px solid var(--ge-ink); }
+.stat-card, .nonmetro-stat { background: var(--ge-band); border: 0; border-right: 1px solid var(--ge-hair-2); border-bottom: 1px solid var(--ge-hair-2); padding: 14px 16px; }
 .stat-card .label, .nonmetro-stat .label { font: 500 11px/1.3 var(--ge-mono); letter-spacing: .08em; color: var(--ge-faint); }
 .stat-card .value, .nonmetro-stat .value { font-size: 23px; font-weight: 600; letter-spacing: -.03em; color: var(--ge-ink); margin-top: 6px; }
 

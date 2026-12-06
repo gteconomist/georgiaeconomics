@@ -186,6 +186,12 @@
       trail.push({ label: titleCaseSlug(m[1]), href: null });
       return trail;
     }
+    if (path === "/counties/compare/") {
+      trail.push({ label: "Places", href: null });
+      trail.push({ label: "Counties", href: "/counties/" });
+      trail.push({ label: "Compare", href: null });
+      return trail;
+    }
     var cm = path.match(/^\/counties\/([^/]+)\/$/);
     if (cm && cm[1] !== "") {
       trail.push({ label: "Places", href: null });
