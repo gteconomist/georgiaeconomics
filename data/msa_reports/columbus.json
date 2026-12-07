@@ -3,7 +3,7 @@
   "short_name": "Columbus",
   "full_name": "Columbus, GA-AL",
   "population": 329000,
-  "as_of": "2026-12-06",
+  "as_of": "2026-12-07",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13179800000000001",
@@ -5649,8 +5649,12 @@
       "source": "Census Business Dynamics Statistics (establishment entry rate, 2022); metro rate indexed to US=100"
     },
     "major_employers": {
-      "as_of": "2026-12-06",
+      "as_of": "2026-12-07",
       "employers": [
+        {
+          "name": "Comprehensive Annual Financial Report",
+          "source_url": "https://en.wikipedia.org/wiki/Columbus,_Georgia"
+        },
         {
           "name": "Muscogee County School District",
           "source_url": "https://en.wikipedia.org/wiki/Columbus,%20Georgia"
@@ -5664,18 +5668,6 @@
           "source_url": "https://en.wikipedia.org/wiki/Columbus,%20Georgia"
         },
         {
-          "name": "Comprehensive Annual Financial Report",
-          "source_url": "https://en.wikipedia.org/wiki/Columbus,_Georgia"
-        },
-        {
-          "name": "Ohio State University",
-          "source_url": "https://en.wikipedia.org/wiki/Columbus_metropolitan_area,_Ohio"
-        },
-        {
-          "name": "Columbus State University",
-          "source_url": "https://en.wikipedia.org/wiki/Columbus,%20Georgia"
-        },
-        {
           "name": "Bradley Co",
           "source_url": "https://en.wikipedia.org/wiki/Columbus,_Georgia"
         },
@@ -5684,27 +5676,35 @@
           "source_url": "https://en.wikipedia.org/wiki/Columbus_metropolitan_area,_Ohio"
         },
         {
+          "name": "Ohio State University",
+          "source_url": "https://en.wikipedia.org/wiki/Columbus_metropolitan_area,_Ohio"
+        },
+        {
           "name": "Automotive",
           "source_url": "https://georgia.org"
         },
         {
-          "name": "AFLAC Inc",
-          "source_url": "https://www.selectgeorgia.com/blog/columbus-georgia-a-home-for-headquarters"
+          "name": "Columbus State University",
+          "source_url": "https://en.wikipedia.org/wiki/Columbus,%20Georgia"
         },
         {
           "name": "Aerospace",
           "source_url": "https://georgia.org"
         },
         {
-          "name": "Georgia Power Economic Development",
-          "source_url": "https://www.selectgeorgia.com/blog/columbus-georgia-a-home-for-headquarters"
+          "name": "Worthington Industries",
+          "source_url": "https://en.wikipedia.org/wiki/Columbus_metropolitan_area,_Ohio"
         },
         {
           "name": "American Electric Power",
           "source_url": "https://en.wikipedia.org/wiki/Economy_of_Columbus,_Ohio"
         },
         {
-          "name": "Bread Financial",
+          "name": "Cardinal Health",
+          "source_url": "https://en.wikipedia.org/wiki/Economy_of_Columbus,_Ohio"
+        },
+        {
+          "name": "Nationwide Insurance",
           "source_url": "https://en.wikipedia.org/wiki/Economy_of_Columbus,_Ohio"
         }
       ],
@@ -5713,10 +5713,10 @@
         "https://en.wikipedia.org/wiki/Columbus,%20Georgia",
         "http://en.wikipedia.org/wiki/Columbus,_Georgia",
         "https://en.wikipedia.org/wiki/Columbus,_Georgia?printable=yes",
-        "https://www.selectgeorgia.com/blog/columbus-georgia-a-home-for-headquarters",
         "https://www.selectgeorgia.com/about-us/our-team/regional-development/andrew-camp-west",
+        "https://www.selectgeorgia.com/blog/columbus-georgia-a-home-for-headquarters",
         "https://georgia.org",
-        "https://en.wikipedia.org/wiki/Economy_of_Columbus,_Ohio"
+        "https://en.wikipedia.org/wiki/Columbus_metropolitan_area,_Ohio"
       ],
       "method": "Representative list auto-discovered via Tavily web search across chamber-of-commerce, development-authority and local-news sources. Not exhaustive; ordering approximates source frequency, not headcount."
     },

@@ -3,7 +3,7 @@
   "short_name": "Augusta",
   "full_name": "Augusta-Richmond County, GA-SC",
   "population": 611000,
-  "as_of": "2026-12-06",
+  "as_of": "2026-12-07",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13122600000000001",
@@ -5632,74 +5632,74 @@
       "source": "Census Business Dynamics Statistics (establishment entry rate, 2022); metro rate indexed to US=100"
     },
     "major_employers": {
-      "as_of": "2026-12-06",
+      "as_of": "2026-12-07",
       "employers": [
         {
           "name": "Augusta University",
-          "source_url": "https://en.wikipedia.org/wiki/Episcopal_Day_School_(Augusta,_Georgia)"
-        },
-        {
-          "name": "Department of Energy",
-          "source_url": "https://en.wikipedia.org/wiki/Episcopal_Day_School_(Augusta,_Georgia)"
-        },
-        {
-          "name": "Cardinal Health",
-          "source_url": "https://en.wikipedia.org/wiki/Episcopal_Day_School_(Augusta,_Georgia)"
-        },
-        {
-          "name": "FPL Food",
-          "source_url": "https://en.wikipedia.org/wiki/Episcopal_Day_School_(Augusta,_Georgia)"
-        },
-        {
-          "name": "Augusta Economic Development Authority",
-          "source_url": "https://en.wikipedia.org/wiki/Episcopal_Day_School_(Augusta,_Georgia)"
-        },
-        {
-          "name": "Augusta Technical College",
-          "source_url": "https://en.wikipedia.org/wiki/Augusta-Richmond_County,_GA-SC_Metro_Area"
-        },
-        {
-          "name": "KSB Company",
-          "source_url": "https://en.wikipedia.org/wiki/Episcopal_Day_School_(Augusta,_Georgia)"
-        },
-        {
-          "name": "Olin Corporation",
-          "source_url": "https://en.wikipedia.org/wiki/Episcopal_Day_School_(Augusta,_Georgia)"
-        },
-        {
-          "name": "Solo Cup Company",
-          "source_url": "https://en.wikipedia.org/wiki/Episcopal_Day_School_(Augusta,_Georgia)"
-        },
-        {
-          "name": "Kimberly Clark Corporation",
-          "source_url": "https://en.wikipedia.org/wiki/Episcopal_Day_School_(Augusta,_Georgia)"
-        },
-        {
-          "name": "Medical District of Augusta",
-          "source_url": "https://en.wikipedia.org/wiki/Episcopal_Day_School_(Augusta,_Georgia)"
-        },
-        {
-          "name": "Paine College",
-          "source_url": "https://en.wikipedia.org/wiki/Augusta-Richmond_County,_GA-SC_Metro_Area"
-        },
-        {
-          "name": "East Georgia State College",
-          "source_url": "https://en.wikipedia.org/wiki/Augusta-Richmond_County,_GA-SC_Metro_Area"
+          "source_url": "https://en.wikipedia.org/wiki/Augusta,_Georgia"
         },
         {
           "name": "Encompass Health Corporation",
-          "source_url": "https://en.wikipedia.org/wiki/Augusta-Richmond_County,_GA-SC_Metro_Area"
+          "source_url": "https://en.wikipedia.org/wiki/Augusta_metropolitan_area"
+        },
+        {
+          "name": "Augusta Technical College",
+          "source_url": "https://en.wikipedia.org/wiki/Augusta_metropolitan_area"
+        },
+        {
+          "name": "Paine College",
+          "source_url": "https://en.wikipedia.org/wiki/Augusta_metropolitan_area"
+        },
+        {
+          "name": "Richmond County School System",
+          "source_url": "https://en.wikipedia.org/wiki/Augusta_metropolitan_area"
+        },
+        {
+          "name": "East Georgia State College",
+          "source_url": "https://en.wikipedia.org/wiki/Augusta_metropolitan_area"
+        },
+        {
+          "name": "Georgia Military College",
+          "source_url": "https://en.wikipedia.org/wiki/Augusta_metropolitan_area"
+        },
+        {
+          "name": "Augusta Economic Development Authority",
+          "source_url": "https://en.wikipedia.org/wiki/Augusta,_Georgia"
+        },
+        {
+          "name": "Department of Energy",
+          "source_url": "https://en.wikipedia.org/wiki/Augusta,_Georgia"
+        },
+        {
+          "name": "Medical District of Augusta",
+          "source_url": "https://en.wikipedia.org/wiki/Augusta,_Georgia"
+        },
+        {
+          "name": "Cardinal Health",
+          "source_url": "https://en.wikipedia.org/wiki/Augusta,_Georgia"
+        },
+        {
+          "name": "FPL Food",
+          "source_url": "https://en.wikipedia.org/wiki/Augusta,_Georgia"
+        },
+        {
+          "name": "KSB Company",
+          "source_url": "https://en.wikipedia.org/wiki/Augusta,_Georgia"
+        },
+        {
+          "name": "Kimberly Clark Corporation",
+          "source_url": "https://en.wikipedia.org/wiki/Augusta,_Georgia"
         }
       ],
       "sources": [
-        "https://en.wikipedia.org/wiki/Episcopal_Day_School_(Augusta,_Georgia)",
         "https://en.wikipedia.org/wiki/Augusta,_Georgia",
-        "https://en.wikipedia.org/wiki/Augusta-Richmond_County,_GA-SC_Metro_Area",
         "https://en.wikipedia.org/wiki/Augusta_metropolitan_area",
-        "https://www.savannahnow.com/story/news/2017/06/19/cyber-center-expected-have-significant-economic-impact-augusta-metro-area/14257530007",
-        "https://www.augustachronicle.com/story/business/2014/12/04/it-firm-edts-ceo-charles-johnson-named-augusta-metro-chamber/14387108007",
-        "https://www.augustachronicle.com/story/business/2021/01/23/news-augusta-area-chambers-commerce/4233078001",
-        "https://www.augustachronicle.com/story/business/briefs/2019/08/31/chamber-corner-for-sept-1/4295749007"
+        "https://en.wikipedia.org/wiki/History_of_Augusta,_Georgia",
+        "https://www.augustachronicle.com/story/business/2017/12/31/2017-year-growth-change-local-economy/14240441007",
+        "https://en.wikipedia.org/wiki/Augusta-Richmond_County,_GA-SC_MSA",
+        "http://en.wikipedia.org/wiki/Augusta-Richmond_County,_GA-SC_MSA",
+        "https://en.wikipedia.org/wiki/Augusta-Richmond_County,_GA-SC_Metropolitan_Statistical_Area",
+        "https://www.augustachronicle.com/story/business/2014/12/04/it-firm-edts-ceo-charles-johnson-named-augusta-metro-chamber/14387108007"
       ],
       "method": "Representative list auto-discovered via Tavily web search across chamber-of-commerce, development-authority and local-news sources. Not exhaustive; ordering approximates source frequency, not headcount."
     },

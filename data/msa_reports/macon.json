@@ -3,7 +3,7 @@
   "short_name": "Macon",
   "full_name": "Macon-Bibb County, GA",
   "population": 232000,
-  "as_of": "2026-12-06",
+  "as_of": "2026-12-07",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13314200000000001",
@@ -5651,7 +5651,7 @@
       "source": "Census Business Dynamics Statistics (establishment entry rate, 2022); metro rate indexed to US=100"
     },
     "major_employers": {
-      "as_of": "2026-12-06",
+      "as_of": "2026-12-07",
       "employers": [
         {
           "name": "Mercer University",
@@ -5662,8 +5662,8 @@
           "source_url": "https://en.wikipedia.org/wiki/Macon,_Georgia"
         },
         {
-          "name": "Norfolk Southern Railway",
-          "source_url": null
+          "name": "Norfolk Southern Railway's Brosnan Yard",
+          "source_url": "https://en.wikipedia.org/wiki/Macon,_Georgia"
         },
         {
           "name": "Piedmont Healthcare Macon",
@@ -5686,7 +5686,7 @@
           "source_url": "https://www.selectgeorgia.com/about-us/our-team/regional-development/ryan-waldrep-central"
         },
         {
-          "name": "ArcelorMittal Building Solutions",
+          "name": "ArcelorMittal Building Solutions Brings North American",
           "source_url": "https://georgia.org/press-releases/2026/arcelormittal-building-solutions-brings-north-american-hq-macon-bibb"
         },
         {
