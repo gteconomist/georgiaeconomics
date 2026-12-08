@@ -3,7 +3,7 @@
   "short_name": "Atlanta",
   "full_name": "Atlanta-Sandy Springs-Alpharetta, GA",
   "population": 6307261,
-  "as_of": "2026-12-07",
+  "as_of": "2026-12-08",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13120600000000001",
@@ -5849,42 +5849,22 @@
       "source": "Census Business Dynamics Statistics (establishment entry rate, 2022); metro rate indexed to US=100"
     },
     "major_employers": {
-      "as_of": "2026-12-07",
+      "as_of": "2026-12-08",
       "employers": [
         {
-          "name": "The Coca-Cola Company",
-          "source_url": "https://en.wikipedia.org/wiki/Economy_of_Atlanta"
+          "name": "Healthcare",
+          "source_url": "https://services.selectgeorgia.com/data/documents/Atlanta_Federal_OZ_Prospectus.pdf"
         },
         {
           "name": "Southern Company",
-          "source_url": "https://www.selectgeorgia.com/discover-georgia/industries/why-atlanta/atl-is-culture"
-        },
-        {
-          "name": "Cornerstone Christian Academy",
-          "source_url": "https://www.ajc.com/top-workplaces"
-        },
-        {
-          "name": "Foundation Financial Group",
           "source_url": "https://en.wikipedia.org/wiki/Economy_of_Atlanta"
         },
         {
-          "name": "Industries Growing Faster",
-          "source_url": "https://www.selectgeorgia.com/sxsw/top-brands"
-        },
-        {
-          "name": "Emory Healthcare",
-          "source_url": "https://en.wikipedia.org/wiki/Economy_of_Atlanta"
+          "name": "The Coca-Cola Company",
+          "source_url": "https://en.wikipedia.org/wiki/Atlanta"
         },
         {
           "name": "Emory University",
-          "source_url": "https://en.wikipedia.org/wiki/Economy_of_Atlanta"
-        },
-        {
-          "name": "Logistics",
-          "source_url": "https://en.wikipedia.org/wiki/Economy_of_Atlanta"
-        },
-        {
-          "name": "Loughborough University",
           "source_url": "https://en.wikipedia.org/wiki/Economy_of_Atlanta"
         },
         {
@@ -5892,7 +5872,19 @@
           "source_url": "https://en.wikipedia.org/wiki/Economy_of_Atlanta"
         },
         {
-          "name": "Piedmont Healthcare",
+          "name": "Wellstar Health System",
+          "source_url": "https://en.wikipedia.org/wiki/Economy_of_Atlanta"
+        },
+        {
+          "name": "Industries Growing Faster",
+          "source_url": "https://www.selectgeorgia.com/landing-pages/san-fran-to-atl/top-brands"
+        },
+        {
+          "name": "Grady Health System",
+          "source_url": "https://en.wikipedia.org/wiki/Economy_of_Atlanta"
+        },
+        {
+          "name": "Logistics",
           "source_url": "https://en.wikipedia.org/wiki/Economy_of_Atlanta"
         },
         {
@@ -5900,23 +5892,31 @@
           "source_url": "https://en.wikipedia.org/wiki/Economy_of_Atlanta"
         },
         {
-          "name": "Wellstar Health System",
-          "source_url": "https://en.wikipedia.org/wiki/Economy_of_Atlanta"
+          "name": "Asbury Automotive Group",
+          "source_url": "https://www.selectgeorgia.com/discover-georgia/industries/fortune-500-list"
         },
         {
-          "name": "Georgia Power Economic Development",
-          "source_url": "https://www.selectgeorgia.com/discover-georgia/industries/why-atlanta/top-companies"
+          "name": "Coca Cola Company Atlanta Beverage",
+          "source_url": "https://en.wikipedia.org/wiki/Metro_Atlanta"
+        },
+        {
+          "name": "Company City Sector Fortune",
+          "source_url": "https://en.wikipedia.org/wiki/Metro_Atlanta"
+        },
+        {
+          "name": "Federal Reserve Bank of Atlanta",
+          "source_url": "https://www.selectgeorgia.com/discover-georgia/industries/why-atlanta/atl-is-culture"
         }
       ],
       "sources": [
         "https://en.wikipedia.org/wiki/Economy_of_Atlanta",
-        "https://www.selectgeorgia.com/sxsw/top-brands",
+        "https://en.wikipedia.org/wiki/Atlanta",
+        "https://services.selectgeorgia.com/data/documents/Atlanta_Federal_OZ_Prospectus.pdf",
         "https://www.selectgeorgia.com/landing-pages/san-fran-to-atl/top-brands",
-        "https://www.ajc.com/top-workplaces",
-        "https://www.selectgeorgia.com/discover-georgia/industries/why-atlanta/top-companies",
+        "https://www.selectgeorgia.com/sxsw/top-brands",
         "https://www.selectgeorgia.com/discover-georgia/industries/why-atlanta/atl-is-culture",
         "https://www.selectgeorgia.com/discover-georgia/industries/fortune-500-list",
-        "https://georgia.org/why-georgia/regions-georgia/metro-atlanta"
+        "https://en.wikipedia.org/wiki/List_of_companies_in_Atlanta"
       ],
       "method": "Representative list auto-discovered via Tavily web search across chamber-of-commerce, development-authority and local-news sources. Not exhaustive; ordering approximates source frequency, not headcount."
     },

@@ -3,7 +3,7 @@
   "short_name": "Athens",
   "full_name": "Athens-Clarke County, GA",
   "population": 217000,
-  "as_of": "2026-12-07",
+  "as_of": "2026-12-08",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13120200000000001",
@@ -5660,7 +5660,7 @@
       "source": "Census Business Dynamics Statistics (establishment entry rate, 2022); metro rate indexed to US=100"
     },
     "major_employers": {
-      "as_of": "2026-12-07",
+      "as_of": "2026-12-08",
       "employers": [
         {
           "name": "University of Georgia",
@@ -5671,6 +5671,14 @@
           "source_url": "https://en.wikipedia.org/wiki/Athens,_Georgia"
         },
         {
+          "name": "Children's Healthcare of Atlanta",
+          "source_url": "https://www.onlineathens.com/story/news/2026/03/04/georgias-best-employers-are-these-2-big-businesses-forbes-says/88982542007"
+        },
+        {
+          "name": "TeleNet Marketing Solutions",
+          "source_url": "https://www.onlineathens.com/story/news/state/2014/08/27/forecast-athens-area-jobs-grow-12-percent/15520915007"
+        },
+        {
           "name": "Peachtree Medical Billing",
           "source_url": "https://en.wikipedia.org/wiki/Athens,_Georgia"
         },
@@ -5679,55 +5687,47 @@
           "source_url": "https://en.wikipedia.org/wiki/Athens,_Georgia"
         },
         {
-          "name": "Synovus Bank",
-          "source_url": "https://www.onlineathens.com/picture-gallery/lifestyle/celebrations/anniversary/2019/02/20/photos-athens-area-chamber-of/66903614007"
-        },
-        {
-          "name": "Athens First Bank",
-          "source_url": "https://www.onlineathens.com/story/news/state/2017/02/11/athens-area-chamber-commerce-chairman-s-message-fostering-spirit-service/15436553007"
-        },
-        {
-          "name": "TeleNet Marketing Solutions",
-          "source_url": "https://www.onlineathens.com/story/news/state/2014/08/27/forecast-athens-area-jobs-grow-12-percent/15520915007"
-        },
-        {
-          "name": "Athena Industrial Park",
-          "source_url": "https://www.onlineathens.com/story/business/2013/01/05/brodrick-remarkable-year-athens/15586276007"
-        },
-        {
-          "name": "Inc. Additionally",
-          "source_url": null
+          "name": "Homegoods Distribution Center",
+          "source_url": "https://www.onlineathens.com/story/business/2015/11/14/gdol-host-seasonal-recruitment-athens-area-employers/15471064007"
         },
         {
           "name": "Ohio University",
           "source_url": "https://en.wikipedia.org/wiki/Athens,_Ohio"
         },
         {
-          "name": "Airlines",
-          "source_url": "https://en.wikipedia.org/wiki/List_of_companies_of_Greece"
+          "name": "College Avenue",
+          "source_url": "https://en.wikipedia.org/wiki/Athens,_Georgia"
         },
         {
-          "name": "Alpha Bank",
-          "source_url": "https://en.wikipedia.org/wiki/Athens"
+          "name": "Georgia Power",
+          "source_url": "https://www.onlineathens.com/story/news/2026/03/04/georgias-best-employers-are-these-2-big-businesses-forbes-says/88982542007"
         },
         {
-          "name": "Asbury Automotive Group",
-          "source_url": "https://www.savannahnow.com/story/news/2025/12/11/forbes-reveals-georgias-top-25-employers-from-chick-fil-a-to-delta-primerica/87700060007"
+          "name": "Integrity Foods",
+          "source_url": "https://www.onlineathens.com/story/business/2015/11/14/gdol-host-seasonal-recruitment-athens-area-employers/15471064007"
         },
         {
-          "name": "Athens State Hospital",
-          "source_url": "https://en.wikipedia.org/wiki/Athens,_Ohio"
+          "name": "Synovus Bank",
+          "source_url": "https://www.onlineathens.com/picture-gallery/lifestyle/celebrations/anniversary/2019/02/20/photos-athens-area-chamber-of/66903614007"
+        },
+        {
+          "name": "Uber Technologies",
+          "source_url": "https://www.onlineathens.com/story/business/2015/11/14/gdol-host-seasonal-recruitment-athens-area-employers/15471064007"
+        },
+        {
+          "name": "Athena Industrial Park",
+          "source_url": "https://www.onlineathens.com/story/business/2013/01/05/brodrick-remarkable-year-athens/15586276007"
         }
       ],
       "sources": [
         "https://www.onlineathens.com/story/news/local/2012/08/27/athens-ranks-list-top-college-towns/15599511007",
         "https://www.onlineathens.com/story/business/2013/01/05/brodrick-remarkable-year-athens/15586276007",
-        "https://www.onlineathens.com/story/news/state/2014/08/27/forecast-athens-area-jobs-grow-12-percent/15520915007",
         "https://en.wikipedia.org/wiki/Athens,_Georgia",
+        "https://www.onlineathens.com/story/news/state/2014/08/27/forecast-athens-area-jobs-grow-12-percent/15520915007",
         "https://www.onlineathens.com/story/business/2015/11/14/gdol-host-seasonal-recruitment-athens-area-employers/15471064007",
+        "https://www.onlineathens.com/story/news/2026/03/04/georgias-best-employers-are-these-2-big-businesses-forbes-says/88982542007",
         "https://www.onlineathens.com/story/news/state/2017/02/11/athens-area-chamber-commerce-chairman-s-message-fostering-spirit-service/15436553007",
-        "https://www.onlineathens.com/picture-gallery/lifestyle/celebrations/anniversary/2019/02/20/photos-athens-area-chamber-of/66903614007",
-        "https://www.savannahnow.com/story/news/2025/12/11/forbes-reveals-georgias-top-25-employers-from-chick-fil-a-to-delta-primerica/87700060007"
+        "https://www.onlineathens.com/story/business/2018/06/25/athens-chamber-commerce-names-north/1772620007"
       ],
       "method": "Representative list auto-discovered via Tavily web search across chamber-of-commerce, development-authority and local-news sources. Not exhaustive; ordering approximates source frequency, not headcount."
     },

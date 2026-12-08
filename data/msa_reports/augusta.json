@@ -3,7 +3,7 @@
   "short_name": "Augusta",
   "full_name": "Augusta-Richmond County, GA-SC",
   "population": 611000,
-  "as_of": "2026-12-07",
+  "as_of": "2026-12-08",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13122600000000001",
@@ -5632,7 +5632,7 @@
       "source": "Census Business Dynamics Statistics (establishment entry rate, 2022); metro rate indexed to US=100"
     },
     "major_employers": {
-      "as_of": "2026-12-07",
+      "as_of": "2026-12-08",
       "employers": [
         {
           "name": "Augusta University",
@@ -5647,14 +5647,6 @@
           "source_url": "https://en.wikipedia.org/wiki/Augusta_metropolitan_area"
         },
         {
-          "name": "Paine College",
-          "source_url": "https://en.wikipedia.org/wiki/Augusta_metropolitan_area"
-        },
-        {
-          "name": "Richmond County School System",
-          "source_url": "https://en.wikipedia.org/wiki/Augusta_metropolitan_area"
-        },
-        {
           "name": "East Georgia State College",
           "source_url": "https://en.wikipedia.org/wiki/Augusta_metropolitan_area"
         },
@@ -5663,15 +5655,23 @@
           "source_url": "https://en.wikipedia.org/wiki/Augusta_metropolitan_area"
         },
         {
+          "name": "Paine College",
+          "source_url": "https://en.wikipedia.org/wiki/Augusta_metropolitan_area"
+        },
+        {
+          "name": "Richmond County School System",
+          "source_url": "https://en.wikipedia.org/wiki/Augusta_metropolitan_area"
+        },
+        {
+          "name": "FPL Food",
+          "source_url": "https://en.wikipedia.org/wiki/Augusta,_Georgia"
+        },
+        {
+          "name": "Charlie Norwood VA Medical Center",
+          "source_url": "https://en.wikipedia.org/wiki/Augusta,_Georgia"
+        },
+        {
           "name": "Augusta Economic Development Authority",
-          "source_url": "https://en.wikipedia.org/wiki/Augusta,_Georgia"
-        },
-        {
-          "name": "Department of Energy",
-          "source_url": "https://en.wikipedia.org/wiki/Augusta,_Georgia"
-        },
-        {
-          "name": "Medical District of Augusta",
           "source_url": "https://en.wikipedia.org/wiki/Augusta,_Georgia"
         },
         {
@@ -5679,15 +5679,15 @@
           "source_url": "https://en.wikipedia.org/wiki/Augusta,_Georgia"
         },
         {
-          "name": "FPL Food",
-          "source_url": "https://en.wikipedia.org/wiki/Augusta,_Georgia"
+          "name": "Inpatient Rehabilitation Hospital Augusta",
+          "source_url": "https://en.wikipedia.org/wiki/Augusta-Richmond_County_Metropolitan_Statistical_Area"
         },
         {
-          "name": "KSB Company",
-          "source_url": "https://en.wikipedia.org/wiki/Augusta,_Georgia"
+          "name": "Walton Rehabilitation Hospital",
+          "source_url": "https://en.wikipedia.org/wiki/Augusta-Richmond_County_Metropolitan_Statistical_Area"
         },
         {
-          "name": "Kimberly Clark Corporation",
+          "name": "Doctors Hospital",
           "source_url": "https://en.wikipedia.org/wiki/Augusta,_Georgia"
         }
       ],
@@ -5696,10 +5696,10 @@
         "https://en.wikipedia.org/wiki/Augusta_metropolitan_area",
         "https://en.wikipedia.org/wiki/History_of_Augusta,_Georgia",
         "https://www.augustachronicle.com/story/business/2017/12/31/2017-year-growth-change-local-economy/14240441007",
+        "https://www.augustachronicle.com/story/business/2024/08/27/georgia-top-companies-forbes-best-employers-by-state-list/74968857007",
         "https://en.wikipedia.org/wiki/Augusta-Richmond_County,_GA-SC_MSA",
         "http://en.wikipedia.org/wiki/Augusta-Richmond_County,_GA-SC_MSA",
-        "https://en.wikipedia.org/wiki/Augusta-Richmond_County,_GA-SC_Metropolitan_Statistical_Area",
-        "https://www.augustachronicle.com/story/business/2014/12/04/it-firm-edts-ceo-charles-johnson-named-augusta-metro-chamber/14387108007"
+        "https://en.wikipedia.org/wiki/Augusta-Richmond_County,_GA-SC_Metropolitan_Statistical_Area"
       ],
       "method": "Representative list auto-discovered via Tavily web search across chamber-of-commerce, development-authority and local-news sources. Not exhaustive; ordering approximates source frequency, not headcount."
     },

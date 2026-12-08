@@ -3,7 +3,7 @@
   "short_name": "Warner Robins",
   "full_name": "Warner Robins, GA",
   "population": 199000,
-  "as_of": "2026-12-07",
+  "as_of": "2026-12-08",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13475800000000001",
@@ -4645,11 +4645,15 @@
       "source": "Census Business Dynamics Statistics (establishment entry rate, 2022); metro rate indexed to US=100"
     },
     "major_employers": {
-      "as_of": "2026-12-07",
+      "as_of": "2026-12-08",
       "employers": [
         {
           "name": "Medical Center of Central Georgia",
           "source_url": "https://en.wikipedia.org/wiki/Central_Georgia"
+        },
+        {
+          "name": "Children's Healthcare of Atlanta",
+          "source_url": "https://www.savannahnow.com/story/business/2026/08/24/best-place-to-work-forbes-names-top-10-employers-in-georgia/91439995007"
         },
         {
           "name": "Houston Medical Center",
@@ -4660,11 +4664,15 @@
           "source_url": "https://www.selectgeorgia.com/georgiagrowth"
         },
         {
-          "name": "Blue Bird Corporation",
-          "source_url": "https://en.wikipedia.org/wiki/Central_Georgia"
+          "name": "Anchor Glass Container Corporation",
+          "source_url": "https://www.savannahnow.com/story/business/2026/08/20/anchor-glass-warner-robins-ga-closing-fall-2026-heres-what-we-know/91372348007?gnt-cfr=1&gca-cat=p&gca-uir=false&gca-epti=z111502p001050c001050e006900v111502&gca-ft=48&gca-ds=sophi&gnt-djm=1"
         },
         {
           "name": "Southern Company",
+          "source_url": "https://www.savannahnow.com/story/business/2026/08/24/best-place-to-work-forbes-names-top-10-employers-in-georgia/91439995007"
+        },
+        {
+          "name": "Blue Bird Corporation",
           "source_url": "https://en.wikipedia.org/wiki/Central_Georgia"
         },
         {
@@ -4672,20 +4680,16 @@
           "source_url": "https://en.wikipedia.org/wiki/Central_Georgia"
         },
         {
-          "name": "Chief Manufacturing",
-          "source_url": "https://en.wikipedia.org/wiki/Central_Georgia"
-        },
-        {
           "name": "Coliseum Health System",
           "source_url": "https://en.wikipedia.org/wiki/Central_Georgia"
         },
         {
-          "name": "Criterion Technologies",
-          "source_url": "https://en.wikipedia.org/wiki/Central_Georgia"
+          "name": "Ford Motor",
+          "source_url": "https://www.savannahnow.com/story/business/2026/08/24/best-place-to-work-forbes-names-top-10-employers-in-georgia/91439995007"
         },
         {
-          "name": "Flowers Foods",
-          "source_url": "https://en.wikipedia.org/wiki/List_of_Georgia_(U.S._state)_companies"
+          "name": "Forsyth County School District",
+          "source_url": "https://www.savannahnow.com/story/business/2026/08/24/best-place-to-work-forbes-names-top-10-employers-in-georgia/91439995007"
         },
         {
           "name": "Fort Valley State University",
@@ -4698,21 +4702,17 @@
         {
           "name": "Georgia Military College",
           "source_url": "https://en.wikipedia.org/wiki/Central_Georgia"
-        },
-        {
-          "name": "Houston Healthcare",
-          "source_url": "https://en.wikipedia.org/wiki/Central_Georgia"
         }
       ],
       "sources": [
         "https://en.wikipedia.org/wiki/Central_Georgia",
+        "https://www.savannahnow.com/story/business/2026/08/24/best-place-to-work-forbes-names-top-10-employers-in-georgia/91439995007",
         "https://en.wikipedia.org/wiki/Warner_Robins,_Georgia",
-        "https://valdostadailytimes.com/2012/11/29/georgia-launches-strategic-jobs-focused-defense-initiative",
-        "https://georgia.org/case-studies/startup-success-manufacturing-growth-fall-line-5",
-        "https://en.wikipedia.org/wiki/List_of_Georgia_(U.S._state)_companies",
-        "https://valdostadailytimes.com/2012/08/21/ga-legislators-discuss-impact-of-military-sequester-on-macon-warner-robins",
+        "https://www.savannahnow.com/story/news/2025/12/11/forbes-reveals-georgias-top-25-employers-from-chick-fil-a-to-delta-primerica/87700060007",
+        "https://www.savannahnow.com/story/business/2026/08/20/anchor-glass-warner-robins-ga-closing-fall-2026-heres-what-we-know/91372348007?gnt-cfr=1&gca-cat=p&gca-uir=false&gca-epti=z111502p001050c001050e006900v111502&gca-ft=48&gca-ds=sophi&gnt-djm=1",
+        "https://georgia.org/sites/default/files/2021-02/fy21_q2_board_book.pdf",
         "https://en.wikipedia.org/wiki/Warner_Robins",
-        "https://www.selectgeorgia.com/georgiagrowth"
+        "http://en.wikipedia.org/wiki/Warner_Robins,_Georgia"
       ],
       "method": "Representative list auto-discovered via Tavily web search across chamber-of-commerce, development-authority and local-news sources. Not exhaustive; ordering approximates source frequency, not headcount."
     },

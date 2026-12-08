@@ -3,7 +3,7 @@
   "short_name": "Dalton",
   "full_name": "Dalton, GA",
   "population": 143000,
-  "as_of": "2026-12-07",
+  "as_of": "2026-12-08",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13191400000000001",
@@ -5013,57 +5013,66 @@
       "source": "Census Business Dynamics Statistics (establishment entry rate, 2022); metro rate indexed to US=100"
     },
     "major_employers": {
-      "as_of": "2026-12-07",
+      "as_of": "2026-12-08",
       "employers": [
         {
           "name": "Shaw Industries",
-          "source_url": "https://www.selectgeorgia.com/about-us/our-team/regional-development/tamara-brock-nw"
-        },
-        {
-          "name": "Kobayashi Healthcare",
-          "source_url": "https://valdostadailytimes.com/2018/06/14/japanese-consul-says-dalton-is-welcoming-to-businesses"
-        },
-        {
-          "name": "Carpet",
-          "source_url": null
+          "source_url": "https://valdostadailytimes.com/2018/01/01/engineered-floors-growth-varnell-drama-among-top-stories-in-dalton-area-in-2017"
         },
         {
           "name": "Appalachian Regional Port",
           "source_url": "https://valdostadailytimes.com/2018/06/14/japanese-consul-says-dalton-is-welcoming-to-businesses"
         },
         {
-          "name": "Anovion Technologies",
-          "source_url": "https://www.ajc.com/news/at-mid-year-2023-heres-georgia-largest-job-recruitment-announcements/5AHDAO5NB5EJTN2DOX3R2CIYW4"
+          "name": "Carpet",
+          "source_url": "https://en.wikipedia.org/w/index.php?title=Dalton%2C_Georgia&oldid=1330165397"
+        },
+        {
+          "name": "Flooring",
+          "source_url": "https://valdostadailytimes.com/2018/01/01/engineered-floors-growth-varnell-drama-among-top-stories-in-dalton-area-in-2017"
+        },
+        {
+          "name": "Kobayashi Healthcare",
+          "source_url": "https://valdostadailytimes.com/2018/06/14/japanese-consul-says-dalton-is-welcoming-to-businesses"
+        },
+        {
+          "name": "Power",
+          "source_url": "https://georgia.org/press-releases/2022/solar-energy-giant-qcells-power-470-new-jobs-new-whitfield-county-facility"
+        },
+        {
+          "name": "Star Dye Company",
+          "source_url": "https://en.wikipedia.org/wiki/Shaw_Industries"
         },
         {
           "name": "Archbold Medical Center",
           "source_url": "https://valdostadailytimes.com/2018/06/10/public-employers"
         },
         {
-          "name": "Georgia Academy",
-          "source_url": "https://www.selectgeorgia.com/about-us/our-team/regional-development/tamara-brock-nw"
+          "name": "Beaulieu Group",
+          "source_url": "https://valdostadailytimes.com/2018/01/01/engineered-floors-growth-varnell-drama-among-top-stories-in-dalton-area-in-2017"
         },
         {
-          "name": "Piedmont Hospital",
-          "source_url": "https://www.ajc.com/business/belgian-firm-bringing-jobs-dalton/0bMJRwx4y3gW9cNhQDJV2I"
+          "name": "Dalton Middle School",
+          "source_url": "https://valdostadailytimes.com/2019/03/11/contest-is-looking-for-daltons-next-big-business-idea-applications-already-underway-2"
         },
         {
-          "name": "Summit Ridge Energy",
-          "source_url": "https://www.ajc.com/news/at-mid-year-2023-heres-georgia-largest-job-recruitment-announcements/5AHDAO5NB5EJTN2DOX3R2CIYW4"
+          "name": "Hanwha Group",
+          "source_url": "https://georgia.org/press-releases/2022/solar-energy-giant-qcells-power-470-new-jobs-new-whitfield-county-facility"
         },
         {
-          "name": "University of Georgia",
-          "source_url": "https://www.selectgeorgia.com/about-us/our-team/regional-development/tamara-brock-nw"
+          "name": "Solar Energy Giant Qcells",
+          "source_url": "https://georgia.org/press-releases/2022/solar-energy-giant-qcells-power-470-new-jobs-new-whitfield-county-facility"
         }
       ],
       "sources": [
+        "https://en.wikipedia.org/w/index.php?title=Dalton%2C_Georgia&oldid=1330165397",
+        "https://valdostadailytimes.com/2018/01/01/engineered-floors-growth-varnell-drama-among-top-stories-in-dalton-area-in-2017",
+        "https://georgia.org/press-releases/2022/solar-energy-giant-qcells-power-470-new-jobs-new-whitfield-county-facility",
         "https://valdostadailytimes.com/2018/06/14/japanese-consul-says-dalton-is-welcoming-to-businesses",
-        "https://www.selectgeorgia.com/about-us/our-team/regional-development/tamara-brock-nw",
-        "https://valdostadailytimes.com/2018/06/10/public-employers",
         "https://valdostadailytimes.com/2018/06/14/japanese-consul-says-dalton-is-welcoming-to-businesses-2",
-        "https://www.ajc.com/news/at-mid-year-2023-heres-georgia-largest-job-recruitment-announcements/5AHDAO5NB5EJTN2DOX3R2CIYW4",
-        "https://www.ajc.com/business/belgian-firm-bringing-jobs-dalton/0bMJRwx4y3gW9cNhQDJV2I",
-        "https://www.ajc.com/business/employment/slow-carpet-sales-leads-dalton-plant-closing/i6IWYuTMhqDpy2SltAagkM"
+        "https://valdostadailytimes.com/2018/06/10/public-employers",
+        "https://valdostadailytimes.com/2019/03/11/contest-is-looking-for-daltons-next-big-business-idea-applications-already-underway-2",
+        "https://en.wikipedia.org/wiki/Dalton,_Georgia"
       ],
       "method": "Representative list auto-discovered via Tavily web search across chamber-of-commerce, development-authority and local-news sources. Not exhaustive; ordering approximates source frequency, not headcount."
     },

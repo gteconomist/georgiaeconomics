@@ -3,7 +3,7 @@
   "short_name": "Albany",
   "full_name": "Albany, GA",
   "population": 146000,
-  "as_of": "2026-12-07",
+  "as_of": "2026-12-08",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13105000000000001",
@@ -4621,7 +4621,7 @@
       "source": "Census Business Dynamics Statistics (establishment entry rate, 2022); metro rate indexed to US=100"
     },
     "major_employers": {
-      "as_of": "2026-12-07",
+      "as_of": "2026-12-08",
       "employers": [
         {
           "name": "Marine Corps Logistics Base Albany",
@@ -4636,16 +4636,16 @@
           "source_url": "https://albanyherald.com/news/employees-credited-with-companies-success"
         },
         {
-          "name": "Flowers Foods Inc",
-          "source_url": "https://albanyherald.com/news/new-growth-for-albany"
-        },
-        {
           "name": "Manufacturing",
           "source_url": "https://en.wikipedia.org/wiki/Albany,_Georgia"
         },
         {
-          "name": "Colony Bankcorp Inc",
-          "source_url": null
+          "name": "Academy",
+          "source_url": "https://albanyherald.com/news/local/education/albany-area-chamber-of-commerce-meeting-focuses-on-workforce-development"
+        },
+        {
+          "name": "Terry College of Business",
+          "source_url": "https://albanyherald.com/news/education-loss-of-population-among-biggest-drags-on-albany-area-economy"
         },
         {
           "name": "AFLAC Inc",
@@ -4656,39 +4656,39 @@
           "source_url": "https://albanyherald.com/news/new-growth-for-albany"
         },
         {
-          "name": "Academy",
-          "source_url": "https://albanyherald.com/news/local/education/albany-area-chamber-of-commerce-meeting-focuses-on-workforce-development"
-        },
-        {
-          "name": "Albany High School Field House",
-          "source_url": "https://albanyherald.com/news/employees-credited-with-companies-success"
-        },
-        {
-          "name": "Albany State University President Art Dunning",
-          "source_url": "https://albanyherald.com/news/local/education/albany-area-chamber-of-commerce-meeting-focuses-on-workforce-development"
-        },
-        {
           "name": "Albany Technical College",
-          "source_url": "https://albanyherald.com/news/local/barbara-rivera-holmes-named-albany-area-chamber-of-commerce-ceo"
-        },
-        {
-          "name": "Artesian Contracting Company Inc",
-          "source_url": "https://albanyherald.com/news/local/military-honored-at-annual-albany-area-chamber-of-commerce-breakfast"
+          "source_url": "https://albanyherald.com/news/albany-tech-could-turn-out-more-mechanics-truck-drivers-with-proposed-project"
         },
         {
           "name": "Coca-Cola Co",
+          "source_url": "https://albanyherald.com/news/new-growth-for-albany"
+        },
+        {
+          "name": "Coca-Cola Enterprises Inc",
+          "source_url": "https://albanyherald.com/news/new-growth-for-albany"
+        },
+        {
+          "name": "ComNet Technical Solutions",
+          "source_url": null
+        },
+        {
+          "name": "Fitzgerald-based Colony Bankcorp Inc",
+          "source_url": "https://albanyherald.com/news/new-growth-for-albany"
+        },
+        {
+          "name": "Flowers Foods Inc",
           "source_url": "https://albanyherald.com/news/new-growth-for-albany"
         }
       ],
       "sources": [
         "https://en.wikipedia.org/wiki/Albany,_Georgia",
         "https://albanyherald.com/news/education-loss-of-population-among-biggest-drags-on-albany-area-economy",
-        "https://albanyherald.com/news/employees-credited-with-companies-success",
+        "https://albanyherald.com/news/albany-tech-could-turn-out-more-mechanics-truck-drivers-with-proposed-project",
         "https://albanyherald.com/news/new-growth-for-albany",
+        "https://albanyherald.com/news/employees-credited-with-companies-success",
         "https://albanyherald.com/news/local/barbara-rivera-holmes-named-albany-area-chamber-of-commerce-ceo",
         "https://albanyherald.com/news/local/military-honored-at-annual-albany-area-chamber-of-commerce-breakfast",
-        "https://en.wikipedia.org/wiki/Albany,_New_York",
-        "https://en.wikipedia.org/wiki/Capital_District_(New_York)"
+        "https://albanyherald.com/news/local/albany-area-chamber-of-commerce-awarded-four-star-accreditation-by-u-s-chamber"
       ],
       "method": "Representative list auto-discovered via Tavily web search across chamber-of-commerce, development-authority and local-news sources. Not exhaustive; ordering approximates source frequency, not headcount."
     },
