@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-06",
+  "fetched_at": "2026-12-09",
   "kpis": {
     "industry_gdp_latest_b": 3.585,
     "industry_gdp_yoy_pct": -21.2,
@@ -161,7 +161,7 @@
   ],
   "_meta": {
     "employment": {
-      "last_updated": "2026-12-06",
+      "last_updated": "2026-12-09",
       "source": "BLS QCEW annual averages, NAICS 5121 (motion picture and video industries), Georgia",
       "source_url": "https://www.bls.gov/cew/",
       "coverage_years": [
@@ -172,7 +172,7 @@
       "stale_after": "2027-09-01"
     },
     "industry_gdp": {
-      "last_updated": "2026-12-06",
+      "last_updated": "2026-12-09",
       "source": "BEA Regional Economic Accounts, SAGDP2 \u2014 motion picture and sound recording industries (NAICS 512), Georgia",
       "source_url": "https://apps.bea.gov/itable/?ReqID=70&step=1",
       "coverage_years": [
@@ -183,7 +183,7 @@
       "stale_after": "2027-12-01"
     },
     "state_comparison": {
-      "last_updated": "2026-12-06",
+      "last_updated": "2026-12-09",
       "source": "BEA Regional Economic Accounts, SAGDP2 \u2014 NAICS 512 GDP by state",
       "source_url": "https://apps.bea.gov/itable/?ReqID=70&step=1",
       "year": 2025,
