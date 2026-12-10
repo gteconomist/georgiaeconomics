@@ -3,7 +3,7 @@
   "short_name": "Warner Robins",
   "full_name": "Warner Robins, GA",
   "population": 199000,
-  "as_of": "2026-12-08",
+  "as_of": "2026-12-10",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13475800000000001",
@@ -4645,7 +4645,7 @@
       "source": "Census Business Dynamics Statistics (establishment entry rate, 2022); metro rate indexed to US=100"
     },
     "major_employers": {
-      "as_of": "2026-12-08",
+      "as_of": "2026-12-10",
       "employers": [
         {
           "name": "Medical Center of Central Georgia",
@@ -4660,12 +4660,20 @@
           "source_url": "https://en.wikipedia.org/wiki/Warner_Robins,_Georgia"
         },
         {
+          "name": "Pratt Industries",
+          "source_url": "https://georgia.org/press-releases/2023/georgia-based-pratt-industries-plans-new-manufacturing-facility-peach-county"
+        },
+        {
           "name": "New Manufacturing",
           "source_url": "https://www.selectgeorgia.com/georgiagrowth"
         },
         {
-          "name": "Anchor Glass Container Corporation",
-          "source_url": "https://www.savannahnow.com/story/business/2026/08/20/anchor-glass-warner-robins-ga-closing-fall-2026-heres-what-we-know/91372348007?gnt-cfr=1&gca-cat=p&gca-uir=false&gca-epti=z111502p001050c001050e006900v111502&gca-ft=48&gca-ds=sophi&gnt-djm=1"
+          "name": "Robins International Industrial Park",
+          "source_url": "https://georgia.org/sites/default/files/2021-02/fy21_q2_board_book.pdf"
+        },
+        {
+          "name": "Forsyth County School District",
+          "source_url": "https://www.savannahnow.com/story/business/2026/08/24/best-place-to-work-forbes-names-top-10-employers-in-georgia/91439995007"
         },
         {
           "name": "Southern Company",
@@ -4688,31 +4696,23 @@
           "source_url": "https://www.savannahnow.com/story/business/2026/08/24/best-place-to-work-forbes-names-top-10-employers-in-georgia/91439995007"
         },
         {
-          "name": "Forsyth County School District",
-          "source_url": "https://www.savannahnow.com/story/business/2026/08/24/best-place-to-work-forbes-names-top-10-employers-in-georgia/91439995007"
-        },
-        {
           "name": "Fort Valley State University",
           "source_url": "https://en.wikipedia.org/wiki/Central_Georgia"
         },
         {
           "name": "Georgia College",
           "source_url": "https://en.wikipedia.org/wiki/Central_Georgia"
-        },
-        {
-          "name": "Georgia Military College",
-          "source_url": "https://en.wikipedia.org/wiki/Central_Georgia"
         }
       ],
       "sources": [
         "https://en.wikipedia.org/wiki/Central_Georgia",
+        "https://georgia.org/press-releases/2023/georgia-based-pratt-industries-plans-new-manufacturing-facility-peach-county",
         "https://www.savannahnow.com/story/business/2026/08/24/best-place-to-work-forbes-names-top-10-employers-in-georgia/91439995007",
         "https://en.wikipedia.org/wiki/Warner_Robins,_Georgia",
         "https://www.savannahnow.com/story/news/2025/12/11/forbes-reveals-georgias-top-25-employers-from-chick-fil-a-to-delta-primerica/87700060007",
-        "https://www.savannahnow.com/story/business/2026/08/20/anchor-glass-warner-robins-ga-closing-fall-2026-heres-what-we-know/91372348007?gnt-cfr=1&gca-cat=p&gca-uir=false&gca-epti=z111502p001050c001050e006900v111502&gca-ft=48&gca-ds=sophi&gnt-djm=1",
+        "https://www.augustachronicle.com/story/news/2025/08/26/forbes-ranked-americas-best-employers-by-state-what-is-georgias/85830225007",
         "https://georgia.org/sites/default/files/2021-02/fy21_q2_board_book.pdf",
-        "https://en.wikipedia.org/wiki/Warner_Robins",
-        "http://en.wikipedia.org/wiki/Warner_Robins,_Georgia"
+        "https://en.wikipedia.org/wiki/Warner_Robins"
       ],
       "method": "Representative list auto-discovered via Tavily web search across chamber-of-commerce, development-authority and local-news sources. Not exhaustive; ordering approximates source frequency, not headcount."
     },

@@ -3,7 +3,7 @@
   "short_name": "Valdosta",
   "full_name": "Valdosta, GA",
   "population": 148000,
-  "as_of": "2026-12-08",
+  "as_of": "2026-12-10",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13466600000000001",
@@ -4624,74 +4624,74 @@
       "source": "Census Business Dynamics Statistics (establishment entry rate, 2022); metro rate indexed to US=100"
     },
     "major_employers": {
-      "as_of": "2026-12-08",
+      "as_of": "2026-12-10",
       "employers": [
         {
           "name": "Valdosta State University",
-          "source_url": "https://valdostadailytimes.com/2026/02/23/gary-wisenbaker-data-centers-whats-good-for-the-goose-is-good-for-the-gander"
-        },
-        {
-          "name": "ACE Electric",
-          "source_url": "https://www.selectgeorgia.com/blog/rural-transformation/one-valdosta-lowndes-interview"
+          "source_url": "https://valdostadailytimes.com/2018/06/17/big-business"
         },
         {
           "name": "South Georgia Medical Center",
-          "source_url": "https://valdostadailytimes.com/2014/05/07/chamber-names-world-class-employees-2"
+          "source_url": "https://valdostadailytimes.com/2018/06/10/public-employers"
         },
         {
-          "name": "Berry Global Manufacturing",
-          "source_url": "https://www.selectgeorgia.com/blog/rural-transformation/one-valdosta-lowndes-interview"
+          "name": "Corporation",
+          "source_url": "https://valdostadailytimes.com/2022/01/16/business-briefs-255"
         },
         {
-          "name": "Stratas Foods",
-          "source_url": "https://www.selectgeorgia.com/blog/rural-transformation/one-valdosta-lowndes-interview"
-        },
-        {
-          "name": "Smith Drug Company",
-          "source_url": "https://valdostadailytimes.com/2014/05/07/chamber-names-world-class-employees-2"
+          "name": "Ace Electric",
+          "source_url": "https://valdostadailytimes.com/2026/09/17/existing-industry-growth-brings-26-2-million-investment-77-new-jobs"
         },
         {
           "name": "Distribution Center",
           "source_url": "https://valdostadailytimes.com/2018/06/17/big-business"
         },
         {
-          "name": "New Hire Solutions",
+          "name": "Lowndes High School",
+          "source_url": "https://valdostadailytimes.com/2018/06/10/public-employers"
+        },
+        {
+          "name": "Prince Automotive Group",
+          "source_url": "https://valdostadailytimes.com/2022/01/16/business-briefs-255"
+        },
+        {
+          "name": "Smith Drug Company",
           "source_url": "https://valdostadailytimes.com/2014/05/07/chamber-names-world-class-employees-2"
         },
         {
-          "name": "CBJ Industries",
-          "source_url": "https://valdostadailytimes.com/2014/05/07/chamber-names-world-class-employees-2"
-        },
-        {
-          "name": "Community Bank of Georgia",
-          "source_url": "https://valdostadailytimes.com/2026/09/04/valdosta-lowndes-chamber-of-commerce-celebrates-record-breaking-2026-business-expo"
+          "name": "Valdosta High School",
+          "source_url": "https://valdostadailytimes.com/2018/06/10/public-employers"
         },
         {
           "name": "Azalea Health",
           "source_url": "https://valdostadailytimes.com/2014/05/07/chamber-names-world-class-employees-2"
         },
         {
-          "name": "Career Academy",
-          "source_url": "https://www.selectgeorgia.com/blog/rural-transformation/one-valdosta-lowndes-interview"
+          "name": "Colquitt County High School",
+          "source_url": "https://valdostadailytimes.com/2018/06/10/public-employers"
         },
         {
-          "name": "College",
-          "source_url": "https://www.selectgeorgia.com/blog/rural-transformation/one-valdosta-lowndes-interview"
+          "name": "New Hire Solutions",
+          "source_url": "https://valdostadailytimes.com/2014/05/07/chamber-names-world-class-employees-2"
         },
         {
-          "name": "Lowndes Co",
-          "source_url": "https://georgia.org/press-releases/2026/red-cats-blue-ops-inc-bring-hundreds-new-jobs-lowndes-county-manufacturing-facility"
+          "name": "Southern Regional Technical College",
+          "source_url": "https://valdostadailytimes.com/2018/06/10/public-employers"
+        },
+        {
+          "name": "Ace University",
+          "source_url": "https://valdostadailytimes.com/2026/09/17/existing-industry-growth-brings-26-2-million-investment-77-new-jobs"
         }
       ],
       "sources": [
+        "https://valdostadailytimes.com/2018/06/17/big-business",
+        "https://valdostadailytimes.com/2018/06/10/public-employers",
         "https://valdostadailytimes.com/2026/02/23/gary-wisenbaker-data-centers-whats-good-for-the-goose-is-good-for-the-gander",
-        "https://en.wikipedia.org/wiki/Valdosta_State_University",
-        "https://valdostadailytimes.com/2015/09/13/finding-the-competitive-edge",
-        "https://www.selectgeorgia.com/blog/rural-transformation/one-valdosta-lowndes-interview",
-        "https://georgia.org/press-releases/2026/red-cats-blue-ops-inc-bring-hundreds-new-jobs-lowndes-county-manufacturing-facility",
-        "https://valdostadailytimes.com/2026/09/04/valdosta-lowndes-chamber-of-commerce-celebrates-record-breaking-2026-business-expo",
+        "https://valdostadailytimes.com/2022/01/16/business-briefs-255",
         "https://valdostadailytimes.com/2014/05/07/chamber-names-world-class-employees-2",
-        "https://valdostadailytimes.com/2021/03/05/chamber-presents-annual-awards"
+        "https://valdostadailytimes.com/2026/09/17/existing-industry-growth-brings-26-2-million-investment-77-new-jobs",
+        "https://georgia.org/press-releases/2026/red-cats-blue-ops-inc-bring-hundreds-new-jobs-lowndes-county-manufacturing-facility",
+        "https://valdostadailytimes.com/2015/09/13/finding-the-competitive-edge"
       ],
       "method": "Representative list auto-discovered via Tavily web search across chamber-of-commerce, development-authority and local-news sources. Not exhaustive; ordering approximates source frequency, not headcount."
     },

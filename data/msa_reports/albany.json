@@ -3,7 +3,7 @@
   "short_name": "Albany",
   "full_name": "Albany, GA",
   "population": 146000,
-  "as_of": "2026-12-08",
+  "as_of": "2026-12-10",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13105000000000001",
@@ -4621,31 +4621,31 @@
       "source": "Census Business Dynamics Statistics (establishment entry rate, 2022); metro rate indexed to US=100"
     },
     "major_employers": {
-      "as_of": "2026-12-08",
+      "as_of": "2026-12-10",
       "employers": [
         {
           "name": "Marine Corps Logistics Base Albany",
           "source_url": "https://en.wikipedia.org/wiki/Albany,_Georgia"
         },
         {
-          "name": "Health",
-          "source_url": "https://en.wikipedia.org/wiki/Albany,_Georgia"
+          "name": "Albany Medical Center",
+          "source_url": "https://en.wikipedia.org/wiki/Capital_District_(New_York)"
         },
         {
-          "name": "Dougherty County School System",
-          "source_url": "https://albanyherald.com/news/employees-credited-with-companies-success"
+          "name": "Colony Bank",
+          "source_url": "https://georgia.org/sites/default/files/2020-10/georgia_safety_promise-10-5.pdf"
+        },
+        {
+          "name": "Health",
+          "source_url": "https://en.wikipedia.org/wiki/Albany,_Georgia"
         },
         {
           "name": "Manufacturing",
           "source_url": "https://en.wikipedia.org/wiki/Albany,_Georgia"
         },
         {
-          "name": "Academy",
-          "source_url": "https://albanyherald.com/news/local/education/albany-area-chamber-of-commerce-meeting-focuses-on-workforce-development"
-        },
-        {
-          "name": "Terry College of Business",
-          "source_url": "https://albanyherald.com/news/education-loss-of-population-among-biggest-drags-on-albany-area-economy"
+          "name": "NEOS Technologies",
+          "source_url": "https://georgia.org/sites/default/files/2020-10/georgia_safety_promise-10-5.pdf"
         },
         {
           "name": "AFLAC Inc",
@@ -4668,27 +4668,26 @@
           "source_url": "https://albanyherald.com/news/new-growth-for-albany"
         },
         {
-          "name": "ComNet Technical Solutions",
-          "source_url": null
-        },
-        {
-          "name": "Fitzgerald-based Colony Bankcorp Inc",
-          "source_url": "https://albanyherald.com/news/new-growth-for-albany"
-        },
-        {
           "name": "Flowers Foods Inc",
           "source_url": "https://albanyherald.com/news/new-growth-for-albany"
+        },
+        {
+          "name": "Genuine Parts Co",
+          "source_url": "https://albanyherald.com/news/new-growth-for-albany"
+        },
+        {
+          "name": "Insurance",
+          "source_url": "https://georgia.org/sites/default/files/2020-10/georgia_safety_promise-10-5.pdf"
         }
       ],
       "sources": [
         "https://en.wikipedia.org/wiki/Albany,_Georgia",
-        "https://albanyherald.com/news/education-loss-of-population-among-biggest-drags-on-albany-area-economy",
         "https://albanyherald.com/news/albany-tech-could-turn-out-more-mechanics-truck-drivers-with-proposed-project",
         "https://albanyherald.com/news/new-growth-for-albany",
-        "https://albanyherald.com/news/employees-credited-with-companies-success",
         "https://albanyherald.com/news/local/barbara-rivera-holmes-named-albany-area-chamber-of-commerce-ceo",
-        "https://albanyherald.com/news/local/military-honored-at-annual-albany-area-chamber-of-commerce-breakfast",
-        "https://albanyherald.com/news/local/albany-area-chamber-of-commerce-awarded-four-star-accreditation-by-u-s-chamber"
+        "https://georgia.org/sites/default/files/2020-10/georgia_safety_promise-10-5.pdf",
+        "https://albanyherald.com/news/local/albany-area-chamber-of-commerce-awarded-four-star-accreditation-by-u-s-chamber",
+        "https://en.wikipedia.org/wiki/Capital_District_(New_York)"
       ],
       "method": "Representative list auto-discovered via Tavily web search across chamber-of-commerce, development-authority and local-news sources. Not exhaustive; ordering approximates source frequency, not headcount."
     },

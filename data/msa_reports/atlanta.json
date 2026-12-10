@@ -3,7 +3,7 @@
   "short_name": "Atlanta",
   "full_name": "Atlanta-Sandy Springs-Alpharetta, GA",
   "population": 6307261,
-  "as_of": "2026-12-08",
+  "as_of": "2026-12-09",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13120600000000001",
@@ -5849,7 +5849,7 @@
       "source": "Census Business Dynamics Statistics (establishment entry rate, 2022); metro rate indexed to US=100"
     },
     "major_employers": {
-      "as_of": "2026-12-08",
+      "as_of": "2026-12-09",
       "employers": [
         {
           "name": "Healthcare",
@@ -5857,39 +5857,43 @@
         },
         {
           "name": "Southern Company",
-          "source_url": "https://en.wikipedia.org/wiki/Economy_of_Atlanta"
+          "source_url": "https://en.wikipedia.org/wiki/List_of_companies_in_Atlanta"
         },
         {
           "name": "The Coca-Cola Company",
-          "source_url": "https://en.wikipedia.org/wiki/Atlanta"
+          "source_url": "https://en.wikipedia.org/wiki/List_of_companies_in_Atlanta"
         },
         {
           "name": "Emory University",
-          "source_url": "https://en.wikipedia.org/wiki/Economy_of_Atlanta"
+          "source_url": "https://en.wikipedia.org/wiki/List_of_companies_in_Atlanta"
         },
         {
           "name": "Northside Hospital",
-          "source_url": "https://en.wikipedia.org/wiki/Economy_of_Atlanta"
+          "source_url": "https://en.wikipedia.org/wiki/List_of_companies_in_Atlanta"
         },
         {
           "name": "Wellstar Health System",
-          "source_url": "https://en.wikipedia.org/wiki/Economy_of_Atlanta"
+          "source_url": "https://en.wikipedia.org/wiki/List_of_companies_in_Atlanta"
+        },
+        {
+          "name": "Grady Health System",
+          "source_url": "https://en.wikipedia.org/wiki/List_of_companies_in_Atlanta"
+        },
+        {
+          "name": "Logistics",
+          "source_url": "https://en.wikipedia.org/wiki/List_of_companies_in_Atlanta"
+        },
+        {
+          "name": "Southwest Airlines",
+          "source_url": "https://en.wikipedia.org/wiki/List_of_companies_in_Atlanta"
         },
         {
           "name": "Industries Growing Faster",
           "source_url": "https://www.selectgeorgia.com/landing-pages/san-fran-to-atl/top-brands"
         },
         {
-          "name": "Grady Health System",
-          "source_url": "https://en.wikipedia.org/wiki/Economy_of_Atlanta"
-        },
-        {
-          "name": "Logistics",
-          "source_url": "https://en.wikipedia.org/wiki/Economy_of_Atlanta"
-        },
-        {
-          "name": "Southwest Airlines",
-          "source_url": "https://en.wikipedia.org/wiki/Economy_of_Atlanta"
+          "name": "Mohawk Industries",
+          "source_url": "https://www.savannahnow.com/story/news/state/2026/09/12/forbes-ranks-georgias-top-employers-from-delta-to-coca-cola/91715271007"
         },
         {
           "name": "Asbury Automotive Group",
@@ -5902,21 +5906,17 @@
         {
           "name": "Company City Sector Fortune",
           "source_url": "https://en.wikipedia.org/wiki/Metro_Atlanta"
-        },
-        {
-          "name": "Federal Reserve Bank of Atlanta",
-          "source_url": "https://www.selectgeorgia.com/discover-georgia/industries/why-atlanta/atl-is-culture"
         }
       ],
       "sources": [
+        "https://en.wikipedia.org/wiki/List_of_companies_in_Atlanta",
         "https://en.wikipedia.org/wiki/Economy_of_Atlanta",
         "https://en.wikipedia.org/wiki/Atlanta",
+        "https://georgia.org/regions/metro-atlanta-georgia",
         "https://services.selectgeorgia.com/data/documents/Atlanta_Federal_OZ_Prospectus.pdf",
+        "https://www.savannahnow.com/story/news/state/2026/09/12/forbes-ranks-georgias-top-employers-from-delta-to-coca-cola/91715271007",
         "https://www.selectgeorgia.com/landing-pages/san-fran-to-atl/top-brands",
-        "https://www.selectgeorgia.com/sxsw/top-brands",
-        "https://www.selectgeorgia.com/discover-georgia/industries/why-atlanta/atl-is-culture",
-        "https://www.selectgeorgia.com/discover-georgia/industries/fortune-500-list",
-        "https://en.wikipedia.org/wiki/List_of_companies_in_Atlanta"
+        "https://www.selectgeorgia.com/sxsw/top-brands"
       ],
       "method": "Representative list auto-discovered via Tavily web search across chamber-of-commerce, development-authority and local-news sources. Not exhaustive; ordering approximates source frequency, not headcount."
     },

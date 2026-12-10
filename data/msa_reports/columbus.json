@@ -3,7 +3,7 @@
   "short_name": "Columbus",
   "full_name": "Columbus, GA-AL",
   "population": 329000,
-  "as_of": "2026-12-08",
+  "as_of": "2026-12-09",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13179800000000001",
@@ -5649,74 +5649,74 @@
       "source": "Census Business Dynamics Statistics (establishment entry rate, 2022); metro rate indexed to US=100"
     },
     "major_employers": {
-      "as_of": "2026-12-08",
+      "as_of": "2026-12-09",
       "employers": [
         {
+          "name": "Columbus State University",
+          "source_url": "https://en.wikipedia.org/wiki/History_of_Columbus,_Georgia"
+        },
+        {
           "name": "Comprehensive Annual Financial Report",
-          "source_url": "http://en.wikipedia.org/wiki/Columbus,_Georgia"
+          "source_url": "https://en.wikipedia.org/wiki/History_of_Columbus,_Georgia"
         },
         {
           "name": "Muscogee County School District",
-          "source_url": "http://en.wikipedia.org/wiki/Columbus,_Georgia"
+          "source_url": "https://en.wikipedia.org/wiki/History_of_Columbus,_Georgia"
         },
         {
           "name": "Piedmont Columbus Regional Hospital",
-          "source_url": "http://en.wikipedia.org/wiki/Columbus,_Georgia"
+          "source_url": "https://en.wikipedia.org/wiki/History_of_Columbus,_Georgia"
         },
         {
-          "name": "Columbus State University",
-          "source_url": "http://en.wikipedia.org/wiki/Columbus,_Georgia"
+          "name": "St. Francis Hospital",
+          "source_url": "https://en.wikipedia.org/wiki/History_of_Columbus,_Georgia"
+        },
+        {
+          "name": "Cardinal Health",
+          "source_url": "https://en.wikipedia.org/wiki/List_of_largest_Central_Ohio_employers"
+        },
+        {
+          "name": "Nationwide Children's Hospital",
+          "source_url": "https://en.wikipedia.org/wiki/List_of_largest_Central_Ohio_employers"
         },
         {
           "name": "Nationwide Insurance",
           "source_url": "https://en.wikipedia.org/wiki/Economy_of_Columbus,_Ohio"
         },
         {
-          "name": "Columbus City Schools",
-          "source_url": "https://en.wikipedia.org/wiki/Columbus_metropolitan_area,_Ohio"
-        },
-        {
           "name": "Ohio State University",
           "source_url": "https://en.wikipedia.org/wiki/Columbus_metropolitan_area,_Ohio"
         },
         {
-          "name": "St. Francis Hospital",
-          "source_url": "http://en.wikipedia.org/wiki/Columbus,_Georgia"
-        },
-        {
-          "name": "Company",
+          "name": "American Electric Power",
           "source_url": "https://en.wikipedia.org/wiki/List_of_largest_Central_Ohio_employers"
         },
         {
-          "name": "Health Care",
-          "source_url": "https://en.wikipedia.org/wiki/List_of_largest_Central_Ohio_employers"
+          "name": "Columbus City Schools",
+          "source_url": "https://en.wikipedia.org/wiki/Columbus_metropolitan_area,_Ohio"
         },
         {
-          "name": "Manufacturing",
+          "name": "Worthington Industries",
           "source_url": "https://en.wikipedia.org/wiki/List_of_largest_Central_Ohio_employers"
         },
         {
           "name": "Bradley Co",
-          "source_url": "http://en.wikipedia.org/wiki/Columbus,_Georgia"
+          "source_url": "https://en.wikipedia.org/wiki/History_of_Columbus,_Georgia"
         },
         {
-          "name": "Automotive",
-          "source_url": "https://georgia.org"
-        },
-        {
-          "name": "Commerce National Bank",
-          "source_url": "https://en.wikipedia.org/wiki/Columbus,_Ohio_metropolitan_area"
+          "name": "Health Care",
+          "source_url": "https://en.wikipedia.org/wiki/List_of_largest_Central_Ohio_employers"
         }
       ],
       "sources": [
-        "http://en.wikipedia.org/wiki/Columbus,_Georgia",
-        "https://en.wikipedia.org/wiki/Columbus,_Georgia?printable=yes",
+        "https://en.wikipedia.org/wiki/History_of_Columbus,_Georgia",
         "https://en.wikipedia.org/wiki/Columbus,_Georgia",
         "https://www.selectgeorgia.com/about-us/our-team/regional-development/andrew-camp-west",
         "https://www.selectgeorgia.com/blog/columbus-georgia-a-home-for-headquarters",
-        "https://en.wikipedia.org/wiki/List_of_largest_Central_Ohio_employers",
-        "https://georgia.org",
-        "https://en.wikipedia.org/wiki/Economy_of_Columbus,_Ohio"
+        "https://georgia.org/why-georgia/regions-georgia/west-georgia",
+        "https://www.savannahnow.com/story/news/2025/12/11/forbes-reveals-georgias-top-25-employers-from-chick-fil-a-to-delta-primerica/87700060007",
+        "https://www.onlineathens.com/story/news/2026/02/24/forbes-ranked-2-georgia-businesses-among-top-50-large-employers-in-us/88828522007",
+        "https://en.wikipedia.org/wiki/List_of_largest_Central_Ohio_employers"
       ],
       "method": "Representative list auto-discovered via Tavily web search across chamber-of-commerce, development-authority and local-news sources. Not exhaustive; ordering approximates source frequency, not headcount."
     },
