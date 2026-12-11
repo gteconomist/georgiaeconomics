@@ -3,7 +3,7 @@
   "short_name": "Savannah",
   "full_name": "Savannah, GA",
   "population": 410000,
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-11",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13423400000000001",
@@ -5731,7 +5731,7 @@
       "source": "Census Business Dynamics Statistics (establishment entry rate, 2022); metro rate indexed to US=100"
     },
     "major_employers": {
-      "as_of": "2026-12-09",
+      "as_of": "2026-12-11",
       "employers": [
         {
           "name": "Gulfstream Aerospace Corporation",
@@ -5742,63 +5742,63 @@
           "source_url": "https://www.savannahnow.com/story/news/2026/02/24/forbes-ranked-2-georgia-businesses-among-top-50-large-employers-in-us/88828522007"
         },
         {
-          "name": "Mitsubishi Power Systems",
-          "source_url": "https://www.selectgeorgia.com/yourgeorgia/why-savannah-HQ/culture-in-atlanta"
-        },
-        {
-          "name": "Port of Savannah",
-          "source_url": "https://en.wikipedia.org/wiki/Savannah,_Georgia_metropolitan_area"
-        },
-        {
           "name": "Savannah College of Art",
           "source_url": "https://www.selectgeorgia.com/yourgeorgia/why-savannah-HQ/culture-in-atlanta"
-        },
-        {
-          "name": "Colony Bank",
-          "source_url": "https://www.savannahnow.com/story/business/2013/02/19/understanding-purpose-savannah-chamber/13655438007"
-        },
-        {
-          "name": "Arboris LLC",
-          "source_url": "https://www.savannahnow.com/story/news/2006/09/03/number-high-paying-jobs-savannah/13828107007"
-        },
-        {
-          "name": "First Citizens Bank",
-          "source_url": "https://www.savannahnow.com/story/business/2013/02/19/understanding-purpose-savannah-chamber/13655438007"
-        },
-        {
-          "name": "Forsyth County School District",
-          "source_url": "https://www.savannahnow.com/story/news/2026/02/24/forbes-ranked-2-georgia-businesses-among-top-50-large-employers-in-us/88828522007"
-        },
-        {
-          "name": "Liberty Mutual Insurance",
-          "source_url": "https://www.savannahnow.com/story/business/2013/02/19/understanding-purpose-savannah-chamber/13655438007"
-        },
-        {
-          "name": "St. Jude Children's Research Hospital",
-          "source_url": "https://www.savannahnow.com/story/news/2026/02/24/forbes-ranked-2-georgia-businesses-among-top-50-large-employers-in-us/88828522007"
-        },
-        {
-          "name": "Georgia Power",
-          "source_url": "https://www.savannahnow.com/story/news/2026/02/24/forbes-ranked-2-georgia-businesses-among-top-50-large-employers-in-us/88828522007"
         },
         {
           "name": "Georgia Southern University",
           "source_url": "https://www.savannahnow.com/story/news/2026/02/24/forbes-ranked-2-georgia-businesses-among-top-50-large-employers-in-us/88828522007"
         },
         {
-          "name": "Savannah Economic Development Authority",
-          "source_url": "https://www.savannahnow.com/story/business/2023/10/19/savannah-chamber-of-commerce-holds-awards-banquet-at-hyatt-regency/71242380007"
+          "name": "Mitsubishi Power Systems",
+          "source_url": "https://www.selectgeorgia.com/yourgeorgia/why-savannah-HQ/culture-in-atlanta"
+        },
+        {
+          "name": "Savannah State University",
+          "source_url": "https://en.wikipedia.org/wiki/Savannah_metropolitan_area"
+        },
+        {
+          "name": "Liberty Mutual Insurance",
+          "source_url": "https://www.savannahnow.com/story/business/2013/02/19/understanding-purpose-savannah-chamber/13655438007"
+        },
+        {
+          "name": "Southern Company",
+          "source_url": "https://www.savannahnow.com/story/news/2025/12/11/forbes-reveals-georgias-top-25-employers-from-chick-fil-a-to-delta-primerica/87700060007"
+        },
+        {
+          "name": "St. Jude Children's Research Hospital",
+          "source_url": "https://www.savannahnow.com/story/news/2026/02/24/forbes-ranked-2-georgia-businesses-among-top-50-large-employers-in-us/88828522007"
+        },
+        {
+          "name": "Asbury Automotive Group",
+          "source_url": "https://www.savannahnow.com/story/news/2025/12/11/forbes-reveals-georgias-top-25-employers-from-chick-fil-a-to-delta-primerica/87700060007"
+        },
+        {
+          "name": "Carpet",
+          "source_url": "https://www.savannahnow.com/story/news/2025/12/11/forbes-reveals-georgias-top-25-employers-from-chick-fil-a-to-delta-primerica/87700060007"
+        },
+        {
+          "name": "Chart Industries",
+          "source_url": "https://www.savannahnow.com/story/news/2025/12/11/forbes-reveals-georgias-top-25-employers-from-chick-fil-a-to-delta-primerica/87700060007"
+        },
+        {
+          "name": "Colony Bank",
+          "source_url": "https://www.savannahnow.com/story/business/2013/02/19/understanding-purpose-savannah-chamber/13655438007"
+        },
+        {
+          "name": "Cylinders Gas Manufacturing",
+          "source_url": "https://www.savannahnow.com/story/news/2025/12/11/forbes-reveals-georgias-top-25-employers-from-chick-fil-a-to-delta-primerica/87700060007"
         }
       ],
       "sources": [
         "https://en.wikipedia.org/wiki/Savannah,_Georgia",
-        "https://en.wikipedia.org/wiki/Savannah,_Georgia_(U.S._state)",
         "https://www.selectgeorgia.com/yourgeorgia/why-savannah-HQ/culture-in-atlanta",
+        "https://www.savannahnow.com/story/news/2025/12/11/forbes-reveals-georgias-top-25-employers-from-chick-fil-a-to-delta-primerica/87700060007",
         "https://www.savannahnow.com/story/news/2026/02/24/forbes-ranked-2-georgia-businesses-among-top-50-large-employers-in-us/88828522007",
-        "https://en.wikipedia.org/wiki/Savannah,_Georgia_metropolitan_area",
-        "https://www.savannahnow.com/story/news/2025/09/05/forbes-ranked-georgias-best-employers-highlighting-these-companies/85987718007",
-        "https://en.wikipedia.org/wiki/en:Savannah,_Georgia",
-        "https://www.savannahnow.com/story/business/2013/02/19/understanding-purpose-savannah-chamber/13655438007"
+        "https://en.wikipedia.org/wiki/Savannah_metropolitan_area",
+        "https://www.savannahnow.com/story/business/2013/02/19/understanding-purpose-savannah-chamber/13655438007",
+        "https://www.savannahnow.com/story/business/employment/2026/10/28/forbes-ranked-americas-dream-employers-including-2-in-georgia/92475848007",
+        "https://www.savannahnow.com/story/news/2018/11/29/online-retailer-wayfair-bringing-1000-jobs-45-million-to-savannah/7984338007"
       ],
       "method": "Representative list auto-discovered via Tavily web search across chamber-of-commerce, development-authority and local-news sources. Not exhaustive; ordering approximates source frequency, not headcount."
     },
@@ -6349,8 +6349,8 @@
     "fhfa_hpi": "live",
     "census_pep": "live",
     "census_acs_demographics": "live",
-    "bea_gmp": "live",
-    "bea_personal_income": "live",
+    "bea_gmp": "stale",
+    "bea_personal_income": "stale",
     "qcew_industry_shares": "live",
     "qcew_yoy_changes": "live",
     "qcew_3digit": "live",

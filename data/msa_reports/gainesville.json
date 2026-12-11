@@ -3,7 +3,7 @@
   "short_name": "Gainesville",
   "full_name": "Gainesville, GA",
   "population": 211000,
-  "as_of": "2026-12-10",
+  "as_of": "2026-12-11",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13235800000000001",
@@ -5723,10 +5723,10 @@
       "source": "Census Business Dynamics Statistics (establishment entry rate, 2022); metro rate indexed to US=100"
     },
     "major_employers": {
-      "as_of": "2026-12-10",
+      "as_of": "2026-12-11",
       "employers": [
         {
-          "name": "The Longstreet Clinic",
+          "name": "Northeast Georgia Health System",
           "source_url": "https://en.wikipedia.org/wiki/Gainesville,_GA"
         },
         {
@@ -5734,11 +5734,11 @@
           "source_url": "https://en.wikipedia.org/wiki/Gainesville,_GA"
         },
         {
-          "name": "Koch Foods",
+          "name": "The Longstreet Clinic",
           "source_url": "https://en.wikipedia.org/wiki/Gainesville,_GA"
         },
         {
-          "name": "Northeast Georgia Health System",
+          "name": "Koch Foods",
           "source_url": "https://en.wikipedia.org/wiki/Gainesville,_GA"
         },
         {
@@ -5754,11 +5754,7 @@
           "source_url": "https://en.wikipedia.org/wiki/Gainesville,_Florida"
         },
         {
-          "name": "HCA Florida North Florida Hospital",
-          "source_url": "https://en.wikipedia.org/wiki/North_Central_Florida"
-        },
-        {
-          "name": "Santa Fe College",
+          "name": "Annual Comprehensive Financial Report",
           "source_url": "https://en.wikipedia.org/wiki/Gainesville,_Florida"
         },
         {
@@ -5770,6 +5766,10 @@
           "source_url": "https://www.gainesvilletimes.com/news/business-archived/chamber-honors-3-companies-as-the-years-best-in-hall"
         },
         {
+          "name": "Santa Fe College",
+          "source_url": "https://en.wikipedia.org/wiki/Gainesville,_Florida"
+        },
+        {
           "name": "The Jaeger Co",
           "source_url": "https://www.gainesvilletimes.com/news/simpson-jaeger-companies-win-hall-chambers-top-awards"
         },
@@ -5778,19 +5778,19 @@
           "source_url": "https://en.wikipedia.org/wiki/North_Central_Florida"
         },
         {
-          "name": "Veterans Affairs Medical Center",
+          "name": "HCA Florida North Florida Hospital",
           "source_url": "https://en.wikipedia.org/wiki/North_Central_Florida"
         }
       ],
       "sources": [
         "https://en.wikipedia.org/wiki/Gainesville,_GA",
         "https://en.wikipedia.org/wiki/Gainesville,_Georgia",
+        "https://www.augustachronicle.com/story/news/2025/05/14/hgtv-up-and-coming-small-cities-why-this-georgia-town-made-the-list-gainesville-ga/83602820007",
+        "https://www.gainesvilletimes.com/news/health-care/nghs-named-top-employer-georgia-forbes-magazine",
         "https://georgia.org/press-releases/2026/cirkla-bring-140-new-jobs-hall-county",
-        "https://en.wikipedia.org/wiki/Gainesville,_Florida",
         "https://www.gainesvilletimes.com/news/business-archived/chamber-honors-3-companies-as-the-years-best-in-hall",
         "https://www.gainesvilletimes.com/news/business-archived/hall-chamber-of-commerce-honors-2-local-businesses",
-        "https://www.gainesvilletimes.com/news/simpson-jaeger-companies-win-hall-chambers-top-awards",
-        "https://www.gainesvilletimes.com/news/business-archived/gainesville-approves-5m-bond-for-ims-gear-georgia"
+        "https://www.gainesvilletimes.com/news/simpson-jaeger-companies-win-hall-chambers-top-awards"
       ],
       "method": "Representative list auto-discovered via Tavily web search across chamber-of-commerce, development-authority and local-news sources. Not exhaustive; ordering approximates source frequency, not headcount."
     },
@@ -6336,8 +6336,8 @@
     "fhfa_hpi": "live",
     "census_pep": "live",
     "census_acs_demographics": "live",
-    "bea_gmp": "live",
-    "bea_personal_income": "live",
+    "bea_gmp": "stale",
+    "bea_personal_income": "stale",
     "qcew_industry_shares": "live",
     "qcew_yoy_changes": "live",
     "qcew_3digit": "live",

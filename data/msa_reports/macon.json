@@ -3,7 +3,7 @@
   "short_name": "Macon",
   "full_name": "Macon-Bibb County, GA",
   "population": 232000,
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-11",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13314200000000001",
@@ -5651,14 +5651,10 @@
       "source": "Census Business Dynamics Statistics (establishment entry rate, 2022); metro rate indexed to US=100"
     },
     "major_employers": {
-      "as_of": "2026-12-09",
+      "as_of": "2026-12-11",
       "employers": [
         {
           "name": "Atrium Health Navicent",
-          "source_url": "https://en.wikipedia.org/wiki/Macon,_Georgia"
-        },
-        {
-          "name": "Mercer University",
           "source_url": "https://en.wikipedia.org/wiki/Macon,_Georgia"
         },
         {
@@ -5666,8 +5662,12 @@
           "source_url": "https://en.wikipedia.org/wiki/Macon,_Georgia"
         },
         {
-          "name": "Medical Center of Central Georgia",
-          "source_url": "https://en.wikipedia.org/wiki/Central_Georgia"
+          "name": "Mercer University",
+          "source_url": "https://en.wikipedia.org/wiki/Macon,_Georgia"
+        },
+        {
+          "name": "ArcelorMittal Building Solutions",
+          "source_url": "https://georgia.org/press-releases/2026/arcelormittal-building-solutions-brings-north-american-hq-macon-bibb"
         },
         {
           "name": "Norfolk Southern Railway's Brosnan Yard",
@@ -5682,31 +5682,31 @@
           "source_url": "https://en.wikipedia.org/wiki/Central_Georgia"
         },
         {
+          "name": "Defense Systems",
+          "source_url": "https://www.selectgeorgia.com/about-us/our-team/regional-development/ryan-waldrep-central"
+        },
+        {
           "name": "Houston Healthcare",
           "source_url": "https://en.wikipedia.org/wiki/Central_Georgia"
         },
         {
-          "name": "ArcelorMittal Building Solutions Brings North American",
-          "source_url": "https://georgia.org/press-releases/2026/arcelormittal-building-solutions-brings-north-american-hq-macon-bibb"
+          "name": "Medical Center of Central Georgia",
+          "source_url": "https://en.wikipedia.org/wiki/Central_Georgia"
         },
         {
           "name": "Navicent Health Medical Center",
           "source_url": "https://www.selectgeorgia.com/about-us/our-team/regional-development/ryan-waldrep-central"
         },
         {
+          "name": "Stevens Aerospace",
+          "source_url": "https://www.selectgeorgia.com/about-us/our-team/regional-development/ryan-waldrep-central"
+        },
+        {
+          "name": "Aerospace Industry",
+          "source_url": "https://www.selectgeorgia.com/about-us/our-team/regional-development/ryan-waldrep-central"
+        },
+        {
           "name": "Central Georgia Technical College",
-          "source_url": "https://en.wikipedia.org/wiki/Central_Georgia"
-        },
-        {
-          "name": "Chief Manufacturing",
-          "source_url": "https://en.wikipedia.org/wiki/Central_Georgia"
-        },
-        {
-          "name": "Criterion Technologies",
-          "source_url": "https://en.wikipedia.org/wiki/Central_Georgia"
-        },
-        {
-          "name": "Fort Valley State University",
           "source_url": "https://en.wikipedia.org/wiki/Central_Georgia"
         }
       ],
@@ -5714,10 +5714,7 @@
         "https://en.wikipedia.org/wiki/Macon,_Georgia",
         "https://en.wikipedia.org/wiki/Central_Georgia",
         "https://georgia.org/press-releases/2026/arcelormittal-building-solutions-brings-north-american-hq-macon-bibb",
-        "https://www.selectgeorgia.com/about-us/our-team/regional-development/ryan-waldrep-central",
-        "https://www.selectgeorgia.com/blog/rural-transformation/create-program-2023-macon",
-        "https://valdostadailytimes.com/2018/06/17/big-business",
-        "https://www.selectgeorgia.com/blog/mro-industry-georgia"
+        "https://www.selectgeorgia.com/about-us/our-team/regional-development/ryan-waldrep-central"
       ],
       "method": "Representative list auto-discovered via Tavily web search across chamber-of-commerce, development-authority and local-news sources. Not exhaustive; ordering approximates source frequency, not headcount."
     },
@@ -6263,8 +6260,8 @@
     "fhfa_hpi": "live",
     "census_pep": "live",
     "census_acs_demographics": "live",
-    "bea_gmp": "live",
-    "bea_personal_income": "live",
+    "bea_gmp": "stale",
+    "bea_personal_income": "stale",
     "qcew_industry_shares": "live",
     "qcew_yoy_changes": "stale",
     "qcew_3digit": "live",

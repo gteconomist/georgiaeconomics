@@ -3,7 +3,7 @@
   "short_name": "Rome",
   "full_name": "Rome, GA",
   "population": 99000,
-  "as_of": "2026-12-10",
+  "as_of": "2026-12-11",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13406600000000001",
@@ -4903,27 +4903,23 @@
       "source": "Census Business Dynamics Statistics (establishment entry rate, 2022); metro rate indexed to US=100"
     },
     "major_employers": {
-      "as_of": "2026-12-10",
+      "as_of": "2026-12-11",
       "employers": [
+        {
+          "name": "State Mutual Insurance Company",
+          "source_url": "https://en.wikipedia.org/wiki/Rome,_Georgia"
+        },
+        {
+          "name": "Suzuki Manufacturing of America",
+          "source_url": "https://en.wikipedia.org/wiki/Rome,_Georgia"
+        },
         {
           "name": "Atrium Health Floyd",
           "source_url": "https://en.wikipedia.org/wiki/Atrium_Health_Floyd"
         },
         {
-          "name": "State Mutual Insurance Company",
-          "source_url": "https://en.wikipedia.org/wiki/Rome%2C_Georgia"
-        },
-        {
-          "name": "Suzuki Manufacturing of America",
-          "source_url": "https://en.wikipedia.org/wiki/Rome%2C_Georgia"
-        },
-        {
           "name": "Floyd Medical Center",
           "source_url": "https://en.wikipedia.org/wiki/Atrium_Health_Floyd"
-        },
-        {
-          "name": "Greater Rome Existing Industries Association",
-          "source_url": "https://www.northwestgeorgianews.com/rome/business/rome-floyd-chamber-celebrates-rome-industries/article_34aae01c-d8ff-11ef-b2a8-a38613426472.html"
         },
         {
           "name": "Harbin Clinic",
@@ -4931,7 +4927,7 @@
         },
         {
           "name": "Kerry Group",
-          "source_url": "https://en.wikipedia.org/wiki/Rome%2C_Georgia"
+          "source_url": "http://en.wikipedia.org/wiki/Rome,_Georgia"
         },
         {
           "name": "Medical College of Georgia",
@@ -4946,16 +4942,20 @@
           "source_url": "https://www.northwestgeorgianews.com/rome/business/rome-floyd-chamber-celebrates-rome-industries/article_34aae01c-d8ff-11ef-b2a8-a38613426472.html"
         },
         {
-          "name": "Aerospace",
-          "source_url": "https://en.wikipedia.org/wiki/List_of_largest_Italian_companies"
-        },
-        {
           "name": "Floyd Hospital",
           "source_url": "https://en.wikipedia.org/wiki/Atrium_Health_Floyd"
         },
         {
-          "name": "Homegrown Family Foods",
-          "source_url": null
+          "name": "General Electric",
+          "source_url": "http://en.wikipedia.org/wiki/Rome,_Georgia"
+        },
+        {
+          "name": "Georgia Health Sciences University",
+          "source_url": "https://en.wikipedia.org/wiki/Rome,_Georgia"
+        },
+        {
+          "name": "Greater Rome Existing Industries Association",
+          "source_url": "https://www.northwestgeorgianews.com/rome/business/rome-floyd-chamber-celebrates-rome-industries/article_34aae01c-d8ff-11ef-b2a8-a38613426472.html"
         },
         {
           "name": "Rome Floyd Chamber Celebrates Rome Industries",
@@ -4964,13 +4964,13 @@
       ],
       "sources": [
         "https://en.wikipedia.org/wiki/Atrium_Health_Floyd",
-        "https://en.wikipedia.org/wiki/Rome%2C_Georgia",
-        "https://www.northwestgeorgianews.com/polk_standard_journal/business/local/workforce-expo-job-fair-to-connect-job-seekers-with-area-employers/article_328dd196-da96-4a46-abeb-afbe72e94751.html",
         "https://en.wikipedia.org/wiki/Rome,_Georgia",
-        "https://www.northwestgeorgianews.com/elaina-beeman/article_f84a6e67-bbc1-4f9c-b010-175e673e5947.html",
+        "http://en.wikipedia.org/wiki/Rome,_Georgia",
+        "https://en.wikipedia.org/wiki/Rome%2C_Georgia",
         "https://www.northwestgeorgianews.com/rome/business/rome-floyd-chamber-celebrates-rome-industries/article_34aae01c-d8ff-11ef-b2a8-a38613426472.html",
         "https://georgia.org/sites/default/files/2023-01/lowes_4.pdf",
-        "https://en.wikipedia.org/wiki/List_of_largest_Italian_companies"
+        "https://en.wikipedia.org/wiki/List_of_largest_Italian_companies",
+        "https://en.wikipedia.org/wiki/Economy_of_Rome"
       ],
       "method": "Representative list auto-discovered via Tavily web search across chamber-of-commerce, development-authority and local-news sources. Not exhaustive; ordering approximates source frequency, not headcount."
     },
@@ -5409,8 +5409,8 @@
     "fhfa_hpi": "live",
     "census_pep": "live",
     "census_acs_demographics": "live",
-    "bea_gmp": "live",
-    "bea_personal_income": "live",
+    "bea_gmp": "stale",
+    "bea_personal_income": "stale",
     "qcew_industry_shares": "live",
     "qcew_yoy_changes": "live",
     "qcew_3digit": "live",

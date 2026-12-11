@@ -3,7 +3,7 @@
   "short_name": "Dalton",
   "full_name": "Dalton, GA",
   "population": 143000,
-  "as_of": "2026-12-10",
+  "as_of": "2026-12-11",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13191400000000001",
@@ -5013,7 +5013,7 @@
       "source": "Census Business Dynamics Statistics (establishment entry rate, 2022); metro rate indexed to US=100"
     },
     "major_employers": {
-      "as_of": "2026-12-10",
+      "as_of": "2026-12-11",
       "employers": [
         {
           "name": "Shaw Industries",
@@ -5024,24 +5024,36 @@
           "source_url": "https://en.wikipedia.org/w/index.php?title=Dalton%2C_Georgia&oldid=1330165397"
         },
         {
-          "name": "Dalton Public Schools",
-          "source_url": "https://valdostadailytimes.com/2018/06/10/public-employers"
+          "name": "Health One Alliance",
+          "source_url": "https://www.selectgeorgia.com/blog/project-purpose"
         },
         {
-          "name": "Dalton-Whitfield Joint Development Authority",
-          "source_url": "https://valdostadailytimes.com/2018/06/10/public-employers"
-        },
-        {
-          "name": "Archbold Medical Center",
-          "source_url": "https://valdostadailytimes.com/2018/06/10/public-employers"
+          "name": "Franklin County Industrial Building Authority",
+          "source_url": "https://www.augustachronicle.com/story/business/2010/10/08/plant-closing-costs-ne-ga-200-jobs/14578893007"
         },
         {
           "name": "Georgia Academy",
           "source_url": "https://www.selectgeorgia.com/about-us/our-team/regional-development/tamara-brock-nw"
         },
         {
+          "name": "Georgia Northwestern Technical College's Dalton",
+          "source_url": "https://www.selectgeorgia.com/blog/project-purpose"
+        },
+        {
+          "name": "Joint Development Authority",
+          "source_url": "https://www.selectgeorgia.com/blog/project-purpose"
+        },
+        {
           "name": "Piedmont Hospital",
           "source_url": "https://www.ajc.com/business/belgian-firm-bringing-jobs-dalton/0bMJRwx4y3gW9cNhQDJV2I"
+        },
+        {
+          "name": "QCells Factory",
+          "source_url": "https://www.ajc.com/news/at-mid-year-2023-heres-georgia-largest-job-recruitment-announcements/5AHDAO5NB5EJTN2DOX3R2CIYW4"
+        },
+        {
+          "name": "Rosedale Transport Inc",
+          "source_url": "https://www.augustachronicle.com/story/business/2012/09/02/amid-record-job-losses-and-blows-industry-nations-carpet-capital-struggles/14484706007"
         },
         {
           "name": "University of Georgia",
@@ -5050,12 +5062,13 @@
       ],
       "sources": [
         "https://en.wikipedia.org/w/index.php?title=Dalton%2C_Georgia&oldid=1330165397",
-        "https://valdostadailytimes.com/2018/06/10/public-employers",
+        "https://en.wikipedia.org/w/index.php?title=Dalton%2C_Georgia&oldid=1370992859",
         "https://www.selectgeorgia.com/about-us/our-team/regional-development/tamara-brock-nw",
+        "https://www.selectgeorgia.com/blog/project-purpose",
         "https://valdostadailytimes.com/2017/09/11/questions-and-answers-with-shaw-industries-ceo-vance-bell",
+        "https://www.augustachronicle.com/story/business/2012/09/02/amid-record-job-losses-and-blows-industry-nations-carpet-capital-struggles/14484706007",
         "https://en.wikipedia.org/wiki/Dalton,_Georgia",
-        "https://www.ajc.com/business/belgian-firm-bringing-jobs-dalton/0bMJRwx4y3gW9cNhQDJV2I",
-        "https://www.ajc.com/business/dalton-augusta-worst-for-job-losses-lately/qWPbpKazCnZFJtn1Kel1RM"
+        "https://www.ajc.com/business/belgian-firm-bringing-jobs-dalton/0bMJRwx4y3gW9cNhQDJV2I"
       ],
       "method": "Representative list auto-discovered via Tavily web search across chamber-of-commerce, development-authority and local-news sources. Not exhaustive; ordering approximates source frequency, not headcount."
     },
@@ -5601,8 +5614,8 @@
     "fhfa_hpi": "live",
     "census_pep": "live",
     "census_acs_demographics": "live",
-    "bea_gmp": "live",
-    "bea_personal_income": "live",
+    "bea_gmp": "stale",
+    "bea_personal_income": "stale",
     "qcew_industry_shares": "live",
     "qcew_yoy_changes": "live",
     "qcew_3digit": "live",

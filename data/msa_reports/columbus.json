@@ -3,7 +3,7 @@
   "short_name": "Columbus",
   "full_name": "Columbus, GA-AL",
   "population": 329000,
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-11",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13179800000000001",
@@ -5649,12 +5649,8 @@
       "source": "Census Business Dynamics Statistics (establishment entry rate, 2022); metro rate indexed to US=100"
     },
     "major_employers": {
-      "as_of": "2026-12-09",
+      "as_of": "2026-12-11",
       "employers": [
-        {
-          "name": "Columbus State University",
-          "source_url": "https://en.wikipedia.org/wiki/History_of_Columbus,_Georgia"
-        },
         {
           "name": "Comprehensive Annual Financial Report",
           "source_url": "https://en.wikipedia.org/wiki/History_of_Columbus,_Georgia"
@@ -5668,36 +5664,12 @@
           "source_url": "https://en.wikipedia.org/wiki/History_of_Columbus,_Georgia"
         },
         {
-          "name": "St. Francis Hospital",
+          "name": "Columbus State University",
           "source_url": "https://en.wikipedia.org/wiki/History_of_Columbus,_Georgia"
-        },
-        {
-          "name": "Cardinal Health",
-          "source_url": "https://en.wikipedia.org/wiki/List_of_largest_Central_Ohio_employers"
-        },
-        {
-          "name": "Nationwide Children's Hospital",
-          "source_url": "https://en.wikipedia.org/wiki/List_of_largest_Central_Ohio_employers"
-        },
-        {
-          "name": "Nationwide Insurance",
-          "source_url": "https://en.wikipedia.org/wiki/Economy_of_Columbus,_Ohio"
         },
         {
           "name": "Ohio State University",
           "source_url": "https://en.wikipedia.org/wiki/Columbus_metropolitan_area,_Ohio"
-        },
-        {
-          "name": "American Electric Power",
-          "source_url": "https://en.wikipedia.org/wiki/List_of_largest_Central_Ohio_employers"
-        },
-        {
-          "name": "Columbus City Schools",
-          "source_url": "https://en.wikipedia.org/wiki/Columbus_metropolitan_area,_Ohio"
-        },
-        {
-          "name": "Worthington Industries",
-          "source_url": "https://en.wikipedia.org/wiki/List_of_largest_Central_Ohio_employers"
         },
         {
           "name": "Bradley Co",
@@ -5706,17 +5678,45 @@
         {
           "name": "Health Care",
           "source_url": "https://en.wikipedia.org/wiki/List_of_largest_Central_Ohio_employers"
+        },
+        {
+          "name": "Manufacturing",
+          "source_url": "https://en.wikipedia.org/wiki/List_of_largest_Central_Ohio_employers"
+        },
+        {
+          "name": "Nationwide Insurance",
+          "source_url": "https://en.wikipedia.org/wiki/Economy_of_Columbus,_Ohio"
+        },
+        {
+          "name": "St. Francis Hospital",
+          "source_url": "https://en.wikipedia.org/wiki/History_of_Columbus,_Georgia"
+        },
+        {
+          "name": "Worthington Industries",
+          "source_url": "https://en.wikipedia.org/wiki/List_of_largest_Central_Ohio_employers"
+        },
+        {
+          "name": "American Electric Power",
+          "source_url": "https://en.wikipedia.org/wiki/List_of_largest_Central_Ohio_employers"
+        },
+        {
+          "name": "Cardinal Health",
+          "source_url": "https://en.wikipedia.org/wiki/List_of_largest_Central_Ohio_employers"
+        },
+        {
+          "name": "Columbus City Schools",
+          "source_url": "https://en.wikipedia.org/wiki/Columbus_metropolitan_area,_Ohio"
         }
       ],
       "sources": [
         "https://en.wikipedia.org/wiki/History_of_Columbus,_Georgia",
         "https://en.wikipedia.org/wiki/Columbus,_Georgia",
-        "https://www.selectgeorgia.com/about-us/our-team/regional-development/andrew-camp-west",
         "https://www.selectgeorgia.com/blog/columbus-georgia-a-home-for-headquarters",
         "https://georgia.org/why-georgia/regions-georgia/west-georgia",
-        "https://www.savannahnow.com/story/news/2025/12/11/forbes-reveals-georgias-top-25-employers-from-chick-fil-a-to-delta-primerica/87700060007",
-        "https://www.onlineathens.com/story/news/2026/02/24/forbes-ranked-2-georgia-businesses-among-top-50-large-employers-in-us/88828522007",
-        "https://en.wikipedia.org/wiki/List_of_largest_Central_Ohio_employers"
+        "https://www.georgia.org/regions/west-georgia",
+        "https://en.wikipedia.org/wiki/List_of_largest_Central_Ohio_employers",
+        "https://georgia.org",
+        "https://en.wikipedia.org/wiki/Economy_of_Columbus,_Ohio"
       ],
       "method": "Representative list auto-discovered via Tavily web search across chamber-of-commerce, development-authority and local-news sources. Not exhaustive; ordering approximates source frequency, not headcount."
     },
@@ -6262,8 +6262,8 @@
     "fhfa_hpi": "live",
     "census_pep": "live",
     "census_acs_demographics": "live",
-    "bea_gmp": "live",
-    "bea_personal_income": "live",
+    "bea_gmp": "stale",
+    "bea_personal_income": "stale",
     "qcew_industry_shares": "live",
     "qcew_yoy_changes": "stale",
     "qcew_3digit": "live",

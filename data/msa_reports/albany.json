@@ -3,7 +3,7 @@
   "short_name": "Albany",
   "full_name": "Albany, GA",
   "population": 146000,
-  "as_of": "2026-12-10",
+  "as_of": "2026-12-11",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13105000000000001",
@@ -4621,73 +4621,74 @@
       "source": "Census Business Dynamics Statistics (establishment entry rate, 2022); metro rate indexed to US=100"
     },
     "major_employers": {
-      "as_of": "2026-12-10",
+      "as_of": "2026-12-11",
       "employers": [
         {
           "name": "Marine Corps Logistics Base Albany",
           "source_url": "https://en.wikipedia.org/wiki/Albany,_Georgia"
         },
         {
-          "name": "Albany Medical Center",
-          "source_url": "https://en.wikipedia.org/wiki/Capital_District_(New_York)"
-        },
-        {
-          "name": "Colony Bank",
-          "source_url": "https://georgia.org/sites/default/files/2020-10/georgia_safety_promise-10-5.pdf"
-        },
-        {
           "name": "Health",
           "source_url": "https://en.wikipedia.org/wiki/Albany,_Georgia"
+        },
+        {
+          "name": "Dougherty County School System",
+          "source_url": "https://albanyherald.com/news/employees-credited-with-companies-success"
         },
         {
           "name": "Manufacturing",
           "source_url": "https://en.wikipedia.org/wiki/Albany,_Georgia"
         },
         {
-          "name": "NEOS Technologies",
-          "source_url": "https://georgia.org/sites/default/files/2020-10/georgia_safety_promise-10-5.pdf"
+          "name": "Terry College of Business",
+          "source_url": "https://albanyherald.com/news/education-loss-of-population-among-biggest-drags-on-albany-area-economy"
         },
         {
-          "name": "AFLAC Inc",
-          "source_url": "https://albanyherald.com/news/new-growth-for-albany"
-        },
-        {
-          "name": "AGCO Corp",
-          "source_url": "https://albanyherald.com/news/new-growth-for-albany"
+          "name": "University of Georgia",
+          "source_url": "https://albanyherald.com/news/education-loss-of-population-among-biggest-drags-on-albany-area-economy"
         },
         {
           "name": "Albany Technical College",
           "source_url": "https://albanyherald.com/news/albany-tech-could-turn-out-more-mechanics-truck-drivers-with-proposed-project"
         },
         {
-          "name": "Coca-Cola Co",
-          "source_url": "https://albanyherald.com/news/new-growth-for-albany"
+          "name": "Academy",
+          "source_url": "https://albanyherald.com/news/local/education/albany-area-chamber-of-commerce-meeting-focuses-on-workforce-development"
         },
         {
-          "name": "Coca-Cola Enterprises Inc",
-          "source_url": "https://albanyherald.com/news/new-growth-for-albany"
+          "name": "Albany High School Field House",
+          "source_url": "https://albanyherald.com/news/employees-credited-with-companies-success"
         },
         {
-          "name": "Flowers Foods Inc",
-          "source_url": "https://albanyherald.com/news/new-growth-for-albany"
+          "name": "Albany State University",
+          "source_url": "https://albanyherald.com/news/local/georgia-chamber-of-commerce-brings-2030-tour-to-albany"
         },
         {
-          "name": "Genuine Parts Co",
-          "source_url": "https://albanyherald.com/news/new-growth-for-albany"
+          "name": "Albany's Marine Corps Logistics Base",
+          "source_url": "https://www.onlineathens.com/story/news/state/2013/07/12/local-businesses-help-furloughed-base-employees/15564683007"
         },
         {
-          "name": "Insurance",
-          "source_url": "https://georgia.org/sites/default/files/2020-10/georgia_safety_promise-10-5.pdf"
+          "name": "Automotive Service Excellence",
+          "source_url": "https://albanyherald.com/news/albany-tech-could-turn-out-more-mechanics-truck-drivers-with-proposed-project"
+        },
+        {
+          "name": "Dougherty County School Board",
+          "source_url": "https://albanyherald.com/news/employees-credited-with-companies-success"
+        },
+        {
+          "name": "Marine Corps Logistics Base-Albany",
+          "source_url": "https://albanyherald.com/news/albany-tech-could-turn-out-more-mechanics-truck-drivers-with-proposed-project"
         }
       ],
       "sources": [
         "https://en.wikipedia.org/wiki/Albany,_Georgia",
+        "http://en.wikipedia.org/wiki/Albany,_Georgia",
+        "https://en.wikipedia.org/wiki/Albany,_GA",
+        "https://albanyherald.com/news/education-loss-of-population-among-biggest-drags-on-albany-area-economy",
         "https://albanyherald.com/news/albany-tech-could-turn-out-more-mechanics-truck-drivers-with-proposed-project",
-        "https://albanyherald.com/news/new-growth-for-albany",
-        "https://albanyherald.com/news/local/barbara-rivera-holmes-named-albany-area-chamber-of-commerce-ceo",
-        "https://georgia.org/sites/default/files/2020-10/georgia_safety_promise-10-5.pdf",
-        "https://albanyherald.com/news/local/albany-area-chamber-of-commerce-awarded-four-star-accreditation-by-u-s-chamber",
-        "https://en.wikipedia.org/wiki/Capital_District_(New_York)"
+        "https://albanyherald.com/news/employees-credited-with-companies-success",
+        "https://albanyherald.com/news/local/georgia-chamber-of-commerce-brings-2030-tour-to-albany",
+        "https://albanyherald.com/news/local/barbara-rivera-holmes-named-albany-area-chamber-of-commerce-ceo"
       ],
       "method": "Representative list auto-discovered via Tavily web search across chamber-of-commerce, development-authority and local-news sources. Not exhaustive; ordering approximates source frequency, not headcount."
     },
@@ -5233,8 +5234,8 @@
     "fhfa_hpi": "live",
     "census_pep": "live",
     "census_acs_demographics": "live",
-    "bea_gmp": "live",
-    "bea_personal_income": "live",
+    "bea_gmp": "stale",
+    "bea_personal_income": "stale",
     "qcew_industry_shares": "live",
     "qcew_yoy_changes": "stale",
     "qcew_3digit": "live",

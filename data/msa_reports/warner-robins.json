@@ -3,7 +3,7 @@
   "short_name": "Warner Robins",
   "full_name": "Warner Robins, GA",
   "population": 199000,
-  "as_of": "2026-12-10",
+  "as_of": "2026-12-11",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13475800000000001",
@@ -4645,35 +4645,27 @@
       "source": "Census Business Dynamics Statistics (establishment entry rate, 2022); metro rate indexed to US=100"
     },
     "major_employers": {
-      "as_of": "2026-12-10",
+      "as_of": "2026-12-11",
       "employers": [
         {
-          "name": "Medical Center of Central Georgia",
-          "source_url": "https://en.wikipedia.org/wiki/Central_Georgia"
+          "name": "Houston Medical Center",
+          "source_url": "https://en.wikipedia.org/wiki/Warner_Robins"
         },
         {
           "name": "Children's Healthcare of Atlanta",
           "source_url": "https://www.savannahnow.com/story/business/2026/08/24/best-place-to-work-forbes-names-top-10-employers-in-georgia/91439995007"
         },
         {
-          "name": "Houston Medical Center",
-          "source_url": "https://en.wikipedia.org/wiki/Warner_Robins,_Georgia"
-        },
-        {
-          "name": "Pratt Industries",
-          "source_url": "https://georgia.org/press-releases/2023/georgia-based-pratt-industries-plans-new-manufacturing-facility-peach-county"
+          "name": "Medical Center of Central Georgia",
+          "source_url": "https://en.wikipedia.org/wiki/Central_Georgia"
         },
         {
           "name": "New Manufacturing",
           "source_url": "https://www.selectgeorgia.com/georgiagrowth"
         },
         {
-          "name": "Robins International Industrial Park",
-          "source_url": "https://georgia.org/sites/default/files/2021-02/fy21_q2_board_book.pdf"
-        },
-        {
-          "name": "Forsyth County School District",
-          "source_url": "https://www.savannahnow.com/story/business/2026/08/24/best-place-to-work-forbes-names-top-10-employers-in-georgia/91439995007"
+          "name": "S&K Aerospace",
+          "source_url": "https://www.onlineathens.com/story/news/state/2016/11/06/tech-company-awarded-42-billion-warner-robins-facility/15451009007"
         },
         {
           "name": "Southern Company",
@@ -4684,6 +4676,10 @@
           "source_url": "https://en.wikipedia.org/wiki/Central_Georgia"
         },
         {
+          "name": "Central Georgia Joint Development Authority",
+          "source_url": "https://georgia.org/newsroom/press-releases/joint-cargo-aircraft-training-mission-expands-to-robins-air-force-base"
+        },
+        {
           "name": "Central Georgia Technical College",
           "source_url": "https://en.wikipedia.org/wiki/Central_Georgia"
         },
@@ -4692,27 +4688,31 @@
           "source_url": "https://en.wikipedia.org/wiki/Central_Georgia"
         },
         {
+          "name": "Communications Integrated Systems",
+          "source_url": "https://georgia.org/newsroom/press-releases/joint-cargo-aircraft-training-mission-expands-to-robins-air-force-base"
+        },
+        {
           "name": "Ford Motor",
+          "source_url": "https://www.savannahnow.com/story/business/2026/08/24/best-place-to-work-forbes-names-top-10-employers-in-georgia/91439995007"
+        },
+        {
+          "name": "Forsyth County School District",
           "source_url": "https://www.savannahnow.com/story/business/2026/08/24/best-place-to-work-forbes-names-top-10-employers-in-georgia/91439995007"
         },
         {
           "name": "Fort Valley State University",
           "source_url": "https://en.wikipedia.org/wiki/Central_Georgia"
-        },
-        {
-          "name": "Georgia College",
-          "source_url": "https://en.wikipedia.org/wiki/Central_Georgia"
         }
       ],
       "sources": [
         "https://en.wikipedia.org/wiki/Central_Georgia",
-        "https://georgia.org/press-releases/2023/georgia-based-pratt-industries-plans-new-manufacturing-facility-peach-county",
         "https://www.savannahnow.com/story/business/2026/08/24/best-place-to-work-forbes-names-top-10-employers-in-georgia/91439995007",
-        "https://en.wikipedia.org/wiki/Warner_Robins,_Georgia",
-        "https://www.savannahnow.com/story/news/2025/12/11/forbes-reveals-georgias-top-25-employers-from-chick-fil-a-to-delta-primerica/87700060007",
-        "https://www.augustachronicle.com/story/news/2025/08/26/forbes-ranked-americas-best-employers-by-state-what-is-georgias/85830225007",
-        "https://georgia.org/sites/default/files/2021-02/fy21_q2_board_book.pdf",
-        "https://en.wikipedia.org/wiki/Warner_Robins"
+        "https://en.wikipedia.org/wiki/Warner_Robins",
+        "https://www.onlineathens.com/story/news/2025/12/11/forbes-reveals-georgias-top-25-employers-from-chick-fil-a-to-delta-primerica/87700060007",
+        "https://georgia.org/sites/default/files/2020-07/georgia_safety_promise-7-23.pdf",
+        "https://www.onlineathens.com/story/news/state/2016/11/06/tech-company-awarded-42-billion-warner-robins-facility/15451009007",
+        "http://en.wikipedia.org/wiki/Warner_Robins,_Georgia",
+        "https://en.wikipedia.org/wiki/Warner_Robins,_Georgia"
       ],
       "method": "Representative list auto-discovered via Tavily web search across chamber-of-commerce, development-authority and local-news sources. Not exhaustive; ordering approximates source frequency, not headcount."
     },
@@ -5258,8 +5258,8 @@
     "fhfa_hpi": "live",
     "census_pep": "live",
     "census_acs_demographics": "live",
-    "bea_gmp": "live",
-    "bea_personal_income": "live",
+    "bea_gmp": "stale",
+    "bea_personal_income": "stale",
     "qcew_industry_shares": "live",
     "qcew_yoy_changes": "stale",
     "qcew_3digit": "live",
