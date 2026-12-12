@@ -3,7 +3,7 @@
   "short_name": "Athens",
   "full_name": "Athens-Clarke County, GA",
   "population": 217000,
-  "as_of": "2026-12-11",
+  "as_of": "2026-12-12",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13120200000000001",
@@ -5660,7 +5660,7 @@
       "source": "Census Business Dynamics Statistics (establishment entry rate, 2022); metro rate indexed to US=100"
     },
     "major_employers": {
-      "as_of": "2026-12-11",
+      "as_of": "2026-12-12",
       "employers": [
         {
           "name": "Janssen Pharmaceuticals",
@@ -5675,32 +5675,24 @@
           "source_url": "https://en.wikipedia.org/wiki/Athens,_Georgia"
         },
         {
-          "name": "Meissner Corporation",
-          "source_url": "https://www.ajc.com/news/athens-lands-250m-lab-facility-as-georgia-grows-life-sciences-sector/D4WN4H4OGJBQBLUBEGUXWSVXL4"
+          "name": "Athens First Bank",
+          "source_url": "https://www.onlineathens.com/story/news/state/2017/02/11/athens-area-chamber-commerce-chairman-s-message-fostering-spirit-service/15436553007"
         },
         {
           "name": "Synovus Bank",
           "source_url": "https://www.onlineathens.com/picture-gallery/lifestyle/celebrations/anniversary/2019/02/20/photos-athens-area-chamber-of/66903614007"
         },
         {
-          "name": "Athens First Bank",
-          "source_url": "https://www.onlineathens.com/story/opinion/2017/04/15/eldridge-chamber-commerce-relevant-athens-area/15415860007"
+          "name": "University of Georgia",
+          "source_url": "https://www.onlineathens.com/story/business/2013/01/05/brodrick-remarkable-year-athens/15586276007"
         },
         {
-          "name": "Inc. The University of Georgia",
-          "source_url": "https://en.wikipedia.org/wiki/Athens,_Georgia"
+          "name": "Meissner Corporation",
+          "source_url": "https://www.ajc.com/news/athens-lands-250m-lab-facility-as-georgia-grows-life-sciences-sector/D4WN4H4OGJBQBLUBEGUXWSVXL4"
         },
         {
-          "name": "Mytilineos Holdings",
-          "source_url": "https://en.wikipedia.org/wiki/Athens"
-        },
-        {
-          "name": "Children's Healthcare of Atlanta",
-          "source_url": "https://www.onlineathens.com/story/news/2026/03/04/georgias-best-employers-are-these-2-big-businesses-forbes-says/88982542007"
-        },
-        {
-          "name": "Although the University of Georgia",
-          "source_url": "https://www.onlineathens.com/story/news/local/2012/08/27/athens-ranks-list-top-college-towns/15599511007"
+          "name": "National Bank of Greece",
+          "source_url": null
         },
         {
           "name": "Athena Industrial Park",
@@ -5711,23 +5703,31 @@
           "source_url": "https://en.wikipedia.org/wiki/Athens,_Georgia"
         },
         {
-          "name": "Courtesy of Georgia State University",
-          "source_url": "https://www.ajc.com/business/caterpillar-plant-bring-400-jobs-athens/ldrkTiN0L51Hf1UkHfnOFI"
+          "name": "Hellenic Aerospace Industry",
+          "source_url": "https://en.wikipedia.org/wiki/Athens"
         },
         {
-          "name": "Forsyth County School District",
-          "source_url": "https://www.onlineathens.com/story/news/2026/03/04/georgias-best-employers-are-these-2-big-businesses-forbes-says/88982542007"
+          "name": "Homegoods Distribution Center",
+          "source_url": "https://www.onlineathens.com/story/business/2015/11/14/gdol-host-seasonal-recruitment-athens-area-employers/15471064007"
+        },
+        {
+          "name": "Integrity Foods",
+          "source_url": "https://www.onlineathens.com/story/business/2015/11/14/gdol-host-seasonal-recruitment-athens-area-employers/15471064007"
+        },
+        {
+          "name": "Mytilineos Holdings",
+          "source_url": "https://en.wikipedia.org/wiki/Athens"
         }
       ],
       "sources": [
         "https://www.onlineathens.com/story/news/local/2012/08/27/athens-ranks-list-top-college-towns/15599511007",
         "https://www.onlineathens.com/story/business/2013/01/05/brodrick-remarkable-year-athens/15586276007",
         "https://en.wikipedia.org/wiki/Athens,_Georgia",
+        "https://www.onlineathens.com/story/opinion/letters/2018/06/04/letter-uga-partner-with-local-community/12069219007",
         "https://www.onlineathens.com/story/business/2015/11/14/gdol-host-seasonal-recruitment-athens-area-employers/15471064007",
-        "https://www.onlineathens.com/story/news/2026/03/04/georgias-best-employers-are-these-2-big-businesses-forbes-says/88982542007",
         "https://www.ajc.com/news/athens-lands-250m-lab-facility-as-georgia-grows-life-sciences-sector/D4WN4H4OGJBQBLUBEGUXWSVXL4",
-        "https://www.onlineathens.com/story/opinion/2017/04/15/eldridge-chamber-commerce-relevant-athens-area/15415860007",
-        "https://www.onlineathens.com/picture-gallery/lifestyle/celebrations/anniversary/2019/02/20/photos-athens-area-chamber-of/66903614007"
+        "https://www.onlineathens.com/story/news/state/2017/02/11/athens-area-chamber-commerce-chairman-s-message-fostering-spirit-service/15436553007",
+        "https://www.onlineathens.com/story/opinion/2017/04/15/eldridge-chamber-commerce-relevant-athens-area/15415860007"
       ],
       "method": "Representative list auto-discovered via Tavily web search across chamber-of-commerce, development-authority and local-news sources. Not exhaustive; ordering approximates source frequency, not headcount."
     },
@@ -6273,8 +6273,8 @@
     "fhfa_hpi": "live",
     "census_pep": "live",
     "census_acs_demographics": "live",
-    "bea_gmp": "stale",
-    "bea_personal_income": "stale",
+    "bea_gmp": "live",
+    "bea_personal_income": "live",
     "qcew_industry_shares": "live",
     "qcew_yoy_changes": "stale",
     "qcew_3digit": "live",
