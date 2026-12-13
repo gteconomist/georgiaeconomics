@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-11-12T22:07:26Z",
+  "fetched_at": "2026-12-13T06:17:00Z",
   "schema": "consumer/v1",
   "pce_trend": {
     "years": [
@@ -264,7 +264,8 @@
       "2026-05",
       "2026-06",
       "2026-07",
-      "2026-08"
+      "2026-08",
+      "2026-09"
     ],
     "sales_gwh": [
       5305.1,
@@ -358,7 +359,8 @@
       4623.3,
       5902.3,
       7270.1,
-      7249.3
+      7249.3,
+      6343.3
     ],
     "price_cents_kwh": [
       11.01,
@@ -452,11 +454,12 @@
       15.84,
       16.36,
       16.27,
-      15.9
+      15.9,
+      16.27
     ],
-    "latest_month": "2026-08",
-    "latest_price_cents_kwh": 15.9,
-    "price_yoy_pct": 2.3,
+    "latest_month": "2026-09",
+    "latest_price_cents_kwh": 16.27,
+    "price_yoy_pct": 6.5,
     "source": "EIA API v2 electricity/retail-sales \u2014 Georgia residential (sales in GWh, price in \u00a2/kWh)"
   },
   "sales_tax": {
@@ -491,7 +494,8 @@
       "2025-07-01",
       "2025-10-01",
       "2026-01-01",
-      "2026-04-01"
+      "2026-04-01",
+      "2026-07-01"
     ],
     "values_musd": [
       1546,
@@ -523,7 +527,8 @@
       2359,
       2391,
       2437,
-      2561
+      2561,
+      2581
     ],
     "source": "Census QTAX \u2014 GA general sales & gross-receipts tax (quarterly, $K)"
   },
@@ -607,7 +612,8 @@
       "2026-05",
       "2026-06",
       "2026-07",
-      "2026-08"
+      "2026-08",
+      "2026-09"
     ],
     "index": [
       924.6,
@@ -688,7 +694,8 @@
       946.3,
       941.59,
       945.08,
-      971.72
+      972.66,
+      936.75
     ],
     "yoy_pct": [
       null,
@@ -768,12 +775,13 @@
       1.95,
       1.23,
       0.67,
-      1.07,
-      0.82
+      1.1,
+      0.12,
+      1.06
     ],
     "unit": "2020 $/week",
-    "latest_real": 971.72,
-    "latest_real_yoy": 0.82,
+    "latest_real": 936.75,
+    "latest_real_yoy": 1.06,
     "base_label": "Jan 2020",
     "source": "BLS via data/inflation.json (real average weekly wage, 2020 $)"
   },
@@ -781,37 +789,37 @@
     "pce_total_bn": 623.4,
     "pce_per_capita": 55158,
     "pce_yoy_pct": 5.5,
-    "elec_price_cents_kwh": 15.9,
-    "elec_price_yoy_pct": 2.3,
-    "real_wage_yoy_pct": 0.82
+    "elec_price_cents_kwh": 16.27,
+    "elec_price_yoy_pct": 6.5,
+    "real_wage_yoy_pct": 1.06
   },
   "_meta": {
     "pce_trend": {
-      "last_updated": "2026-11-12T22:07:27Z",
+      "last_updated": "2026-12-13T06:17:00Z",
       "stale": false
     },
     "pce_composition": {
-      "last_updated": "2026-11-12T22:07:29Z",
+      "last_updated": "2026-12-13T06:17:01Z",
       "stale": false
     },
     "pce_by_function": {
-      "last_updated": "2026-11-12T22:07:34Z",
+      "last_updated": "2026-12-13T06:17:03Z",
       "stale": false
     },
     "pce_peers": {
-      "last_updated": "2026-11-12T22:07:35Z",
+      "last_updated": "2026-12-13T06:17:04Z",
       "stale": false
     },
     "electricity": {
-      "last_updated": "2026-11-12T22:07:36Z",
+      "last_updated": "2026-12-13T06:17:05Z",
       "stale": false
     },
     "sales_tax": {
-      "last_updated": "2026-11-12T22:07:36Z",
+      "last_updated": "2026-12-13T06:17:05Z",
       "stale": false
     },
     "real_wages": {
-      "last_updated": "2026-11-12T22:07:36Z",
+      "last_updated": "2026-12-13T06:17:05Z",
       "stale": false
     }
   },
