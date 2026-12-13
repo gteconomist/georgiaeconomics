@@ -3,7 +3,7 @@
   "short_name": "Hinesville",
   "full_name": "Hinesville, GA",
   "population": 78000,
-  "as_of": "2026-12-12",
+  "as_of": "2026-12-13",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13259800000000001",
@@ -4396,47 +4396,71 @@
       "source": "Census Business Dynamics Statistics (establishment entry rate, 2022); metro rate indexed to US=100"
     },
     "major_employers": {
-      "as_of": "2026-12-12",
+      "as_of": "2026-12-13",
       "employers": [
         {
-          "name": "Gulfstream Aerospace",
-          "source_url": "https://georgia.org/why-georgia/regions-georgia/coastal-georgia"
+          "name": "Company",
+          "source_url": "https://en.wikipedia.org/wiki/List_of_Georgia_(U.S._state)_companies"
         },
         {
-          "name": "Hyundai Motor Group",
-          "source_url": "https://www.savannahnow.com/story/business/employment/2025/05/05/savannahs-small-business-week-2025-encourages-community-support-for-local-entrepreneurs-and-owners/83385083007"
+          "name": "Automotive",
+          "source_url": "https://georgia.org"
         },
         {
-          "name": "America Manufacturing Initiative",
-          "source_url": "https://www.savannahnow.com/story/business/employment/2025/05/05/savannahs-small-business-week-2025-encourages-community-support-for-local-entrepreneurs-and-owners/83385083007"
+          "name": "Aerospace",
+          "source_url": "https://georgia.org"
         },
         {
-          "name": "Career Academy",
-          "source_url": "https://www.savannahnow.com/story/business/employment/2025/05/05/savannahs-small-business-week-2025-encourages-community-support-for-local-entrepreneurs-and-owners/83385083007"
+          "name": "American Honda Power Equipment Division",
+          "source_url": "https://en.wikipedia.org/wiki/List_of_Georgia_(U.S._state)_companies"
         },
         {
-          "name": "Effingham County College",
-          "source_url": "https://www.savannahnow.com/story/business/employment/2025/05/05/savannahs-small-business-week-2025-encourages-community-support-for-local-entrepreneurs-and-owners/83385083007"
+          "name": "Atlantic Southeast Airlines",
+          "source_url": "https://en.wikipedia.org/wiki/List_of_Georgia_(U.S._state)_companies"
         },
         {
-          "name": "Hinesville Downtown Development Authority",
-          "source_url": "https://www.savannahnow.com/story/news/2010/01/22/unemployment-still-rising/13707328007"
+          "name": "Blue Bird Corporation",
+          "source_url": "https://en.wikipedia.org/wiki/List_of_Georgia_(U.S._state)_companies"
         },
         {
-          "name": "Liberty County Development Authority",
-          "source_url": "https://www.savannahnow.com/story/news/2010/01/22/unemployment-still-rising/13707328007"
+          "name": "Bradley Co",
+          "source_url": "https://en.wikipedia.org/wiki/List_of_Georgia_(U.S._state)_companies"
         },
         {
-          "name": "Winn Army Community Hospital",
-          "source_url": "https://www.savannahnow.com/story/business/2012/12/11/bone-joint-opens-clinic-hinesville/13689461007"
+          "name": "Cox Media Group",
+          "source_url": "https://en.wikipedia.org/wiki/List_of_Georgia_(U.S._state)_companies"
+        },
+        {
+          "name": "Crummer Graduate School",
+          "source_url": "https://www.savannahnow.com/story/news/2012/01/25/newsmakers/13479841007"
+        },
+        {
+          "name": "EyeMail Inc",
+          "source_url": "https://en.wikipedia.org/wiki/List_of_Georgia_(U.S._state)_companies"
+        },
+        {
+          "name": "Flowers Foods",
+          "source_url": "https://en.wikipedia.org/wiki/List_of_Georgia_(U.S._state)_companies"
+        },
+        {
+          "name": "Global Franchise Group",
+          "source_url": "https://en.wikipedia.org/wiki/List_of_Georgia_(U.S._state)_companies"
+        },
+        {
+          "name": "Hitachi Telecom Inc",
+          "source_url": "https://en.wikipedia.org/wiki/List_of_Georgia_(U.S._state)_companies"
+        },
+        {
+          "name": "Honda Marine Group",
+          "source_url": "https://en.wikipedia.org/wiki/List_of_Georgia_(U.S._state)_companies"
         }
       ],
       "sources": [
         "https://georgia.org/why-georgia/regions-georgia/coastal-georgia",
-        "https://www.savannahnow.com/story/business/2012/12/11/bone-joint-opens-clinic-hinesville/13689461007",
-        "https://www.savannahnow.com/story/business/2014/08/25/bis-brief-hinesville-fort-stewart-msa-workforce-ranked-high/13962462007",
-        "https://www.savannahnow.com/story/business/employment/2025/05/05/savannahs-small-business-week-2025-encourages-community-support-for-local-entrepreneurs-and-owners/83385083007",
-        "https://www.savannahnow.com/story/news/2010/01/22/unemployment-still-rising/13707328007"
+        "https://en.wikipedia.org/wiki/List_of_Georgia_(U.S._state)_companies",
+        "https://www.savannahnow.com/story/news/2012/01/25/newsmakers/13479841007",
+        "https://georgia.org",
+        "https://www.savannahnow.com/story/business/2014/08/25/bis-brief-hinesville-fort-stewart-msa-workforce-ranked-high/13962462007"
       ],
       "method": "Representative list auto-discovered via Tavily web search across chamber-of-commerce, development-authority and local-news sources. Not exhaustive; ordering approximates source frequency, not headcount."
     },

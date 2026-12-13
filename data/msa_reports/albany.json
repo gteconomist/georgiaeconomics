@@ -3,7 +3,7 @@
   "short_name": "Albany",
   "full_name": "Albany, GA",
   "population": 146000,
-  "as_of": "2026-12-12",
+  "as_of": "2026-12-13",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13105000000000001",
@@ -4621,19 +4621,27 @@
       "source": "Census Business Dynamics Statistics (establishment entry rate, 2022); metro rate indexed to US=100"
     },
     "major_employers": {
-      "as_of": "2026-12-12",
+      "as_of": "2026-12-13",
       "employers": [
-        {
-          "name": "Marine Corps Logistics Base Albany",
-          "source_url": "https://en.wikipedia.org/wiki/Albany,_Georgia"
-        },
         {
           "name": "Health",
           "source_url": "https://en.wikipedia.org/wiki/Albany,_Georgia"
         },
         {
+          "name": "Marine Corps Logistics Base Albany",
+          "source_url": "https://en.wikipedia.org/wiki/Albany,_Georgia"
+        },
+        {
+          "name": "Tyson Foods",
+          "source_url": "https://albanyherald.com/news/tyson-foods-adding-500-jobs-in-110-million-expansion-of-dooly-county-plant"
+        },
+        {
           "name": "Manufacturing",
           "source_url": "https://en.wikipedia.org/wiki/Albany,_Georgia"
+        },
+        {
+          "name": "Dougherty County School System",
+          "source_url": "https://albanyherald.com/news/employees-credited-with-companies-success"
         },
         {
           "name": "Terry College of Business",
@@ -4652,43 +4660,35 @@
           "source_url": "https://albanyherald.com/news/new-growth-for-albany"
         },
         {
+          "name": "Albany Technical College",
+          "source_url": "https://albanyherald.com/news/local/barbara-rivera-holmes-named-albany-area-chamber-of-commerce-ceo"
+        },
+        {
+          "name": "Albany Transportation Academy",
+          "source_url": "https://albanyherald.com/news/albany-tech-could-turn-out-more-mechanics-truck-drivers-with-proposed-project"
+        },
+        {
+          "name": "Automotive Service Excellence",
+          "source_url": "https://albanyherald.com/news/albany-tech-could-turn-out-more-mechanics-truck-drivers-with-proposed-project"
+        },
+        {
           "name": "Coca-Cola Co",
           "source_url": "https://albanyherald.com/news/new-growth-for-albany"
         },
         {
           "name": "Coca-Cola Enterprises Inc",
           "source_url": "https://albanyherald.com/news/new-growth-for-albany"
-        },
-        {
-          "name": "Colony Bankcorp Inc",
-          "source_url": null
-        },
-        {
-          "name": "Flowers Foods Inc",
-          "source_url": "https://albanyherald.com/news/new-growth-for-albany"
-        },
-        {
-          "name": "Genuine Parts Co",
-          "source_url": "https://albanyherald.com/news/new-growth-for-albany"
-        },
-        {
-          "name": "Southern Co",
-          "source_url": "https://albanyherald.com/news/new-growth-for-albany"
-        },
-        {
-          "name": "Albany Technical College",
-          "source_url": "https://albanyherald.com/news/local/barbara-rivera-holmes-named-albany-area-chamber-of-commerce-ceo"
         }
       ],
       "sources": [
         "https://en.wikipedia.org/wiki/Albany,_Georgia",
         "http://en.wikipedia.org/wiki/Albany,_Georgia",
-        "https://albanyherald.com/news/education-loss-of-population-among-biggest-drags-on-albany-area-economy",
         "https://albanyherald.com/news/albany-tech-could-turn-out-more-mechanics-truck-drivers-with-proposed-project",
+        "https://albanyherald.com/news/employees-credited-with-companies-success",
+        "https://albanyherald.com/news/tyson-foods-adding-500-jobs-in-110-million-expansion-of-dooly-county-plant",
         "https://albanyherald.com/news/new-growth-for-albany",
         "https://albanyherald.com/news/local/barbara-rivera-holmes-named-albany-area-chamber-of-commerce-ceo",
-        "https://www.onlineathens.com/story/news/state/2013/07/12/local-businesses-help-furloughed-base-employees/15564683007",
-        "https://en.wikipedia.org/wiki/Albany,_New_York"
+        "https://albanyherald.com/news/education-loss-of-population-among-biggest-drags-on-albany-area-economy"
       ],
       "method": "Representative list auto-discovered via Tavily web search across chamber-of-commerce, development-authority and local-news sources. Not exhaustive; ordering approximates source frequency, not headcount."
     },

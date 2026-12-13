@@ -3,7 +3,7 @@
   "short_name": "Warner Robins",
   "full_name": "Warner Robins, GA",
   "population": 199000,
-  "as_of": "2026-12-12",
+  "as_of": "2026-12-13",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13475800000000001",
@@ -4645,11 +4645,19 @@
       "source": "Census Business Dynamics Statistics (establishment entry rate, 2022); metro rate indexed to US=100"
     },
     "major_employers": {
-      "as_of": "2026-12-12",
+      "as_of": "2026-12-13",
       "employers": [
+        {
+          "name": "Medical Center of Central Georgia",
+          "source_url": "https://en.wikipedia.org/wiki/Central_Georgia"
+        },
         {
           "name": "Blue Bird Corporation",
           "source_url": "https://en.wikipedia.org/wiki/Central_Georgia"
+        },
+        {
+          "name": "Children's Healthcare of Atlanta",
+          "source_url": "https://www.savannahnow.com/story/business/2026/08/24/best-place-to-work-forbes-names-top-10-employers-in-georgia/91439995007"
         },
         {
           "name": "Coliseum Health System",
@@ -4660,59 +4668,51 @@
           "source_url": "https://en.wikipedia.org/wiki/Central_Georgia"
         },
         {
-          "name": "Medical Center of Central Georgia",
-          "source_url": "https://en.wikipedia.org/wiki/Central_Georgia"
-        },
-        {
-          "name": "Pratt Industries",
-          "source_url": "https://georgia.org/press-releases/2023/georgia-based-pratt-industries-plans-new-manufacturing-facility-peach-county"
+          "name": "New Manufacturing",
+          "source_url": "https://www.selectgeorgia.com/georgiagrowth"
         },
         {
           "name": "Houston Medical Center",
           "source_url": "https://en.wikipedia.org/wiki/Warner_Robins"
         },
         {
-          "name": "New Manufacturing",
-          "source_url": "https://www.selectgeorgia.com/georgiagrowth"
+          "name": "Pratt Industries",
+          "source_url": "https://georgia.org/press-releases/2023/georgia-based-pratt-industries-plans-new-manufacturing-facility-peach-county"
         },
         {
           "name": "S&K Aerospace",
           "source_url": "https://www.onlineathens.com/story/news/state/2016/11/06/tech-company-awarded-42-billion-warner-robins-facility/15451009007"
         },
         {
-          "name": "Anchor Glass Container Corporation",
-          "source_url": "https://www.savannahnow.com/story/business/2026/08/20/anchor-glass-warner-robins-ga-closing-fall-2026-heres-what-we-know/91372348007"
+          "name": "Southern Company",
+          "source_url": "https://www.savannahnow.com/story/business/2026/08/24/best-place-to-work-forbes-names-top-10-employers-in-georgia/91439995007"
         },
         {
           "name": "Central Georgia Technical College",
           "source_url": "https://en.wikipedia.org/wiki/Central_Georgia"
         },
         {
+          "name": "Ford Motor",
+          "source_url": "https://www.savannahnow.com/story/business/2026/08/24/best-place-to-work-forbes-names-top-10-employers-in-georgia/91439995007"
+        },
+        {
+          "name": "Forsyth County School District",
+          "source_url": "https://www.savannahnow.com/story/business/2026/08/24/best-place-to-work-forbes-names-top-10-employers-in-georgia/91439995007"
+        },
+        {
           "name": "Fort Valley State University",
-          "source_url": "https://en.wikipedia.org/wiki/Central_Georgia"
-        },
-        {
-          "name": "Georgia College",
-          "source_url": "https://en.wikipedia.org/wiki/Central_Georgia"
-        },
-        {
-          "name": "Georgia Military College",
-          "source_url": "https://en.wikipedia.org/wiki/Central_Georgia"
-        },
-        {
-          "name": "Mercer University",
           "source_url": "https://en.wikipedia.org/wiki/Central_Georgia"
         }
       ],
       "sources": [
         "https://en.wikipedia.org/wiki/Central_Georgia",
-        "https://georgia.org/press-releases/2023/georgia-based-pratt-industries-plans-new-manufacturing-facility-peach-county",
+        "https://www.savannahnow.com/story/business/2026/08/24/best-place-to-work-forbes-names-top-10-employers-in-georgia/91439995007",
+        "https://www.savannahnow.com/story/news/2025/12/11/forbes-reveals-georgias-top-25-employers-from-chick-fil-a-to-delta-primerica/87700060007",
+        "https://georgia.org/sites/default/files/2020-07/georgia_safety_promise-7-23.pdf",
         "https://www.onlineathens.com/story/news/state/2016/11/06/tech-company-awarded-42-billion-warner-robins-facility/15451009007",
         "https://en.wikipedia.org/wiki/Warner_Robins",
-        "https://www.savannahnow.com/story/news/2025/12/11/forbes-reveals-georgias-top-25-employers-from-chick-fil-a-to-delta-primerica/87700060007",
-        "https://georgia.org/sites/default/files/2020-07/georgia_safety_promise-7.23.pdf",
-        "https://www.savannahnow.com/story/business/2026/08/20/anchor-glass-warner-robins-ga-closing-fall-2026-heres-what-we-know/91372348007",
-        "https://en.wikipedia.org/wiki/Warner_Robins,_Georgia"
+        "https://en.wikipedia.org/wiki/Warner_Robins,_Georgia",
+        "https://www.selectgeorgia.com/blog/locations-and-expansions/georgia-power-q2-2025"
       ],
       "method": "Representative list auto-discovered via Tavily web search across chamber-of-commerce, development-authority and local-news sources. Not exhaustive; ordering approximates source frequency, not headcount."
     },

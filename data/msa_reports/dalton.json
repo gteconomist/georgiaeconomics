@@ -3,7 +3,7 @@
   "short_name": "Dalton",
   "full_name": "Dalton, GA",
   "population": 143000,
-  "as_of": "2026-12-12",
+  "as_of": "2026-12-13",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13191400000000001",
@@ -5013,27 +5013,23 @@
       "source": "Census Business Dynamics Statistics (establishment entry rate, 2022); metro rate indexed to US=100"
     },
     "major_employers": {
-      "as_of": "2026-12-12",
+      "as_of": "2026-12-13",
       "employers": [
+        {
+          "name": "Shaw Industries",
+          "source_url": "https://www.selectgeorgia.com/about-us/our-team/regional-development/tamara-brock-nw"
+        },
         {
           "name": "New Manufacturing",
           "source_url": "https://www.selectgeorgia.com/georgiagrowth"
         },
         {
           "name": "Carpet",
-          "source_url": "https://www.savannahnow.com/story/news/2025/12/11/forbes-reveals-georgias-top-25-employers-from-chick-fil-a-to-delta-primerica/87700060007"
-        },
-        {
-          "name": "Shaw Industries",
-          "source_url": "https://www.selectgeorgia.com/georgiagrowth"
+          "source_url": "https://en.wikipedia.org/w/index.php?title=Dalton%2C_Georgia&oldid=1370992859"
         },
         {
           "name": "Warehouse",
           "source_url": "https://www.selectgeorgia.com/georgiagrowth"
-        },
-        {
-          "name": "Dalton Public Schools",
-          "source_url": "https://valdostadailytimes.com/2018/06/10/public-employers"
         },
         {
           "name": "Distribution",
@@ -5044,43 +5040,45 @@
           "source_url": "https://www.selectgeorgia.com/georgiagrowth"
         },
         {
-          "name": "Archbold Medical Center",
-          "source_url": "https://valdostadailytimes.com/2018/06/10/public-employers"
-        },
-        {
           "name": "Food Processing Expansion",
           "source_url": "https://www.selectgeorgia.com/georgiagrowth"
         },
         {
-          "name": "Appalachian Regional Port",
-          "source_url": "https://valdostadailytimes.com/2018/06/14/japanese-consul-says-dalton-is-welcoming-to-businesses"
-        },
-        {
-          "name": "Asbury Automotive Group",
-          "source_url": "https://www.savannahnow.com/story/news/2025/12/11/forbes-reveals-georgias-top-25-employers-from-chick-fil-a-to-delta-primerica/87700060007"
-        },
-        {
-          "name": "Chart Industries",
-          "source_url": "https://www.savannahnow.com/story/news/2025/12/11/forbes-reveals-georgias-top-25-employers-from-chick-fil-a-to-delta-primerica/87700060007"
+          "name": "Star Dye Company",
+          "source_url": "https://en.wikipedia.org/wiki/Shaw_Industries"
         },
         {
           "name": "Corvaglia Group",
           "source_url": "https://www.selectgeorgia.com/georgiagrowth"
         },
         {
-          "name": "Cylinders Gas Manufacturing",
-          "source_url": "https://www.savannahnow.com/story/news/2025/12/11/forbes-reveals-georgias-top-25-employers-from-chick-fil-a-to-delta-primerica/87700060007"
+          "name": "Flooring",
+          "source_url": "https://en.wikipedia.org/wiki/Shaw_Industries"
+        },
+        {
+          "name": "GATX Corp",
+          "source_url": "https://www.selectgeorgia.com/georgiagrowth"
+        },
+        {
+          "name": "Georgia Academy",
+          "source_url": "https://www.selectgeorgia.com/about-us/our-team/regional-development/tamara-brock-nw"
+        },
+        {
+          "name": "Headed Reinforcement Corp",
+          "source_url": "https://www.selectgeorgia.com/georgiagrowth"
+        },
+        {
+          "name": "Margo State Line Inc",
+          "source_url": "https://www.selectgeorgia.com/georgiagrowth"
         }
       ],
       "sources": [
-        "https://valdostadailytimes.com/2018/06/10/public-employers",
-        "https://www.selectgeorgia.com/georgiagrowth",
-        "https://valdostadailytimes.com/2018/06/14/japanese-consul-says-dalton-is-welcoming-to-businesses",
+        "https://en.wikipedia.org/w/index.php?title=Dalton%2C_Georgia&oldid=1370992859",
         "https://www.selectgeorgia.com/about-us/our-team/regional-development/tamara-brock-nw",
+        "https://en.wikipedia.org/wiki/Shaw_Industries",
         "https://valdostadailytimes.com/2017/09/11/questions-and-answers-with-shaw-industries-ceo-vance-bell",
-        "https://www.savannahnow.com/story/news/2025/12/11/forbes-reveals-georgias-top-25-employers-from-chick-fil-a-to-delta-primerica/87700060007",
         "https://en.wikipedia.org/wiki/Dalton,_Georgia",
-        "https://www.ajc.com/business/dalton-augusta-worst-for-job-losses-lately/qWPbpKazCnZFJtn1Kel1RM"
+        "https://www.selectgeorgia.com/georgiagrowth"
       ],
       "method": "Representative list auto-discovered via Tavily web search across chamber-of-commerce, development-authority and local-news sources. Not exhaustive; ordering approximates source frequency, not headcount."
     },
