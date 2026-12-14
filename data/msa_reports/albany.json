@@ -3,7 +3,7 @@
   "short_name": "Albany",
   "full_name": "Albany, GA",
   "population": 146000,
-  "as_of": "2026-12-13",
+  "as_of": "2026-12-14",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13105000000000001",
@@ -4621,19 +4621,15 @@
       "source": "Census Business Dynamics Statistics (establishment entry rate, 2022); metro rate indexed to US=100"
     },
     "major_employers": {
-      "as_of": "2026-12-13",
+      "as_of": "2026-12-14",
       "employers": [
-        {
-          "name": "Health",
-          "source_url": "https://en.wikipedia.org/wiki/Albany,_Georgia"
-        },
         {
           "name": "Marine Corps Logistics Base Albany",
           "source_url": "https://en.wikipedia.org/wiki/Albany,_Georgia"
         },
         {
-          "name": "Tyson Foods",
-          "source_url": "https://albanyherald.com/news/tyson-foods-adding-500-jobs-in-110-million-expansion-of-dooly-county-plant"
+          "name": "Health",
+          "source_url": "https://en.wikipedia.org/wiki/Albany,_Georgia"
         },
         {
           "name": "Manufacturing",
@@ -4644,20 +4640,8 @@
           "source_url": "https://albanyherald.com/news/employees-credited-with-companies-success"
         },
         {
-          "name": "Terry College of Business",
-          "source_url": "https://albanyherald.com/news/education-loss-of-population-among-biggest-drags-on-albany-area-economy"
-        },
-        {
-          "name": "University of Georgia",
-          "source_url": "https://albanyherald.com/news/education-loss-of-population-among-biggest-drags-on-albany-area-economy"
-        },
-        {
-          "name": "AFLAC Inc",
-          "source_url": "https://albanyherald.com/news/new-growth-for-albany"
-        },
-        {
-          "name": "AGCO Corp",
-          "source_url": "https://albanyherald.com/news/new-growth-for-albany"
+          "name": "Power Lunch",
+          "source_url": "https://albanyherald.com/news/georgia-chamber-of-commerce-to-host-power-lunch-in-albany"
         },
         {
           "name": "Albany Technical College",
@@ -4668,27 +4652,43 @@
           "source_url": "https://albanyherald.com/news/albany-tech-could-turn-out-more-mechanics-truck-drivers-with-proposed-project"
         },
         {
+          "name": "Albany's Marine Corps Logistics Base",
+          "source_url": "https://www.onlineathens.com/story/news/state/2013/07/12/local-businesses-help-furloughed-base-employees/15564683007"
+        },
+        {
+          "name": "Artesian Contracting Company Inc",
+          "source_url": "https://albanyherald.com/news/local/military-honored-at-annual-albany-area-chamber-of-commerce-breakfast"
+        },
+        {
           "name": "Automotive Service Excellence",
           "source_url": "https://albanyherald.com/news/albany-tech-could-turn-out-more-mechanics-truck-drivers-with-proposed-project"
         },
         {
-          "name": "Coca-Cola Co",
-          "source_url": "https://albanyherald.com/news/new-growth-for-albany"
+          "name": "Dougherty County School Board",
+          "source_url": "https://albanyherald.com/news/employees-credited-with-companies-success"
         },
         {
-          "name": "Coca-Cola Enterprises Inc",
-          "source_url": "https://albanyherald.com/news/new-growth-for-albany"
+          "name": "Heating Co",
+          "source_url": "https://albanyherald.com/news/local/military-honored-at-annual-albany-area-chamber-of-commerce-breakfast"
+        },
+        {
+          "name": "Marine Corps Logistics Base-Albany",
+          "source_url": "https://albanyherald.com/news/albany-tech-could-turn-out-more-mechanics-truck-drivers-with-proposed-project"
+        },
+        {
+          "name": "Marine Corps Logistics Command",
+          "source_url": "https://albanyherald.com/news/local/military-honored-at-annual-albany-area-chamber-of-commerce-breakfast"
         }
       ],
       "sources": [
         "https://en.wikipedia.org/wiki/Albany,_Georgia",
-        "http://en.wikipedia.org/wiki/Albany,_Georgia",
+        "https://albanyherald.com/news/education-loss-of-population-among-biggest-drags-on-albany-area-economy",
         "https://albanyherald.com/news/albany-tech-could-turn-out-more-mechanics-truck-drivers-with-proposed-project",
         "https://albanyherald.com/news/employees-credited-with-companies-success",
-        "https://albanyherald.com/news/tyson-foods-adding-500-jobs-in-110-million-expansion-of-dooly-county-plant",
-        "https://albanyherald.com/news/new-growth-for-albany",
+        "https://albanyherald.com/news/local/military-honored-at-annual-albany-area-chamber-of-commerce-breakfast",
         "https://albanyherald.com/news/local/barbara-rivera-holmes-named-albany-area-chamber-of-commerce-ceo",
-        "https://albanyherald.com/news/education-loss-of-population-among-biggest-drags-on-albany-area-economy"
+        "https://www.onlineathens.com/story/news/state/2013/07/12/local-businesses-help-furloughed-base-employees/15564683007",
+        "https://albanyherald.com/news/georgia-chamber-of-commerce-to-host-power-lunch-in-albany"
       ],
       "method": "Representative list auto-discovered via Tavily web search across chamber-of-commerce, development-authority and local-news sources. Not exhaustive; ordering approximates source frequency, not headcount."
     },

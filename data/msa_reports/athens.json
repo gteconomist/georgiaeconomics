@@ -3,7 +3,7 @@
   "short_name": "Athens",
   "full_name": "Athens-Clarke County, GA",
   "population": 217000,
-  "as_of": "2026-12-13",
+  "as_of": "2026-12-14",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13120200000000001",
@@ -5660,22 +5660,10 @@
       "source": "Census Business Dynamics Statistics (establishment entry rate, 2022); metro rate indexed to US=100"
     },
     "major_employers": {
-      "as_of": "2026-12-13",
+      "as_of": "2026-12-14",
       "employers": [
         {
           "name": "Janssen Pharmaceuticals",
-          "source_url": "https://en.wikipedia.org/wiki/Athens,_Georgia"
-        },
-        {
-          "name": "Children's Healthcare of Atlanta",
-          "source_url": "https://www.onlineathens.com/story/news/2026/03/04/georgias-best-employers-are-these-2-big-businesses-forbes-says/88982542007"
-        },
-        {
-          "name": "University of Georgia",
-          "source_url": "https://www.onlineathens.com/story/business/2013/01/05/brodrick-remarkable-year-athens/15586276007"
-        },
-        {
-          "name": "Peachtree Medical Billing",
           "source_url": "https://en.wikipedia.org/wiki/Athens,_Georgia"
         },
         {
@@ -5683,24 +5671,20 @@
           "source_url": "https://en.wikipedia.org/wiki/Athens,_Georgia"
         },
         {
-          "name": "Athens First Bank",
-          "source_url": "https://www.onlineathens.com/story/news/state/2017/02/11/athens-area-chamber-commerce-chairman-s-message-fostering-spirit-service/15436553007"
+          "name": "The University of Georgia",
+          "source_url": "https://www.onlineathens.com/story/opinion/letters/2018/06/04/letter-uga-partner-with-local-community/12069219007"
         },
         {
-          "name": "Georgia Power",
-          "source_url": "https://www.onlineathens.com/story/news/2026/03/04/georgias-best-employers-are-these-2-big-businesses-forbes-says/88982542007"
+          "name": "Peachtree Medical Billing",
+          "source_url": "https://en.wikipedia.org/wiki/Athens,_Georgia"
         },
         {
           "name": "Synovus Bank",
           "source_url": "https://www.onlineathens.com/picture-gallery/lifestyle/celebrations/anniversary/2019/02/20/photos-athens-area-chamber-of/66903614007"
         },
         {
-          "name": "Forsyth County School District",
-          "source_url": "https://www.onlineathens.com/story/news/2026/03/04/georgias-best-employers-are-these-2-big-businesses-forbes-says/88982542007"
-        },
-        {
-          "name": "Georgia Southern University",
-          "source_url": "https://www.onlineathens.com/story/news/2026/03/04/georgias-best-employers-are-these-2-big-businesses-forbes-says/88982542007"
+          "name": "Athens First Bank",
+          "source_url": "https://www.onlineathens.com/story/news/state/2017/02/11/athens-area-chamber-commerce-chairman-s-message-fostering-spirit-service/15436553007"
         },
         {
           "name": "Hellenic Aerospace Industry",
@@ -5711,23 +5695,39 @@
           "source_url": "https://en.wikipedia.org/wiki/Athens"
         },
         {
-          "name": "Ohio University",
-          "source_url": "https://en.wikipedia.org/wiki/Athens,_Ohio"
+          "name": "Athena Industrial Park",
+          "source_url": "https://www.onlineathens.com/story/business/2013/01/05/brodrick-remarkable-year-athens/15586276007"
         },
         {
-          "name": "Southern Company",
-          "source_url": "https://www.onlineathens.com/story/news/2026/03/04/georgias-best-employers-are-these-2-big-businesses-forbes-says/88982542007"
+          "name": "National Bank of Greece",
+          "source_url": null
+        },
+        {
+          "name": "Athens Technical College",
+          "source_url": "https://www.onlineathens.com/story/business/2025/01/13/former-technical-college-leader-hired-for-new-athens-chamber-position/77582808007"
+        },
+        {
+          "name": "College Avenue",
+          "source_url": "https://en.wikipedia.org/wiki/Athens,_Georgia"
+        },
+        {
+          "name": "Georgia Piedmont Technical College",
+          "source_url": "https://www.onlineathens.com/story/business/2025/01/13/former-technical-college-leader-hired-for-new-athens-chamber-position/77582808007"
+        },
+        {
+          "name": "Georgia Southern University",
+          "source_url": "https://www.onlineathens.com/story/business/2025/01/13/former-technical-college-leader-hired-for-new-athens-chamber-position/77582808007"
         }
       ],
       "sources": [
         "https://www.onlineathens.com/story/news/local/2012/08/27/athens-ranks-list-top-college-towns/15599511007",
         "https://www.onlineathens.com/story/business/2013/01/05/brodrick-remarkable-year-athens/15586276007",
         "https://en.wikipedia.org/wiki/Athens,_Georgia",
-        "https://www.onlineathens.com/story/news/2026/03/04/georgias-best-employers-are-these-2-big-businesses-forbes-says/88982542007",
-        "https://www.ajc.com/business/landing-caterpillar-plant-major-economic-victory-for-georgia/8DYv7XhDGi1TkZHDxcTLZI",
-        "https://www.savannahnow.com/story/business/2026/08/24/best-place-to-work-forbes-names-top-10-employers-in-georgia/91439995007",
+        "https://www.onlineathens.com/story/opinion/letters/2018/06/04/letter-uga-partner-with-local-community/12069219007",
         "https://www.onlineathens.com/story/news/state/2017/02/11/athens-area-chamber-commerce-chairman-s-message-fostering-spirit-service/15436553007",
-        "https://www.onlineathens.com/story/business/2018/06/25/athens-chamber-commerce-names-north/1772620007"
+        "https://www.onlineathens.com/picture-gallery/lifestyle/celebrations/anniversary/2019/02/20/photos-athens-area-chamber-of/66903614007",
+        "https://www.onlineathens.com/story/business/2015/05/03/athens-small-business-week-starts-monday/15495472007",
+        "https://www.onlineathens.com/story/business/2025/01/13/former-technical-college-leader-hired-for-new-athens-chamber-position/77582808007"
       ],
       "method": "Representative list auto-discovered via Tavily web search across chamber-of-commerce, development-authority and local-news sources. Not exhaustive; ordering approximates source frequency, not headcount."
     },

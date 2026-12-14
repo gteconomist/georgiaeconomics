@@ -3,7 +3,7 @@
   "short_name": "Dalton",
   "full_name": "Dalton, GA",
   "population": 143000,
-  "as_of": "2026-12-13",
+  "as_of": "2026-12-14",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13191400000000001",
@@ -5013,19 +5013,15 @@
       "source": "Census Business Dynamics Statistics (establishment entry rate, 2022); metro rate indexed to US=100"
     },
     "major_employers": {
-      "as_of": "2026-12-13",
+      "as_of": "2026-12-14",
       "employers": [
-        {
-          "name": "Shaw Industries",
-          "source_url": "https://www.selectgeorgia.com/about-us/our-team/regional-development/tamara-brock-nw"
-        },
         {
           "name": "New Manufacturing",
           "source_url": "https://www.selectgeorgia.com/georgiagrowth"
         },
         {
-          "name": "Carpet",
-          "source_url": "https://en.wikipedia.org/w/index.php?title=Dalton%2C_Georgia&oldid=1370992859"
+          "name": "Shaw Industries",
+          "source_url": "https://valdostadailytimes.com/2017/09/11/questions-and-answers-with-shaw-industries-ceo-vance-bell"
         },
         {
           "name": "Warehouse",
@@ -5044,24 +5040,24 @@
           "source_url": "https://www.selectgeorgia.com/georgiagrowth"
         },
         {
-          "name": "Star Dye Company",
-          "source_url": "https://en.wikipedia.org/wiki/Shaw_Industries"
+          "name": "Carpet Capital",
+          "source_url": "https://www.ajc.com/business/dalton-augusta-worst-for-job-losses-lately/qWPbpKazCnZFJtn1Kel1RM"
+        },
+        {
+          "name": "Flooring",
+          "source_url": "https://valdostadailytimes.com/2016/06/09/students-kick-off-summer-with-engineering-and-manufacturing-camp"
+        },
+        {
+          "name": "Mohawk Industries",
+          "source_url": "https://valdostadailytimes.com/2016/06/09/students-kick-off-summer-with-engineering-and-manufacturing-camp"
         },
         {
           "name": "Corvaglia Group",
           "source_url": "https://www.selectgeorgia.com/georgiagrowth"
         },
         {
-          "name": "Flooring",
-          "source_url": "https://en.wikipedia.org/wiki/Shaw_Industries"
-        },
-        {
           "name": "GATX Corp",
           "source_url": "https://www.selectgeorgia.com/georgiagrowth"
-        },
-        {
-          "name": "Georgia Academy",
-          "source_url": "https://www.selectgeorgia.com/about-us/our-team/regional-development/tamara-brock-nw"
         },
         {
           "name": "Headed Reinforcement Corp",
@@ -5070,15 +5066,21 @@
         {
           "name": "Margo State Line Inc",
           "source_url": "https://www.selectgeorgia.com/georgiagrowth"
+        },
+        {
+          "name": "New Food Processing",
+          "source_url": "https://www.selectgeorgia.com/georgiagrowth"
         }
       ],
       "sources": [
-        "https://en.wikipedia.org/w/index.php?title=Dalton%2C_Georgia&oldid=1370992859",
-        "https://www.selectgeorgia.com/about-us/our-team/regional-development/tamara-brock-nw",
-        "https://en.wikipedia.org/wiki/Shaw_Industries",
         "https://valdostadailytimes.com/2017/09/11/questions-and-answers-with-shaw-industries-ceo-vance-bell",
+        "https://www.selectgeorgia.com/georgiagrowth",
+        "https://georgia.org/press-releases/2022/solar-energy-giant-qcells-power-470-new-jobs-new-whitfield-county-facility",
+        "https://www.selectgeorgia.com/about-us/our-team/regional-development/tamara-brock-nw",
+        "https://valdostadailytimes.com/2019/03/11/contest-is-looking-for-daltons-next-big-business-idea-applications-already-underway-2",
+        "https://valdostadailytimes.com/2016/06/09/students-kick-off-summer-with-engineering-and-manufacturing-camp",
         "https://en.wikipedia.org/wiki/Dalton,_Georgia",
-        "https://www.selectgeorgia.com/georgiagrowth"
+        "https://www.ajc.com/business/dalton-augusta-worst-for-job-losses-lately/qWPbpKazCnZFJtn1Kel1RM"
       ],
       "method": "Representative list auto-discovered via Tavily web search across chamber-of-commerce, development-authority and local-news sources. Not exhaustive; ordering approximates source frequency, not headcount."
     },

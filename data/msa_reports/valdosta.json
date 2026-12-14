@@ -3,7 +3,7 @@
   "short_name": "Valdosta",
   "full_name": "Valdosta, GA",
   "population": 148000,
-  "as_of": "2026-12-13",
+  "as_of": "2026-12-14",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13466600000000001",
@@ -4624,15 +4624,15 @@
       "source": "Census Business Dynamics Statistics (establishment entry rate, 2022); metro rate indexed to US=100"
     },
     "major_employers": {
-      "as_of": "2026-12-13",
+      "as_of": "2026-12-14",
       "employers": [
         {
           "name": "Valdosta State University",
           "source_url": "https://valdostadailytimes.com/2026/02/23/gary-wisenbaker-data-centers-whats-good-for-the-goose-is-good-for-the-gander"
         },
         {
-          "name": "South Georgia Medical Center",
-          "source_url": "https://valdostadailytimes.com/2018/06/10/public-employers"
+          "name": "Ace Electric",
+          "source_url": "https://valdostadailytimes.com/2026/09/17/existing-industry-growth-brings-26-2-million-investment-77-new-jobs"
         },
         {
           "name": "Corporation",
@@ -4643,55 +4643,55 @@
           "source_url": "https://valdostadailytimes.com/2018/06/17/big-business"
         },
         {
-          "name": "Wiregrass Technical College",
-          "source_url": "https://valdostadailytimes.com/2026/02/23/gary-wisenbaker-data-centers-whats-good-for-the-goose-is-good-for-the-gander"
-        },
-        {
-          "name": "ACE Electric",
-          "source_url": "https://www.selectgeorgia.com/blog/rural-transformation/one-valdosta-lowndes-interview"
-        },
-        {
-          "name": "Berry Global Manufacturing",
-          "source_url": "https://www.selectgeorgia.com/blog/rural-transformation/one-valdosta-lowndes-interview"
-        },
-        {
-          "name": "Lowndes High School",
-          "source_url": "https://valdostadailytimes.com/2018/06/10/public-employers"
+          "name": "Embry Riddle Aeronautical University",
+          "source_url": "https://valdostadailytimes.com/2019/03/10/meet-the-winners-chamber-names-2019-award-winners"
         },
         {
           "name": "Prince Automotive Group",
           "source_url": "https://valdostadailytimes.com/2022/01/16/business-briefs-255"
         },
         {
-          "name": "Stratas Foods",
-          "source_url": "https://www.selectgeorgia.com/blog/rural-transformation/one-valdosta-lowndes-interview"
-        },
-        {
-          "name": "Valdosta High School",
-          "source_url": "https://valdostadailytimes.com/2018/06/10/public-employers"
-        },
-        {
           "name": "Whitehead Industrial Hardware",
           "source_url": "https://valdostadailytimes.com/2019/03/10/meet-the-winners-chamber-names-2019-award-winners"
         },
         {
-          "name": "Embry-Riddle Aeronautical University",
+          "name": "St. Joseph's Medical Center",
           "source_url": null
         },
         {
-          "name": "Southeast Georgia Medical Center",
-          "source_url": null
+          "name": "Wiregrass Technical College",
+          "source_url": "https://valdostadailytimes.com/2026/02/23/gary-wisenbaker-data-centers-whats-good-for-the-goose-is-good-for-the-gander"
+        },
+        {
+          "name": "Ace University",
+          "source_url": "https://valdostadailytimes.com/2026/09/17/existing-industry-growth-brings-26-2-million-investment-77-new-jobs"
+        },
+        {
+          "name": "Aerospace Engineering",
+          "source_url": "https://valdostadailytimes.com/2018/06/17/big-business"
+        },
+        {
+          "name": "Archbold Medical Center",
+          "source_url": "https://valdostadailytimes.com/2018/06/10/public-employers"
+        },
+        {
+          "name": "Colquitt County High School",
+          "source_url": "https://valdostadailytimes.com/2018/06/10/public-employers"
+        },
+        {
+          "name": "GEO Group",
+          "source_url": "https://valdostadailytimes.com/2018/06/17/big-business"
         }
       ],
       "sources": [
         "https://valdostadailytimes.com/2026/02/23/gary-wisenbaker-data-centers-whats-good-for-the-goose-is-good-for-the-gander",
         "https://en.wikipedia.org/wiki/Valdosta_State_University",
         "https://valdostadailytimes.com/2015/09/13/finding-the-competitive-edge",
-        "https://www.selectgeorgia.com/blog/rural-transformation/one-valdosta-lowndes-interview",
-        "https://valdostadailytimes.com/2018/06/10/public-employers",
+        "https://valdostadailytimes.com/2007/03/18/valdosta-ranked-as-a-leading-metro-area-for-expansion-recruiting",
         "https://valdostadailytimes.com/2022/01/16/business-briefs-255",
-        "https://valdostadailytimes.com/2026/09/04/valdosta-lowndes-chamber-of-commerce-celebrates-record-breaking-2026-business-expo",
-        "https://valdostadailytimes.com/2019/03/10/meet-the-winners-chamber-names-2019-award-winners"
+        "https://valdostadailytimes.com",
+        "https://valdostadailytimes.com/2019/03/10/meet-the-winners-chamber-names-2019-award-winners",
+        "https://valdostadailytimes.com/2018/06/17/big-business"
       ],
       "method": "Representative list auto-discovered via Tavily web search across chamber-of-commerce, development-authority and local-news sources. Not exhaustive; ordering approximates source frequency, not headcount."
     },
