@@ -3,7 +3,7 @@
   "short_name": "Augusta",
   "full_name": "Augusta-Richmond County, GA-SC",
   "population": 611000,
-  "as_of": "2026-12-14",
+  "as_of": "2026-12-15",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13122600000000001",
@@ -6254,7 +6254,7 @@
     "census_bps_permits": "live",
     "ita_msa_exports": "live",
     "irs_soi_migration": "stale",
-    "epa_air_quality": "stale",
+    "epa_air_quality": "live",
     "school_finance": "failed",
     "acs_age_structure": "live",
     "acs_affordability": "live",
@@ -6262,7 +6262,7 @@
     "acs_housing_characteristics": "live",
     "acs_block_group_income": "live",
     "entrepreneurship": "live",
-    "major_employers": "partial",
+    "major_employers": "stale",
     "business_cycle_index": "live",
     "forecast_arima": "live",
     "vitality": "live",
