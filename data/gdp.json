@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-16T04:18:24Z",
+ "fetched_at": "2026-12-16T19:32:01Z",
  "schema": "gdp/v1",
  "metros": [
   {
@@ -80,7 +80,6 @@
    "gmp_series": {
     "years": [
      2019,
-     2020,
      2021,
      2022,
      2023,
@@ -89,7 +88,6 @@
     ],
     "gmp_billions_usd": [
      446.68,
-     437.82,
      487.38,
      543.98,
      579.49,
@@ -97,8 +95,8 @@
      646.81
     ]
    },
-   "pi_bn": 475.3,
-   "per_capita_income": 75358,
+   "pi_bn": 454.11,
+   "per_capita_income": 71998,
    "share_of_state_pct": 69.1
   },
   {
@@ -609,8 +607,8 @@
   {
    "state": "United States",
    "fips": "00000",
-   "real_bn": null,
-   "real_yoy": null,
+   "real_bn": 23394.89,
+   "real_yoy": 2.95,
    "per_capita": 68808
   }
  ],
@@ -1536,28 +1534,28 @@
  },
  "_meta": {
   "metro_rollup": {
-   "last_updated": "2026-12-16T04:18:24Z",
+   "last_updated": "2026-12-16T19:32:01Z",
    "n_metros": 14,
    "stale": false
   },
   "ga_gdp": {
-   "last_updated": "2026-12-16T04:18:26Z",
+   "last_updated": "2026-12-16T19:32:03Z",
    "stale": false
   },
   "peers": {
-   "last_updated": "2026-12-16T04:18:39Z",
+   "last_updated": "2026-12-16T19:32:06Z",
    "stale": false
   },
   "sectors": {
-   "last_updated": "2026-12-16T04:18:46Z",
+   "last_updated": "2026-12-16T19:32:16Z",
    "stale": false
   },
   "county_gdp": {
-   "last_updated": "2026-12-16T04:18:48Z",
+   "last_updated": "2026-12-16T19:32:17Z",
    "stale": false
   },
   "non_metro": {
-   "last_updated": "2026-12-16T04:18:48Z",
+   "last_updated": "2026-12-16T19:32:17Z",
    "stale": false
   }
  },
