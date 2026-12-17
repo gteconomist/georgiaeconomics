@@ -3,7 +3,7 @@
   "short_name": "Atlanta",
   "full_name": "Atlanta-Sandy Springs-Alpharetta, GA",
   "population": 6307261,
-  "as_of": "2026-12-16",
+  "as_of": "2026-12-17",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13120600000000001",
@@ -5077,6 +5077,7 @@
       "source": "BEA CAGDP2 (county sum, current $)",
       "years": [
         2019,
+        2020,
         2021,
         2022,
         2023,
@@ -5085,6 +5086,7 @@
       ],
       "gmp_billions_usd": [
         446.68,
+        437.82,
         487.38,
         543.98,
         579.49,
@@ -5093,7 +5095,8 @@
       ],
       "yoy_pct": [
         null,
-        9.11,
+        -1.98,
+        11.32,
         11.61,
         6.53,
         5.32,
@@ -5101,6 +5104,7 @@
       ],
       "gdp_per_capita": [
         70819,
+        69416,
         77273,
         86246,
         91876,
@@ -5120,7 +5124,8 @@
         2021,
         2022,
         2023,
-        2024
+        2024,
+        2025
       ],
       "personal_income_billions_usd": [
         335.18,
@@ -5128,7 +5133,8 @@
         390.56,
         405.62,
         429.01,
-        454.11
+        454.11,
+        475.3
       ],
       "yoy_pct": [
         null,
@@ -5136,7 +5142,8 @@
         9.85,
         3.86,
         5.77,
-        5.85
+        5.85,
+        4.67
       ],
       "per_capita_income": [
         53142,
@@ -5144,12 +5151,13 @@
         61922,
         64309,
         68019,
-        71998
+        71998,
+        75358
       ],
-      "latest_year": 2024,
-      "latest_personal_income_billions_usd": 454.11,
-      "latest_yoy": 5.85,
-      "latest_per_capita_income": 71998
+      "latest_year": 2025,
+      "latest_personal_income_billions_usd": 475.3,
+      "latest_yoy": 4.67,
+      "latest_per_capita_income": 75358
     },
     "qcew_industry_shares": {
       "year": 2026,
@@ -6128,39 +6136,39 @@
     },
     "forecast_arima": {
       "gmp": [
-        691.3,
-        734.5,
-        777.9,
-        821.6,
-        865.4
+        672.9,
+        699.6,
+        724.5,
+        747.7,
+        769.2
       ],
       "gmp_yoy": [
-        6.9,
-        6.2,
-        5.9,
-        5.6,
-        5.3
+        4.0,
+        4.0,
+        3.6,
+        3.2,
+        2.9
       ],
       "personal_income_yoy": [
         5.6,
-        5.5,
-        5.3,
         5.2,
-        5.1
+        5.1,
+        5.0,
+        4.9
       ],
       "median_hh_income": [
         94.7,
-        100.0,
-        105.3,
-        110.7,
-        116.4
+        99.7,
+        104.8,
+        110.0,
+        115.4
       ],
       "median_hh_income_yoy": [
         5.6,
-        5.5,
-        5.3,
         5.2,
-        5.1
+        5.1,
+        5.0,
+        4.9
       ],
       "population": [
         6413.1,
@@ -6243,10 +6251,10 @@
       "source": "Georgia Economics forecast composite \u2014 computed from BLS/BEA/Census/FHFA actuals"
     },
     "vitality": {
-      "value": 0.65,
-      "rank_estimate": 135,
+      "value": 0.59,
+      "rank_estimate": 157,
       "n_metros": 387,
-      "mean_z": 0.386,
+      "mean_z": 0.239,
       "components": {
         "labor_force_participation": {
           "value": 67.51,
@@ -6254,8 +6262,8 @@
           "weight": 1.0
         },
         "income_growth_yoy": {
-          "value": 5.85,
-          "z": 0.425,
+          "value": 4.67,
+          "z": -0.165,
           "weight": 1.0
         },
         "young_adult_share": {
@@ -6421,12 +6429,12 @@
       "source": "Georgia Economics composite \u2014 NAR-style affordability: ACS median household income (B19013) vs. income needed for the median home (ACS B25077 value scaled by FHFA HPI; Freddie Mac PMMS 30-yr rate via FRED). >100 = median household can afford the median home."
     },
     "credit_score": {
-      "score": 71,
-      "grade": "A+",
+      "score": 68,
+      "grade": "A",
       "outlook": "Stable",
       "components": {
         "vitality": {
-          "score": 0.65,
+          "score": 0.59,
           "weight": 0.25
         },
         "business_cycle": {
@@ -6442,7 +6450,7 @@
           "weight": 0.15
         },
         "income_growth": {
-          "score": 0.665,
+          "score": 0.434,
           "weight": 0.1
         },
         "valuation_stability": {

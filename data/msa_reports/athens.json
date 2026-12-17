@@ -3,7 +3,7 @@
   "short_name": "Athens",
   "full_name": "Athens-Clarke County, GA",
   "population": 217000,
-  "as_of": "2026-12-16",
+  "as_of": "2026-12-17",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13120200000000001",
@@ -4912,7 +4912,6 @@
     "bea_personal_income": {
       "source": "BEA CAINC1 (county sum, current $)",
       "years": [
-        2019,
         2020,
         2021,
         2022,
@@ -4921,7 +4920,6 @@
         2025
       ],
       "personal_income_billions_usd": [
-        8.98,
         9.65,
         10.63,
         11.46,
@@ -4931,7 +4929,6 @@
       ],
       "yoy_pct": [
         null,
-        7.45,
         10.09,
         7.87,
         4.96,
@@ -4939,7 +4936,6 @@
         3.68
       ],
       "per_capita_income": [
-        41393,
         44475,
         48964,
         52817,
@@ -5961,25 +5957,25 @@
         3.0
       ],
       "personal_income_yoy": [
-        5.6,
-        4.9,
-        4.7,
-        4.4,
-        4.2
+        2.9,
+        2.4,
+        1.9,
+        1.5,
+        1.2
       ],
       "median_hh_income": [
-        69.3,
-        72.7,
-        76.1,
-        79.4,
-        82.8
+        67.5,
+        69.1,
+        70.4,
+        71.5,
+        72.4
       ],
       "median_hh_income_yoy": [
-        5.6,
-        4.9,
-        4.7,
-        4.4,
-        4.2
+        2.9,
+        2.4,
+        1.9,
+        1.5,
+        1.2
       ],
       "population": [
         224.7,
@@ -6120,7 +6116,6 @@
     },
     "housing_valuation": {
       "years": [
-        2019,
         2020,
         2021,
         2022,
@@ -6129,16 +6124,14 @@
         2025
       ],
       "valuation_pct": [
-        3.0,
-        -2.4,
-        -4.1,
-        2.4,
-        2.5,
         -0.0,
-        -1.1
+        -2.7,
+        2.9,
+        2.6,
+        -0.6,
+        -2.0
       ],
       "hpi_index": [
-        226.72,
         242.87,
         281.41,
         341.71,
@@ -6147,23 +6140,22 @@
         416.69
       ],
       "fair_value_index": [
-        220.21,
-        248.94,
-        293.36,
-        333.86,
-        362.65,
-        396.11,
-        421.3
+        242.92,
+        289.31,
+        332.02,
+        362.58,
+        398.3,
+        425.31
       ],
       "latest_year": 2025,
-      "latest_valuation_pct": -1.1,
-      "income_elasticity": 1.707,
-      "r_squared": 0.987,
-      "n_obs": 7,
+      "latest_valuation_pct": -2.0,
+      "income_elasticity": 1.818,
+      "r_squared": 0.988,
+      "n_obs": 6,
       "price_to_income_ratio": 4.73,
       "price_to_rent_ratio": 21.5,
       "method": "Log-log fair-value regression (Dallas Fed / IMF house-price-gap method): log(FHFA HPI) on log(per-capita income) by OLS over overlapping years; valuation = % deviation of actual HPI from the income-implied fair value.",
-      "note": "Fitted on 7 overlapping years (2019-2025); residuals are mean-zero over this window, so values read relative to the local income trend. Price-to-income / price-to-rent are current ACS-vintage cross-checks, not part of the fitted series.",
+      "note": "Fitted on 6 overlapping years (2020-2025); residuals are mean-zero over this window, so values read relative to the local income trend. Price-to-income / price-to-rent are current ACS-vintage cross-checks, not part of the fitted series.",
       "source": "Georgia Economics valuation model \u2014 FHFA HPI vs. BEA per-capita income (log-log OLS)"
     },
     "business_costs": {
@@ -6257,7 +6249,7 @@
           "weight": 0.1
         },
         "valuation_stability": {
-          "score": 0.963,
+          "score": 0.933,
           "weight": 0.1
         }
       },
