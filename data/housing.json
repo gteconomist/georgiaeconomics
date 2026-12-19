@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-18T15:45:46Z",
+ "fetched_at": "2026-12-19T15:03:52Z",
  "schema": "housing/v1",
  "metros": [
   {
@@ -7637,24 +7637,24 @@
  },
  "_meta": {
   "metro_rollup": {
-   "last_updated": "2026-12-18T15:45:46Z",
+   "last_updated": "2026-12-19T15:03:52Z",
    "n_metros": 14,
    "stale": false
   },
   "ga_hpi": {
-   "last_updated": "2026-12-18T15:45:47Z",
+   "last_updated": "2026-12-19T15:03:53Z",
    "stale": false
   },
   "county_acs": {
-   "last_updated": "2026-12-18T15:45:48Z",
+   "last_updated": "2026-12-19T15:03:53Z",
    "stale": false
   },
   "county_permits": {
-   "last_updated": "2026-12-18T15:45:48Z",
+   "last_updated": "2026-12-19T15:03:53Z",
    "stale": false
   },
   "non_metro": {
-   "last_updated": "2026-12-18T15:45:48Z",
+   "last_updated": "2026-12-19T15:03:53Z",
    "stale": false
   }
  },
