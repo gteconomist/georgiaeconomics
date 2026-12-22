@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-21T18:49:20Z",
+ "fetched_at": "2026-12-22T16:40:08Z",
  "schema": "housing/v1",
  "metros": [
   {
@@ -4187,17 +4187,15 @@
      2021,
      2022,
      2023,
-     2024,
      2025
     ],
     "valuation_pct": [
-     3.7,
-     -7.2,
-     -8.0,
-     9.4,
-     2.7,
-     2.2,
-     -1.5
+     3.4,
+     -7.1,
+     -7.7,
+     9.8,
+     3.3,
+     -0.5
     ],
     "hpi_index": [
      172.37,
@@ -4205,27 +4203,25 @@
      202.5,
      238.03,
      247.16,
-     268.13,
      281.11
     ],
     "fair_value_index": [
-     166.24,
-     195.28,
-     220.22,
-     217.65,
-     240.69,
-     262.26,
-     285.5
+     166.73,
+     195.08,
+     219.35,
+     216.86,
+     239.22,
+     282.58
     ],
     "latest_year": 2025,
-    "latest_valuation_pct": -1.5,
-    "income_elasticity": 1.647,
-    "r_squared": 0.894,
-    "n_obs": 7,
+    "latest_valuation_pct": -0.5,
+    "income_elasticity": 1.606,
+    "r_squared": 0.876,
+    "n_obs": 6,
     "price_to_income_ratio": 3.53,
     "price_to_rent_ratio": 16.4,
     "method": "Log-log fair-value regression (Dallas Fed / IMF house-price-gap method): log(FHFA HPI) on log(per-capita income) by OLS over overlapping years; valuation = % deviation of actual HPI from the income-implied fair value.",
-    "note": "Fitted on 7 overlapping years (2019-2025); residuals are mean-zero over this window, so values read relative to the local income trend. Price-to-income / price-to-rent are current ACS-vintage cross-checks, not part of the fitted series.",
+    "note": "Fitted on 6 overlapping years (2019-2025); residuals are mean-zero over this window, so values read relative to the local income trend. Price-to-income / price-to-rent are current ACS-vintage cross-checks, not part of the fitted series.",
     "source": "Georgia Economics valuation model \u2014 FHFA HPI vs. BEA per-capita income (log-log OLS)"
    },
    "acs_housing_characteristics": {
@@ -4672,7 +4668,7 @@
    "metro": "Valdosta",
    "price_to_income": 3.53,
    "price_to_rent": 16.4,
-   "valuation_pct": -1.5
+   "valuation_pct": -0.5
   },
   {
    "metro": "Warner Robins",
@@ -7637,24 +7633,24 @@
  },
  "_meta": {
   "metro_rollup": {
-   "last_updated": "2026-12-21T18:49:20Z",
+   "last_updated": "2026-12-22T16:40:08Z",
    "n_metros": 14,
    "stale": false
   },
   "ga_hpi": {
-   "last_updated": "2026-12-21T18:49:21Z",
+   "last_updated": "2026-12-22T16:40:09Z",
    "stale": false
   },
   "county_acs": {
-   "last_updated": "2026-12-21T18:49:22Z",
+   "last_updated": "2026-12-22T16:40:10Z",
    "stale": false
   },
   "county_permits": {
-   "last_updated": "2026-12-21T18:49:22Z",
+   "last_updated": "2026-12-22T16:40:10Z",
    "stale": false
   },
   "non_metro": {
-   "last_updated": "2026-12-21T18:49:22Z",
+   "last_updated": "2026-12-22T16:40:10Z",
    "stale": false
   }
  },

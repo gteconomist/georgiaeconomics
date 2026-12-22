@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-21T18:49:22Z",
+ "fetched_at": "2026-12-22T16:40:10Z",
  "schema": "gdp/v1",
  "metros": [
   {
@@ -182,7 +182,6 @@
      2020,
      2021,
      2022,
-     2023,
      2024,
      2025
     ],
@@ -191,7 +190,6 @@
      15.74,
      16.62,
      17.33,
-     18.77,
      19.62,
      20.79
     ]
@@ -616,87 +614,82 @@
  ],
  "sectors": {
   "year": 2025,
-  "total_bn": 908.51,
+  "total_bn": 861.03,
   "sectors": [
    {
     "name": "Real estate and rental and leasing (53)",
     "gdp_bn": 132.22,
-    "share_pct": 14.6
+    "share_pct": 15.4
    },
    {
     "name": "Finance and insurance (52)",
     "gdp_bn": 91.8,
-    "share_pct": 10.1
+    "share_pct": 10.7
    },
    {
     "name": "Manufacturing (31-33)",
     "gdp_bn": 87.86,
-    "share_pct": 9.7
+    "share_pct": 10.2
    },
    {
     "name": "Wholesale trade (42)",
     "gdp_bn": 77.64,
-    "share_pct": 8.5
+    "share_pct": 9.0
    },
    {
     "name": "Educational services, health care, and social assistance (61,62)",
     "gdp_bn": 74.57,
-    "share_pct": 8.2
+    "share_pct": 8.7
    },
    {
     "name": "Professional, scientific, and technical services (54)",
     "gdp_bn": 67.19,
-    "share_pct": 7.4
+    "share_pct": 7.8
    },
    {
     "name": "Health care and social assistance (62)",
     "gdp_bn": 64.48,
-    "share_pct": 7.1
+    "share_pct": 7.5
    },
    {
     "name": "Information (51)",
     "gdp_bn": 56.55,
-    "share_pct": 6.2
+    "share_pct": 6.6
    },
    {
     "name": "Retail trade (44-45)",
     "gdp_bn": 54.0,
-    "share_pct": 5.9
-   },
-   {
-    "name": "Construction (23)",
-    "gdp_bn": 47.48,
-    "share_pct": 5.2
+    "share_pct": 6.3
    },
    {
     "name": "Transportation and warehousing (48-49)",
     "gdp_bn": 37.0,
-    "share_pct": 4.1
+    "share_pct": 4.3
    },
    {
     "name": "Administrative and support and waste management and remediation services (56)",
     "gdp_bn": 29.23,
-    "share_pct": 3.2
+    "share_pct": 3.4
    },
    {
     "name": "Accommodation and food services (72)",
     "gdp_bn": 25.75,
-    "share_pct": 2.8
+    "share_pct": 3.0
    },
    {
     "name": "Management of companies and enterprises (55)",
     "gdp_bn": 17.73,
-    "share_pct": 2.0
+    "share_pct": 2.1
    },
    {
     "name": "Other services (except government and government enterprises) (81)",
     "gdp_bn": 15.96,
-    "share_pct": 1.8
+    "share_pct": 1.9
    },
    {
     "name": "Utilities (22)",
     "gdp_bn": 15.74,
-    "share_pct": 1.7
+    "share_pct": 1.8
    },
    {
     "name": "Arts, entertainment, and recreation (71)",
@@ -1536,28 +1529,28 @@
  },
  "_meta": {
   "metro_rollup": {
-   "last_updated": "2026-12-21T18:49:22Z",
+   "last_updated": "2026-12-22T16:40:10Z",
    "n_metros": 14,
    "stale": false
   },
   "ga_gdp": {
-   "last_updated": "2026-12-21T18:49:22Z",
+   "last_updated": "2026-12-22T16:40:16Z",
    "stale": false
   },
   "peers": {
-   "last_updated": "2026-12-21T18:49:23Z",
+   "last_updated": "2026-12-22T16:40:20Z",
    "stale": false
   },
   "sectors": {
-   "last_updated": "2026-12-21T18:49:27Z",
+   "last_updated": "2026-12-22T16:40:50Z",
    "stale": false
   },
   "county_gdp": {
-   "last_updated": "2026-12-21T18:49:27Z",
+   "last_updated": "2026-12-22T16:40:50Z",
    "stale": false
   },
   "non_metro": {
-   "last_updated": "2026-12-21T18:49:27Z",
+   "last_updated": "2026-12-22T16:40:50Z",
    "stale": false
   }
  },
