@@ -3,7 +3,7 @@
   "short_name": "Athens",
   "full_name": "Athens-Clarke County, GA",
   "population": 217000,
-  "as_of": "2026-12-22",
+  "as_of": "2026-12-23",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13120200000000001",
@@ -4952,8 +4952,7 @@
         2021,
         2022,
         2023,
-        2024,
-        2025
+        2024
       ],
       "gmp_billions_usd": [
         10.78,
@@ -4961,8 +4960,7 @@
         11.64,
         13.14,
         13.99,
-        14.71,
-        15.75
+        14.71
       ],
       "yoy_pct": [
         null,
@@ -4970,8 +4968,7 @@
         9.97,
         12.95,
         6.41,
-        5.21,
-        7.06
+        5.21
       ],
       "gdp_per_capita": [
         49684,
@@ -4979,13 +4976,12 @@
         53622,
         60568,
         64452,
-        67808,
-        72598
+        67808
       ],
-      "latest_year": 2025,
-      "latest_gmp_billions_usd": 15.75,
-      "latest_yoy": 7.06,
-      "latest_gdp_per_capita": 72598
+      "latest_year": 2024,
+      "latest_gmp_billions_usd": 14.71,
+      "latest_yoy": 5.21,
+      "latest_gdp_per_capita": 67808
     },
     "bea_personal_income": {
       "source": "BEA CAINC1 (county sum, current $)",
@@ -6025,18 +6021,18 @@
     },
     "forecast_arima": {
       "gmp": [
+        15.6,
+        15.9,
+        16.2,
         16.4,
-        17.1,
-        17.7,
-        18.3,
-        18.9
+        16.6
       ],
       "gmp_yoy": [
-        4.1,
-        4.2,
-        3.8,
-        3.4,
-        3.0
+        2.8,
+        2.2,
+        1.8,
+        1.4,
+        1.1
       ],
       "personal_income_yoy": [
         5.6,

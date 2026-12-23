@@ -396,7 +396,7 @@
         "job_growth_yoy": 0.41,
         "net_migration_per_1k": -0.33,
         "cycle_index": 97.27,
-        "forecast_gmp_yoy": 5.0,
+        "forecast_gmp_yoy": 4.3,
         "gmp_growth_yoy": 5.97,
         "per_capita_income": 54979,
         "income_growth_yoy": 4.89,
@@ -466,8 +466,8 @@
         "job_growth_yoy": 0.37,
         "net_migration_per_1k": -1.1,
         "cycle_index": 116.52,
-        "forecast_gmp_yoy": 4.1,
-        "gmp_growth_yoy": 7.06,
+        "forecast_gmp_yoy": 2.8,
+        "gmp_growth_yoy": 5.21,
         "per_capita_income": 60526,
         "income_growth_yoy": 3.68,
         "price_to_income": 4.73,
@@ -574,21 +574,21 @@
         "forecast_gmp_yoy": 5.2,
         "gmp_growth_yoy": 6.37,
         "per_capita_income": 50835,
-        "income_growth_yoy": 10.93,
+        "income_growth_yoy": 5.29,
         "price_to_income": 3.53,
-        "valuation_pct": -0.5,
+        "valuation_pct": -1.5,
         "affordability_index": 127.9,
         "rent_burden_pct": 21.5,
         "pct_owner_occupied": 52.8,
         "median_aqi": 50.0,
         "quality_of_life": 149,
-        "vitality": 0.71,
+        "vitality": 0.44,
         "median_age": 33.2,
         "business_formation_rate": 9.41,
         "cost_of_living_index": 81,
         "business_cost_index": 76,
         "industrial_diversity": 0.704,
-        "credit_score": 70
+        "credit_score": 58
       }
     },
     {
@@ -644,21 +644,21 @@
         "forecast_gmp_yoy": 2.4,
         "gmp_growth_yoy": 1.72,
         "per_capita_income": 49751,
-        "income_growth_yoy": 4.0,
+        "income_growth_yoy": 8.78,
         "price_to_income": 3.08,
-        "valuation_pct": -2.0,
+        "valuation_pct": -0.9,
         "affordability_index": 146.6,
         "rent_burden_pct": 16.6,
         "pct_owner_occupied": 64.1,
         "median_aqi": 45.0,
         "quality_of_life": 174,
-        "vitality": 0.42,
+        "vitality": 0.65,
         "median_age": 37.1,
         "business_formation_rate": 9.47,
         "cost_of_living_index": 80,
         "business_cost_index": 77,
         "industrial_diversity": 0.462,
-        "credit_score": 56
+        "credit_score": 68
       }
     },
     {
@@ -799,7 +799,7 @@
       "value": 102551
     }
   },
-  "fetched_at": "2026-12-22",
+  "fetched_at": "2026-12-23",
   "theme_order": [
     "Labor",
     "Growth",
