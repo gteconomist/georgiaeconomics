@@ -3,7 +3,7 @@
   "short_name": "Dalton",
   "full_name": "Dalton, GA",
   "population": 143000,
-  "as_of": "2026-12-23",
+  "as_of": "2026-12-24",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13191400000000001",
@@ -4293,7 +4293,7 @@
         2021,
         2022,
         2023,
-        2025
+        2024
       ],
       "personal_income_billions_usd": [
         5.4,
@@ -4301,7 +4301,7 @@
         6.34,
         6.31,
         6.54,
-        7.11
+        6.84
       ],
       "yoy_pct": [
         null,
@@ -4309,7 +4309,7 @@
         9.72,
         -0.37,
         3.61,
-        8.78
+        4.6
       ],
       "per_capita_income": [
         37746,
@@ -4317,12 +4317,12 @@
         44303,
         44141,
         45736,
-        49751
+        47838
       ],
-      "latest_year": 2025,
-      "latest_personal_income_billions_usd": 7.11,
-      "latest_yoy": 8.78,
-      "latest_per_capita_income": 49751
+      "latest_year": 2024,
+      "latest_personal_income_billions_usd": 6.84,
+      "latest_yoy": 4.6,
+      "latest_per_capita_income": 47838
     },
     "qcew_industry_shares": {
       "year": 2024,
@@ -5370,25 +5370,25 @@
         0.9
       ],
       "personal_income_yoy": [
-        1.4,
         3.2,
         2.9,
         2.6,
-        2.4
+        2.3,
+        2.1
       ],
       "median_hh_income": [
-        68.8,
-        71.0,
-        73.1,
-        75.0,
-        76.8
+        70.0,
+        72.0,
+        73.9,
+        75.6,
+        77.2
       ],
       "median_hh_income_yoy": [
-        1.4,
         3.2,
         2.9,
         2.6,
-        2.4
+        2.3,
+        2.1
       ],
       "population": [
         143.6,
@@ -5463,10 +5463,10 @@
       "source": "Georgia Economics forecast composite \u2014 computed from BLS/BEA/Census/FHFA actuals"
     },
     "vitality": {
-      "value": 0.65,
-      "rank_estimate": 134,
+      "value": 0.45,
+      "rank_estimate": 213,
       "n_metros": 387,
-      "mean_z": 0.398,
+      "mean_z": -0.125,
       "components": {
         "labor_force_participation": {
           "value": 62.91,
@@ -5474,8 +5474,8 @@
           "weight": 1.0
         },
         "income_growth_yoy": {
-          "value": 8.78,
-          "z": 1.89,
+          "value": 4.6,
+          "z": -0.2,
           "weight": 1.0
         },
         "young_adult_share": {
@@ -5534,15 +5534,15 @@
         2021,
         2022,
         2023,
-        2025
+        2024
       ],
       "valuation_pct": [
-        3.3,
-        -4.5,
-        -11.1,
-        7.0,
-        7.6,
-        -0.9
+        4.3,
+        -4.4,
+        -12.0,
+        6.0,
+        6.1,
+        1.3
       ],
       "hpi_index": [
         191.09,
@@ -5550,25 +5550,25 @@
         235.13,
         280.81,
         305.59,
-        339.74
+        324.63
       ],
       "fair_value_index": [
-        184.93,
-        215.03,
-        264.59,
-        262.43,
-        284.11,
-        342.93
+        183.14,
+        214.73,
+        267.27,
+        264.97,
+        288.13,
+        320.36
       ],
-      "latest_year": 2025,
-      "latest_valuation_pct": -0.9,
-      "income_elasticity": 2.236,
-      "r_squared": 0.896,
+      "latest_year": 2024,
+      "latest_valuation_pct": 1.3,
+      "income_elasticity": 2.36,
+      "r_squared": 0.885,
       "n_obs": 6,
       "price_to_income_ratio": 3.08,
       "price_to_rent_ratio": 18.6,
       "method": "Log-log fair-value regression (Dallas Fed / IMF house-price-gap method): log(FHFA HPI) on log(per-capita income) by OLS over overlapping years; valuation = % deviation of actual HPI from the income-implied fair value.",
-      "note": "Fitted on 6 overlapping years (2019-2025); residuals are mean-zero over this window, so values read relative to the local income trend. Price-to-income / price-to-rent are current ACS-vintage cross-checks, not part of the fitted series.",
+      "note": "Fitted on 6 overlapping years (2019-2024); residuals are mean-zero over this window, so values read relative to the local income trend. Price-to-income / price-to-rent are current ACS-vintage cross-checks, not part of the fitted series.",
       "source": "Georgia Economics valuation model \u2014 FHFA HPI vs. BEA per-capita income (log-log OLS)"
     },
     "business_costs": {
@@ -5637,12 +5637,12 @@
       "source": "Georgia Economics composite \u2014 NAR-style affordability: ACS median household income (B19013) vs. income needed for the median home (ACS B25077 value scaled by FHFA HPI; Freddie Mac PMMS 30-yr rate via FRED). >100 = median household can afford the median home."
     },
     "credit_score": {
-      "score": 68,
-      "grade": "A",
+      "score": 58,
+      "grade": "BBB+",
       "outlook": "Stable",
       "components": {
         "vitality": {
-          "score": 0.65,
+          "score": 0.45,
           "weight": 0.25
         },
         "business_cycle": {
@@ -5658,11 +5658,11 @@
           "weight": 0.15
         },
         "income_growth": {
-          "score": 0.971,
+          "score": 0.421,
           "weight": 0.1
         },
         "valuation_stability": {
-          "score": 0.97,
+          "score": 0.957,
           "weight": 0.1
         }
       },

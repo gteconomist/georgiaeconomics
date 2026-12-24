@@ -3,7 +3,7 @@
   "short_name": "Hinesville",
   "full_name": "Hinesville, GA",
   "population": 78000,
-  "as_of": "2026-12-23",
+  "as_of": "2026-12-24",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13259800000000001",
@@ -3661,7 +3661,6 @@
       "source": "BEA CAGDP2 (county sum, current $)",
       "years": [
         2019,
-        2020,
         2021,
         2022,
         2023,
@@ -3670,7 +3669,6 @@
       ],
       "gmp_billions_usd": [
         4.05,
-        4.04,
         4.56,
         4.88,
         5.15,
@@ -3679,8 +3677,7 @@
       ],
       "yoy_pct": [
         null,
-        -0.28,
-        12.75,
+        12.43,
         7.05,
         5.47,
         5.67,
@@ -3688,7 +3685,6 @@
       ],
       "gdp_per_capita": [
         51972,
-        51827,
         58434,
         62554,
         65978,
@@ -3708,8 +3704,7 @@
         2021,
         2022,
         2023,
-        2024,
-        2025
+        2024
       ],
       "personal_income_billions_usd": [
         2.84,
@@ -3717,8 +3712,7 @@
         3.43,
         3.45,
         3.76,
-        4.05,
-        4.35
+        4.05
       ],
       "yoy_pct": [
         null,
@@ -3726,8 +3720,7 @@
         11.63,
         0.65,
         8.95,
-        7.62,
-        7.39
+        7.62
       ],
       "per_capita_income": [
         36382,
@@ -3735,13 +3728,12 @@
         43995,
         44283,
         48245,
-        51921,
-        55758
+        51921
       ],
-      "latest_year": 2025,
-      "latest_personal_income_billions_usd": 4.35,
-      "latest_yoy": 7.39,
-      "latest_per_capita_income": 55758
+      "latest_year": 2024,
+      "latest_personal_income_billions_usd": 4.05,
+      "latest_yoy": 7.62,
+      "latest_per_capita_income": 51921
     },
     "qcew_industry_shares": {
       "year": 2026,
@@ -4725,39 +4717,39 @@
     },
     "forecast_arima": {
       "gmp": [
+        5.9,
         6.0,
+        6.2,
         6.3,
-        6.7,
-        7.0,
-        7.3
+        6.4
       ],
       "gmp_yoy": [
-        4.9,
-        5.0,
-        4.9,
-        4.8,
-        4.7
+        2.4,
+        2.7,
+        2.2,
+        1.7,
+        1.4
       ],
       "personal_income_yoy": [
-        7.3,
-        6.8,
-        6.7,
-        6.5,
-        6.4
+        5.6,
+        5.3,
+        5.1,
+        4.8,
+        4.6
       ],
       "median_hh_income": [
-        66.2,
-        70.7,
-        75.5,
-        80.4,
-        85.5
+        65.2,
+        68.6,
+        72.1,
+        75.6,
+        79.1
       ],
       "median_hh_income_yoy": [
-        7.3,
-        6.8,
-        6.7,
-        6.5,
-        6.4
+        5.6,
+        5.3,
+        5.1,
+        4.8,
+        4.6
       ],
       "population": [
         87.0,
@@ -4832,10 +4824,10 @@
       "source": "Georgia Economics forecast composite \u2014 computed from BLS/BEA/Census/FHFA actuals"
     },
     "vitality": {
-      "value": 0.84,
-      "rank_estimate": 62,
+      "value": 0.85,
+      "rank_estimate": 59,
       "n_metros": 387,
-      "mean_z": 0.998,
+      "mean_z": 1.027,
       "components": {
         "labor_force_participation": {
           "value": 64.92,
@@ -4843,8 +4835,8 @@
           "weight": 1.0
         },
         "income_growth_yoy": {
-          "value": 7.39,
-          "z": 1.195,
+          "value": 7.62,
+          "z": 1.31,
           "weight": 1.0
         },
         "young_adult_share": {
@@ -4898,17 +4890,15 @@
         2021,
         2022,
         2023,
-        2024,
-        2025
+        2024
       ],
       "valuation_pct": [
-        1.7,
-        -5.3,
-        -8.4,
-        8.6,
-        9.9,
-        -0.4,
-        -4.7
+        3.5,
+        -4.7,
+        -9.2,
+        7.6,
+        7.5,
+        -3.5
       ],
       "hpi_index": [
         166.72,
@@ -4916,27 +4906,25 @@
         205.74,
         246.54,
         287.45,
-        294.32,
-        316.91
+        294.32
       ],
       "fair_value_index": [
-        163.93,
-        187.16,
-        224.56,
-        227.0,
-        261.61,
-        295.45,
-        332.48
+        161.08,
+        185.96,
+        226.55,
+        229.22,
+        267.33,
+        304.99
       ],
-      "latest_year": 2025,
-      "latest_valuation_pct": -4.7,
-      "income_elasticity": 1.656,
-      "r_squared": 0.927,
-      "n_obs": 7,
+      "latest_year": 2024,
+      "latest_valuation_pct": -3.5,
+      "income_elasticity": 1.795,
+      "r_squared": 0.917,
+      "n_obs": 6,
       "price_to_income_ratio": 3.31,
       "price_to_rent_ratio": 14.0,
       "method": "Log-log fair-value regression (Dallas Fed / IMF house-price-gap method): log(FHFA HPI) on log(per-capita income) by OLS over overlapping years; valuation = % deviation of actual HPI from the income-implied fair value.",
-      "note": "Fitted on 7 overlapping years (2019-2025); residuals are mean-zero over this window, so values read relative to the local income trend. Price-to-income / price-to-rent are current ACS-vintage cross-checks, not part of the fitted series.",
+      "note": "Fitted on 6 overlapping years (2019-2024); residuals are mean-zero over this window, so values read relative to the local income trend. Price-to-income / price-to-rent are current ACS-vintage cross-checks, not part of the fitted series.",
       "source": "Georgia Economics valuation model \u2014 FHFA HPI vs. BEA per-capita income (log-log OLS)"
     },
     "business_costs": {
@@ -5005,12 +4993,12 @@
       "source": "Georgia Economics composite \u2014 NAR-style affordability: ACS median household income (B19013) vs. income needed for the median home (ACS B25077 value scaled by FHFA HPI; Freddie Mac PMMS 30-yr rate via FRED). >100 = median household can afford the median home."
     },
     "credit_score": {
-      "score": 75,
+      "score": 76,
       "grade": "AA-",
       "outlook": "Negative",
       "components": {
         "vitality": {
-          "score": 0.84,
+          "score": 0.85,
           "weight": 0.25
         },
         "business_cycle": {
@@ -5026,11 +5014,11 @@
           "weight": 0.15
         },
         "income_growth": {
-          "score": 0.884,
+          "score": 0.905,
           "weight": 0.1
         },
         "valuation_stability": {
-          "score": 0.843,
+          "score": 0.883,
           "weight": 0.1
         }
       },
