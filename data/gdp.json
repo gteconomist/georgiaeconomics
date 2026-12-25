@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-24T16:21:25Z",
+ "fetched_at": "2026-12-25T16:28:34Z",
  "schema": "gdp/v1",
  "metros": [
   {
@@ -41,9 +41,9 @@
    "full_name": "Athens-Clarke County, GA",
    "cbsa": "12020",
    "population": 217000,
-   "gmp_bn": 14.71,
-   "gmp_yoy": 5.21,
-   "gdp_per_capita": 67808,
+   "gmp_bn": 15.75,
+   "gmp_yoy": 7.06,
+   "gdp_per_capita": 72598,
    "gmp_series": {
     "years": [
      2019,
@@ -51,7 +51,8 @@
      2021,
      2022,
      2023,
-     2024
+     2024,
+     2025
     ],
     "gmp_billions_usd": [
      10.78,
@@ -59,12 +60,13 @@
      11.64,
      13.14,
      13.99,
-     14.71
+     14.71,
+     15.75
     ]
    },
    "pi_bn": 13.13,
    "per_capita_income": 60526,
-   "share_of_state_pct": 1.6
+   "share_of_state_pct": 1.7
   },
   {
    "slug": "atlanta",
@@ -227,8 +229,8 @@
      9.76
     ]
    },
-   "pi_bn": 6.84,
-   "per_capita_income": 47838,
+   "pi_bn": 7.11,
+   "per_capita_income": 49751,
    "share_of_state_pct": 1.0
   },
   {
@@ -276,6 +278,7 @@
    "gmp_series": {
     "years": [
      2019,
+     2020,
      2021,
      2022,
      2023,
@@ -284,6 +287,7 @@
     ],
     "gmp_billions_usd": [
      4.05,
+     4.04,
      4.56,
      4.88,
      5.15,
@@ -291,8 +295,8 @@
      5.75
     ]
    },
-   "pi_bn": 4.05,
-   "per_capita_income": 51921,
+   "pi_bn": 4.35,
+   "per_capita_income": 55758,
    "share_of_state_pct": 0.6
   },
   {
@@ -1532,28 +1536,28 @@
  },
  "_meta": {
   "metro_rollup": {
-   "last_updated": "2026-12-24T16:21:25Z",
+   "last_updated": "2026-12-25T16:28:34Z",
    "n_metros": 14,
    "stale": false
   },
   "ga_gdp": {
-   "last_updated": "2026-12-24T16:21:25Z",
+   "last_updated": "2026-12-25T16:28:36Z",
    "stale": false
   },
   "peers": {
-   "last_updated": "2026-12-24T16:21:29Z",
+   "last_updated": "2026-12-25T16:28:44Z",
    "stale": false
   },
   "sectors": {
-   "last_updated": "2026-12-24T16:21:42Z",
+   "last_updated": "2026-12-25T16:29:12Z",
    "stale": false
   },
   "county_gdp": {
-   "last_updated": "2026-12-24T16:21:42Z",
+   "last_updated": "2026-12-25T16:29:12Z",
    "stale": false
   },
   "non_metro": {
-   "last_updated": "2026-12-24T16:21:42Z",
+   "last_updated": "2026-12-25T16:29:12Z",
    "stale": false
   }
  },
