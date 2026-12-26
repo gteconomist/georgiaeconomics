@@ -3,7 +3,7 @@
   "short_name": "Savannah",
   "full_name": "Savannah, GA",
   "population": 410000,
-  "as_of": "2026-12-25",
+  "as_of": "2026-12-26",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13423400000000001",
@@ -4992,7 +4992,6 @@
       "years": [
         2019,
         2020,
-        2021,
         2022,
         2023,
         2024,
@@ -5001,7 +5000,6 @@
       "personal_income_billions_usd": [
         18.69,
         20.44,
-        22.63,
         23.32,
         24.53,
         26.13,
@@ -5010,8 +5008,7 @@
       "yoy_pct": [
         null,
         9.35,
-        10.74,
-        3.02,
+        14.08,
         5.22,
         6.52,
         5.69
@@ -5019,7 +5016,6 @@
       "per_capita_income": [
         45587,
         49851,
-        55204,
         56871,
         59839,
         63743,
@@ -6110,25 +6106,25 @@
         5.5
       ],
       "personal_income_yoy": [
-        3.8,
-        3.9,
-        3.5,
-        3.2,
-        2.9
+        8.1,
+        6.5,
+        6.2,
+        5.8,
+        5.5
       ],
       "median_hh_income": [
-        80.1,
-        83.2,
-        86.2,
+        83.4,
         88.9,
-        91.5
+        94.4,
+        99.8,
+        105.3
       ],
       "median_hh_income_yoy": [
-        3.8,
-        3.9,
-        3.5,
-        3.2,
-        2.9
+        8.1,
+        6.5,
+        6.2,
+        5.8,
+        5.5
       ],
       "population": [
         430.0,
@@ -6276,48 +6272,44 @@
       "years": [
         2019,
         2020,
-        2021,
         2022,
         2023,
         2024,
         2025
       ],
       "valuation_pct": [
-        5.5,
-        -5.4,
-        -10.5,
-        4.8,
-        7.7,
-        2.7,
-        -3.3
+        2.9,
+        -7.5,
+        2.9,
+        5.9,
+        1.1,
+        -4.7
       ],
       "hpi_index": [
         247.53,
         260.64,
-        296.34,
         366.21,
         412.28,
         440.46,
         458.04
       ],
       "fair_value_index": [
-        234.72,
-        275.66,
-        331.16,
-        349.36,
-        382.83,
-        428.91,
-        473.81
+        240.5,
+        281.78,
+        355.86,
+        389.42,
+        435.55,
+        480.44
       ],
       "latest_year": 2025,
-      "latest_valuation_pct": -3.3,
-      "income_elasticity": 1.798,
-      "r_squared": 0.928,
-      "n_obs": 7,
+      "latest_valuation_pct": -4.7,
+      "income_elasticity": 1.772,
+      "r_squared": 0.963,
+      "n_obs": 6,
       "price_to_income_ratio": 3.91,
       "price_to_rent_ratio": 17.3,
       "method": "Log-log fair-value regression (Dallas Fed / IMF house-price-gap method): log(FHFA HPI) on log(per-capita income) by OLS over overlapping years; valuation = % deviation of actual HPI from the income-implied fair value.",
-      "note": "Fitted on 7 overlapping years (2019-2025); residuals are mean-zero over this window, so values read relative to the local income trend. Price-to-income / price-to-rent are current ACS-vintage cross-checks, not part of the fitted series.",
+      "note": "Fitted on 6 overlapping years (2019-2025); residuals are mean-zero over this window, so values read relative to the local income trend. Price-to-income / price-to-rent are current ACS-vintage cross-checks, not part of the fitted series.",
       "source": "Georgia Economics valuation model \u2014 FHFA HPI vs. BEA per-capita income (log-log OLS)"
     },
     "business_costs": {
@@ -6411,7 +6403,7 @@
           "weight": 0.1
         },
         "valuation_stability": {
-          "score": 0.89,
+          "score": 0.843,
           "weight": 0.1
         }
       },

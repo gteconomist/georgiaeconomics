@@ -3,7 +3,7 @@
   "short_name": "Dalton",
   "full_name": "Dalton, GA",
   "population": 143000,
-  "as_of": "2026-12-25",
+  "as_of": "2026-12-26",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13191400000000001",
@@ -4290,32 +4290,32 @@
       "years": [
         2019,
         2020,
-        2021,
         2022,
+        2023,
         2024,
         2025
       ],
       "personal_income_billions_usd": [
         5.4,
         5.77,
-        6.34,
         6.31,
+        6.54,
         6.84,
         7.11
       ],
       "yoy_pct": [
         null,
         6.97,
-        9.72,
-        -0.37,
-        8.38,
+        9.32,
+        3.61,
+        4.6,
         4.0
       ],
       "per_capita_income": [
         37746,
         40379,
-        44303,
         44141,
+        45736,
         47838,
         49751
       ],
@@ -5370,25 +5370,25 @@
         0.9
       ],
       "personal_income_yoy": [
-        6.0,
+        6.5,
         4.7,
         4.5,
         4.3,
-        4.0
+        4.1
       ],
       "median_hh_income": [
-        71.9,
-        75.3,
-        78.7,
-        82.1,
-        85.4
+        72.3,
+        75.7,
+        79.1,
+        82.5,
+        85.8
       ],
       "median_hh_income_yoy": [
-        6.0,
+        6.5,
         4.7,
         4.5,
         4.3,
-        4.0
+        4.1
       ],
       "population": [
         143.6,
@@ -5531,39 +5531,39 @@
       "years": [
         2019,
         2020,
-        2021,
         2022,
+        2023,
         2024,
         2025
       ],
       "valuation_pct": [
-        4.0,
-        -3.9,
-        -10.5,
-        7.7,
-        4.1,
-        -0.2
+        1.7,
+        -6.4,
+        4.3,
+        4.6,
+        0.3,
+        -4.1
       ],
       "hpi_index": [
         191.09,
         205.39,
-        235.13,
         280.81,
+        305.59,
         324.63,
         339.74
       ],
       "fair_value_index": [
-        183.82,
-        213.68,
-        262.82,
-        260.68,
-        311.94,
-        340.47
+        187.86,
+        219.34,
+        269.14,
+        292.01,
+        323.76,
+        354.28
       ],
       "latest_year": 2025,
-      "latest_valuation_pct": -0.2,
-      "income_elasticity": 2.232,
-      "r_squared": 0.921,
+      "latest_valuation_pct": -4.1,
+      "income_elasticity": 2.297,
+      "r_squared": 0.966,
       "n_obs": 6,
       "price_to_income_ratio": 3.08,
       "price_to_rent_ratio": 18.6,
@@ -5637,7 +5637,7 @@
       "source": "Georgia Economics composite \u2014 NAR-style affordability: ACS median household income (B19013) vs. income needed for the median home (ACS B25077 value scaled by FHFA HPI; Freddie Mac PMMS 30-yr rate via FRED). >100 = median household can afford the median home."
     },
     "credit_score": {
-      "score": 56,
+      "score": 55,
       "grade": "BBB+",
       "outlook": "Stable",
       "components": {
@@ -5662,7 +5662,7 @@
           "weight": 0.1
         },
         "valuation_stability": {
-          "score": 0.993,
+          "score": 0.863,
           "weight": 0.1
         }
       },
