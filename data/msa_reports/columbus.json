@@ -3,7 +3,7 @@
   "short_name": "Columbus",
   "full_name": "Columbus, GA-AL",
   "population": 329000,
-  "as_of": "2026-12-26",
+  "as_of": "2026-12-27",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13179800000000001",
@@ -4948,6 +4948,7 @@
       "source": "BEA CAGDP2 (county sum, current $)",
       "years": [
         2019,
+        2020,
         2021,
         2022,
         2023,
@@ -4956,6 +4957,7 @@
       ],
       "gmp_billions_usd": [
         15.66,
+        15.74,
         16.62,
         17.33,
         18.77,
@@ -4964,7 +4966,8 @@
       ],
       "yoy_pct": [
         null,
-        6.19,
+        0.52,
+        5.64,
         4.22,
         8.32,
         4.55,
@@ -4972,6 +4975,7 @@
       ],
       "gdp_per_capita": [
         47584,
+        47831,
         50530,
         52661,
         57041,
@@ -4987,6 +4991,7 @@
       "source": "BEA CAINC1 (county sum, current $)",
       "years": [
         2019,
+        2020,
         2021,
         2022,
         2023,
@@ -4995,6 +5000,7 @@
       ],
       "personal_income_billions_usd": [
         13.11,
+        14.15,
         15.32,
         15.46,
         16.41,
@@ -5003,7 +5009,8 @@
       ],
       "yoy_pct": [
         null,
-        16.79,
+        7.86,
+        8.28,
         0.92,
         6.16,
         5.09,
@@ -5011,6 +5018,7 @@
       ],
       "per_capita_income": [
         39862,
+        42995,
         46556,
         46983,
         49878,
@@ -6006,39 +6014,39 @@
     },
     "forecast_arima": {
       "gmp": [
-        21.9,
-        23.0,
-        24.2,
-        25.4,
-        26.7
+        21.7,
+        22.7,
+        23.7,
+        24.7,
+        25.8
       ],
       "gmp_yoy": [
-        5.1,
-        5.3,
-        5.2,
-        5.1,
-        5.0
+        4.3,
+        4.6,
+        4.5,
+        4.4,
+        4.3
       ],
       "personal_income_yoy": [
+        3.5,
         3.3,
+        3.0,
         2.7,
-        2.2,
-        1.7,
-        1.4
+        2.4
       ],
       "median_hh_income": [
-        61.3,
-        62.9,
-        64.3,
-        65.4,
-        66.3
+        61.4,
+        63.4,
+        65.3,
+        67.1,
+        68.7
       ],
       "median_hh_income_yoy": [
+        3.5,
         3.3,
+        3.0,
         2.7,
-        2.2,
-        1.7,
-        1.4
+        2.4
       ],
       "population": [
         326.7,
@@ -6180,6 +6188,7 @@
     "housing_valuation": {
       "years": [
         2019,
+        2020,
         2021,
         2022,
         2023,
@@ -6187,15 +6196,17 @@
         2025
       ],
       "valuation_pct": [
-        0.6,
-        -5.9,
-        3.7,
-        1.8,
-        1.6,
-        -1.5
+        2.6,
+        -3.8,
+        -5.1,
+        4.6,
+        2.2,
+        1.7,
+        -1.8
       ],
       "hpi_index": [
         170.22,
+        179.88,
         201.24,
         224.9,
         241.71,
@@ -6203,22 +6214,23 @@
         270.72
       ],
       "fair_value_index": [
-        169.22,
-        213.91,
-        216.88,
-        237.37,
-        255.83,
-        274.96
+        165.92,
+        186.98,
+        212.02,
+        215.1,
+        236.4,
+        255.67,
+        275.71
       ],
       "latest_year": 2025,
-      "latest_valuation_pct": -1.5,
-      "income_elasticity": 1.51,
-      "r_squared": 0.961,
-      "n_obs": 6,
+      "latest_valuation_pct": -1.8,
+      "income_elasticity": 1.579,
+      "r_squared": 0.959,
+      "n_obs": 7,
       "price_to_income_ratio": 3.33,
       "price_to_rent_ratio": 15.4,
       "method": "Log-log fair-value regression (Dallas Fed / IMF house-price-gap method): log(FHFA HPI) on log(per-capita income) by OLS over overlapping years; valuation = % deviation of actual HPI from the income-implied fair value.",
-      "note": "Fitted on 6 overlapping years (2019-2025); residuals are mean-zero over this window, so values read relative to the local income trend. Price-to-income / price-to-rent are current ACS-vintage cross-checks, not part of the fitted series.",
+      "note": "Fitted on 7 overlapping years (2019-2025); residuals are mean-zero over this window, so values read relative to the local income trend. Price-to-income / price-to-rent are current ACS-vintage cross-checks, not part of the fitted series.",
       "source": "Georgia Economics valuation model \u2014 FHFA HPI vs. BEA per-capita income (log-log OLS)"
     },
     "business_costs": {
@@ -6312,7 +6324,7 @@
           "weight": 0.1
         },
         "valuation_stability": {
-          "score": 0.95,
+          "score": 0.94,
           "weight": 0.1
         }
       },

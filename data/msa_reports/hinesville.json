@@ -3,7 +3,7 @@
   "short_name": "Hinesville",
   "full_name": "Hinesville, GA",
   "population": 78000,
-  "as_of": "2026-12-26",
+  "as_of": "2026-12-27",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13259800000000001",
@@ -3703,6 +3703,7 @@
     "bea_personal_income": {
       "source": "BEA CAINC1 (county sum, current $)",
       "years": [
+        2019,
         2020,
         2021,
         2022,
@@ -3711,6 +3712,7 @@
         2025
       ],
       "personal_income_billions_usd": [
+        2.84,
         3.07,
         3.43,
         3.45,
@@ -3720,6 +3722,7 @@
       ],
       "yoy_pct": [
         null,
+        8.33,
         11.63,
         0.65,
         8.95,
@@ -3727,6 +3730,7 @@
         7.39
       ],
       "per_capita_income": [
+        36382,
         39412,
         43995,
         44283,
@@ -4735,25 +4739,25 @@
         4.7
       ],
       "personal_income_yoy": [
-        -1.3,
-        2.4,
-        1.9,
-        1.5,
-        1.2
+        7.3,
+        6.8,
+        6.7,
+        6.5,
+        6.4
       ],
       "median_hh_income": [
-        60.9,
-        62.4,
-        63.6,
-        64.5,
-        65.3
+        66.2,
+        70.7,
+        75.5,
+        80.4,
+        85.5
       ],
       "median_hh_income_yoy": [
-        -1.3,
-        2.4,
-        1.9,
-        1.5,
-        1.2
+        7.3,
+        6.8,
+        6.7,
+        6.5,
+        6.4
       ],
       "population": [
         87.0,
@@ -4889,6 +4893,7 @@
     },
     "housing_valuation": {
       "years": [
+        2019,
         2020,
         2021,
         2022,
@@ -4897,14 +4902,16 @@
         2025
       ],
       "valuation_pct": [
-        -4.1,
-        -7.8,
-        9.3,
-        10.0,
-        -0.6,
-        -5.3
+        1.7,
+        -5.3,
+        -8.4,
+        8.6,
+        9.9,
+        -0.4,
+        -4.7
       ],
       "hpi_index": [
+        166.72,
         177.27,
         205.74,
         246.54,
@@ -4913,22 +4920,23 @@
         316.91
       ],
       "fair_value_index": [
-        184.85,
-        223.13,
-        225.64,
-        261.27,
-        296.24,
-        334.67
+        163.93,
+        187.16,
+        224.56,
+        227.0,
+        261.61,
+        295.45,
+        332.48
       ],
       "latest_year": 2025,
-      "latest_valuation_pct": -5.3,
-      "income_elasticity": 1.711,
-      "r_squared": 0.89,
-      "n_obs": 6,
+      "latest_valuation_pct": -4.7,
+      "income_elasticity": 1.656,
+      "r_squared": 0.927,
+      "n_obs": 7,
       "price_to_income_ratio": 3.31,
       "price_to_rent_ratio": 14.0,
       "method": "Log-log fair-value regression (Dallas Fed / IMF house-price-gap method): log(FHFA HPI) on log(per-capita income) by OLS over overlapping years; valuation = % deviation of actual HPI from the income-implied fair value.",
-      "note": "Fitted on 6 overlapping years (2020-2025); residuals are mean-zero over this window, so values read relative to the local income trend. Price-to-income / price-to-rent are current ACS-vintage cross-checks, not part of the fitted series.",
+      "note": "Fitted on 7 overlapping years (2019-2025); residuals are mean-zero over this window, so values read relative to the local income trend. Price-to-income / price-to-rent are current ACS-vintage cross-checks, not part of the fitted series.",
       "source": "Georgia Economics valuation model \u2014 FHFA HPI vs. BEA per-capita income (log-log OLS)"
     },
     "business_costs": {
@@ -5022,7 +5030,7 @@
           "weight": 0.1
         },
         "valuation_stability": {
-          "score": 0.823,
+          "score": 0.843,
           "weight": 0.1
         }
       },
