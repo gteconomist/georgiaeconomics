@@ -3,7 +3,7 @@
   "short_name": "Albany",
   "full_name": "Albany, GA",
   "population": 146000,
-  "as_of": "2026-12-27",
+  "as_of": "2026-12-28",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13105000000000001",
@@ -3940,6 +3940,7 @@
         2019,
         2020,
         2021,
+        2022,
         2023,
         2024,
         2025
@@ -3948,6 +3949,7 @@
         5.79,
         6.37,
         6.96,
+        6.92,
         7.54,
         7.81,
         8.13
@@ -3956,7 +3958,8 @@
         null,
         10.08,
         9.29,
-        8.38,
+        -0.59,
+        9.03,
         3.53,
         4.07
       ],
@@ -3964,6 +3967,7 @@
         39624,
         43617,
         47671,
+        47388,
         51668,
         53489,
         55666
@@ -4969,25 +4973,25 @@
         4.2
       ],
       "personal_income_yoy": [
-        5.6,
-        4.6,
-        4.1,
-        3.7,
-        3.3
+        1.2,
+        2.0,
+        1.6,
+        1.3,
+        1.0
       ],
       "median_hh_income": [
-        60.1,
-        62.9,
-        65.4,
-        67.9,
-        70.1
+        57.6,
+        58.7,
+        59.7,
+        60.5,
+        61.1
       ],
       "median_hh_income_yoy": [
-        5.6,
-        4.6,
-        4.1,
-        3.7,
-        3.3
+        1.2,
+        2.0,
+        1.6,
+        1.3,
+        1.0
       ],
       "population": [
         145.9,
@@ -5131,43 +5135,47 @@
         2019,
         2020,
         2021,
+        2022,
         2023,
         2024,
         2025
       ],
       "valuation_pct": [
-        6.2,
-        -4.8,
-        -6.2,
-        0.5,
-        2.5,
-        2.4
+        4.7,
+        -6.0,
+        -7.4,
+        7.3,
+        -0.6,
+        1.5,
+        1.4
       ],
       "hpi_index": [
         158.83,
         164.39,
         184.83,
+        212.23,
         223.38,
         240.01,
         254.41
       ],
       "fair_value_index": [
-        149.52,
-        172.6,
-        197.12,
-        222.33,
-        234.15,
-        248.54
+        151.76,
+        174.92,
+        199.5,
+        197.75,
+        224.73,
+        236.55,
+        250.93
       ],
       "latest_year": 2025,
-      "latest_valuation_pct": 2.4,
-      "income_elasticity": 1.495,
-      "r_squared": 0.944,
-      "n_obs": 6,
+      "latest_valuation_pct": 1.4,
+      "income_elasticity": 1.479,
+      "r_squared": 0.916,
+      "n_obs": 7,
       "price_to_income_ratio": 2.76,
       "price_to_rent_ratio": 13.8,
       "method": "Log-log fair-value regression (Dallas Fed / IMF house-price-gap method): log(FHFA HPI) on log(per-capita income) by OLS over overlapping years; valuation = % deviation of actual HPI from the income-implied fair value.",
-      "note": "Fitted on 6 overlapping years (2019-2025); residuals are mean-zero over this window, so values read relative to the local income trend. Price-to-income / price-to-rent are current ACS-vintage cross-checks, not part of the fitted series.",
+      "note": "Fitted on 7 overlapping years (2019-2025); residuals are mean-zero over this window, so values read relative to the local income trend. Price-to-income / price-to-rent are current ACS-vintage cross-checks, not part of the fitted series.",
       "source": "Georgia Economics valuation model \u2014 FHFA HPI vs. BEA per-capita income (log-log OLS)"
     },
     "business_costs": {
@@ -5236,7 +5244,7 @@
       "source": "Georgia Economics composite \u2014 NAR-style affordability: ACS median household income (B19013) vs. income needed for the median home (ACS B25077 value scaled by FHFA HPI; Freddie Mac PMMS 30-yr rate via FRED). >100 = median household can afford the median home."
     },
     "credit_score": {
-      "score": 37,
+      "score": 38,
       "grade": "BB",
       "outlook": "Negative",
       "components": {
@@ -5261,7 +5269,7 @@
           "weight": 0.1
         },
         "valuation_stability": {
-          "score": 0.92,
+          "score": 0.953,
           "weight": 0.1
         }
       },
