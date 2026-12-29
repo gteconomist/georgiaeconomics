@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-28T20:04:49Z",
+ "fetched_at": "2026-12-29T17:21:38Z",
  "schema": "migration/v1",
  "metros": [
   {
@@ -1513,20 +1513,20 @@
  },
  "_meta": {
   "metro_rollup": {
-   "last_updated": "2026-12-28T20:04:49Z",
+   "last_updated": "2026-12-29T17:21:38Z",
    "n_metros": 14,
    "stale": false
   },
   "components": {
-   "last_updated": "2026-12-28T20:04:49Z",
+   "last_updated": "2026-12-29T17:21:38Z",
    "stale": false
   },
   "counties": {
-   "last_updated": "2026-12-28T20:04:49Z",
+   "last_updated": "2026-12-29T17:21:38Z",
    "stale": false
   },
   "non_metro": {
-   "last_updated": "2026-12-28T20:04:49Z",
+   "last_updated": "2026-12-29T17:21:38Z",
    "stale": false
   },
   "state_flows": {

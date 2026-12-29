@@ -3,7 +3,7 @@
   "short_name": "Gainesville",
   "full_name": "Gainesville, GA",
   "population": 211000,
-  "as_of": "2026-12-28",
+  "as_of": "2026-12-29",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13235800000000001",
@@ -4947,6 +4947,7 @@
     "bea_gmp": {
       "source": "BEA CAGDP2 (county sum, current $)",
       "years": [
+        2019,
         2020,
         2021,
         2022,
@@ -4955,6 +4956,7 @@
         2025
       ],
       "gmp_billions_usd": [
+        11.82,
         12.26,
         13.41,
         15.68,
@@ -4964,6 +4966,7 @@
       ],
       "yoy_pct": [
         null,
+        3.74,
         9.38,
         16.88,
         8.42,
@@ -4971,6 +4974,7 @@
         5.47
       ],
       "gdp_per_capita": [
+        56028,
         58123,
         63574,
         74306,
@@ -6084,18 +6088,18 @@
     },
     "forecast_arima": {
       "gmp": [
-        20.5,
-        21.9,
-        23.3,
-        24.7,
-        26.1
+        20.6,
+        22.0,
+        23.5,
+        25.1,
+        26.7
       ],
       "gmp_yoy": [
-        7.5,
+        7.7,
+        7.0,
+        6.8,
         6.7,
-        6.3,
-        6.0,
-        5.7
+        6.5
       ],
       "personal_income_yoy": [
         6.9,

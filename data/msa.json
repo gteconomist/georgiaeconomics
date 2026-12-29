@@ -396,7 +396,7 @@
         "job_growth_yoy": 0.41,
         "net_migration_per_1k": -0.33,
         "cycle_index": 97.27,
-        "forecast_gmp_yoy": 4.3,
+        "forecast_gmp_yoy": 4.7,
         "gmp_growth_yoy": 5.97,
         "per_capita_income": 54979,
         "income_growth_yoy": 4.89,
@@ -501,7 +501,7 @@
         "job_growth_yoy": -0.18,
         "net_migration_per_1k": 3.27,
         "cycle_index": 118.44,
-        "forecast_gmp_yoy": 7.5,
+        "forecast_gmp_yoy": 7.7,
         "gmp_growth_yoy": 5.47,
         "per_capita_income": 69014,
         "income_growth_yoy": 4.93,
@@ -541,7 +541,7 @@
         "per_capita_income": 60340,
         "income_growth_yoy": 6.81,
         "price_to_income": 2.75,
-        "valuation_pct": -3.9,
+        "valuation_pct": -3.5,
         "affordability_index": 164.2,
         "rent_burden_pct": 17.6,
         "pct_owner_occupied": 61.1,
@@ -679,21 +679,21 @@
         "forecast_gmp_yoy": 5.9,
         "gmp_growth_yoy": 6.72,
         "per_capita_income": 63127,
-        "income_growth_yoy": 5.61,
+        "income_growth_yoy": 12.68,
         "price_to_income": 3.64,
-        "valuation_pct": -0.4,
+        "valuation_pct": 0.0,
         "affordability_index": 123.9,
         "rent_burden_pct": 19.5,
         "pct_owner_occupied": 56.3,
         "median_aqi": 43.0,
         "quality_of_life": 165,
-        "vitality": 0.27,
+        "vitality": 0.61,
         "median_age": 43.6,
         "business_formation_rate": 10.31,
         "cost_of_living_index": 89,
         "business_cost_index": 90,
         "industrial_diversity": 0.793,
-        "credit_score": 66
+        "credit_score": 78
       }
     },
     {
@@ -799,7 +799,7 @@
       "value": 102551
     }
   },
-  "fetched_at": "2026-12-28",
+  "fetched_at": "2026-12-29",
   "theme_order": [
     "Labor",
     "Growth",
