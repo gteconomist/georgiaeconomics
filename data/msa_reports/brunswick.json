@@ -3,7 +3,7 @@
   "short_name": "Brunswick",
   "full_name": "Brunswick, GA",
   "population": 120000,
-  "as_of": "2026-12-29",
+  "as_of": "2026-12-30",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13152600000000001",
@@ -3568,7 +3568,8 @@
         "2026-07",
         "2026-08",
         "2026-09",
-        "2026-10"
+        "2026-10",
+        "2026-11"
       ],
       "values": [
         4.4,
@@ -3663,10 +3664,11 @@
         2.7,
         3.0,
         3.1,
-        3.3
+        3.2,
+        3.2
       ],
-      "latest_month": "2026-10",
-      "latest_value": 3.3
+      "latest_month": "2026-11",
+      "latest_value": 3.2
     },
     "fhfa_hpi": {
       "series_id": "ATNHPIUS15260Q",
@@ -3942,6 +3944,7 @@
         2021,
         2022,
         2023,
+        2024,
         2025
       ],
       "personal_income_billions_usd": [
@@ -3950,6 +3953,7 @@
         6.13,
         6.34,
         6.72,
+        7.17,
         7.58
       ],
       "yoy_pct": [
@@ -3958,7 +3962,8 @@
         10.46,
         3.29,
         6.1,
-        12.68
+        6.69,
+        5.61
       ],
       "per_capita_income": [
         41827,
@@ -3966,11 +3971,12 @@
         51117,
         52799,
         56022,
+        59771,
         63127
       ],
       "latest_year": 2025,
       "latest_personal_income_billions_usd": 7.58,
-      "latest_yoy": 12.68,
+      "latest_yoy": 5.61,
       "latest_per_capita_income": 63127
     },
     "qcew_industry_shares": {
@@ -4703,7 +4709,7 @@
         "ces_employment": 0.707,
         "laus_unemployment_neg": 0.707
       },
-      "correlation": 0.694,
+      "correlation": 0.692,
       "rebase_month": "2019-01",
       "rebase_value": 100.0,
       "smoothing": "3-month centered MA",
@@ -4801,53 +4807,54 @@
         "2026-07",
         "2026-08",
         "2026-09",
-        "2026-10"
+        "2026-10",
+        "2026-11"
       ],
       "values": [
         100.0,
         100.52,
-        102.31,
-        102.8,
-        102.95,
-        102.48,
-        102.21,
+        102.32,
+        102.82,
+        102.97,
+        102.49,
+        102.22,
         102.29,
-        102.8,
-        104.07,
-        104.78,
-        104.44,
-        104.02,
+        102.81,
+        104.08,
+        104.79,
+        104.45,
+        104.03,
         103.12,
-        80.96,
-        66.22,
-        58.35,
-        73.03,
-        81.94,
-        85.59,
-        89.68,
-        91.98,
-        93.98,
+        80.9,
+        66.12,
+        58.24,
+        72.96,
+        81.89,
+        85.56,
+        89.66,
+        91.97,
+        93.97,
         94.64,
         95.37,
         96.72,
         98.18,
-        99.03,
-        99.09,
+        99.04,
+        99.1,
         100.33,
-        101.13,
-        102.81,
-        103.53,
-        105.38,
-        106.76,
-        107.09,
-        107.34,
-        107.3,
-        108.64,
-        109.21,
-        108.94,
-        108.84,
-        108.66,
-        109.97,
+        101.14,
+        102.83,
+        103.54,
+        105.4,
+        106.78,
+        107.1,
+        107.35,
+        107.31,
+        108.65,
+        109.23,
+        108.95,
+        108.85,
+        108.67,
+        109.98,
         110.31,
         111.47,
         112.0,
@@ -4858,53 +4865,54 @@
         114.25,
         114.56,
         114.37,
-        114.12,
-        114.84,
-        114.71,
+        114.11,
+        114.83,
+        114.7,
         115.68,
-        115.96,
+        115.95,
         116.32,
         116.37,
-        116.2,
-        116.99,
-        117.07,
-        116.8,
-        115.76,
-        115.3,
-        116.21,
-        116.72,
-        117.56,
-        117.7,
-        117.26,
-        116.83,
-        116.35,
-        118.16,
-        118.88,
-        118.95,
-        118.34,
-        118.01,
-        118.59,
-        118.24,
-        119.0,
-        118.73,
-        118.59,
-        118.33,
-        119.61,
-        120.53,
-        120.6,
-        120.17,
-        119.82,
-        119.82,
-        119.07,
-        118.91
+        116.19,
+        116.98,
+        117.05,
+        116.79,
+        115.74,
+        115.27,
+        116.19,
+        116.7,
+        117.54,
+        117.68,
+        117.24,
+        116.81,
+        116.33,
+        118.14,
+        118.86,
+        118.94,
+        118.32,
+        117.99,
+        118.57,
+        118.21,
+        118.98,
+        118.7,
+        118.57,
+        118.3,
+        119.58,
+        120.5,
+        120.58,
+        120.15,
+        119.8,
+        119.8,
+        119.18,
+        118.98,
+        118.88
       ],
-      "latest_month": "2026-10",
-      "latest_value": 118.91,
+      "latest_month": "2026-11",
+      "latest_value": 118.88,
       "peak_month": "2026-05",
-      "peak_value": 120.6,
+      "peak_value": 120.58,
       "trough_month": "2020-05",
-      "trough_value": 58.35,
-      "n_months": 93,
+      "trough_value": 58.24,
+      "n_months": 94,
       "source": "Georgia Economics composite \u2014 computed from BLS CES + LAUS"
     },
     "forecast_arima": {
@@ -4923,25 +4931,25 @@
         5.6
       ],
       "personal_income_yoy": [
-        1.9,
-        4.9,
+        5.5,
         4.4,
-        4.0,
-        3.6
+        3.9,
+        3.5,
+        3.2
       ],
       "median_hh_income": [
-        67.9,
-        71.2,
-        74.3,
-        77.3,
-        80.1
+        70.3,
+        73.4,
+        76.2,
+        78.9,
+        81.4
       ],
       "median_hh_income_yoy": [
-        1.9,
-        4.9,
+        5.5,
         4.4,
-        4.0,
-        3.6
+        3.9,
+        3.5,
+        3.2
       ],
       "population": [
         115.2,
@@ -5016,10 +5024,10 @@
       "source": "Georgia Economics forecast composite \u2014 computed from BLS/BEA/Census/FHFA actuals"
     },
     "vitality": {
-      "value": 0.61,
-      "rank_estimate": 150,
+      "value": 0.27,
+      "rank_estimate": 281,
       "n_metros": 387,
-      "mean_z": 0.283,
+      "mean_z": -0.6,
       "components": {
         "labor_force_participation": {
           "value": 55.31,
@@ -5027,8 +5035,8 @@
           "weight": 1.0
         },
         "income_growth_yoy": {
-          "value": 12.68,
-          "z": 3.84,
+          "value": 5.61,
+          "z": 0.305,
           "weight": 1.0
         },
         "young_adult_share": {
@@ -5087,15 +5095,17 @@
         2021,
         2022,
         2023,
+        2024,
         2025
       ],
       "valuation_pct": [
-        5.6,
+        5.7,
         -4.8,
-        -8.3,
-        2.8,
-        5.5,
-        0.0
+        -8.4,
+        2.6,
+        5.3,
+        0.9,
+        -0.4
       ],
       "hpi_index": [
         224.83,
@@ -5103,25 +5113,27 @@
         266.47,
         313.94,
         353.25,
+        374.61,
         402.84
       ],
       "fair_value_index": [
-        213.01,
-        249.07,
-        290.51,
-        305.43,
-        334.74,
-        402.65
+        212.76,
+        249.1,
+        290.91,
+        305.98,
+        335.61,
+        371.29,
+        404.32
       ],
       "latest_year": 2025,
-      "latest_valuation_pct": 0.0,
-      "income_elasticity": 1.547,
-      "r_squared": 0.938,
-      "n_obs": 6,
+      "latest_valuation_pct": -0.4,
+      "income_elasticity": 1.56,
+      "r_squared": 0.948,
+      "n_obs": 7,
       "price_to_income_ratio": 3.64,
       "price_to_rent_ratio": 18.7,
       "method": "Log-log fair-value regression (Dallas Fed / IMF house-price-gap method): log(FHFA HPI) on log(per-capita income) by OLS over overlapping years; valuation = % deviation of actual HPI from the income-implied fair value.",
-      "note": "Fitted on 6 overlapping years (2019-2025); residuals are mean-zero over this window, so values read relative to the local income trend. Price-to-income / price-to-rent are current ACS-vintage cross-checks, not part of the fitted series.",
+      "note": "Fitted on 7 overlapping years (2019-2025); residuals are mean-zero over this window, so values read relative to the local income trend. Price-to-income / price-to-rent are current ACS-vintage cross-checks, not part of the fitted series.",
       "source": "Georgia Economics valuation model \u2014 FHFA HPI vs. BEA per-capita income (log-log OLS)"
     },
     "business_costs": {
@@ -5190,20 +5202,20 @@
       "source": "Georgia Economics composite \u2014 NAR-style affordability: ACS median household income (B19013) vs. income needed for the median home (ACS B25077 value scaled by FHFA HPI; Freddie Mac PMMS 30-yr rate via FRED). >100 = median household can afford the median home."
     },
     "credit_score": {
-      "score": 78,
-      "grade": "AA-",
+      "score": 66,
+      "grade": "A",
       "outlook": "Stable",
       "components": {
         "vitality": {
-          "score": 0.61,
+          "score": 0.27,
           "weight": 0.25
         },
         "business_cycle": {
-          "score": 0.971,
+          "score": 0.97,
           "weight": 0.2
         },
         "labor_market": {
-          "score": 0.705,
+          "score": 0.731,
           "weight": 0.2
         },
         "quality_of_life": {
@@ -5211,11 +5223,11 @@
           "weight": 0.15
         },
         "income_growth": {
-          "score": 1.0,
+          "score": 0.62,
           "weight": 0.1
         },
         "valuation_stability": {
-          "score": 1.0,
+          "score": 0.987,
           "weight": 0.1
         }
       },
