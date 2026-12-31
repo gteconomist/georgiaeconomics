@@ -3,7 +3,7 @@
   "short_name": "Brunswick",
   "full_name": "Brunswick, GA",
   "population": 120000,
-  "as_of": "2026-12-30",
+  "as_of": "2026-12-31",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13152600000000001",
@@ -3896,7 +3896,6 @@
     "bea_gmp": {
       "source": "BEA CAGDP2 (county sum, current $)",
       "years": [
-        2019,
         2020,
         2021,
         2022,
@@ -3906,7 +3905,6 @@
       ],
       "gmp_billions_usd": [
         4.85,
-        4.85,
         5.43,
         6.1,
         6.46,
@@ -3915,7 +3913,6 @@
       ],
       "yoy_pct": [
         null,
-        0.02,
         11.91,
         12.27,
         5.97,
@@ -3923,7 +3920,6 @@
         6.72
       ],
       "gdp_per_capita": [
-        40437,
         40447,
         45264,
         50820,
@@ -4917,18 +4913,18 @@
     },
     "forecast_arima": {
       "gmp": [
-        7.8,
-        8.2,
+        7.9,
+        8.3,
         8.7,
-        9.2,
-        9.7
+        9.1,
+        9.5
       ],
       "gmp_yoy": [
-        5.9,
-        6.0,
-        5.9,
-        5.7,
-        5.6
+        7.3,
+        5.6,
+        5.0,
+        4.5,
+        4.0
       ],
       "personal_income_yoy": [
         5.5,

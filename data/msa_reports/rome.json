@@ -3,7 +3,7 @@
   "short_name": "Rome",
   "full_name": "Rome, GA",
   "population": 99000,
-  "as_of": "2026-12-30",
+  "as_of": "2026-12-31",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13406600000000001",
@@ -4173,7 +4173,6 @@
     "bea_personal_income": {
       "source": "BEA CAINC1 (county sum, current $)",
       "years": [
-        2019,
         2020,
         2021,
         2022,
@@ -4182,7 +4181,6 @@
         2025
       ],
       "personal_income_billions_usd": [
-        3.79,
         4.01,
         4.35,
         4.39,
@@ -4192,7 +4190,6 @@
       ],
       "yoy_pct": [
         null,
-        5.87,
         8.34,
         1.04,
         6.8,
@@ -4200,7 +4197,6 @@
         5.45
       ],
       "per_capita_income": [
-        38272,
         40519,
         43899,
         44357,
@@ -5317,7 +5313,6 @@
     },
     "housing_valuation": {
       "years": [
-        2019,
         2020,
         2021,
         2022,
@@ -5326,16 +5321,14 @@
         2025
       ],
       "valuation_pct": [
-        1.7,
-        -4.9,
-        -6.7,
-        9.6,
+        -3.6,
+        -6.1,
+        10.2,
         2.8,
-        3.9,
-        -5.3
+        3.6,
+        -5.9
       ],
       "hpi_index": [
-        193.23,
         203.74,
         236.32,
         283.65,
@@ -5344,23 +5337,22 @@
         339.22
       ],
       "fair_value_index": [
-        190.05,
-        214.16,
-        253.25,
-        258.82,
-        297.04,
-        320.68,
-        358.3
+        211.44,
+        251.62,
+        257.35,
+        296.89,
+        321.43,
+        360.64
       ],
       "latest_year": 2025,
-      "latest_valuation_pct": -5.3,
-      "income_elasticity": 2.093,
-      "r_squared": 0.934,
-      "n_obs": 7,
+      "latest_valuation_pct": -5.9,
+      "income_elasticity": 2.171,
+      "r_squared": 0.899,
+      "n_obs": 6,
       "price_to_income_ratio": 3.32,
       "price_to_rent_ratio": 17.9,
       "method": "Log-log fair-value regression (Dallas Fed / IMF house-price-gap method): log(FHFA HPI) on log(per-capita income) by OLS over overlapping years; valuation = % deviation of actual HPI from the income-implied fair value.",
-      "note": "Fitted on 7 overlapping years (2019-2025); residuals are mean-zero over this window, so values read relative to the local income trend. Price-to-income / price-to-rent are current ACS-vintage cross-checks, not part of the fitted series.",
+      "note": "Fitted on 6 overlapping years (2020-2025); residuals are mean-zero over this window, so values read relative to the local income trend. Price-to-income / price-to-rent are current ACS-vintage cross-checks, not part of the fitted series.",
       "source": "Georgia Economics valuation model \u2014 FHFA HPI vs. BEA per-capita income (log-log OLS)"
     },
     "business_costs": {
@@ -5454,7 +5446,7 @@
           "weight": 0.1
         },
         "valuation_stability": {
-          "score": 0.823,
+          "score": 0.803,
           "weight": 0.1
         }
       },

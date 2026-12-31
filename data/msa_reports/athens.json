@@ -3,7 +3,7 @@
   "short_name": "Athens",
   "full_name": "Athens-Clarke County, GA",
   "population": 217000,
-  "as_of": "2026-12-30",
+  "as_of": "2026-12-31",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13120200000000001",
@@ -5606,26 +5606,22 @@
       "years": [
         2020,
         2021,
-        2022,
         2023,
         2024
       ],
       "affordability_index": [
         96.1,
         95.0,
-        97.1,
         94.4,
         95.6
       ],
       "msa_rent_burden_pct": [
         21.1,
         21.3,
-        20.9,
         21.8,
         22.0
       ],
       "us_rent_burden_pct": [
-        20.2,
         20.2,
         20.2,
         20.6,
@@ -5634,7 +5630,6 @@
       "msa_median_income": [
         49503,
         52958,
-        59130,
         62897,
         65608
       ],
@@ -5720,16 +5715,16 @@
         "200k+"
       ],
       "pct": [
-        5.3,
-        24.4,
-        30.5,
-        17.6,
-        11.5,
-        4.6,
-        5.3,
+        5.9,
+        26.3,
+        27.1,
+        16.1,
+        12.7,
+        5.1,
+        5.9,
         0.8
       ],
-      "n_block_groups": 131,
+      "n_block_groups": 118,
       "source": "Census ACS 5-year 2024 block-group median HH income (B19013), MSA counties"
     },
     "entrepreneurship": {

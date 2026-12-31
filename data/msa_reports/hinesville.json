@@ -3,7 +3,7 @@
   "short_name": "Hinesville",
   "full_name": "Hinesville, GA",
   "population": 78000,
-  "as_of": "2026-12-30",
+  "as_of": "2026-12-31",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13259800000000001",
@@ -3665,7 +3665,6 @@
         2019,
         2020,
         2021,
-        2022,
         2023,
         2024,
         2025
@@ -3674,7 +3673,6 @@
         4.05,
         4.04,
         4.56,
-        4.88,
         5.15,
         5.44,
         5.75
@@ -3683,8 +3681,7 @@
         null,
         -0.28,
         12.75,
-        7.05,
-        5.47,
+        12.91,
         5.67,
         5.76
       ],
@@ -3692,7 +3689,6 @@
         51972,
         51827,
         58434,
-        62554,
         65978,
         69716,
         73731
@@ -3709,7 +3705,6 @@
         2020,
         2021,
         2022,
-        2023,
         2024,
         2025
       ],
@@ -3718,7 +3713,6 @@
         3.07,
         3.43,
         3.45,
-        3.76,
         4.05,
         4.35
       ],
@@ -3727,8 +3721,7 @@
         8.33,
         11.63,
         0.65,
-        8.95,
-        7.62,
+        17.25,
         7.39
       ],
       "per_capita_income": [
@@ -3736,7 +3729,6 @@
         39412,
         43995,
         44283,
-        48245,
         51921,
         55758
       ],
@@ -4729,39 +4721,39 @@
     },
     "forecast_arima": {
       "gmp": [
-        6.0,
-        6.3,
-        6.7,
-        7.0,
-        7.3
+        6.1,
+        6.4,
+        6.8,
+        7.2,
+        7.6
       ],
       "gmp_yoy": [
-        4.9,
-        5.0,
-        4.9,
-        4.8,
-        4.7
+        6.0,
+        5.9,
+        5.7,
+        5.6,
+        5.5
       ],
       "personal_income_yoy": [
+        4.1,
+        7.6,
+        7.4,
         7.3,
-        6.8,
-        6.7,
-        6.5,
-        6.4
+        7.1
       ],
       "median_hh_income": [
-        66.2,
-        70.7,
-        75.5,
-        80.4,
-        85.5
+        64.2,
+        69.1,
+        74.2,
+        79.7,
+        85.3
       ],
       "median_hh_income_yoy": [
+        4.1,
+        7.6,
+        7.4,
         7.3,
-        6.8,
-        6.7,
-        6.5,
-        6.4
+        7.1
       ],
       "population": [
         87.0,
@@ -4901,46 +4893,42 @@
         2020,
         2021,
         2022,
-        2023,
         2024,
         2025
       ],
       "valuation_pct": [
-        1.7,
-        -5.3,
-        -8.4,
-        8.6,
-        9.9,
-        -0.4,
-        -4.7
+        2.2,
+        -4.4,
+        -7.0,
+        10.3,
+        2.0,
+        -2.0
       ],
       "hpi_index": [
         166.72,
         177.27,
         205.74,
         246.54,
-        287.45,
         294.32,
         316.91
       ],
       "fair_value_index": [
-        163.93,
-        187.16,
-        224.56,
-        227.0,
-        261.61,
-        295.45,
-        332.48
+        163.19,
+        185.52,
+        221.28,
+        223.6,
+        288.55,
+        323.48
       ],
       "latest_year": 2025,
-      "latest_valuation_pct": -4.7,
-      "income_elasticity": 1.656,
-      "r_squared": 0.927,
-      "n_obs": 7,
+      "latest_valuation_pct": -2.0,
+      "income_elasticity": 1.603,
+      "r_squared": 0.948,
+      "n_obs": 6,
       "price_to_income_ratio": 3.31,
       "price_to_rent_ratio": 14.0,
       "method": "Log-log fair-value regression (Dallas Fed / IMF house-price-gap method): log(FHFA HPI) on log(per-capita income) by OLS over overlapping years; valuation = % deviation of actual HPI from the income-implied fair value.",
-      "note": "Fitted on 7 overlapping years (2019-2025); residuals are mean-zero over this window, so values read relative to the local income trend. Price-to-income / price-to-rent are current ACS-vintage cross-checks, not part of the fitted series.",
+      "note": "Fitted on 6 overlapping years (2019-2025); residuals are mean-zero over this window, so values read relative to the local income trend. Price-to-income / price-to-rent are current ACS-vintage cross-checks, not part of the fitted series.",
       "source": "Georgia Economics valuation model \u2014 FHFA HPI vs. BEA per-capita income (log-log OLS)"
     },
     "business_costs": {
@@ -5009,7 +4997,7 @@
       "source": "Georgia Economics composite \u2014 NAR-style affordability: ACS median household income (B19013) vs. income needed for the median home (ACS B25077 value scaled by FHFA HPI; Freddie Mac PMMS 30-yr rate via FRED). >100 = median household can afford the median home."
     },
     "credit_score": {
-      "score": 77,
+      "score": 78,
       "grade": "AA-",
       "outlook": "Stable",
       "components": {
@@ -5034,7 +5022,7 @@
           "weight": 0.1
         },
         "valuation_stability": {
-          "score": 0.843,
+          "score": 0.933,
           "weight": 0.1
         }
       },

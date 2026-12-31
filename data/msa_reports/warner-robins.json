@@ -3,7 +3,7 @@
   "short_name": "Warner Robins",
   "full_name": "Warner Robins, GA",
   "population": 199000,
-  "as_of": "2026-12-30",
+  "as_of": "2026-12-31",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13475800000000001",
@@ -3943,7 +3943,6 @@
         2020,
         2021,
         2022,
-        2023,
         2024,
         2025
       ],
@@ -3952,7 +3951,6 @@
         9.02,
         9.96,
         9.92,
-        10.67,
         11.24,
         12.01
       ],
@@ -3961,8 +3959,7 @@
         8.28,
         10.44,
         -0.41,
-        7.6,
-        5.34,
+        13.34,
         6.81
       ],
       "per_capita_income": [
@@ -3970,7 +3967,6 @@
         45320,
         50050,
         49843,
-        53629,
         56492,
         60340
       ],
@@ -5001,25 +4997,25 @@
         4.5
       ],
       "personal_income_yoy": [
-        1.8,
-        3.5,
-        3.2,
-        2.8,
-        2.6
+        7.5,
+        7.1,
+        7.0,
+        6.8,
+        6.7
       ],
       "median_hh_income": [
-        80.8,
-        83.6,
-        86.3,
-        88.7,
-        91.0
+        85.3,
+        91.4,
+        97.7,
+        104.4,
+        111.4
       ],
       "median_hh_income_yoy": [
-        1.8,
-        3.5,
-        3.2,
-        2.8,
-        2.6
+        7.5,
+        7.1,
+        7.0,
+        6.8,
+        6.7
       ],
       "population": [
         204.6,
@@ -5164,46 +5160,42 @@
         2020,
         2021,
         2022,
-        2023,
         2024,
         2025
       ],
       "valuation_pct": [
-        3.1,
-        -4.8,
-        -10.2,
-        7.6,
-        5.9,
-        3.6,
-        -3.9
+        3.3,
+        -4.3,
+        -9.4,
+        8.6,
+        5.1,
+        -2.2
       ],
       "hpi_index": [
         161.79,
         170.5,
         189.66,
         225.76,
-        251.1,
         267.68,
         277.2
       ],
       "fair_value_index": [
-        156.92,
-        179.12,
-        211.28,
-        209.83,
-        237.0,
-        258.42,
-        288.35
+        156.59,
+        178.16,
+        209.29,
+        207.89,
+        254.72,
+        283.46
       ],
       "latest_year": 2025,
-      "latest_valuation_pct": -3.9,
-      "income_elasticity": 1.663,
-      "r_squared": 0.908,
-      "n_obs": 7,
+      "latest_valuation_pct": -2.2,
+      "income_elasticity": 1.622,
+      "r_squared": 0.915,
+      "n_obs": 6,
       "price_to_income_ratio": 2.75,
       "price_to_rent_ratio": 15.6,
       "method": "Log-log fair-value regression (Dallas Fed / IMF house-price-gap method): log(FHFA HPI) on log(per-capita income) by OLS over overlapping years; valuation = % deviation of actual HPI from the income-implied fair value.",
-      "note": "Fitted on 7 overlapping years (2019-2025); residuals are mean-zero over this window, so values read relative to the local income trend. Price-to-income / price-to-rent are current ACS-vintage cross-checks, not part of the fitted series.",
+      "note": "Fitted on 6 overlapping years (2019-2025); residuals are mean-zero over this window, so values read relative to the local income trend. Price-to-income / price-to-rent are current ACS-vintage cross-checks, not part of the fitted series.",
       "source": "Georgia Economics valuation model \u2014 FHFA HPI vs. BEA per-capita income (log-log OLS)"
     },
     "business_costs": {
@@ -5272,7 +5264,7 @@
       "source": "Georgia Economics composite \u2014 NAR-style affordability: ACS median household income (B19013) vs. income needed for the median home (ACS B25077 value scaled by FHFA HPI; Freddie Mac PMMS 30-yr rate via FRED). >100 = median household can afford the median home."
     },
     "credit_score": {
-      "score": 75,
+      "score": 76,
       "grade": "AA-",
       "outlook": "Stable",
       "components": {
@@ -5297,7 +5289,7 @@
           "weight": 0.1
         },
         "valuation_stability": {
-          "score": 0.87,
+          "score": 0.927,
           "weight": 0.1
         }
       },
