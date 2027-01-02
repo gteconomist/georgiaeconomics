@@ -3,7 +3,7 @@
   "short_name": "Gainesville",
   "full_name": "Gainesville, GA",
   "population": 211000,
-  "as_of": "2027-01-01",
+  "as_of": "2027-01-02",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13235800000000001",
@@ -4415,14 +4415,22 @@
       "source": "Census Business Dynamics Statistics (establishment entry rate, 2022); metro rate indexed to US=100"
     },
     "major_employers": {
-      "as_of": "2027-01-01",
+      "as_of": "2027-01-02",
       "employers": [
+        {
+          "name": "Northeast Georgia Health System",
+          "source_url": "https://en.wikipedia.org/wiki/Gainesville,_Georgia"
+        },
         {
           "name": "Comprehensive Annual Financial Report",
           "source_url": "https://en.wikipedia.org/wiki/Gainesville,_Georgia"
         },
         {
-          "name": "Northeast Georgia Health System",
+          "name": "Healthcare",
+          "source_url": "https://en.wikipedia.org/w/index.php?title=North_Central_Florida&useparsoid=0"
+        },
+        {
+          "name": "The Longstreet Clinic",
           "source_url": "https://en.wikipedia.org/wiki/Gainesville,_Georgia"
         },
         {
@@ -4438,51 +4446,43 @@
           "source_url": "https://en.wikipedia.org/wiki/Gainesville,_Georgia"
         },
         {
-          "name": "Santa Fe College",
+          "name": "UF Health Shands Hospital",
           "source_url": "https://en.wikipedia.org/wiki/Gainesville,_Florida"
         },
         {
-          "name": "The Longstreet Clinic",
-          "source_url": "https://en.wikipedia.org/wiki/Gainesville,_Georgia"
+          "name": "HCA Florida North Florida Hospital",
+          "source_url": "https://en.wikipedia.org/w/index.php?title=North_Central_Florida&useparsoid=0"
         },
         {
           "name": "Kubota Manufacturing of America",
           "source_url": "https://www.gainesvilletimes.com/news/business-archived/chamber-honors-3-companies-as-the-years-best-in-hall"
         },
         {
-          "name": "UF Health Shands Hospital",
-          "source_url": "https://en.wikipedia.org/wiki/Gainesville,_Florida"
-        },
-        {
           "name": "Annual Comprehensive Financial Report",
           "source_url": "https://en.wikipedia.org/wiki/Gainesville,_Florida"
         },
         {
-          "name": "Fieldale Farms Corp",
-          "source_url": "https://www.gainesvilletimes.com/news/chamber-lauds-companies-as-tops-in-area"
+          "name": "The Jaeger Co",
+          "source_url": "https://www.gainesvilletimes.com/news/simpson-jaeger-companies-win-hall-chambers-top-awards"
         },
         {
-          "name": "Healthcare",
-          "source_url": "https://en.wikipedia.org/wiki/North_Central_Florida"
-        },
-        {
-          "name": "Hollis Transport Agency Inc",
+          "name": "Atlanta Distribution Service Center",
           "source_url": "https://www.gainesvilletimes.com/news/business-archived/chamber-honors-3-companies-as-the-years-best-in-hall"
         },
         {
-          "name": "North Florida Regional Medical Center",
-          "source_url": "https://en.wikipedia.org/wiki/Gainesville,_Florida"
+          "name": "Brenau University",
+          "source_url": "https://georgia.org/press-releases/2026/vdl-groep-adds-120-new-jobs-hall-county"
         }
       ],
       "sources": [
         "https://en.wikipedia.org/wiki/Gainesville,_Georgia",
+        "https://www.gainesvilletimes.com/news/health-care/nghs-named-top-employer-georgia-forbes-magazine",
+        "https://www.gainesvilletimes.com/news/business-archived/chamber-honors-3-companies-as-the-years-best-in-hall",
         "https://georgia.org/press-releases/2026/cirkla-bring-140-new-jobs-hall-county",
         "https://www.savannahnow.com/story/business/2026/08/24/best-place-to-work-forbes-names-top-10-employers-in-georgia/91439995007",
-        "https://www.gainesvilletimes.com/news/business-archived/chamber-honors-3-companies-as-the-years-best-in-hall",
-        "https://www.gainesvilletimes.com/news/chamber-lauds-companies-as-tops-in-area",
         "https://www.gainesvilletimes.com/news/business-archived/hall-chamber-of-commerce-honors-2-local-businesses",
-        "https://georgia.org/press-releases/2026/vdl-groep-adds-120-new-jobs-hall-county",
-        "https://en.wikipedia.org/wiki/Gainesville,_Florida"
+        "https://www.gainesvilletimes.com/news/simpson-jaeger-companies-win-hall-chambers-top-awards",
+        "https://georgia.org/press-releases/2026/vdl-groep-adds-120-new-jobs-hall-county"
       ],
       "method": "Representative list auto-discovered via Tavily web search across chamber-of-commerce, development-authority and local-news sources. Not exhaustive; ordering approximates source frequency, not headcount."
     },

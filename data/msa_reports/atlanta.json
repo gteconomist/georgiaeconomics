@@ -3,7 +3,7 @@
   "short_name": "Atlanta",
   "full_name": "Atlanta-Sandy Springs-Alpharetta, GA",
   "population": 6307261,
-  "as_of": "2027-01-01",
+  "as_of": "2027-01-02",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13120600000000001",
@@ -3642,22 +3642,19 @@
       "years": [
         2020,
         2021,
-        2022,
         2023,
         2024
       ],
       "population": [
         5947008,
         6026734,
-        6094752,
         6176937,
         6256377
       ],
       "yoy_pct": [
         null,
         1.34,
-        1.13,
-        1.35,
+        2.49,
         1.29
       ],
       "latest_year": 2024,
@@ -4321,26 +4318,31 @@
       "years": [
         2021,
         2022,
+        2023,
         2024
       ],
       "affordability_index": [
         98.0,
         96.4,
+        94.8,
         93.9
       ],
       "msa_rent_burden_pct": [
         20.6,
         21.0,
+        21.7,
         22.4
       ],
       "us_rent_burden_pct": [
         20.2,
         20.2,
+        20.6,
         21.0
       ],
       "msa_median_income": [
         75267,
         82625,
+        86338,
         89724
       ],
       "latest_index": 93.9
@@ -4470,15 +4472,11 @@
       "source": "Census Business Dynamics Statistics (establishment entry rate, 2022); metro rate indexed to US=100"
     },
     "major_employers": {
-      "as_of": "2027-01-01",
+      "as_of": "2027-01-02",
       "employers": [
         {
           "name": "The Coca-Cola Company",
-          "source_url": "https://en.wikipedia.org/wiki/List_of_major_companies_in_Atlanta"
-        },
-        {
-          "name": "Southern Company",
-          "source_url": "https://en.wikipedia.org/wiki/List_of_major_companies_in_Atlanta"
+          "source_url": "https://georgia.org/why-georgia/regions-georgia/metro-atlanta"
         },
         {
           "name": "Emory Healthcare",
@@ -4493,12 +4491,16 @@
           "source_url": "https://www.selectgeorgia.com/landing-pages/san-fran-to-atl/top-brands"
         },
         {
+          "name": "Northside Hospital",
+          "source_url": "https://en.wikipedia.org/wiki/Economy_of_Atlanta"
+        },
+        {
           "name": "Children's Healthcare of Atlanta",
           "source_url": "https://en.wikipedia.org/wiki/Economy_of_Atlanta"
         },
         {
-          "name": "Northside Hospital",
-          "source_url": "https://en.wikipedia.org/wiki/Economy_of_Atlanta"
+          "name": "Southern Company",
+          "source_url": "https://www.selectgeorgia.com/discover-georgia/industries/fortune-500-list"
         },
         {
           "name": "Piedmont Healthcare",
@@ -4509,34 +4511,33 @@
           "source_url": "https://en.wikipedia.org/wiki/Economy_of_Atlanta"
         },
         {
-          "name": "Foundation Financial Group",
-          "source_url": "https://en.wikipedia.org/wiki/List_of_major_companies_in_Atlanta"
-        },
-        {
-          "name": "Gentiva Health Services",
-          "source_url": "https://en.wikipedia.org/wiki/List_of_major_companies_in_Atlanta"
-        },
-        {
           "name": "Grady Health System",
           "source_url": "https://en.wikipedia.org/wiki/Economy_of_Atlanta"
         },
         {
-          "name": "Loughborough University",
-          "source_url": "https://en.wikipedia.org/wiki/List_of_major_companies_in_Atlanta"
+          "name": "Logistics",
+          "source_url": "https://en.wikipedia.org/wiki/Economy_of_Atlanta"
         },
         {
-          "name": "Oxford Industries",
-          "source_url": "https://en.wikipedia.org/wiki/List_of_major_companies_in_Atlanta"
+          "name": "Southwest Airlines",
+          "source_url": "https://en.wikipedia.org/wiki/Economy_of_Atlanta"
+        },
+        {
+          "name": "Asbury Automotive Group",
+          "source_url": "https://www.selectgeorgia.com/discover-georgia/industries/fortune-500-list"
+        },
+        {
+          "name": "Coca Cola Company Atlanta Beverage",
+          "source_url": "https://en.wikipedia.org/wiki/Metro_Atlanta"
         }
       ],
       "sources": [
         "https://en.wikipedia.org/wiki/Economy_of_Atlanta",
-        "https://en.wikipedia.org/wiki/List_of_major_companies_in_Atlanta",
         "https://www.selectgeorgia.com/landing-pages/san-fran-to-atl/top-brands",
         "https://www.selectgeorgia.com/sxsw/top-brands",
         "https://georgia.org/why-georgia/regions-georgia/metro-atlanta",
-        "https://en.wikipedia.org/wiki/List_of_companies_in_Atlanta",
-        "https://www.augustachronicle.com/story/news/2025/12/11/forbes-reveals-georgias-top-25-employers-from-chick-fil-a-to-delta-primerica/87700060007",
+        "https://www.selectgeorgia.com/discover-georgia/industries/fortune-500-list",
+        "https://www.selectgeorgia.com/discover-georgia/industries/why-atlanta/atl-is-culture",
         "https://en.wikipedia.org/wiki/Metro_Atlanta"
       ],
       "method": "Representative list auto-discovered via Tavily web search across chamber-of-commerce, development-authority and local-news sources. Not exhaustive; ordering approximates source frequency, not headcount."
@@ -4770,18 +4771,18 @@
         1.2
       ],
       "population": [
-        6405.4,
-        6479.9,
-        6553.6,
-        6626.8,
-        6699.2
+        6445.4,
+        6539.0,
+        6632.1,
+        6724.6,
+        6816.4
       ],
       "population_yoy": [
-        1.2,
-        1.2,
-        1.1,
-        1.1,
-        1.1
+        1.5,
+        1.5,
+        1.4,
+        1.4,
+        1.4
       ],
       "hpi_yoy": [
         7.5,
@@ -4995,7 +4996,6 @@
     },
     "housing_affordability": {
       "years": [
-        2019,
         2020,
         2021,
         2022,
@@ -5003,7 +5003,6 @@
         2024
       ],
       "affordability_index": [
-        192.1,
         209.3,
         194.9,
         131.8,

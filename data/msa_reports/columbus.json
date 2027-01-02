@@ -3,7 +3,7 @@
   "short_name": "Columbus",
   "full_name": "Columbus, GA-AL",
   "population": 329000,
-  "as_of": "2027-01-01",
+  "as_of": "2027-01-02",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13179800000000001",
@@ -4341,18 +4341,26 @@
       "source": "Census Business Dynamics Statistics (establishment entry rate, 2022); metro rate indexed to US=100"
     },
     "major_employers": {
-      "as_of": "2027-01-01",
+      "as_of": "2027-01-02",
       "employers": [
         {
           "name": "Health Care",
           "source_url": "https://en.wikipedia.org/wiki/List_of_largest_Central_Ohio_employers"
         },
         {
-          "name": "Columbus State University",
-          "source_url": "https://en.wikipedia.org/wiki/Columbus,_Georgia"
+          "name": "Manufacturing",
+          "source_url": "https://en.wikipedia.org/wiki/List_of_largest_Central_Ohio_employers"
         },
         {
-          "name": "Manufacturing",
+          "name": "Ohio State University",
+          "source_url": "https://en.wikipedia.org/wiki/List_of_Largest_Central_Ohio_Employers"
+        },
+        {
+          "name": "Financial Activities",
+          "source_url": "https://en.wikipedia.org/wiki/List_of_largest_Central_Ohio_employers"
+        },
+        {
+          "name": "Company",
           "source_url": "https://en.wikipedia.org/wiki/List_of_largest_Central_Ohio_employers"
         },
         {
@@ -4368,35 +4376,27 @@
           "source_url": "https://en.wikipedia.org/wiki/Columbus,_Georgia"
         },
         {
-          "name": "St. Francis Hospital",
+          "name": "Columbus State University",
           "source_url": "https://en.wikipedia.org/wiki/Columbus,_Georgia"
-        },
-        {
-          "name": "Worthington Industries",
-          "source_url": "https://en.wikipedia.org/wiki/List_of_largest_Central_Ohio_employers"
-        },
-        {
-          "name": "Cardinal Health",
-          "source_url": "https://en.wikipedia.org/wiki/List_of_largest_Central_Ohio_employers"
-        },
-        {
-          "name": "Ohio State University",
-          "source_url": "https://en.wikipedia.org/wiki/Columbus_metropolitan_area,_Ohio"
-        },
-        {
-          "name": "American Electric Power",
-          "source_url": "https://en.wikipedia.org/wiki/List_of_largest_Central_Ohio_employers"
         },
         {
           "name": "Bradley Co",
           "source_url": "https://en.wikipedia.org/wiki/Columbus,_Georgia"
         },
         {
-          "name": "Company",
+          "name": "Cardinal Health",
           "source_url": "https://en.wikipedia.org/wiki/List_of_largest_Central_Ohio_employers"
         },
         {
-          "name": "Nationwide Children's Hospital",
+          "name": "Columbus City Schools",
+          "source_url": "https://en.wikipedia.org/wiki/List_of_Largest_Central_Ohio_Employers"
+        },
+        {
+          "name": "St. Francis Hospital",
+          "source_url": "https://en.wikipedia.org/wiki/Columbus,_Georgia"
+        },
+        {
+          "name": "Worthington Industries",
           "source_url": "https://en.wikipedia.org/wiki/List_of_largest_Central_Ohio_employers"
         }
       ],
@@ -4405,9 +4405,9 @@
         "https://www.selectgeorgia.com/blog/columbus-georgia-a-home-for-headquarters",
         "https://georgia.org/why-georgia/regions-georgia/west-georgia",
         "https://en.wikipedia.org/wiki/List_of_largest_Central_Ohio_employers",
+        "https://en.wikipedia.org/wiki/List_of_Largest_Central_Ohio_Employers",
         "https://en.wikipedia.org/wiki/Economy_of_Columbus,_Ohio",
         "https://en.wikipedia.org/wiki/Columbus_metropolitan_area,_Ohio",
-        "https://en.wikipedia.org/wiki/Columbus,_Ohio",
         "https://en.wikipedia.org/wiki/Economy_of_Ohio"
       ],
       "method": "Representative list auto-discovered via Tavily web search across chamber-of-commerce, development-authority and local-news sources. Not exhaustive; ordering approximates source frequency, not headcount."

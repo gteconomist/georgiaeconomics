@@ -3,7 +3,7 @@
   "short_name": "Savannah",
   "full_name": "Savannah, GA",
   "population": 410000,
-  "as_of": "2027-01-01",
+  "as_of": "2027-01-02",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13423400000000001",
@@ -3580,7 +3580,6 @@
       "years": [
         2020,
         2021,
-        2022,
         2023,
         2024,
         2025
@@ -3588,7 +3587,6 @@
       "gmp_billions_usd": [
         23.63,
         27.28,
-        29.42,
         32.97,
         34.48,
         35.82
@@ -3596,15 +3594,13 @@
       "yoy_pct": [
         null,
         15.43,
-        7.84,
-        12.06,
+        20.84,
         4.58,
         3.9
       ],
       "gdp_per_capita": [
         57644,
         66537,
-        71750,
         80403,
         84088,
         87366
@@ -3621,37 +3617,33 @@
         2021,
         2022,
         2023,
-        2024,
-        2025
+        2024
       ],
       "personal_income_billions_usd": [
         20.44,
         22.63,
         23.32,
         24.53,
-        26.13,
-        27.62
+        26.13
       ],
       "yoy_pct": [
         null,
         10.74,
         3.02,
         5.22,
-        6.52,
-        5.69
+        6.52
       ],
       "per_capita_income": [
         49851,
         55204,
         56871,
         59839,
-        63743,
-        67372
+        63743
       ],
-      "latest_year": 2025,
-      "latest_personal_income_billions_usd": 27.62,
-      "latest_yoy": 5.69,
-      "latest_per_capita_income": 67372
+      "latest_year": 2024,
+      "latest_personal_income_billions_usd": 26.13,
+      "latest_yoy": 6.52,
+      "latest_per_capita_income": 63743
     },
     "qcew_industry_shares": {
       "year": 2025,
@@ -4423,11 +4415,15 @@
       "source": "Census Business Dynamics Statistics (establishment entry rate, 2022); metro rate indexed to US=100"
     },
     "major_employers": {
-      "as_of": "2027-01-01",
+      "as_of": "2027-01-02",
       "employers": [
         {
-          "name": "Gulfstream Aerospace",
-          "source_url": "https://www.ajc.com/news/study-hyundai-plant-brings-jobs-and-labor-worries-for-savannah/EKBAMDVF5ZCXDGORER6CBEN754"
+          "name": "Gulfstream Aerospace Corporation",
+          "source_url": "https://en.wikipedia.org/wiki/Savannah,_Georgia"
+        },
+        {
+          "name": "Colony Bank",
+          "source_url": "https://www.savannahnow.com/story/business/2013/02/19/understanding-purpose-savannah-chamber/13655438007"
         },
         {
           "name": "Hyundai Metaplant",
@@ -4438,6 +4434,26 @@
           "source_url": "https://en.wikipedia.org/wiki/Savannah_metropolitan_area"
         },
         {
+          "name": "Savannah State University",
+          "source_url": "https://en.wikipedia.org/wiki/Savannah_metropolitan_area"
+        },
+        {
+          "name": "Chase Bank",
+          "source_url": "https://en.wikipedia.org/wiki/Savannah_metropolitan_area"
+        },
+        {
+          "name": "Derst Baking Company",
+          "source_url": "https://www.savannahnow.com/story/business/2013/02/19/understanding-purpose-savannah-chamber/13655438007"
+        },
+        {
+          "name": "Georgia Southern University",
+          "source_url": "https://www.savannahnow.com/story/news/2026/02/24/forbes-ranked-2-georgia-businesses-among-top-50-large-employers-in-us/88828522007"
+        },
+        {
+          "name": "Heartland Payment Systems",
+          "source_url": "https://www.savannahnow.com/story/business/2013/02/19/understanding-purpose-savannah-chamber/13655438007"
+        },
+        {
           "name": "Liberty Mutual Insurance",
           "source_url": "https://www.savannahnow.com/story/business/2013/02/19/understanding-purpose-savannah-chamber/13655438007"
         },
@@ -4446,50 +4462,26 @@
           "source_url": "https://www.selectgeorgia.com/yourgeorgia/why-savannah-HQ/culture-in-atlanta"
         },
         {
-          "name": "Savannah Technical College",
-          "source_url": "https://www.ajc.com/news/study-hyundai-plant-brings-jobs-and-labor-worries-for-savannah/EKBAMDVF5ZCXDGORER6CBEN754"
-        },
-        {
           "name": "Children's Healthcare of Atlanta",
           "source_url": "https://www.savannahnow.com/story/news/2026/02/24/forbes-ranked-2-georgia-businesses-among-top-50-large-employers-in-us/88828522007"
         },
         {
-          "name": "Colony Bank",
-          "source_url": "https://www.savannahnow.com/story/business/2013/02/19/understanding-purpose-savannah-chamber/13655438007"
-        },
-        {
-          "name": "Savannah State University",
+          "name": "Savannah Technical College",
           "source_url": "https://en.wikipedia.org/wiki/Savannah_metropolitan_area"
         },
         {
           "name": "Alpha Financial Management",
           "source_url": "https://www.savannahnow.com/story/business/2013/02/19/understanding-purpose-savannah-chamber/13655438007"
-        },
-        {
-          "name": "Asbury Automotive Group",
-          "source_url": "https://www.savannahnow.com/story/news/2025/12/11/forbes-reveals-georgias-top-25-employers-from-chick-fil-a-to-delta-primerica/87700060007"
-        },
-        {
-          "name": "Carpet",
-          "source_url": "https://www.savannahnow.com/story/news/2025/12/11/forbes-reveals-georgias-top-25-employers-from-chick-fil-a-to-delta-primerica/87700060007"
-        },
-        {
-          "name": "Chart Industries",
-          "source_url": "https://www.savannahnow.com/story/news/2025/12/11/forbes-reveals-georgias-top-25-employers-from-chick-fil-a-to-delta-primerica/87700060007"
-        },
-        {
-          "name": "Chase Bank",
-          "source_url": "https://en.wikipedia.org/wiki/Savannah_metropolitan_area"
         }
       ],
       "sources": [
         "https://en.wikipedia.org/wiki/Savannah,_Georgia",
-        "https://www.ajc.com/news/study-hyundai-plant-brings-jobs-and-labor-worries-for-savannah/EKBAMDVF5ZCXDGORER6CBEN754",
         "https://en.wikipedia.org/wiki/Savannah_metropolitan_area",
         "https://www.savannahnow.com/story/business/2013/02/19/understanding-purpose-savannah-chamber/13655438007",
         "https://www.selectgeorgia.com/yourgeorgia/why-savannah-HQ/culture-in-atlanta",
         "https://www.savannahnow.com/story/news/2025/12/11/forbes-reveals-georgias-top-25-employers-from-chick-fil-a-to-delta-primerica/87700060007",
-        "https://www.savannahnow.com/story/news/2026/02/24/forbes-ranked-2-georgia-businesses-among-top-50-large-employers-in-us/88828522007"
+        "https://www.savannahnow.com/story/news/2026/02/24/forbes-ranked-2-georgia-businesses-among-top-50-large-employers-in-us/88828522007",
+        "https://www.ajc.com/news/study-hyundai-plant-brings-jobs-and-labor-worries-for-savannah/EKBAMDVF5ZCXDGORER6CBEN754"
       ],
       "method": "Representative list auto-discovered via Tavily web search across chamber-of-commerce, development-authority and local-news sources. Not exhaustive; ordering approximates source frequency, not headcount."
     },
@@ -4687,35 +4679,35 @@
     },
     "forecast_arima": {
       "gmp": [
-        37.5,
-        38.8,
-        39.8,
         40.6,
-        41.3
+        43.9,
+        47.0,
+        50.0,
+        52.9
       ],
       "gmp_yoy": [
-        4.8,
-        3.3,
-        2.6,
-        2.1,
-        1.7
+        13.5,
+        8.0,
+        7.1,
+        6.4,
+        5.7
       ],
       "personal_income_yoy": [
-        0.4,
+        2.7,
         2.2,
         1.7,
         1.4,
         1.1
       ],
       "median_hh_income": [
-        77.5,
-        79.2,
-        80.5,
-        81.7,
-        82.6
+        79.3,
+        81.0,
+        82.4,
+        83.5,
+        84.5
       ],
       "median_hh_income_yoy": [
-        0.4,
+        2.7,
         2.2,
         1.7,
         1.4,
@@ -4794,10 +4786,10 @@
       "source": "Georgia Economics forecast composite \u2014 computed from BLS/BEA/Census/FHFA actuals"
     },
     "vitality": {
-      "value": 0.63,
-      "rank_estimate": 144,
+      "value": 0.67,
+      "rank_estimate": 129,
       "n_metros": 387,
-      "mean_z": 0.325,
+      "mean_z": 0.429,
       "components": {
         "labor_force_participation": {
           "value": 65.1,
@@ -4805,8 +4797,8 @@
           "weight": 1.0
         },
         "income_growth_yoy": {
-          "value": 5.69,
-          "z": 0.345,
+          "value": 6.52,
+          "z": 0.76,
           "weight": 1.0
         },
         "young_adult_share": {
@@ -4869,42 +4861,38 @@
         2021,
         2022,
         2023,
-        2024,
-        2025
+        2024
       ],
       "valuation_pct": [
-        -1.0,
-        -8.5,
-        6.5,
-        8.1,
         1.6,
-        -5.6
+        -8.7,
+        5.3,
+        5.3,
+        -2.8
       ],
       "hpi_index": [
         260.64,
         296.34,
         366.21,
         412.28,
-        440.46,
-        458.04
+        440.46
       ],
       "fair_value_index": [
-        263.29,
-        323.83,
-        343.98,
-        381.39,
-        433.57,
-        485.12
+        256.42,
+        324.73,
+        347.89,
+        391.38,
+        453.06
       ],
-      "latest_year": 2025,
-      "latest_valuation_pct": -5.6,
-      "income_elasticity": 2.029,
-      "r_squared": 0.917,
-      "n_obs": 6,
+      "latest_year": 2024,
+      "latest_valuation_pct": -2.8,
+      "income_elasticity": 2.316,
+      "r_squared": 0.925,
+      "n_obs": 5,
       "price_to_income_ratio": 3.91,
       "price_to_rent_ratio": 17.3,
       "method": "Log-log fair-value regression (Dallas Fed / IMF house-price-gap method): log(FHFA HPI) on log(per-capita income) by OLS over overlapping years; valuation = % deviation of actual HPI from the income-implied fair value.",
-      "note": "Fitted on 6 overlapping years (2020-2025); residuals are mean-zero over this window, so values read relative to the local income trend. Price-to-income / price-to-rent are current ACS-vintage cross-checks, not part of the fitted series.",
+      "note": "Fitted on 5 overlapping years (2020-2024); residuals are mean-zero over this window, so values read relative to the local income trend. Price-to-income / price-to-rent are current ACS-vintage cross-checks, not part of the fitted series.",
       "source": "Georgia Economics valuation model \u2014 FHFA HPI vs. BEA per-capita income (log-log OLS)"
     },
     "business_costs": {
@@ -4973,12 +4961,12 @@
       "source": "Georgia Economics composite \u2014 NAR-style affordability: ACS median household income (B19013) vs. income needed for the median home (ACS B25077 value scaled by FHFA HPI; Freddie Mac PMMS 30-yr rate via FRED). >100 = median household can afford the median home."
     },
     "credit_score": {
-      "score": 75,
+      "score": 79,
       "grade": "AA-",
-      "outlook": "Stable",
+      "outlook": "Positive",
       "components": {
         "vitality": {
-          "score": 0.63,
+          "score": 0.67,
           "weight": 0.25
         },
         "business_cycle": {
@@ -4994,11 +4982,11 @@
           "weight": 0.15
         },
         "income_growth": {
-          "score": 0.635,
+          "score": 0.776,
           "weight": 0.1
         },
         "valuation_stability": {
-          "score": 0.813,
+          "score": 0.907,
           "weight": 0.1
         }
       },

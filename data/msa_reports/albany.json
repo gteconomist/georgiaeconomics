@@ -3,7 +3,7 @@
   "short_name": "Albany",
   "full_name": "Albany, GA",
   "population": 146000,
-  "as_of": "2027-01-01",
+  "as_of": "2027-01-02",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13105000000000001",
@@ -3610,7 +3610,7 @@
       "source": "Census Business Dynamics Statistics (establishment entry rate, 2022); metro rate indexed to US=100"
     },
     "major_employers": {
-      "as_of": "2027-01-01",
+      "as_of": "2027-01-02",
       "employers": [
         {
           "name": "Marine Corps Logistics Base Albany",
@@ -3619,6 +3619,10 @@
         {
           "name": "Health",
           "source_url": "https://en.wikipedia.org/wiki/Albany,_Georgia"
+        },
+        {
+          "name": "Flowers Foods",
+          "source_url": "https://albanyherald.com/news/heritage-four-other-area-businesses-named-to-georgia-trends-top-100-public-businesses"
         },
         {
           "name": "Manufacturing",
@@ -3633,12 +3637,24 @@
           "source_url": "https://albanyherald.com/news/education-loss-of-population-among-biggest-drags-on-albany-area-economy"
         },
         {
-          "name": "Bain Inc",
-          "source_url": "https://albanyherald.com/news/southwest-georgia-career-expo-lets-job-seekers-shine-in-albany"
+          "name": "Heritage Financial Corp",
+          "source_url": "https://albanyherald.com/news/heritage-four-other-area-businesses-named-to-georgia-trends-top-100-public-businesses"
         },
         {
-          "name": "Dougherty County School System",
-          "source_url": "https://albanyherald.com/news/employees-credited-with-companies-success"
+          "name": "Albany Transportation Academy",
+          "source_url": "https://albanyherald.com/news/albany-tech-could-turn-out-more-mechanics-truck-drivers-with-proposed-project"
+        },
+        {
+          "name": "China National Petroleum Corporation China",
+          "source_url": "https://en.wikipedia.org/wiki/List_of_largest_employers"
+        },
+        {
+          "name": "Southwest Georgia Financial",
+          "source_url": "https://albanyherald.com/news/heritage-four-other-area-businesses-named-to-georgia-trends-top-100-public-businesses"
+        },
+        {
+          "name": "Aflac Inc",
+          "source_url": "https://albanyherald.com/news/heritage-four-other-area-businesses-named-to-georgia-trends-top-100-public-businesses"
         },
         {
           "name": "Albany Technical College",
@@ -3649,24 +3665,8 @@
           "source_url": "https://www.onlineathens.com/story/news/state/2013/07/12/local-businesses-help-furloughed-base-employees/15564683007"
         },
         {
-          "name": "Albany-based Heritage Financial Corp",
-          "source_url": "https://albanyherald.com/news/heritage-four-other-area-businesses-named-to-georgia-trends-top-100-public-businesses"
-        },
-        {
           "name": "Atlantic Capital Bancshares Inc",
           "source_url": "https://albanyherald.com/news/local/sonny-deriso-tapped-as-new-georgia-chamber-of-commerce-chairman"
-        },
-        {
-          "name": "Atlantic Capital Bank",
-          "source_url": "https://albanyherald.com/news/local/sonny-deriso-tapped-as-new-georgia-chamber-of-commerce-chairman"
-        },
-        {
-          "name": "Business Solutions",
-          "source_url": "https://albanyherald.com/news/southwest-georgia-career-expo-lets-job-seekers-shine-in-albany"
-        },
-        {
-          "name": "Colony Bankcorp Inc",
-          "source_url": "https://albanyherald.com/news/heritage-four-other-area-businesses-named-to-georgia-trends-top-100-public-businesses"
         }
       ],
       "sources": [
@@ -3674,10 +3674,10 @@
         "https://en.wikipedia.org/wiki/voy:Albany_(Georgia)",
         "https://albanyherald.com/news/education-loss-of-population-among-biggest-drags-on-albany-area-economy",
         "https://albanyherald.com/news/albany-tech-could-turn-out-more-mechanics-truck-drivers-with-proposed-project",
-        "https://albanyherald.com/news/employees-credited-with-companies-success",
         "https://albanyherald.com/news/heritage-four-other-area-businesses-named-to-georgia-trends-top-100-public-businesses",
         "https://albanyherald.com/news/local/barbara-rivera-holmes-named-albany-area-chamber-of-commerce-ceo",
-        "https://www.onlineathens.com/story/news/state/2013/07/12/local-businesses-help-furloughed-base-employees/15564683007"
+        "https://www.onlineathens.com/story/news/state/2013/07/12/local-businesses-help-furloughed-base-employees/15564683007",
+        "https://albanyherald.com/news/local/sonny-deriso-tapped-as-new-georgia-chamber-of-commerce-chairman"
       ],
       "method": "Representative list auto-discovered via Tavily web search across chamber-of-commerce, development-authority and local-news sources. Not exhaustive; ordering approximates source frequency, not headcount."
     },

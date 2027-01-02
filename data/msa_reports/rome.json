@@ -3,7 +3,7 @@
   "short_name": "Rome",
   "full_name": "Rome, GA",
   "population": 99000,
-  "as_of": "2027-01-01",
+  "as_of": "2027-01-02",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13406600000000001",
@@ -3826,15 +3826,15 @@
       "source": "Census Business Dynamics Statistics (establishment entry rate, 2022); metro rate indexed to US=100"
     },
     "major_employers": {
-      "as_of": "2027-01-01",
+      "as_of": "2027-01-02",
       "employers": [
-        {
-          "name": "New Manufacturing",
-          "source_url": "https://www.selectgeorgia.com/georgiagrowth"
-        },
         {
           "name": "Atrium Health Floyd",
           "source_url": "https://en.wikipedia.org/wiki/Atrium_Health_Floyd"
+        },
+        {
+          "name": "Suzuki Manufacturing of America",
+          "source_url": "https://en.wikipedia.org/wiki/Rome,_Georgia"
         },
         {
           "name": "Floyd Medical Center",
@@ -3842,22 +3842,10 @@
         },
         {
           "name": "Harbin Clinic",
-          "source_url": "https://www.northwestgeorgianews.com/rome/business/healthcare-education-are-jewels-of-floyd-county-s-employment-growth/article_bb07cc7a-9313-11e4-9d36-e7fe836262ae.html"
+          "source_url": "https://en.wikipedia.org/wiki/Rome,_Georgia"
         },
         {
           "name": "Redmond Regional Medical Center",
-          "source_url": "https://www.northwestgeorgianews.com/rome/business/healthcare-education-are-jewels-of-floyd-county-s-employment-growth/article_bb07cc7a-9313-11e4-9d36-e7fe836262ae.html"
-        },
-        {
-          "name": "Warehouse",
-          "source_url": "https://www.selectgeorgia.com/georgiagrowth"
-        },
-        {
-          "name": "Distribution Expansion",
-          "source_url": "https://www.selectgeorgia.com/georgiagrowth"
-        },
-        {
-          "name": "Medical College of Georgia",
           "source_url": "https://en.wikipedia.org/wiki/Rome,_Georgia"
         },
         {
@@ -3865,8 +3853,8 @@
           "source_url": "https://en.wikipedia.org/wiki/Rome,_Georgia"
         },
         {
-          "name": "Suzuki Manufacturing of America",
-          "source_url": "https://en.wikipedia.org/wiki/Rome,_Georgia"
+          "name": "Aerospace",
+          "source_url": "https://en.wikipedia.org/wiki/List_of_largest_Italian_companies"
         },
         {
           "name": "VT Industries",
@@ -3877,23 +3865,35 @@
           "source_url": "https://en.wikipedia.org/wiki/Atrium_Health_Floyd"
         },
         {
+          "name": "Georgia Health Sciences University",
+          "source_url": "https://en.wikipedia.org/wiki/Rome,_Georgia"
+        },
+        {
           "name": "Greater Rome Existing Industries Association",
           "source_url": "https://www.northwestgeorgianews.com/rome/business/rome-floyd-chamber-celebrates-rome-industries/article_34aae01c-d8ff-11ef-b2a8-a38613426472.html"
         },
         {
-          "name": "Healthcare",
-          "source_url": "https://www.northwestgeorgianews.com/rome/business/healthcare-education-are-jewels-of-floyd-county-s-employment-growth/article_bb07cc7a-9313-11e4-9d36-e7fe836262ae.html"
+          "name": "Homegrown Family Foods",
+          "source_url": null
+        },
+        {
+          "name": "Medical College of Georgia",
+          "source_url": "https://en.wikipedia.org/wiki/Rome,_Georgia"
+        },
+        {
+          "name": "Rome Floyd Chamber Celebrates Rome Industries",
+          "source_url": "https://www.northwestgeorgianews.com/rome/business/rome-floyd-chamber-celebrates-rome-industries/article_34aae01c-d8ff-11ef-b2a8-a38613426472.html"
         }
       ],
       "sources": [
         "https://en.wikipedia.org/wiki/Atrium_Health_Floyd",
-        "https://www.northwestgeorgianews.com/rome/business/healthcare-education-are-jewels-of-floyd-county-s-employment-growth/article_bb07cc7a-9313-11e4-9d36-e7fe836262ae.html",
-        "https://www.selectgeorgia.com/georgiagrowth",
-        "https://www.northwestgeorgianews.com/greater-romes-top-business-stories-of-200-busines/article_4b98996c-74aa-5bc2-84e4-90409c55bbc7.html",
         "https://en.wikipedia.org/wiki/Rome,_Georgia",
+        "https://www.selectgeorgia.com/blog/team-researchers-provide-clear-employment-overview-community-partners",
         "https://www.northwestgeorgianews.com/rome/business/rome-floyd-chamber-celebrates-rome-industries/article_34aae01c-d8ff-11ef-b2a8-a38613426472.html",
         "https://georgia.org/sites/default/files/2023-01/lowes_4.pdf",
-        "https://en.wikipedia.org/wiki/List_of_largest_Italian_companies"
+        "https://www.savannahnow.com/story/news/2025/12/11/forbes-reveals-georgias-top-25-employers-from-chick-fil-a-to-delta-primerica/87700060007",
+        "https://en.wikipedia.org/wiki/List_of_largest_Italian_companies",
+        "https://en.wikipedia.org/wiki/Economy_of_Rome"
       ],
       "method": "Representative list auto-discovered via Tavily web search across chamber-of-commerce, development-authority and local-news sources. Not exhaustive; ordering approximates source frequency, not headcount."
     },

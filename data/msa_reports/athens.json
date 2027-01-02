@@ -3,7 +3,7 @@
   "short_name": "Athens",
   "full_name": "Athens-Clarke County, GA",
   "population": 217000,
-  "as_of": "2027-01-01",
+  "as_of": "2027-01-02",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13120200000000001",
@@ -4352,18 +4352,10 @@
       "source": "Census Business Dynamics Statistics (establishment entry rate, 2022); metro rate indexed to US=100"
     },
     "major_employers": {
-      "as_of": "2027-01-01",
+      "as_of": "2027-01-02",
       "employers": [
         {
           "name": "Janssen Pharmaceuticals",
-          "source_url": "https://en.wikipedia.org/wiki/Athens,_Georgia"
-        },
-        {
-          "name": "University of Georgia",
-          "source_url": "https://www.onlineathens.com/story/business/2014/07/26/terrell-athens-chamber-focusing-members-and-partnerships-2014/15524196007"
-        },
-        {
-          "name": "Peachtree Medical Billing",
           "source_url": "https://en.wikipedia.org/wiki/Athens,_Georgia"
         },
         {
@@ -4371,28 +4363,32 @@
           "source_url": "https://en.wikipedia.org/wiki/Athens,_Georgia"
         },
         {
-          "name": "Hellenic Aerospace Industry",
-          "source_url": "https://en.wikipedia.org/wiki/Athens"
+          "name": "University of Georgia",
+          "source_url": "https://en.wikipedia.org/wiki/University_of_Georgia_Special_Collections_Libraries"
+        },
+        {
+          "name": "Peachtree Medical Billing",
+          "source_url": "https://en.wikipedia.org/wiki/Athens,_Georgia"
+        },
+        {
+          "name": "Synovus Bank",
+          "source_url": "https://www.onlineathens.com/picture-gallery/lifestyle/celebrations/anniversary/2019/02/20/photos-athens-area-chamber-of/66903614007"
+        },
+        {
+          "name": "Georgia Power",
+          "source_url": "https://www.onlineathens.com/story/business/2014/07/26/terrell-athens-chamber-focusing-members-and-partnerships-2014/15524196007"
         },
         {
           "name": "Meissner Corporation",
           "source_url": "https://georgia.org/press-releases/2023/life-sciences-manufacturer-meissner-create-1700-jobs-athens-clarke-county"
         },
         {
-          "name": "Mytilineos Holdings",
-          "source_url": "https://en.wikipedia.org/wiki/Athens"
+          "name": "Reliance Electric Company",
+          "source_url": "https://www.onlineathens.com/story/news/state/2017/10/10/former-athens-chamber-leader-allen-stephenson-dies/15405631007"
         },
         {
           "name": "TeleNet Marketing Solutions",
           "source_url": "https://www.onlineathens.com/story/news/state/2014/08/27/forecast-athens-area-jobs-grow-12-percent/15520915007"
-        },
-        {
-          "name": "National Bank of Greece",
-          "source_url": null
-        },
-        {
-          "name": "Synovus Bank",
-          "source_url": "https://www.onlineathens.com/picture-gallery/lifestyle/celebrations/anniversary/2019/02/20/photos-athens-area-chamber-of/66903614007"
         },
         {
           "name": "Asbury Automotive Group",
@@ -4409,17 +4405,21 @@
         {
           "name": "Chart Industries",
           "source_url": "https://www.savannahnow.com/story/news/2025/12/11/forbes-reveals-georgias-top-25-employers-from-chick-fil-a-to-delta-primerica/87700060007"
+        },
+        {
+          "name": "College Avenue",
+          "source_url": "https://en.wikipedia.org/wiki/Athens,_Georgia"
         }
       ],
       "sources": [
         "https://www.onlineathens.com/story/news/local/2012/08/27/athens-ranks-list-top-college-towns/15599511007",
         "https://en.wikipedia.org/wiki/Athens,_Georgia",
+        "https://en.wikipedia.org/wiki/University_of_Georgia_Special_Collections_Libraries",
         "https://www.onlineathens.com/picture-gallery/lifestyle/celebrations/anniversary/2019/02/20/photos-athens-area-chamber-of/66903614007",
         "https://www.savannahnow.com/story/news/2025/12/11/forbes-reveals-georgias-top-25-employers-from-chick-fil-a-to-delta-primerica/87700060007",
+        "https://www.onlineathens.com/story/news/state/2017/10/10/former-athens-chamber-leader-allen-stephenson-dies/15405631007",
         "https://www.onlineathens.com/story/business/2014/07/26/terrell-athens-chamber-focusing-members-and-partnerships-2014/15524196007",
-        "https://en.wikipedia.org/wiki/Athens",
-        "https://www.onlineathens.com/story/news/state/2014/08/27/forecast-athens-area-jobs-grow-12-percent/15520915007",
-        "https://www.onlineathens.com/story/business/2015/11/14/gdol-host-seasonal-recruitment-athens-area-employers/15471064007"
+        "https://en.wikipedia.org/wiki/Athens"
       ],
       "method": "Representative list auto-discovered via Tavily web search across chamber-of-commerce, development-authority and local-news sources. Not exhaustive; ordering approximates source frequency, not headcount."
     },

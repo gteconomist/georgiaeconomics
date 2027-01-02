@@ -1,5 +1,5 @@
 {
- "fetched_at": "2027-01-01T17:28:27Z",
+ "fetched_at": "2027-01-02T16:21:19Z",
  "schema": "outlook/v1",
  "disclaimer": "The 5-year figures are model extrapolations from historical trends (damped-Holt / ARIMA-family) \u2014 not official forecasts, predictions, or investment advice. They assume recent trends persist and do not account for policy changes, shocks, or expert judgment.",
  "metros": [
@@ -46,9 +46,9 @@
    "cycle_peak": 108.72,
    "cycle_latest_month": "2026-11",
    "pct_from_peak": -1.5,
-   "fc_gmp_cagr": 7.36,
+   "fc_gmp_cagr": 6.0,
    "fc_emp_cagr": null,
-   "fc_gmp_2030": 58.2,
+   "fc_gmp_2030": 55.8,
    "fc_emp_2030": null
   },
   {
@@ -138,9 +138,9 @@
    "cycle_peak": 115.63,
    "cycle_latest_month": "2026-11",
    "pct_from_peak": -0.2,
-   "fc_gmp_cagr": 2.44,
+   "fc_gmp_cagr": 6.84,
    "fc_emp_cagr": null,
-   "fc_gmp_2030": 41.3,
+   "fc_gmp_2030": 52.9,
    "fc_emp_2030": null
   },
   {
@@ -423,16 +423,16 @@
  },
  "_meta": {
   "metro_rollup": {
-   "last_updated": "2027-01-01T17:28:27Z",
+   "last_updated": "2027-01-02T16:21:19Z",
    "n_metros": 14,
    "stale": false
   },
   "ga_cycle": {
-   "last_updated": "2027-01-01T17:28:27Z",
+   "last_updated": "2027-01-02T16:21:19Z",
    "stale": false
   },
   "ga_forecast": {
-   "last_updated": "2027-01-01T17:28:27Z",
+   "last_updated": "2027-01-02T16:21:19Z",
    "stale": false
   }
  },

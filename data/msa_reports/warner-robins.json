@@ -3,7 +3,7 @@
   "short_name": "Warner Robins",
   "full_name": "Warner Robins, GA",
   "population": 199000,
-  "as_of": "2027-01-01",
+  "as_of": "2027-01-02",
   "sections": {
     "ces_employment": {
       "series_id": "SMS13475800000000001",
@@ -2888,6 +2888,7 @@
     "bea_personal_income": {
       "source": "BEA CAINC1 (county sum, current $)",
       "years": [
+        2020,
         2021,
         2022,
         2023,
@@ -2895,6 +2896,7 @@
         2025
       ],
       "personal_income_billions_usd": [
+        9.02,
         9.96,
         9.92,
         10.67,
@@ -2903,12 +2905,14 @@
       ],
       "yoy_pct": [
         null,
+        10.44,
         -0.41,
         7.6,
         5.34,
         6.81
       ],
       "per_capita_income": [
+        45320,
         50050,
         49843,
         53629,
@@ -3630,8 +3634,12 @@
       "source": "Census Business Dynamics Statistics (establishment entry rate, 2022); metro rate indexed to US=100"
     },
     "major_employers": {
-      "as_of": "2027-01-01",
+      "as_of": "2027-01-02",
       "employers": [
+        {
+          "name": "New Manufacturing",
+          "source_url": "https://www.selectgeorgia.com/georgiagrowth"
+        },
         {
           "name": "Medical Center of Central Georgia",
           "source_url": "https://en.wikipedia.org/wiki/Central_Georgia"
@@ -3641,20 +3649,20 @@
           "source_url": "https://georgia.org/press-release/georgia-based-pratt-industries-plans-new-manufacturing-facility-peach-county"
         },
         {
-          "name": "Children's Healthcare of Atlanta",
-          "source_url": "https://www.savannahnow.com/story/news/state/2026/09/12/forbes-ranks-georgias-top-employers-from-delta-to-coca-cola/91715271007"
+          "name": "Blue Bird Corporation",
+          "source_url": "https://en.wikipedia.org/wiki/Central_Georgia"
         },
         {
-          "name": "Houston Medical Center",
-          "source_url": "https://en.wikipedia.org/wiki/Warner_Robins,_Georgia"
+          "name": "Coliseum Health System",
+          "source_url": "https://en.wikipedia.org/wiki/Central_Georgia"
         },
         {
-          "name": "New Manufacturing",
+          "name": "Houston Healthcare",
+          "source_url": "https://en.wikipedia.org/wiki/Central_Georgia"
+        },
+        {
+          "name": "Universal Industrial Gases",
           "source_url": "https://www.selectgeorgia.com/georgiagrowth"
-        },
-        {
-          "name": "Southern Company",
-          "source_url": "https://www.savannahnow.com/story/news/state/2026/09/12/forbes-ranks-georgias-top-employers-from-delta-to-coca-cola/91715271007"
         },
         {
           "name": "Anchor Glass Container Corporation",
@@ -3665,10 +3673,6 @@
           "source_url": "https://www.onlineathens.com/story/news/state/2016/11/06/tech-company-awarded-42-billion-warner-robins-facility/15451009007"
         },
         {
-          "name": "Blue Bird Corporation",
-          "source_url": "https://en.wikipedia.org/wiki/Central_Georgia"
-        },
-        {
           "name": "Boxes Paper Manufacturing",
           "source_url": "https://www.savannahnow.com/story/news/2025/12/11/forbes-reveals-georgias-top-25-employers-from-chick-fil-a-to-delta-primerica/87700060007"
         },
@@ -3677,26 +3681,26 @@
           "source_url": "https://en.wikipedia.org/wiki/Central_Georgia"
         },
         {
-          "name": "Coliseum Health System",
-          "source_url": "https://en.wikipedia.org/wiki/Central_Georgia"
+          "name": "Distribution Expansion",
+          "source_url": "https://www.selectgeorgia.com/georgiagrowth"
         },
         {
           "name": "Electric Companies",
           "source_url": "https://www.savannahnow.com/story/news/2025/12/11/forbes-reveals-georgias-top-25-employers-from-chick-fil-a-to-delta-primerica/87700060007"
         },
         {
-          "name": "Ford Motor",
-          "source_url": "https://www.savannahnow.com/story/news/state/2026/09/12/forbes-ranks-georgias-top-employers-from-delta-to-coca-cola/91715271007"
+          "name": "Food Processing Retention",
+          "source_url": "https://www.selectgeorgia.com/georgiagrowth"
         }
       ],
       "sources": [
         "https://en.wikipedia.org/wiki/Central_Georgia",
         "https://georgia.org/press-release/georgia-based-pratt-industries-plans-new-manufacturing-facility-peach-county",
-        "https://www.savannahnow.com/story/news/state/2026/09/12/forbes-ranks-georgias-top-employers-from-delta-to-coca-cola/91715271007",
         "https://en.wikipedia.org/wiki/Warner_Robins,_Georgia",
-        "https://www.savannahnow.com/story/business/2026/08/24/best-place-to-work-forbes-names-top-10-employers-in-georgia/91439995007",
+        "https://www.selectgeorgia.com/georgiagrowth",
         "https://www.savannahnow.com/story/news/2025/12/11/forbes-reveals-georgias-top-25-employers-from-chick-fil-a-to-delta-primerica/87700060007",
         "https://www.augustachronicle.com/story/news/2025/12/11/forbes-reveals-georgias-top-25-employers-from-chick-fil-a-to-delta-primerica/87700060007",
+        "https://www.savannahnow.com/story/business/2026/08/20/anchor-glass-warner-robins-ga-closing-fall-2026-heres-what-we-know/91372348007?gnt-cfr=1&gca-cat=p&gca-uir=false&gca-epti=z111502p001050c001050e006900v111502&gca-ft=48&gca-ds=sophi&gnt-djm=1",
         "https://www.onlineathens.com/story/news/state/2016/11/06/tech-company-awarded-42-billion-warner-robins-facility/15451009007"
       ],
       "method": "Representative list auto-discovered via Tavily web search across chamber-of-commerce, development-authority and local-news sources. Not exhaustive; ordering approximates source frequency, not headcount."
@@ -3909,25 +3913,25 @@
         5.4
       ],
       "personal_income_yoy": [
-        2.8,
-        3.8,
-        3.7,
-        3.6,
-        3.5
+        0.1,
+        2.1,
+        1.7,
+        1.3,
+        1.1
       ],
       "median_hh_income": [
-        81.6,
-        84.7,
-        87.8,
-        91.0,
-        94.1
+        79.4,
+        81.1,
+        82.5,
+        83.5,
+        84.5
       ],
       "median_hh_income_yoy": [
-        2.8,
-        3.8,
-        3.7,
-        3.6,
-        3.5
+        0.1,
+        2.1,
+        1.7,
+        1.3,
+        1.1
       ],
       "population": [
         202.0,
@@ -4068,6 +4072,7 @@
     },
     "housing_valuation": {
       "years": [
+        2020,
         2021,
         2022,
         2023,
@@ -4075,13 +4080,15 @@
         2025
       ],
       "valuation_pct": [
-        -10.8,
-        6.9,
-        5.5,
-        3.3,
-        -3.9
+        -2.5,
+        -9.2,
+        8.9,
+        6.2,
+        3.1,
+        -5.2
       ],
       "hpi_index": [
+        170.5,
         189.66,
         225.76,
         251.1,
@@ -4089,21 +4096,22 @@
         277.2
       ],
       "fair_value_index": [
-        212.57,
-        211.14,
-        237.93,
-        259.02,
-        288.43
+        174.82,
+        208.94,
+        207.39,
+        236.53,
+        259.69,
+        292.32
       ],
       "latest_year": 2025,
-      "latest_valuation_pct": -3.9,
-      "income_elasticity": 1.632,
-      "r_squared": 0.754,
-      "n_obs": 5,
+      "latest_valuation_pct": -5.2,
+      "income_elasticity": 1.796,
+      "r_squared": 0.872,
+      "n_obs": 6,
       "price_to_income_ratio": 2.75,
       "price_to_rent_ratio": 15.6,
       "method": "Log-log fair-value regression (Dallas Fed / IMF house-price-gap method): log(FHFA HPI) on log(per-capita income) by OLS over overlapping years; valuation = % deviation of actual HPI from the income-implied fair value.",
-      "note": "Fitted on 5 overlapping years (2021-2025); residuals are mean-zero over this window, so values read relative to the local income trend. Price-to-income / price-to-rent are current ACS-vintage cross-checks, not part of the fitted series.",
+      "note": "Fitted on 6 overlapping years (2020-2025); residuals are mean-zero over this window, so values read relative to the local income trend. Price-to-income / price-to-rent are current ACS-vintage cross-checks, not part of the fitted series.",
       "source": "Georgia Economics valuation model \u2014 FHFA HPI vs. BEA per-capita income (log-log OLS)"
     },
     "business_costs": {
@@ -4172,7 +4180,7 @@
       "source": "Georgia Economics composite \u2014 NAR-style affordability: ACS median household income (B19013) vs. income needed for the median home (ACS B25077 value scaled by FHFA HPI; Freddie Mac PMMS 30-yr rate via FRED). >100 = median household can afford the median home."
     },
     "credit_score": {
-      "score": 71,
+      "score": 70,
       "grade": "A+",
       "outlook": "Stable",
       "components": {
@@ -4197,7 +4205,7 @@
           "weight": 0.1
         },
         "valuation_stability": {
-          "score": 0.87,
+          "score": 0.827,
           "weight": 0.1
         }
       },
